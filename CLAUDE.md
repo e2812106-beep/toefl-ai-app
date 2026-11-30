@@ -95,6 +95,7 @@ The saved TOEFL tests live in a Google Sheet that is **published to the web as C
 - **`tasksUrl`** – the *Tasks* tab. Columns: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`ctw`, `daily`, `academic`), `title`, `text`.
   - In `ctw` (Complete the Words) texts, write the hidden letters in brackets: `inves[tigate]`.
   - Markers `{A}` `{B}` `{C}` `{D}` in a text are used by "insert a sentence" questions.
+  - Every test needs tasks for **Module 1** (level `all`) and for **Module 2 easy** and **Module 2 hard** (a Module 2 task with level `all` counts for both). If a part is empty, the test's start screen says "This test isn't ready yet" and names the empty part, instead of starting.
 - **`questionsUrl`** – the *Questions* tab. Columns: `task_id`, `question`, `option_a`–`option_d`, `correct` (A–D), `type` (empty, `insert`, `paragraph`, or `sentence`; for `sentence`, `correct` is the exact sentence).
 
 How it works: when the app opens, `load()` downloads both CSVs, checks every row, and uses them **instead of** the built-in tests. If anything goes wrong, the app uses the built-in tests and shows the error message on the Saved tests screen. The app waits at most 8 seconds for the Sheet (`SHEET_WAIT_SECONDS` in `js/sheet.js`); if it takes longer, the app starts with the built-in tests instead. The sheet is public: anyone with the link can read it, including the answers.
