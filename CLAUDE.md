@@ -37,6 +37,8 @@ exam-guide.json          Text of the TOEFL Exam guide
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
+worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
+worker/README.md         How the Worker is set up (bindings, database tables)
 ```
 
 ### index.html (about 920 lines)
@@ -88,7 +90,9 @@ How it works: when the app opens, `load()` downloads both CSVs, checks every row
 
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 
-The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in index.html). **Its code is not in this repository**; it lives in the Cloudflare dashboard.
+The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in index.html). It runs AI with Cloudflare Workers AI and stores accounts and progress in a Cloudflare D1 database.
+
+A **backup copy** of its code is in `worker/worker.js` (details in `worker/README.md`). The live code runs in the Cloudflare dashboard. **Editing `worker/worker.js` does not change the live Worker**: the change must also be pasted into Cloudflare and deployed. When the Worker is changed in Cloudflare, update the copy here too.
 
 Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... }`, sent by `callAI()`. The app uses these tasks:
 
@@ -102,20 +106,20 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
 | `explain` | Explain a mistake after a test |
 
-Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. The AI key and the student codes are kept inside the Worker, never in this repo.
+Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
 
 If you change what the app sends or expects from the Worker, the Worker must be changed too (in Cloudflare), or the feature will break.
 
 ## How it is deployed
 
-It is a **static website**: the files in this repo are served as they are, with no build. It is most likely hosted with **GitHub Pages** from the `main` branch (confirm in the repo's Settings → Pages). Pushing to `main` updates the live site after a minute or two. Because file paths are relative (`grammar/…`, `exam-guide.json`), all files must stay in the same folder layout.
+It is a **static website**: the files in this repo are served as they are, with no build. It is hosted with **GitHub Pages** at `https://e2812106-beep.github.io/...` (this address is also in the Worker's `ALLOWED` setting), most likely from the `main` branch. Pushing to `main` updates the live site after a minute or two. Because file paths are relative (`grammar/…`, `exam-guide.json`), all files must stay in the same folder layout.
 
-The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. The Google Sheet is edited directly in Google Sheets; changes appear after Google refreshes the published CSV (a few minutes).
+The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. It only accepts requests from the GitHub Pages address, so if the site ever moves to a new address, `ALLOWED` in the Worker must be changed too. The Google Sheet is edited directly in Google Sheets; changes appear after Google refreshes the published CSV (a few minutes).
 
 ## How to test a change
 
 There are no automatic tests. To check a change:
 1. Run a local server in the project folder, for example `python3 -m http.server 8000`, and open `http://localhost:8000`. (Opening `index.html` directly as a file won't load the JSON files.)
-2. Sign in with a real student code. (If sign-in fails only on localhost, the Worker may not allow requests from that address. Then test on the live site instead.)
+2. The local copy can show the screens, but **sign-in and AI will not work on localhost**: the Worker only accepts requests from the GitHub Pages address. To test those, push to a branch and test on the live site after merging, or test very carefully.
 3. Click through the parts you changed **and** the main features: a saved test (both modules, results), clicking a word, Dictionary, Academic list, Grammar lesson + test, Exam guide, sign out / sign in.
 4. Check on a phone-sized screen (most students use phones).
