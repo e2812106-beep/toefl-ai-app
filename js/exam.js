@@ -47,14 +47,17 @@ function randomExam(){const fixed=randomSet();go(()=>{D.tasks=fixed;intro("Rando
 function intro(name,rnd){
  if(!rnd)D.tasks=ALL.tasks.filter(t=>t.test==name);
  D.q=ALL.q;const n=D.tasks.length;
+ // A test can only start if every part has questions (otherwise the test screen would break).
+ const empty=[[1,"","Module 1"],[2,"easy","Module 2 (easy version)"],[2,"hard","Module 2 (hard version)"]].filter(x=>!build(x[0],x[1]).length).map(x=>x[2]);
  app.innerHTML=`<h1>${esc(name)}</h1>
  <p>Module 1 (routing) is the same for everyone. Your result decides whether Module 2 is easier or harder. Each module has one timer, and you can move back and forth inside it. Once you finish Module 1, you can't return to it.</p>
  <div class="card"><b>${CFG.minutes[0]} min</b> for Module 1 · <b>${CFG.minutes[1]} min</b> for Module 2 · ${n} tasks in this exam<br>
  <span class="muted">${D.source=="sheet"?"Loaded from your Google Sheet.":"Using the built-in tests."}</span>
  ${D.error?`<p class="warn">${esc(D.error)}</p>`:""}</div>
- <div class="row"><button class="btn alt" id="hm">Back</button><button class="btn" id="go">Start Module 1</button></div>`;
+ ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) columns for this test in the Google Sheet.</p></div>`:""}
+ <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
- document.getElementById("go").onclick=()=>{S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
+ if(!empty.length)document.getElementById("go").onclick=()=>{S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
  S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=CFG.minutes[m-1]*60;guard="test";
