@@ -6,7 +6,7 @@ Guide for Claude (and humans) working on **Your English Studio** (`toefl-ai-app`
 
 1. **The owner is a beginner.** Explain every change in simple, plain language: what you changed, why, and how to check it works. Avoid jargon, or explain it when you must use it.
 2. **Make small changes.** One fix or one feature at a time. Do not rewrite or "clean up" code that you were not asked to touch.
-3. **Don't break existing features.** Before changing something, check what else uses it (search for the function or variable name in `index.html` and `grammar.js`). After changing it, test the parts of the app that use it.
+3. **Don't break existing features.** Before changing something, check what else uses it (search for the function or variable name in every file in `js/`). After changing it, test the parts of the app that use it.
 4. Ask before doing anything big (moving code into new files, renaming things, changing how data is saved).
 
 ## What the app does
@@ -31,8 +31,9 @@ Other features:
 There is **no build step** and no framework. It is plain HTML, CSS and JavaScript. The browser loads the files directly.
 
 ```
-index.html               The whole app: styles, icons, built-in tests, and almost all the JavaScript
-grammar.js               The Grammar tab (loaded by index.html, before the main script)
+index.html               The page itself: icons, the header, the empty screen area, the tab bar, and the list of files to load
+css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold)
+js/                      All the JavaScript (see the table below)
 exam-guide.json          Text of the TOEFL Exam guide
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
@@ -41,28 +42,37 @@ worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of 
 worker/README.md         How the Worker is set up (bindings, database tables)
 ```
 
-### index.html (about 920 lines)
-Read it in this order:
-- **`<style>`** (top): all colours and layout. Colours are variables on `:root` (`--teal`, `--gold`, …).
-- **SVG `<symbol>`s**: the icons. Used like `<use href="#i-book"/>`.
-- **`<script src="grammar.js?v=1">`**, then the main `<script>`, which is split into sections marked with `// ===== NAME =====`:
-  - **SETTINGS** – `CFG`: the two Google Sheet links, exam minutes, and the hard/easy threshold.
-  - **SAMPLE MATERIAL** – built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`). Used only if the Google Sheet can't be loaded.
-  - **EXAM** – `load()` reads the sheet; `build()`, `score()`, `show()`, `startMod()`, `endMod()`, `results()` run a test.
-  - **NAVIGATION** – `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. This makes the phone/browser Back button work. `guard` stops students leaving a test by accident.
-  - **CLICKABLE WORDS + VOCABULARY** – `wrap()` makes words clickable, `lookup()` asks the AI, `callAI()` talks to the Cloudflare Worker.
-  - **AI PRACTICE** – Train text and Train vocabulary.
-  - **EXAM GUIDE** – shows `exam-guide.json`.
-  - **ACADEMIC VOCABULARY** – shows `academic-words.json`, "Mark as learned".
-  - **ACCOUNTS + SYNC** – sign in, sign out, merging device data with cloud data.
-  - **Tabs and start-up** – `shell()`, `rs()`, `resume()`, `start()`. The last line, `load().then(start)`, starts the app.
+### The JavaScript files (in the order index.html loads them)
+
+| File | What's in it |
+|---|---|
+| `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
+| `js/settings.js` | **Settings you may change:** `CFG` (Google Sheet links, exam minutes, hard/easy threshold) and `AI_URL` (the Worker address) |
+| `js/builtin-tests.js` | Built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`), used if the Google Sheet can't be loaded |
+| `js/sheet.js` | `load()` reads the Google Sheet; `parseCSV()` |
+| `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
+| `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
+| `js/exam.js` | TOEFL tab: exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
+| `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My vocabulary list |
+| `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
+| `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
+| `js/vocabulary.js` | Vocabulary tab menu and the Dictionary |
+| `js/exam-guide.js` | Shows `exam-guide.json` |
+| `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
+| `js/home.js` | Account tab home screen, word of the day, My progress |
+| `js/account.js` | Sign in, sign out, syncing progress with the cloud, the daily AI allowance bar |
+| `js/main.js` | Tab bar, reopening the last screen after a reload, and starting the app (`load().then(start)`). **Must stay last** |
+
+**How the files share code:** these are ordinary scripts, not modules, so a function or variable made in one file can be used in all the others. This means:
+- **Load order matters.** Code that runs straight away (not inside a function) can only use things from files loaded *before* it. That's why `js/main.js` is last and `js/builtin-tests.js` comes before `js/sheet.js`.
+- **Names must be unique across all files.** Two files must not both declare the same name with `const`, `let` or `function`.
+- **Renaming is risky.** Before renaming something, search all files for the name. For example, `js/grammar.js` uses `app`, `go`, `swap`, `goBack`, `esc`, `mcard`, `rs`, `GEN`, `guard`, `GP`, `saveGP`, `comingSoon` and `shell` from the other files.
+- **Adding a new JS file:** add a `<script src="js/NAME.js?v=1"></script>` line to `index.html`, before `js/main.js`.
 
 Every screen is a function that replaces the contents of `<main id="app">` (for example `home()`, `examMenu()`, `vocab()`).
 
-### grammar.js
-Adds its own CSS and two icons, then defines the Grammar screens: `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRunPage`. It **uses helpers from index.html** (`app`, `go`, `swap`, `goBack`, `esc`, `mcard`, `rs`, `GEN`, `guard`, `GP`, `saveGP`, `comingSoon`, `shell`). If you rename one of those in index.html, the Grammar tab breaks.
-
-Grammar exercise types: `choice` (A–D), `typed` (type the answer), `order` (put words in order), `write` (free writing, shows a model answer).
+### Grammar (js/grammar.js)
+The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess` and `grRunPage`. Exercise types: `choice` (A–D), `typed` (type the answer), `order` (put words in order), `write` (free writing, shows a model answer).
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`.
 
@@ -73,14 +83,15 @@ To add a grammar topic: add a JSON file in `grammar/` and add the topic (with it
 `toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`. `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
-Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change one of these files, increase its number:**
-- `grammar.js` → `grammar.js?v=1` in index.html (and `GRV` at the top of grammar.js for grammar JSON files)
-- `exam-guide.json` → `exam-guide.json?v=1` in index.html
-- `academic-words.json` → `academic-words.json?v=3` in index.html
+Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
+- A CSS or JS file → its `?v=` number in `index.html` (for example `js/exam.js?v=1` → `js/exam.js?v=2`)
+- A grammar JSON file → `GRV` at the top of `js/grammar.js`
+- `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
+- `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
 
 ## The Google Sheet (test library)
 
-The saved TOEFL tests live in a Google Sheet that is **published to the web as CSV** (File → Share → Publish to web). The two links are in `CFG` at the top of the main script:
+The saved TOEFL tests live in a Google Sheet that is **published to the web as CSV** (File → Share → Publish to web). The two links are in `CFG` in `js/settings.js`:
 - **`tasksUrl`** – the *Tasks* tab. Columns: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`ctw`, `daily`, `academic`), `title`, `text`.
   - In `ctw` (Complete the Words) texts, write the hidden letters in brackets: `inves[tigate]`.
   - Markers `{A}` `{B}` `{C}` `{D}` in a text are used by "insert a sentence" questions.
@@ -90,11 +101,11 @@ How it works: when the app opens, `load()` downloads both CSVs, checks every row
 
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 
-The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in index.html). It runs AI with Cloudflare Workers AI and stores accounts and progress in a Cloudflare D1 database.
+The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in `js/settings.js`). It runs AI with Cloudflare Workers AI and stores accounts and progress in a Cloudflare D1 database.
 
 A **backup copy** of its code is in `worker/worker.js` (details in `worker/README.md`). The live code runs in the Cloudflare dashboard. **Editing `worker/worker.js` does not change the live Worker**: the change must also be pasted into Cloudflare and deployed. When the Worker is changed in Cloudflare, update the copy here too.
 
-Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... }`, sent by `callAI()`. The app uses these tasks:
+Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... }`, sent by `callAI()` in `js/ai.js`. The app uses these tasks:
 
 | `task` | Used for |
 |---|---|
