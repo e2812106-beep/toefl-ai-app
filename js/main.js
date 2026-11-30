@@ -1,0 +1,35 @@
+// Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
+function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
+let TAB="account";
+const TM={home:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
+function shell(){const on=!!ACC&&!guard;document.body.classList.toggle("sh",on);document.getElementById("top").hidden=!on;document.getElementById("tabs").hidden=!on;
+ document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
+new MutationObserver(shell).observe(app,{childList:true});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;const f={toefl:examMenu,grammar:grammar,vocab:vocab,account:home}[b.dataset.tab];if(R[idx]!==f)go(f)});
+function rs(k){TAB=TM[k]||TAB;try{sessionStorage.setItem("toefl_where",k)}catch(e){}}
+const CH={
+ examMenu:[home,examMenu],
+ savedTests:[home,examMenu,savedTests],  guide:[home,examMenu,guide],
+ 
+ textMenu:[home,examMenu,textMenu],
+ vocabMenu:[home,vocab,vocabMenu],
+ vocab:[home,vocab],
+ acad:[home,vocab,acad],
+ acadLists:[home,vocab,acad,acadLists],
+ grammar:[home,grammar],gLib:[home,grammar,grWrap],
+ progress:[home,progress]
+};
+function resume(){
+ let k="";try{k=sessionStorage.getItem("toefl_where")||""}catch(e){}
+ const c=CH[k];
+ if(!c){home();return}
+ R=c.slice();
+ for(let i=1;i<c.length;i++)history.pushState({i},"");
+ idx=c.length-1;guard=false;GEN++;
+ c[idx]();
+}
+window.addEventListener("beforeunload",e=>{if(guard){e.preventDefault();e.returnValue=""}});
+function start(){if(ACC){LS=Date.now();resume();syncNow()}else login()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ACC&&Date.now()-LS>30000){LS=Date.now();syncNow()}});
+history.replaceState({i:0},"");R[0]=home;
+load().then(start);

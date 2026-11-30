@@ -1,0 +1,170 @@
+// TOEFL tab: exam menu, saved tests, random exam, running a timed test, results and AI explanations of mistakes.
+// ===== EXAM =====
+let S={mod:1,items:[],i:0,ans:[],left:0,tick:null,scores:[],level:null,rev:false};
+const RX=/(\w+)\[(\w+)\]/g;const RK={ctw:0,daily:1,academic:2};const key=t=>RK[t.type]*2+(t.type=="daily"&&t.text.length>450?1:0);
+function pass(it,sel){const t=it.t.text,k=it.q.kind;
+ if(k=="sentence")return t.replace(/\{[A-D]\}/g,"").split("\n\n").map(p=>(p.match(/[^.!?]+[.!?]+\s*/g)||[p]).map(s=>`<span class="sn${sel===s.trim()?" sel":""}" data-t="${esc(s.trim())}">${esc(s)}</span>`).join("")).join("\n\n");
+ if(k=="paragraph")return esc(t).replace(/\{[A-D]\}/g,"").split("\n\n").map((p,n)=>`<b class="mk">Paragraph ${n+1}</b>\n${p}`).join("\n\n");
+ return esc(t).replace(/\{([A-D])\}/g,k=="insert"?'<b class="mk">[$1]</b>':"")}
+function build(m,level){const out=[];
+ D.tasks.filter(t=>t.module==String(m)&&(t.level=="all"||t.level==level)).sort((x,y)=>key(x)-key(y)).forEach(t=>{
+  if(t.type=="ctw")out.push({k:"ctw",t,bl:[...t.text.matchAll(RX)].map(x=>({stem:x[1],ans:x[2]}))});
+  else D.q.filter(q=>q.task==t.id).forEach(q=>out.push({k:"mc",t,q}))});
+ return out}
+function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
+ if(it.k=="mc"){t++;if(it.q.kind=="sentence"?(a||"")==it.q.correct.trim():a!=null&&"ABCD"[a]==it.q.correct)r++}
+ else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
+const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
+function examMenu(){rs("examMenu");
+ app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
+ document.getElementById("st").onclick=()=>go(savedTests);
+ document.getElementById("rx").onclick=randomExam;  document.getElementById("eg").onclick=()=>go(guide);
+ document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));
+}
+function savedTests(){rs("savedTests");
+ const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];
+ app.innerHTML=`<h1>Saved tests</h1>${D.error?`<div class="card warn">${esc(D.error)}</div>`:""}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):'<div class="card">No tests yet.</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
+ document.getElementById("hm").onclick=goBack;
+}
+function randomSet(){
+ const T=ALL.tasks,pk=a=>[...a].sort(()=>Math.random()-.5);
+ const qn=t=>t.type=="ctw"?[...t.text.matchAll(RX)].length:ALL.q.filter(q=>q.task==t.id).length;
+ const isLong=t=>t.text.length>450,sel=f=>T.filter(f);
+ const pickTo=(first,rest,target)=>{const c=[];let n=0;
+  for(const pool of first){const t=pk(pool.filter(x=>!c.includes(x)))[0];if(t){c.push(t);n+=qn(t)}}
+  const more=pk(rest.filter(x=>!c.includes(x)));
+  while(n<target&&more.length){const t=more.shift();c.push(t);n+=qn(t)}
+  return c};
+ const m1=x=>x.module=="1"&&x.level=="all";
+ const ctw=sel(x=>m1(x)&&x.type=="ctw"),sh=sel(x=>m1(x)&&x.type=="daily"&&!isLong(x)),lg=sel(x=>m1(x)&&x.type=="daily"&&isLong(x)),ac=sel(x=>m1(x)&&x.type=="academic");
+ const r1=pickTo([ctw,sh,lg,ac],[...sh,...lg,...ac],33);
+ const lv=(l,ty)=>sel(x=>x.module=="2"&&x.level==l&&x.type==ty);
+ const re=pickTo([lv("easy","ctw")],lv("easy","daily"),14);
+ const rh=pickTo([lv("hard","ctw"),lv("hard","academic")],lv("hard","academic"),14);
+ return [...new Set([...r1,...re,...rh])]}
+function randomExam(){const fixed=randomSet();go(()=>{D.tasks=fixed;intro("Random exam",true)})}
+function intro(name,rnd){
+ if(!rnd)D.tasks=ALL.tasks.filter(t=>t.test==name);
+ D.q=ALL.q;const n=D.tasks.length;
+ app.innerHTML=`<h1>${esc(name)}</h1>
+ <p>Module 1 (routing) is the same for everyone. Your result decides whether Module 2 is easier or harder. Each module has one timer, and you can move back and forth inside it. Once you finish Module 1, you can't return to it.</p>
+ <div class="card"><b>${CFG.minutes[0]} min</b> for Module 1 · <b>${CFG.minutes[1]} min</b> for Module 2 · ${n} tasks in this exam<br>
+ <span class="muted">${D.source=="sheet"?"Loaded from your Google Sheet.":"Using the built-in tests."}</span>
+ ${D.error?`<p class="warn">${esc(D.error)}</p>`:""}</div>
+ <div class="row"><button class="btn alt" id="hm">Back</button><button class="btn" id="go">Start Module 1</button></div>`;
+ document.getElementById("hm").onclick=goBack;
+ document.getElementById("go").onclick=()=>{S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
+}
+function startMod(m){
+ S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=CFG.minutes[m-1]*60;guard="test";
+ clearInterval(S.tick);
+ S.tick=setInterval(()=>{S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
+ show();
+}
+function show(){
+ const it=S.items[S.i],last=S.i==S.items.length-1;let body;
+ if(S.rev){
+  body=`<div class="card"><b>Review</b><p class="muted">${S.items.filter((_,i)=>!done(i)).length} item(s) unanswered.${S.mod==1?" Once you finish this module you can't return to it.":""}</p>
+  <div class="grid">${S.items.map((_,i)=>`<button data-j="${i}" class="${done(i)?"done":""} ${i==S.i?"cur":""}" aria-label="Item ${i+1}">${i+1}</button>`).join("")}</div></div>`;
+ }else if(it.k=="ctw"){
+  let n=0;const a=S.ans[S.i]||[];
+  const html=esc(it.t.text).replace(RX,(_,s,h)=>{const k=n++;return `${s}<input class="blank" data-b="${k}" maxlength="${h.length}" size="${h.length+1}" value="${esc(a[k]||"")}" placeholder="${"_".repeat(h.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing ${h.length} letters">`});
+  body=`<p class="q">Type the missing letters to complete the words.</p><div class="passage">${html}</div>`;
+ }else{
+  const sel=S.ans[S.i];
+  body=`<div class="passage"><h2>${esc(it.t.title)}</h2>${pass(it,sel)}</div><div class="q">${esc(it.q.q)}</div>
+  ${(it.q.kind=="sentence"?[]:it.q.opts).map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}`;
+ }
+ app.innerHTML=`<div class="bar"><span>Module ${S.mod} · Item ${S.i+1} of ${S.items.length}</span><span class="timer" id="t">${fmt(Math.max(S.left,0))}</span></div>${body}
+ <div class="row"><button class="btn alt" id="bk" ${S.i==0&&!S.rev?"disabled":""}>Back</button><button class="btn alt" id="rv">${S.rev?"Close review":"Review"}</button>
+ <button class="btn" id="nx">${last?"Finish module":"Next"}</button></div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;show()});
+ app.querySelectorAll(".sn").forEach(s=>s.onclick=()=>{S.ans[S.i]=s.dataset.t;app.querySelectorAll(".sn").forEach(x=>x.classList.toggle("sel",x===s))});
+ app.querySelectorAll(".blank").forEach(inp=>inp.oninput=()=>{(S.ans[S.i]=S.ans[S.i]||[])[+inp.dataset.b]=inp.value});
+ app.querySelectorAll(".grid button").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;S.rev=false;show()});
+ document.getElementById("bk").onclick=()=>{if(S.rev)S.rev=false;else S.i--;show()};
+ document.getElementById("rv").onclick=()=>{S.rev=!S.rev;show()};
+ document.getElementById("nx").onclick=()=>{if(last)endMod();else{S.rev=false;S.i++;show()}};
+}
+function saveRun(){
+ P.push({d:Date.now(),name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level});
+ P=P.slice(-200);saveP();
+}
+function endMod(){
+ clearInterval(S.tick);
+ const {r,t}=score();S.scores.push({r,t});S.hist.push({mod:S.mod,items:S.items,ans:S.ans});
+ if(S.mod==1){
+  S.level=r/t>=CFG.hardThreshold?"hard":"easy";S.items=build(2,S.level);
+  app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${CFG.minutes[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
+  document.getElementById("m2").onclick=()=>startMod(2);
+ }else{saveRun();results()}
+}
+let EX=[];const EXC={};
+function mistakes(){const out=[];EX=[];for(const k in EXC)delete EXC[k];
+ S.hist.forEach(h=>h.items.forEach((it,i)=>{const a=h.ans[i];
+  if(it.k=="ctw"){
+   const w=it.bl.map((b,k)=>({b,y:((a||[])[k]||"").trim()})).filter(x=>x.y.toLowerCase()!=x.b.ans.toLowerCase());
+   if(w.length)out.push(`<div class="card"><b>Module ${h.mod} · Complete the words</b><p class="muted">${w.length} of ${it.bl.length} words wrong</p>${w.map(x=>`<div><span class="warn">${esc(x.b.stem+(x.y||"(blank)"))}</span> → <b class="ok">${esc(x.b.stem+x.b.ans)}</b></div>`).join("")}</div>`);
+  }else{
+   const q=it.q,s=q.kind=="sentence",good=s?(a||"")==q.correct.trim():a!=null&&"ABCD"[a]==q.correct;
+   if(!good){const ci="ABCD".indexOf(q.correct);
+    const yours=s?(a||""):(a==null?"":"ABCD"[a]+". "+q.opts[a]);
+    const cor=s?q.correct:"ABCD"[ci]+". "+q.opts[ci],n=EX.length;
+    EX.push({kind:q.kind||"",passage:q.kind=="insert"?it.t.text:it.t.text.replace(/\{[A-D]\}/g,""),question:q.q,options:s?[]:q.opts,correct:cor,chosen:yours});
+    out.push(`<div class="card"><b>Module ${h.mod} · ${esc(it.t.title)}</b><p>${esc(q.q)}</p><p><span class="muted">Your answer:</span> <span class="warn">${esc(yours||"No answer")}</span></p><p><span class="muted">Correct answer:</span> <b class="ok">${esc(cor)}</b></p><button class="btn alt" data-ex="${n}">Show AI explanation</button><div id="exb${n}"></div></div>`)}
+  }}));
+ return out}
+function passageView(text,ev,whole){
+ const mk=x=>x.replace(/\{([A-D])\}/g,'<b class="mk">[$1]</b>');
+ let m=null;
+ if(ev){try{m=text.match(new RegExp(ev.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")))}catch(e){}}
+ if(!m)return whole?mk(esc(text)):"";
+ const a=m.index,b=a+m[0].length;let s=0,e=text.length;
+ if(!whole){
+  let k=a;while(k>0&&/\s/.test(text[k-1]))k--;
+  if(k>0){k--;while(k>0&&!/[.!?\n]/.test(text[k-1]))k--;while(k<a&&/\s/.test(text[k]))k++;s=k}
+  k=b;while(k<text.length&&/\s/.test(text[k]))k++;
+  if(k<text.length){while(k<text.length&&!/[.!?\n]/.test(text[k]))k++;e=Math.min(k+1,text.length)}
+ }
+ return (s>0?"\u2026 ":"")+mk(esc(text.slice(s,a))+`<span class="hl">${esc(m[0])}</span>`+esc(text.slice(b,e)))+(e<text.length?" \u2026":"");
+}
+function showExpl(i,e,r,box){
+ const ev=e.kind=="sentence"?e.correct:e.kind=="insert"?"{"+e.correct[0]+"}":(r.evidence||"");
+ const ex=passageView(e.passage,ev,false),full=passageView(e.passage,ev,true);let open=false;
+ box.innerHTML=`<div class="passage" id="exp${i}" style="max-height:none;margin:10px 0 0"${ex?"":" hidden"}>${ex}</div><button class="btn alt" id="exf${i}" style="margin-top:8px">Read full passage</button><p style="margin:10px 0 0"><b>Explanation:</b> ${esc(r.explanation)}</p><p class="muted" style="margin:6px 0 0;font-size:14px">AI-generated, so it can be wrong. Check it against the passage.</p>`;
+ document.getElementById("exf"+i).onclick=ev2=>{
+  open=!open;const p=document.getElementById("exp"+i);
+  p.innerHTML=open?full:ex;p.style.maxHeight=open?"50vh":"none";p.hidden=!open&&!ex;
+  ev2.target.textContent=open?(ex?"Show only the excerpt":"Hide full passage"):"Read full passage";
+ };
+}
+async function explain(i,b){
+ const box=document.getElementById("exb"+i),e=EX[i];
+ if(!box||!e)return;
+ b.disabled=true;b.textContent="Thinking\u2026";box.innerHTML="";
+ try{
+  const r=EXC[i]||(EXC[i]=await callAI({task:"explain",...e}));
+  if(!r||!r.explanation)throw new Error("empty");
+  showExpl(i,e,r,box);
+  b.remove();
+ }catch(err){
+  delete EXC[i];b.disabled=false;b.textContent="Try again";
+  box.innerHTML=`<p class="warn" style="margin:10px 0 0">Couldn't get an explanation. Try again in a moment. If this keeps happening, the free daily limit may be used up.</p>`;
+ }
+}
+function results(){
+ guard=false;R[idx]=results;
+ const [a,b]=S.scores,hard=S.level=="hard",mk=mistakes();
+ app.innerHTML=`<h1>Reading complete</h1>
+ <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>
+ <div class="card"><b>Module 1:</b> ${a.r} of ${a.t} correct (${Math.round(100*a.r/a.t)}%)</div>
+ <div class="card"><b>Module 2, ${S.level} version:</b> ${b.r} of ${b.t} correct<br>
+ <span class="muted">${hard?"You reached the hard version, so the top reading scores were open to you.":"Module 1 routed you to the easy version, which caps the maximum reading score at about 3.0–3.5."}</span></div>
+ <p class="muted">The 0–6 scaled score isn't calculated: ETS publishes no official conversion chart.</p>
+ <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
+ ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}
+ <button class="btn" id="again">Practice again</button>`;
+ app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>explain(+b.dataset.ex,b));
+ document.getElementById("again").onclick=toExams;
+}

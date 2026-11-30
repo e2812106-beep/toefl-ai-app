@@ -1,0 +1,416 @@
+// Cloudflare Worker: AI proxy for the TOEFL practice app (free Workers AI).
+// The prompts live here, so the app can only request the jobs below:
+// "lookup" (word in context), "define" (dictionary search), "ctw" / "daily_short" / "daily_long" / "academic" (TOEFL reading tasks), "vocab" (word exercises), "explain" (why an answer in the mistakes review is right or wrong).
+// Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
+// Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
+// Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage).
+
+const ALLOWED = "https://e2812106-beep.github.io"; // your GitHub Pages address, no trailing slash
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MODEL_ACADEMIC = "@cf/openai/gpt-oss-20b"; // used only for Academic reading        // check the current model list in the Cloudflare dashboard
+
+const TOPICS = [
+  "urban gardening", "the history of the printing press", "how sleep affects memory",
+  "coral reefs", "the invention of the bicycle", "renewable energy in small towns",
+  "how bees communicate", "the psychology of habits", "ancient trade routes",
+    "public libraries in the digital age", "volcanoes and island formation", "why cities build green roofs",
+  "ancient civilizations and their decline", "the development of agriculture", "trade routes and cultural exchange", "the Industrial Revolution",
+  "the rise and fall of empires", "archaeological discoveries and historical evidence", "the development of writing systems",
+  "the evolution of painting styles", "Impressionism and modern art", "the influence of music on society", "the development of musical instruments",
+  "the role of public art", "literature as a reflection of social change", "architecture across different historical periods",
+  "supply and demand", "the causes of inflation", "the development of money and banking", "consumer behavior and decision-making",
+  "the effects of technological innovation on employment", "international trade", "the growth and decline of industries",
+  "animal behavior and communication", "evolution and natural selection", "ecosystems and food chains", "plant adaptations",
+  "migration patterns", "human memory and perception", "the role of microorganisms in ecosystems",
+  "volcanic eruptions and geological processes", "climate and atmospheric processes", "the formation of planets", "electricity and magnetism",
+  "the properties of light", "renewable energy", "the development of scientific instruments",
+  "psychology and human behavior", "the development of language", "urbanization and city planning", "the origins of social institutions",
+  "cultural differences and social norms", "education and learning", "population growth and migration",
+  "early humans", "cultural traditions", "ancient societies", "the life cycle of stars", "galaxies and the expanding universe",
+  "deforestation", "biodiversity", "conservation of natural habitats", "river systems", "erosion", "landscape formation",
+  "fossils and how they form", "extinct species", "prehistoric environments", "social hierarchies", "communities and how they change", "cultural change",
+  "language acquisition in children", "language evolution", "dialects and regional variation", "early inventions", "industrial technologies",
+  "automation in the workplace", "crop domestication", "irrigation", "soil management", "ocean currents", "marine ecosystems", "tides and ocean waves",
+];
+
+const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
+
+// Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
+const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
+const FALLBACK = { lookup: 3, define: 3, explain: 9, vocab: 17, ctw: 5, daily_short: 14, daily_long: 24, academic: 35 };
+
+async function gen(env, prompt, max, temp, check, meter, model) {
+  const mdl = model || MODEL;
+  const big = mdl !== MODEL;
+  if (big) prompt = prompt.replace("/no_think\n", "");
+  let last = "";
+  for (let n = 0; n < 2; n++) {
+    try {
+      const out = await env.AI.run(mdl, {
+        messages: [{ role: "user", content: prompt }],
+        max_tokens: max,
+        temperature: temp,
+        ...(big ? {} : { chat_template_kwargs: { enable_thinking: false } }),
+      });
+      if (meter) {
+        const u = out && out.usage;
+        meter.n += u && (u.prompt_tokens || u.completion_tokens)
+          ? (u.prompt_tokens || 0) * (big ? 0.018182 : NEURON_IN) + (u.completion_tokens || 0) * (big ? 0.027273 : NEURON_OUT)
+          : (FALLBACK[meter.task] || 10) * (big ? 2 : 1);
+      }
+      const msg = out.choices?.[0]?.message;
+      const raw = out.response ?? msg?.content ?? msg?.reasoning_content ?? msg?.reasoning ?? "";
+      const text = (typeof raw === "string" ? raw : JSON.stringify(raw)).replace(/<think>[\s\S]*?<\/think>/g, "");
+      const m = text.match(/\{[\s\S]*\}/);
+      if (!m) throw new Error("no JSON in reply: " + JSON.stringify(out).slice(0, 300));
+            let parsed;
+      try { parsed = JSON.parse(m[0]); }
+      catch (pe) {
+        const pm = String(pe.message).match(/position (\d+)/);
+        const at = pm ? Number(pm[1]) : 0;
+                try { parsed = JSON.parse(m[0] + "]}"); }
+        catch (pe2) { throw new Error(pe.message + " | near: " + m[0].slice(Math.max(0, at - 80), at + 40)); }
+      }
+      const res = check(parsed);
+      if (!res) throw new Error("reply had the wrong shape");
+      return res;
+    } catch (e) {
+      last = String((e && e.message) || e);
+    }
+  }
+  throw new Error(last);
+}
+
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
+const wc = (s) => (String(s).match(/[A-Za-z’'-]+/g) || []).length;
+
+const CTW_TOPICS = [
+  "photosynthesis", "supply and demand", "urban planning", "human memory", "migration", "renewable energy",
+  "biodiversity", "inflation", "social media", "erosion", "bilingualism", "the water cycle", "public transportation", "habit formation",
+];
+const PATTERNS = [
+  "an encyclopedic definition of a thing", "the good and the bad aspects of a thing",
+  "the causes and effects of a development, supported by evidence, ending with one or two ways it is being addressed", "a thing followed by an application or benefit",
+];
+const DAILY_ITEMS = [
+  "an email", "a text message conversation", "a notice posted on campus", "a short pamphlet or flyer",
+  "an invoice or receipt", "an announcement", "a note left for a roommate", "a message from a landlord",
+  "an advertisement for a local service", "a class schedule change notice",
+];
+const DAILY_Q = [
+  "MAIN IDEA (the purpose of the item)", "DETAIL (one specific detail)",
+  "NEGATIVE DETAIL (which is NOT mentioned or true)", "INFERENCE (a reasonable assumption based on a detail)",
+];
+const ACAD = {
+  vocabulary: `a VOCABULARY question (type mc): The word “...” in the passage is closest in meaning to ... Choose a word that really appears in the passage.`,
+  factual: `a FACTUAL INFORMATION question (type mc)`,
+  negative: `a NEGATIVE FACTUAL question (type mc): Which of the following is NOT mentioned in the passage as ...?`,
+  rhetorical: `a RHETORICAL PURPOSE question (type mc): Why does the author mention ...?`,
+  inference: `an INFERENCE question (type mc): What can be inferred about ...?`,
+  paragraph: `a PARAGRAPH RELATIONSHIP question (type mc): How does paragraph 3 relate to paragraphs 1 and 2? (or a similar relation between paragraphs)`,
+  idea: `an IMPORTANT IDEA question (type idea): Click the sentence that expresses ... (no options; give the exact sentence from the passage)`,
+  insert: `an INSERT SENTENCE question (type insert)`,
+};
+
+const STOP = new Set(("the and for are but not you all can had her was one our out has have that with this from they will would there " +
+  "their what about which when your been more also than into only over such these those them then some other were being while where " +
+  "after before because between through during should could might must each both very much many most often just like make made even well").split(" "));
+
+// Hides the second half of 10 content words in sentences 2 and 3 (never the first or last sentence), alternating words.
+function maskCtw(t) {
+  const s = t.match(/[^.!?]+[.!?]+/g)?.map((x) => x.trim());
+  if (!s || s.length < 4) return null;
+  let picks = 0;
+  const out = s.map((sent, si) => {
+    if (si === 0 || si === s.length - 1 || picks >= 10) return sent;
+    let prev = true;
+    return sent.split(/([A-Za-z]+)/).map((tok, i, arr) => {
+      if (!/^[A-Za-z]+$/.test(tok)) return tok;
+      const joined = /[-’']$/.test(arr[i - 1] || "") || /^[-’']/.test(arr[i + 1] || "");
+      const ok = picks < 10 && !prev && !joined && tok.length >= 3 && !STOP.has(tok.toLowerCase());
+      prev = ok;
+      if (!ok) return tok;
+      picks++;
+      const shown = Math.max(Math.ceil(tok.length / 2), tok.length - 6);
+      return tok.slice(0, shown) + "[" + tok.slice(shown) + "]";
+    }).join("");
+  });
+  return picks === 10 ? out.join(" ") : null;
+}
+
+// ===== ACCOUNTS (D1 database, binding name DB) =====
+const CODE_RE = /^[A-Z2-9]{5}$/;
+async function authenticate(env, req, code) {
+  const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Math.floor(Date.now() / 1000);
+  const f = await env.DB.prepare("SELECT n, ts FROM login_fails WHERE ip = ?").bind(ip).first();
+  if (f && f.n >= 10 && now - f.ts < 3600) return { error: "too many attempts", status: 429 };
+  const c = typeof code === "string" ? code.trim().toUpperCase() : "";
+  const s = CODE_RE.test(c)
+    ? await env.DB.prepare("SELECT id, label, is_admin, daily_limit FROM students WHERE code = ? AND active = 1").bind(c).first()
+    : null;
+  if (!s) {
+    if (!f || now - f.ts >= 3600) await env.DB.prepare("INSERT OR REPLACE INTO login_fails (ip, n, ts) VALUES (?, 1, ?)").bind(ip, now).run();
+    else await env.DB.prepare("UPDATE login_fails SET n = n + 1 WHERE ip = ?").bind(ip).run();
+    return { error: "invalid code", status: 401 };
+  }
+  return { id: s.id, label: s.label, admin: !!s.is_admin, limit: s.daily_limit == null ? 1000 : Number(s.daily_limit) };
+}
+
+const okItem = (q) => q && Array.isArray(q.options) && q.options.length === 4 && Number(q.answer) >= 0 && Number(q.answer) < 4;
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get("Origin") || "";
+    const cors = {
+      "Access-Control-Allow-Origin": ALLOWED,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+    const reply = (obj, status = 200) =>
+      new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (req.method !== "POST") return reply({ error: "not found" }, 404);
+    if (origin !== ALLOWED) return reply({ error: "forbidden" }, 403);
+
+    let b;
+    try { b = await req.json(); } catch { return reply({ error: "bad request" }, 400); }
+    const task = b.task || "lookup";
+
+    // every job needs a valid student code
+    let who;
+    try { who = await authenticate(env, req, b.code); }
+    catch (e) { return reply({ error: "database not ready", detail: String((e && e.message) || e) }, 500); }
+    if (who.error) return reply({ error: who.error }, who.status);
+
+    const day = new Date().toISOString().slice(0, 10);
+    const getUsed = async () => {
+      const u = await env.DB.prepare("SELECT used FROM ai_usage WHERE student_id = ? AND day = ?").bind(who.id, day).first();
+      return u ? Number(u.used) || 0 : 0;
+    };
+
+    if (task === "login") {
+      try { return reply({ ok: true, label: who.label, admin: who.admin, quota: { used: await getUsed(), limit: who.limit } }); }
+      catch (e) { return reply({ error: "database error", detail: String((e && e.message) || e) }, 500); }
+    }
+    if (task === "load" || task === "save") {
+      try {
+        if (task === "load") {
+          const row = await env.DB.prepare("SELECT data, ver FROM progress WHERE student_id = ?").bind(who.id).first();
+          let data = null;
+          if (row) { try { data = JSON.parse(row.data); } catch { data = null; } }
+          return reply({ data, ver: row ? row.ver : 0, quota: { used: await getUsed(), limit: who.limit } });
+        }
+        const data = b.data, base = Number(b.base) || 0;
+        if (!data || typeof data !== "object" || Array.isArray(data)) return reply({ error: "bad data" }, 400);
+        const text = JSON.stringify(data);
+        if (text.length > 200000) return reply({ error: "too large" }, 413);
+        const now = Math.floor(Date.now() / 1000);
+        // only saves if nobody else saved since this device last loaded (version check)
+        const res = base === 0
+          ? await env.DB.prepare("INSERT INTO progress (student_id, data, ver, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(student_id) DO NOTHING").bind(who.id, text, now).run()
+          : await env.DB.prepare("UPDATE progress SET data = ?, ver = ver + 1, updated_at = ? WHERE student_id = ? AND ver = ?").bind(text, now, who.id, base).run();
+        if (res.meta.changes > 0) return reply({ ok: true, ver: base + 1 });
+        return reply({ conflict: true });
+      } catch (e) {
+        return reply({ error: "database error", detail: String((e && e.message) || e) }, 500);
+      }
+    }
+
+    let prompt, max, temp, check;
+
+    if (task === "lookup") {
+      const { word, context } = b;
+      if (typeof word !== "string" || !/^[A-Za-z][A-Za-z'’-]{0,39}$/.test(word)) return reply({ error: "bad word" }, 400);
+      if (typeof context !== "string" || context.length > 700) return reply({ error: "bad context" }, 400);
+      prompt =
+        `/no_think\nYou are a dictionary for Russian-speaking learners preparing for the TOEFL.\n` +
+        `The word "${word}" appears in this text: "${clean(context)}"\n` +
+        `Reply with JSON only, no other text, in exactly this shape:\n` +
+        `{"base":"dictionary form of the word","pos":"part of speech in English",` +
+        `"translation":"Russian translation that fits THIS context, 1 to 3 words",` +
+        `"example":"one new simple English sentence using the word in the same meaning",` +
+        `"example_ru":"Russian translation of that example sentence"}`;
+      max = 1200; temp = 0.2;
+      check = (j) => j.translation && j.example && {
+        base: String(j.base || word), pos: String(j.pos || ""), translation: String(j.translation),
+        example: String(j.example), example_ru: String(j.example_ru || ""),
+      };
+    } else if (task === "ctw") {
+      prompt =
+        `/no_think\nWrite ONE academic-style paragraph for a TOEFL "Complete the Words" task that defines or explains: ${pick(CTW_TOPICS)}. ` +
+        `Rules: about 70 words, B2-C1 level, like a paragraph from a textbook. Exactly 5 or 6 sentences. Sentence 1 is a short, complete definition. ` +
+        `Sentences 2 and 3 are long (each 18 to 24 words) and rich in content words (nouns, verbs, adjectives; academic but not obscure). The last sentence is short. ` +
+        `Reply with JSON only, no other text: {"text":"the paragraph"}`;
+      max = 700; temp = 0.8;
+      check = (j) => {
+        const t = String(j.text || "").replace(/\s+/g, " ").trim();
+        const n = wc(t);
+        if (n < 55 || n > 100) return null;
+        const m = maskCtw(t);
+        return m && { text: m };
+      };
+    } else if (task === "daily_short" || task === "daily_long") {
+      const long = task === "daily_long";
+      const kinds = long ? [DAILY_Q[0], DAILY_Q[1], pick([DAILY_Q[1], DAILY_Q[2], DAILY_Q[3]])] : [pick(DAILY_Q.slice(0, 2)), pick(DAILY_Q.slice(1))];
+      const lo = long ? 100 : 40, hi = long ? 130 : 80;
+      prompt =
+        `/no_think\nWrite an original everyday-life reading item for a TOEFL "Read in Daily Life" task. It is ${pick(DAILY_ITEMS)}, about a situation a student could meet on or off campus. ` +
+        `Length: ${long ? "115 to 140" : lo + " to " + hi} words (count carefully; never fewer than ${long ? 115 : lo})${long ? ", in 3 paragraphs of 4 to 5 full sentences each (about 40 words per paragraph), plus a greeting and a sign-off if it is an email or letter" : ""}. ` +
+        `Then write exactly ${kinds.length} multiple-choice questions about it, in this order: ${kinds.map((k, i) => `${i + 1}) ${k}`).join("; ")}. ` +
+        `Each question has exactly 4 options and exactly one correct option. Wrong options must be plausible, and the correct option should paraphrase the text. Vary the index of the correct option. ` +
+        `Reply with JSON only, no other text: {"title":"kind of item, e.g. Email","text":"the item, using \\n for line breaks","questions":[{"q":"...","options":["...","...","...","..."],"answer":0}]}`;
+      max = 1500; temp = 0.8;
+      check = (j) => {
+        const text = String(j.text || "").trim();
+        const n = wc(text);
+        const qs = j.questions || [];
+               if (n < lo - 15 || n > hi + 25 || qs.length !== kinds.length || !qs.every((q) => typeof q.q === "string" && okItem(q))) {
+          throw new Error("daily check: " + n + " words (allowed " + (lo - 15) + " to " + (hi + 25) + "), " + qs.length + " questions (need " + kinds.length + "), questions ok: " + qs.every((q) => typeof q.q === "string" && okItem(q)));
+        }
+        return {
+          title: String(j.title || "Reading"), text,
+          questions: qs.map((q) => ({ kind: "", q: String(q.q), options: q.options.map(String), answer: Number(q.answer) })),
+        };
+      };
+    } else if (task === "academic") {
+      const types = shuffle(["vocabulary", "factual", ...shuffle(["negative", "rhetorical", "inference", "paragraph", "idea", "insert"]).slice(0, 3)]);
+      const hasInsert = types.includes("insert");
+      prompt =
+        `/no_think\nWrite an original reading passage for TOEFL "Academic Reading" practice: 180 to 230 words, exactly 3 paragraphs separated by a blank line, B2-C1 level, ` +
+        `like an academic explanation of one specific phenomenon, theory, historical development or research finding, with a clear main idea supported by explanations, examples and evidence such as what researchers observed or concluded, on a specific case or angle within this accessible academic topic: ${pick(TOPICS)}. Pattern: ${pick(PATTERNS)}. ` +
+        `Then write exactly 5 questions, in this order:\n${types.map((t, i) => `${i + 1}. ${ACAD[t]}`).join("\n")}\n` +
+        `Inside any text, never use the straight double quote mark; use curly quotes “ ” instead. Rules: questions never say which paragraph to check (except paragraph relationship questions). Type mc questions have exactly 4 options with one correct option; wrong options are plausible; the correct option paraphrases the passage. Vary the correct index. ` +
+        (hasInsert ? `For the insert question, write the four markers {A} {B} {C} {D} inside the passage text, in that order, each exactly once, always in curly brackets exactly as shown here (never [A] or (A)), each placed between two sentences and never at the very start. Make the sentence to insert fit at exactly one marker; that sentence must NOT appear in the passage. Do not write the markers anywhere except in the passage text. ` : "") +
+        `Reply with JSON only, no other text: {"title":"passage title","text":"the passage","questions":[...]} where each question is one of: ` +
+        `{"type":"mc","q":"...","options":["...","...","...","..."],"answer":0} or {"type":"idea","q":"Click the sentence that ...","sentence":"exact sentence copied from the passage"} or {"type":"insert","sentence":"the sentence to insert","answer":"B"}.`;
+      max = 6000; temp = 0.8;
+      check = (j) => {
+        let text = String(j.text || "").trim().replace(/\n\s*\n/g, "\n\n");
+        if (!text.includes("\n\n")) text = text.replace(/\n/g, "\n\n");
+        const clean = text.replace(/\{[A-D]\}/g, "").replace(/ {2,}/g, " ");
+        const n = wc(clean);
+        if (n < 150 || n > 270 || clean.split("\n\n").length < 2) throw new Error("academic check: " + n + " words (allowed 150 to 270), " + clean.split("\n\n").length + " paragraphs (need 2 or more)");
+        const sents = clean.split("\n\n").flatMap((p) => p.match(/[^.!?]+[.!?]+\s*/g) || [p]).map((x) => x.trim());
+        const qs = j.questions || [];
+        if (qs.length !== 5) throw new Error("academic check: " + qs.length + " questions (need 5)");
+        const out = [];
+        for (const q of qs) {
+          if (q.type === "idea") {
+            if (typeof q.q !== "string" || typeof q.sentence !== "string" || !sents.includes(q.sentence.trim())) throw new Error("academic check: click-the-sentence answer is not an exact sentence of the passage");
+            out.push({ kind: "sentence", q: String(q.q), options: [], answer: q.sentence.trim() });
+          } else if (q.type === "insert") {
+            const k = "ABCD".indexOf(q.answer);
+            const marked = ["A", "B", "C", "D"].every((m) => text.split("{" + m + "}").length === 2);
+            if (!marked || k < 0 || typeof q.sentence !== "string" || q.sentence.length < 15) throw new Error("academic check: insert question problem (markers ok: " + marked + ", answer index: " + k + ", marker counts A/B/C/D: " + ["A", "B", "C", "D"].map((m) => text.split("{" + m + "}").length - 1).join("/") + ", [A]-style markers in text: " + /\[[A-D]\]/.test(text) + ")");
+            out.push({ kind: "insert", q: `Where would the following sentence best fit? “${q.sentence.trim()}”`, options: ["At [A]", "At [B]", "At [C]", "At [D]"], answer: k });
+          } else {
+            if (typeof q.q !== "string" || !okItem(q)) throw new Error("academic check: a multiple-choice question is malformed (type: " + q.type + ")");
+            const quoted = q.q.match(/[“"]([^”"]+)[”"]/);
+            if (/closest in meaning/i.test(q.q) && (!quoted || !clean.toLowerCase().includes(quoted[1].toLowerCase()))) throw new Error("academic check: the vocabulary word is not found in the passage (word asked about: " + (quoted ? quoted[1] : "none found in the question") + ")");
+            out.push({ kind: /paragraph/i.test(q.q) ? "paragraph" : "", q: String(q.q), options: q.options.map(String), answer: Number(q.answer) });
+          }
+        }
+        return { title: String(j.title || "Reading"), text: out.some((q) => q.kind === "insert") ? text : clean, questions: out };
+      };
+    } else if (task === "vocab") {
+      const { type, words } = b;
+      if (!["fill", "translate", "match"].includes(type)) return reply({ error: "bad type" }, 400);
+      if (!Array.isArray(words) || words.length < 3 || words.length > 6) return reply({ error: "bad words" }, 400);
+      for (const w of words) {
+        if (typeof w.word !== "string" || !/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(w.word)) return reply({ error: "bad word" }, 400);
+        if (typeof w.translation !== "string" || w.translation.length > 60) return reply({ error: "bad translation" }, 400);
+      }
+      const list = words.map((w) => `- ${w.word} = ${clean(w.translation)}`).join("\n");
+      const how = {
+        fill: `For each word, write one new English sentence (B1-B2 level) that uses the word, then replace the word with "____". The prompt is that sentence. Options: the correct word exactly as given plus 3 plausible wrong words that do not fit the gap.`,
+        translate: `For each word, the prompt is its Russian meaning (a short Russian word or phrase). Options: the correct English word exactly as given plus 3 plausible wrong English words with different meanings.`,
+        match: `For each word, the prompt is a short, simple English definition of the word (do not use the word itself). All 4 options must be English words (never Russian): the correct word exactly as given plus 3 wrong English words with different meanings (prefer other words from the list when they fit).`,
+      }[type];
+      prompt =
+        `/no_think\nYou create vocabulary exercises for Russian-speaking learners preparing for the TOEFL. The student's words (English = Russian):\n${list}\n` +
+        `Write everything in English. The only Russian allowed is the prompt of a translate exercise; the answer options are always English words. ` +
+        `${how} Create exactly one item per word, in the same order. Each item has exactly 4 options. ` +
+        `Reply with JSON only, no other text: {"items":[{"prompt":"...","options":["...","...","...","..."],"answer":0}]} ` +
+        `where "answer" is the index (0 to 3) of the correct option. Vary the correct index between items.`;
+      max = 1500; temp = 0.6;
+      check = (j) => {
+        const items = (j.items || []).slice(0, words.length);
+        const cy = /[Ѐ-ӿ]/;
+        if (items.length < 3 || !items.every(okItem)) return null;
+        if (items.some((q) => q.options.some((o) => cy.test(o)) || (type !== "translate" && cy.test(String(q.prompt))))) return null;
+        return { items: items.map((q) => ({ prompt: String(q.prompt), options: q.options.map(String), answer: Number(q.answer) })) };
+      };
+    } else if (task === "explain") {
+      const { kind, passage, question, options, correct, chosen } = b;
+      const str = (s, n) => typeof s === "string" && s.length <= n;
+      if (!str(passage, 4000) || !str(question, 700) || !str(correct, 700) || !str(chosen, 700)) return reply({ error: "bad input" }, 400);
+      if (!Array.isArray(options) || options.length > 4 || !options.every((o) => str(o, 400))) return reply({ error: "bad input" }, 400);
+      if (!["", "sentence", "insert", "paragraph"].includes(kind || "")) return reply({ error: "bad input" }, 400);
+      const note =
+        kind === "insert" ? `The markers {A} {B} {C} {D} in the passage show the places where the sentence could be inserted.\n` :
+        kind === "paragraph" ? `The paragraphs of the passage are separated by blank lines and numbered 1, 2, 3 in order.\n` :
+        kind === "sentence" ? `This is a "click the sentence" question: the answer is a sentence from the passage.\n` : "";
+      prompt =
+        `/no_think\nYou are an English teacher helping a Russian-speaking student prepare for the TOEFL Reading section. The student answered a question wrongly or left it blank.\n` +
+        `Passage:\n"""\n${passage.trim()}\n"""\n${note}` +
+        `Question: ${question.trim()}\n` +
+        (options.length ? `Options:\n${options.map((o, i) => `${"ABCD"[i]}. ${o.trim()}`).join("\n")}\n` : "") +
+        `The correct answer is: ${correct.trim()}\n` +
+        `The student's answer was: ${chosen.trim() || "(no answer)"}\n` +
+        `Explain in simple English (B1-B2 level), in 2 to 4 sentences: first why the correct answer is right, using evidence from the passage (paraphrase it, do not copy long parts); ` +
+        `then, if the student gave an answer, why that answer is wrong. Never change which answer is correct. Write only in English and do not use Markdown. ` +
+        `Also give "evidence": the one sentence of the passage, copied exactly word for word, that best supports the correct answer (use an empty string for an insert-sentence question). ` +
+        `Reply with JSON only, no other text: {"explanation":"...","evidence":"..."}`;
+      max = 800; temp = 0.3;
+      check = (j) => {
+        const t = String(j.explanation || "").replace(/\s+/g, " ").trim();
+        if (t.length < 30 || t.length > 1200 || /[Ѐ-ӿ]/.test(t)) return null;
+        let ev = String(j.evidence || "").replace(/\s+/g, " ").trim();
+        if (ev.length < 10 || ev.length > 500 || !passage.replace(/\s+/g, " ").includes(ev)) ev = "";
+        return { explanation: t, evidence: ev };
+      };
+    } else if (task === "define") {
+      const word = typeof b.word === "string" ? b.word.trim() : "";
+      if (!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(word)) return reply({ error: "bad word" }, 400);
+      prompt =
+        `/no_think\nYou are an English-Russian dictionary for Russian-speaking learners preparing for the TOEFL.\n` +
+        `Look up the English word or phrase "${word}". If it is not a real English word or phrase, reply {"translations":[]}. ` +
+        `Otherwise reply with JSON only, no other text, in exactly this shape: ` +
+        `{"base":"dictionary form","pos":"main part of speech in English",` +
+        `"translations":["most common Russian translation","second meaning if different","third meaning if different"],` +
+        `"example":"one simple English example sentence with the word","example_ru":"Russian translation of the example"} ` +
+        `Give 1 to 3 translations, most common first. Keep each translation short (1 to 3 words).`;
+      max = 1000; temp = 0.2;
+      check = (j) => {
+        const tr = Array.isArray(j.translations) ? j.translations.map(String).filter(Boolean).slice(0, 3) : [];
+        if (!tr.length) return { notfound: true };
+        if (!j.example) return null;
+        return { base: String(j.base || word), pos: String(j.pos || ""), translations: tr, example: String(j.example), example_ru: String(j.example_ru || "") };
+      };
+    } else {
+      return reply({ error: "bad task" }, 400);
+    }
+
+    // daily allowance: refuse when it is used up, charge what the AI really used afterwards
+    let used;
+    try { used = await getUsed(); }
+    catch (e) { return reply({ error: "database error", detail: String((e && e.message) || e) }, 500); }
+    if (used >= who.limit) return reply({ error: "daily limit", quota: { used, limit: who.limit } }, 429);
+
+    const meter = { n: 0, task };
+    let res, err = null;
+    try { res = await gen(env, prompt, max, temp, check, meter, task === "academic" ? MODEL_ACADEMIC : undefined); } catch (e) { err = e; }
+    const quota = { used, limit: who.limit };
+    if (meter.n > 0) {
+      try {
+        await env.DB.prepare("INSERT INTO ai_usage (student_id, day, used) VALUES (?, ?, ?) ON CONFLICT(student_id, day) DO UPDATE SET used = used + excluded.used").bind(who.id, day, meter.n).run();
+        quota.used = used + meter.n;
+      } catch (e) { /* the answer is still delivered */ }
+    }
+    if (err) return reply({ error: "ai failed", detail: String((err && err.message) || err), quota }, 502);
+    return reply({ ...res, quota });
+  },
+};

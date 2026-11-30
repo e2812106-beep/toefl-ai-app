@@ -1,8 +1,8 @@
-// ===== GRAMMAR SECTION (grammar.js) =====
-// Loaded by index.html before the main script. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
+// ===== GRAMMAR SECTION (js/grammar.js) =====
+// Loaded by index.html before the other js/ files. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
 // Content lives in JSON files: grammar/index.json (topics, lesson titles and levels, used by the library and the search)
 // and one file per big topic, for example grammar/present-tenses.json (lessons, practice, tests, midterms, final exam).
-const GRV = "1"; // bump (and in index.html: grammar.js?v=) when a grammar file changes in a way that must show at once
+const GRV = "1"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
 
 (function () {
   const css = `
