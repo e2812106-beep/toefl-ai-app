@@ -7,10 +7,14 @@ function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;
 const BUILTIN={tasks:[...SAMPLE_TASKS.map(t=>({...t,test:"Test 1"})),...T2_TASKS.map(t=>({...t,test:"Test 2"}))],q:[...SAMPLE_Q,...T2_Q]};
 let ALL=BUILTIN;
 let D={tasks:[],q:[],source:"builtin"};
+// The app waits at most this long for the Google Sheet. After that, it starts with the built-in tests.
+const SHEET_WAIT_SECONDS=8;
 async function load(){
  if(!(CFG.tasksUrl&&CFG.questionsUrl))return;
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),SHEET_WAIT_SECONDS*1000);
  try{
-  const [tt,qt]=await Promise.all([fetch(CFG.tasksUrl).then(r=>r.text()),fetch(CFG.questionsUrl).then(r=>r.text())]);
+  const get=u=>fetch(u,{signal:stop.signal}).then(r=>r.text());
+  const [tt,qt]=await Promise.all([get(CFG.tasksUrl),get(CFG.questionsUrl)]);
   const tasks=parseCSV(tt).map((r,i)=>{
    const type=(r.type||"").toLowerCase();
    if(!r.task_id||!["ctw","daily","academic"].includes(type)||!r.text)throw new Error("Tasks sheet, row "+(i+2)+": needs task_id, text and a type of ctw, daily or academic.");
@@ -22,6 +26,7 @@ async function load(){
    if(!ids.includes(r.task_id)||!r.question||o.some(x=>!x)||(kind=="sentence"?!r.correct:!/^[ABCD]$/i.test(r.correct)))throw new Error("Questions sheet, row "+(i+2)+": needs a task_id that exists in Tasks, a question, four options and a correct letter (A–D).");
    return {task:r.task_id,q:r.question,opts:o,kind,correct:kind=="sentence"?r.correct:r.correct.toUpperCase()}});
   ALL={tasks,q};D.source="sheet";
- }catch(e){D.error=e.message||"Could not load the sheet. Showing the built-in tests instead."}
+ }catch(e){D.error=stop.signal.aborted?"The Google Sheet took too long to load. Showing the built-in tests instead.":e.message||"Could not load the sheet. Showing the built-in tests instead."}
+ finally{clearTimeout(timer)}
 }
 
