@@ -1,5 +1,6 @@
 // TOEFL tab: exam menu, saved tests, random exam, running a timed test, results and AI explanations of mistakes.
 // ===== EXAM =====
+const mins=()=>S.sec=="listening"?LISTEN.minutes:CFG.minutes; // exam minutes for the current section
 let S={mod:1,items:[],i:0,ans:[],left:0,tick:null,scores:[],level:null,rev:false};
 const RX=/(\w+)\[(\w+)\]/g;const RK={ctw:0,daily:1,academic:2};const key=t=>RK[t.type]*2+(t.type=="daily"&&t.text.length>450?1:0);
 function pass(it,sel){const t=it.t.text,k=it.q.kind;
@@ -7,7 +8,7 @@ function pass(it,sel){const t=it.t.text,k=it.q.kind;
  if(k=="paragraph")return esc(t).replace(/\{[A-D]\}/g,"").split("\n\n").map((p,n)=>`<b class="mk">Paragraph ${n+1}</b>\n${p}`).join("\n\n");
  return esc(t).replace(/\{([A-D])\}/g,k=="insert"?'<b class="mk">[$1]</b>':"")}
 function build(m,level){const out=[];
- D.tasks.filter(t=>t.module==String(m)&&(t.level=="all"||t.level==level)).sort((x,y)=>key(x)-key(y)).forEach(t=>{
+ D.tasks.filter(t=>t.module==String(m)&&(t.level=="all"||t.level==level)).sort((x,y)=>x.audio||y.audio?0:key(x)-key(y)).forEach(t=>{
   if(t.type=="ctw")out.push({k:"ctw",t,bl:[...t.text.matchAll(RX)].map(x=>({stem:x[1],ans:x[2]}))});
   else D.q.filter(q=>q.task==t.id).forEach(q=>out.push({k:"mc",t,q}))});
  return out}
@@ -16,9 +17,9 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
 function examMenu(){rs("examMenu");
- app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
+ app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
  document.getElementById("st").onclick=()=>go(savedTests);
- document.getElementById("rx").onclick=randomExam;  document.getElementById("eg").onclick=()=>go(guide);
+ document.getElementById("rx").onclick=randomExam;document.getElementById("ls").onclick=()=>go(listenTests);  document.getElementById("eg").onclick=()=>go(guide);
  document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));
 }
 function savedTests(){rs("savedTests");
@@ -57,15 +58,15 @@ function intro(name,rnd){
  ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) columns for this test in the Google Sheet.</p></div>`:""}
  <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
- if(!empty.length)document.getElementById("go").onclick=()=>{S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
+ if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="reading";S.noHard=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
- S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=CFG.minutes[m-1]*60;guard="test";
+ S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=mins()[m-1]*60;guard="test";
  clearInterval(S.tick);
- S.tick=setInterval(()=>{S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
+ S.tick=setInterval(()=>{if(S.paused)return;S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
  show();
 }
-function show(){
+function show(){if(S.sec=="listening"){lShow();return}
  const it=S.items[S.i],last=S.i==S.items.length-1;let body;
  if(S.rev){
   body=`<div class="card"><b>Review</b><p class="muted">${S.items.filter((_,i)=>!done(i)).length} item(s) unanswered.${S.mod==1?" Once you finish this module you can't return to it.":""}</p>
@@ -95,11 +96,12 @@ function saveRun(){
  P=P.slice(-200);saveP();
 }
 function endMod(){
- clearInterval(S.tick);
+ clearInterval(S.tick);if(S.sec=="listening")lStop();
  const {r,t}=score();S.scores.push({r,t});S.hist.push({mod:S.mod,items:S.items,ans:S.ans});
  if(S.mod==1){
   S.level=r/t>=CFG.hardThreshold?"hard":"easy";S.items=build(2,S.level);
-  app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${CFG.minutes[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
+  if(!S.items.length&&S.level=="hard"){S.level="easy";S.noHard=true;S.items=build(2,"easy")} // a Listening test may have no hard version yet
+  app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
   document.getElementById("m2").onclick=()=>startMod(2);
  }else{saveRun();results()}
 }
@@ -114,8 +116,8 @@ function mistakes(){const out=[];EX=[];for(const k in EXC)delete EXC[k];
    if(!good){const ci="ABCD".indexOf(q.correct);
     const yours=s?(a||""):(a==null?"":"ABCD"[a]+". "+q.opts[a]);
     const cor=s?q.correct:"ABCD"[ci]+". "+q.opts[ci],n=EX.length;
-    EX.push({kind:q.kind||"",passage:q.kind=="insert"?it.t.text:it.t.text.replace(/\{[A-D]\}/g,""),question:q.q,options:s?[]:q.opts,correct:cor,chosen:yours});
-    out.push(`<div class="card"><b>Module ${h.mod} · ${esc(it.t.title)}</b><p>${esc(q.q)}</p><p><span class="muted">Your answer:</span> <span class="warn">${esc(yours||"No answer")}</span></p><p><span class="muted">Correct answer:</span> <b class="ok">${esc(cor)}</b></p><button class="btn alt" data-ex="${n}">Show AI explanation</button><div id="exb${n}"></div></div>`)}
+    EX.push({kind:q.kind||"",passage:q.kind=="insert"?it.t.text:it.t.text.replace(/\{[A-D]\}/g,"").slice(0,4000),question:q.q,options:s?[]:q.opts,correct:cor,chosen:yours});
+    out.push(`<div class="card"><b>Module ${h.mod} · ${esc(it.t.title)}</b><p>${esc(q.q)}</p><p><span class="muted">Your answer:</span> <span class="warn">${esc(yours||"No answer")}</span></p><p><span class="muted">Correct answer:</span> <b class="ok">${esc(cor)}</b></p>${it.t.audio?`<audio controls preload="none" src="${esc(audioSrc(it.t.audio))}" style="width:100%;margin:0 0 10px"></audio>`:""}${it.t.text?`<button class="btn alt" data-ex="${n}">Show AI explanation</button>`:""}<div id="exb${n}"></div></div>`)}
   }}));
  return out}
 function passageView(text,ev,whole){
@@ -158,12 +160,12 @@ async function explain(i,b){
 }
 function results(){
  guard=false;R[idx]=results;
- const [a,b]=S.scores,hard=S.level=="hard",mk=mistakes();
- app.innerHTML=`<h1>Reading complete</h1>
+ const [a,b]=S.scores,hard=S.level=="hard",mk=mistakes(),sec=S.sec=="listening"?"Listening":"Reading",sl=sec.toLowerCase();
+ app.innerHTML=`<h1>${sec} complete</h1>
  <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>
  <div class="card"><b>Module 1:</b> ${a.r} of ${a.t} correct (${Math.round(100*a.r/a.t)}%)</div>
  <div class="card"><b>Module 2, ${S.level} version:</b> ${b.r} of ${b.t} correct<br>
- <span class="muted">${hard?"You reached the hard version, so the top reading scores were open to you.":"Module 1 routed you to the easy version, which caps the maximum reading score at about 3.0–3.5."}</span></div>
+ <span class="muted">${S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score at about 3.0–3.5.`}</span></div>
  <p class="muted">The 0–6 scaled score isn't calculated: ETS publishes no official conversion chart.</p>
  <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
  ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}

@@ -15,7 +15,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 
 | Tab | What's in it |
 |---|---|
-| **TOEFL** | *Exam guide* (how the TOEFL works), *Saved tests* (timed reading exams), *Random exam* (a mix of saved tasks), *Train text* (AI writes a new reading task) |
+| **TOEFL** | *Exam guide* (how the TOEFL works), *Saved tests* (timed reading exams), *Listening tests* (timed listening exams with audio), *Random exam* (a mix of saved tasks), *Train text* (AI writes a new reading task) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
@@ -53,6 +53,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
 | `js/exam.js` | TOEFL tab: exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
+| `js/listening.js` | Listening tests: loads the Listening tabs of the Sheet, plays each recording once (`lShow`, `lPlay`) |
 | `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My vocabulary list |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
@@ -99,6 +100,17 @@ The saved TOEFL tests live in a Google Sheet that is **published to the web as C
 - **`questionsUrl`** – the *Questions* tab. Columns: `task_id`, `question`, `option_a`–`option_d`, `correct` (A–D), `type` (empty, `insert`, `paragraph`, or `sentence`; for `sentence`, `correct` is the exact sentence).
 
 How it works: when the app opens, `load()` downloads both CSVs, checks every row, and uses them **instead of** the built-in tests. If anything goes wrong, the app uses the built-in tests and shows the error message on the Saved tests screen. The app waits at most 8 seconds for the Sheet (`SHEET_WAIT_SECONDS` in `js/sheet.js`); if it takes longer, the app starts with the built-in tests instead. The sheet is public: anyone with the link can read it, including the answers.
+
+## Listening tests (js/listening.js)
+
+Listening tests use the same exam engine as Reading (two modules, routing, results, AI explanations). They are in **two more tabs of the Google Sheet**, whose CSV links go in `LISTEN` in `js/settings.js` (with `minutes`, the answering time per module; the clock stops while a recording plays).
+- **Listening tasks** tab. Columns: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`response`, `conversation`, `announcement`, `talk`), `title` (optional), `audio`, `transcript` (optional, but needed for the AI explanation).
+  - `audio` is a file name inside the `audio/` folder of this repo, like `test1/m1-conv1.mp3`, or a full web address.
+  - Tasks play in the order of the rows (they are not re-sorted like Reading).
+- **Listening questions** tab: the same columns as the Reading *Questions* tab. `question` may be empty (it then says "Choose the best answer.").
+- A test needs Module 1 and an easy Module 2. The hard Module 2 is optional: without it, everyone gets the easy version, and the results say so.
+- Each recording plays once, and students can't go back to an earlier question. In the mistakes review they can replay it.
+- Finished Listening tests are saved in `P` like Reading ones, with names starting `Listening · `.
 
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 
