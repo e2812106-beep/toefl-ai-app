@@ -166,6 +166,175 @@
           { "t": "order", "q": "Put the words in the correct order.", "answer": "My parents live in a small town.", "explain": "Subject + verb + place. *Parents* means *they*, so no -s: *live*." }
         ]
       }
+    },
+    {
+      "id": "present-continuous-meaning",
+      "title": "Present Continuous: Meaning and Uses",
+      "desc": "Actions happening now, temporary situations, changes and future plans.",
+      "level": "A1",
+      "sections": [
+        {
+          "h": "What is the Present Continuous?",
+          "b": [
+            { "t": "p", "x": "We use the Present Continuous to talk about actions that are *in progress*: they have started, and they have not finished yet." },
+            { "t": "p", "x": "We make it with *am*, *is* or *are* + the verb with *-ing*." },
+            { "t": "eg", "label": "Four sentences, four different ideas", "x": ["I *am reading* a book right now.", "She *is staying* with her aunt this week.", "Prices *are going* up.", "We *are meeting* Tom tomorrow."] },
+            { "t": "p", "x": "The first sentence is about this moment, the second about a temporary situation, the third about a change, and the fourth about a plan." }
+          ]
+        },
+        {
+          "h": "1. Actions happening now",
+          "b": [
+            { "t": "p", "x": "The main use: something is happening at the moment of speaking." },
+            { "t": "eg", "x": ["Be quiet! The baby *is sleeping*.", "Look! It *is raining*.", "I *am talking* on the phone.", "Why *are* you *laughing*?"] },
+            { "t": "note", "x": "Ask yourself: \"Is this happening right now, while I am speaking?\" If the answer is yes, use the Present Continuous." }
+          ]
+        },
+        {
+          "h": "2. Actions around now",
+          "b": [
+            { "t": "p", "x": "An action can be in progress *around now*, even if it is not happening at this exact second. It started before and it will finish later." },
+            { "t": "eg", "x": ["I *am reading* a great book. (Not this minute, but I haven't finished it.)", "She *is learning* to drive.", "They *are building* a new hospital in our town."] }
+          ]
+        },
+        {
+          "h": "3. Temporary situations",
+          "b": [
+            { "t": "p", "x": "We use it for situations that are true only for a short time. Words like *this week*, *this month* and *at the moment* often show that the situation is temporary." },
+            { "t": "eg", "x": ["I *am living* with my cousin this month.", "He *is working* from home this week.", "We *are staying* at a hotel until our flat is ready."] }
+          ]
+        },
+        {
+          "h": "4. Changing situations",
+          "b": [
+            { "t": "p", "x": "We use it to describe something that is changing or developing. Verbs like *get*, *become*, *grow*, *rise* and *improve* are common here." },
+            { "t": "eg", "x": ["Your English *is getting* better.", "The city *is growing* fast.", "Prices *are rising* again."] }
+          ]
+        },
+        {
+          "h": "5. Plans for the near future",
+          "b": [
+            { "t": "p", "x": "We also use it for future plans that are already arranged: we know the time, and often other people know about the plan too. A future time word shows that we mean the future." },
+            { "t": "eg", "x": ["I *am meeting* my teacher at 4 p.m. tomorrow.", "We *are flying* to Istanbul on Friday.", "What *are* you *doing* this weekend?"] }
+          ]
+        },
+        {
+          "h": "6. Time expressions",
+          "b": [
+            { "t": "p", "x": "These words and phrases often go with the Present Continuous." },
+            { "t": "table", "head": ["Meaning", "Examples", "In a sentence"], "x": [
+              ["Now", "now, right now, at the moment, Look!, Listen!", "She's cooking dinner *right now*."],
+              ["Around now", "today, this week, this year, these days", "I'm studying a lot *these days*."],
+              ["Future plans", "tonight, tomorrow, next week, on Friday", "We're playing football *tomorrow*."]
+            ] }
+          ]
+        },
+        {
+          "h": "The form",
+          "b": [
+            { "t": "p", "x": "Use *am*, *is* or *are* + verb-ing. In speaking, we usually use short forms: *I'm*, *you're*, *she's*, *they're*." },
+            { "t": "table", "head": ["", "Affirmative / Negative", "Question"], "x": [
+              ["I", "I *am* / *am not* working.", "*Am* I working?"],
+              ["he / she / it", "She *is* / *isn't* working.", "*Is* she working?"],
+              ["you / we / they", "They *are* / *aren't* working.", "*Are* they working?"]
+            ] },
+            { "t": "note", "x": "In questions, *am*, *is* or *are* comes before the subject: \"Are you listening?\", not \"You are listening?\"" }
+          ]
+        },
+        {
+          "h": "Spelling: adding -ing",
+          "b": [
+            { "t": "table", "head": ["Rule", "Examples"], "x": [
+              ["Most verbs: add -ing", "work → working, read → reading, play → playing"],
+              ["Verb ends in -e: drop the e", "make → making, write → writing, come → coming"],
+              ["Short verb ending in one vowel + one consonant: double the consonant", "run → running, sit → sitting, swim → swimming"],
+              ["Verb ends in -ie: change ie to y", "lie → lying, die → dying, tie → tying"]
+            ] }
+          ]
+        },
+        {
+          "h": "Verbs we don't use in the Present Continuous",
+          "b": [
+            { "t": "p", "x": "Some verbs describe states, not actions: feelings, thoughts and what we have. We normally don't use them in the Present Continuous, even when we mean \"right now\"." },
+            { "t": "chips", "x": ["know", "like", "love", "want", "need", "understand", "believe", "own"] },
+            { "t": "note", "x": "We say \"I know the answer\", not \"I'm knowing the answer\"." }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "b": [
+            { "t": "mistakes", "x": [
+              ["She working now.", "She is working now.", "Don't forget *am*, *is* or *are*."],
+              ["They are play football.", "They are playing football.", "After *am*, *is* or *are*, the verb needs -ing."],
+              ["I am writeing an email.", "I am writing an email.", "If the verb ends in -e, drop the e before -ing."],
+              ["Why you are crying?", "Why are you crying?", "In questions, put *am*, *is* or *are* before the subject."],
+              ["He isn't listen to me.", "He isn't listening to me.", "In negative sentences, the verb needs -ing too."],
+              ["I'm knowing the answer.", "I know the answer.", "*Know* is a state verb, so we don't use it in the Present Continuous."]
+            ] }
+          ]
+        },
+        {
+          "h": "Key points",
+          "b": [
+            { "t": "tips", "x": [
+              "Use the Present Continuous for actions happening now or around now.",
+              "Use it for temporary situations and for things that are changing.",
+              "Use it for future plans that are already arranged, with a future time word.",
+              "Form: *am*, *is* or *are* + verb-ing.",
+              "Don't use it with state verbs such as *know*, *like* and *want*."
+            ] }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "pc1",
+          "title": "Check your reading",
+          "intro": "Quick questions about what you have just read.",
+          "items": [
+            { "t": "choice", "q": "How do we make the Present Continuous?", "options": ["do / does + verb", "am / is / are + verb-ing", "have / has + verb-ed", "verb + -s"], "answer": 1, "explain": "The Present Continuous is *am*, *is* or *are* + verb-ing: *I am reading*." },
+            { "t": "choice", "q": "What does this sentence describe? “Look! It's snowing.”", "options": ["Action happening now", "Temporary situation", "Changing situation", "Future plan"], "answer": 0, "explain": "*Look!* shows that it is happening at this moment." },
+            { "t": "choice", "q": "What does this sentence describe? “I'm staying with my cousin this week.”", "options": ["Action happening now", "Temporary situation", "Changing situation", "Future plan"], "answer": 1, "explain": "*This week* shows that the situation is only for a short time." },
+            { "t": "choice", "q": "What does this sentence describe? “The weather is getting colder.”", "options": ["Action happening now", "Temporary situation", "Changing situation", "Future plan"], "answer": 2, "explain": "*Is getting colder* describes a change." },
+            { "t": "choice", "q": "What does this sentence describe? “We're having dinner with Sara on Saturday.”", "options": ["Action happening now", "Temporary situation", "Changing situation", "Future plan"], "answer": 3, "explain": "*On Saturday* is a future time, so this is an arranged plan." },
+            { "t": "choice", "q": "Which time expression shows that an action is happening now?", "options": ["every day", "at the moment", "usually", "last year"], "answer": 1, "explain": "*At the moment* means now. It often goes with the Present Continuous." },
+            { "t": "choice", "q": "What is the -ing form of *swim*?", "options": ["swiming", "swimming", "swimeing", "swimmming"], "answer": 1, "explain": "*Swim* is a short verb that ends in one vowel + one consonant, so we double the *m*." },
+            { "t": "choice", "q": "Which verb do we NOT usually use in the Present Continuous?", "options": ["read", "run", "know", "watch"], "answer": 2, "explain": "*Know* is a state verb, not an action." }
+          ]
+        },
+        {
+          "id": "pc2",
+          "title": "Halfway check",
+          "intro": "A short mini-test in the middle of the lesson. Type the correct form, build sentences and write about what is happening around you.",
+          "items": [
+            { "t": "typed", "q": "Listen! Someone ___ (knock) at the door.", "answers": ["is knocking"], "explain": "*Someone* means *he or she*, so use *is* + knocking." },
+            { "t": "typed", "q": "My parents ___ (travel) around Italy this month.", "answers": ["are traveling", "are travelling"], "explain": "*My parents* means *they*, so use *are*. Both *traveling* (US) and *travelling* (UK) are correct." },
+            { "t": "typed", "q": "I ___ (not / watch) TV. You can turn it off.", "answers": ["am not watching"], "explain": "The negative with *I* is *am not* + verb-ing." },
+            { "t": "typed", "q": "___ you listening to me?", "answers": ["Are"], "explain": "Questions with *you* start with *Are*." },
+            { "t": "typed", "q": "The children ___ (sit) on the floor.", "answers": ["are sitting"], "explain": "*Sit* doubles the *t*: *sitting*." },
+            { "t": "typed", "q": "He ___ (write) a new song these days.", "answers": ["is writing"], "explain": "*Write* ends in -e, so drop the e: *writing*." },
+            { "t": "choice", "q": "Choose the correct question.", "options": ["Where you are going?", "Where are you going?", "Where are you go?", "Where do you going?"], "answer": 1, "explain": "Question word + *are* + subject + verb-ing." },
+            { "t": "order", "q": "Put the words in the correct order.", "answer": "She isn't working today.", "explain": "Subject + *isn't* + verb-ing + time." },
+            { "t": "order", "q": "Put the words in the correct order.", "answer": "Are they playing football now?", "explain": "In a question, *are* comes before the subject." },
+            { "t": "write", "q": "Write four sentences about what is happening around you right now. Use the Present Continuous.", "model": "I am sitting in my room. My brother is playing a computer game. It is raining outside. My mum is cooking dinner in the kitchen.", "explain": "Check that every verb has *am*, *is* or *are* + -ing." }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          { "t": "choice", "q": "A friend calls you. You say: “Sorry, I can't talk now. I ___ dinner.”", "options": ["cook", "am cooking", "cooking", "am cook"], "answer": 1, "explain": "The action is happening now: *I am cooking*." },
+          { "t": "choice", "q": "Which sentence describes a temporary situation?", "options": ["Tom is working in a café this summer.", "Look! The bus is coming.", "The sea is getting warmer.", "We're seeing a film tonight."], "answer": 0, "explain": "*This summer* shows a situation that lasts only for a short time." },
+          { "t": "choice", "q": "Which sentence talks about a plan for the future?", "options": ["She's washing her hair.", "I'm visiting my grandmother on Sunday.", "The river is rising.", "They're learning Spanish this year."], "answer": 1, "explain": "*On Sunday* is a future time, so this is an arranged plan." },
+          { "t": "typed", "q": "Be careful! The dog ___ (run) towards the road.", "answers": ["is running"], "explain": "*Run* doubles the *n*: *is running*." },
+          { "t": "typed", "q": "We ___ (not / use) the car this week. It's broken.", "answers": ["aren't using", "are not using"], "explain": "The negative with *we* is *aren't* + verb-ing. *Use* drops the e: *using*." },
+          { "t": "typed", "q": "Why ___ the baby crying?", "answers": ["is"], "explain": "*The baby* means *he or she*, so the question uses *is*." },
+          { "t": "typed", "q": "My English ___ (improve) quickly. My teacher is happy.", "answers": ["is improving"], "explain": "This is a change in progress: *is improving*." },
+          { "t": "choice", "q": "Which sentence has a mistake?", "options": ["They are making a cake.", "He is lying on the sofa.", "I am siting next to the window.", "We aren't waiting for the bus."], "answer": 2, "explain": "It should be *sitting*, with a double *t*." },
+          { "t": "choice", "q": "Choose the correct negative sentence.", "options": ["She not is studying.", "She isn't studying.", "She doesn't studying.", "She isn't study."], "answer": 1, "explain": "Negative: *isn't* + verb-ing." },
+          { "t": "order", "q": "Put the words in the correct order.", "answer": "What are you doing this weekend?", "explain": "Question word + *are* + subject + verb-ing. *This weekend* shows a plan." }
+        ]
+      }
     }
   ],
   "assessments": [
