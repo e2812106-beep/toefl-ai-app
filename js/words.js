@@ -17,6 +17,7 @@ document.addEventListener("click",e=>{
 },true);
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closePop()});
 function ctxOf(sp){
+ const own=sp.closest("[data-ctx]");if(own)return own.dataset.ctx;
  const b=sp.closest("p,.passage,.q,.opt,.card,h1,h2")||sp.parentElement;
  const r=document.createRange();r.selectNodeContents(b);r.setEnd(sp,0);
  const pos=r.toString().length,t=b.textContent;

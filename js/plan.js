@@ -15,6 +15,10 @@ const plProg=n=>PLSEC.filter(([k])=>plDone(n,k)).length;
 const plWords=t=>(String(t).trim().match(/\S+/g)||[]).length;
 const plNorm=t=>String(t||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' -]/g,"").replace(/\s+/g," ").trim();
 const $p=id=>document.getElementById(id);
+// Makes every word in a piece of HTML tappable (like wrap() in words.js), so students can translate it
+// and save it to My vocabulary. Tags like <mark> and entities like &amp; are left alone.
+const plWrap=h=>String(h).split(/(<[^>]*>)/).map(x=>x[0]==="<"?x:x.replace(/&[#a-z0-9]+;|[A-Za-z]+(?:['’][A-Za-z]+)*/gi,m=>m[0]==="&"?m:`<span class="w">${m}</span>`)).join("");
+const plW=t=>plWrap(esc(t));
 
 // Shown when plan.json can't be downloaded
 function plFail(){app.innerHTML=`<h1>8-week plan</h1><div class="card warn">Couldn't load the plan. Check your connection and try again.</div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;$p("bk").onclick=goBack}
@@ -56,44 +60,44 @@ async function planTopic(n,open){rs("planMenu");
 
  // 1. Key words
  let h=`<p class="eyebrow">WEEK ${t.week} · TOPIC ${n} OF ${T.length}</p><h1>${esc(t.name)}</h1>`;
- h+=sec("words",1,"10 words",`<p class="muted">Learn these words before reading. Then press <b>Hide definitions</b> and test yourself: say the meaning, then tap a card to check.</p>
+ h+=sec("words",1,"10 words",`<p class="muted">Tap any word to translate it and save it to My vocabulary. Learn these words before reading. Then press <b>Hide definitions</b> and test yourself: say the meaning, then tap a card to check.</p>
   <div class="pl-row"><button class="btn alt" id="hideDef">Hide definitions</button><button class="btn" data-done="words">I know these words ✓</button></div>
-  <div class="pl-words" id="wgrid">${t.words.map(w=>`<div class="pl-wc"><b class="pl-w">${esc(w.w)}</b> <i class="muted">${esc(w.pos)}</i><div class="pl-d">${esc(w.d)}</div><div class="pl-ex">${esc(w.ex)}</div></div>`).join("")}</div>`);
+  <div class="pl-words" id="wgrid">${t.words.map(w=>`<div class="pl-wc"><b class="pl-w" data-ctx="${esc(w.ex)}">${plW(w.w)}</b> <i class="muted">${esc(w.pos)}</i><div class="pl-d">${plW(w.d)}</div><div class="pl-ex">${plW(w.ex)}</div></div>`).join("")}</div>`);
  // 2. Reading (texts may contain simple formatting like <mark> and <em>, so they are not escaped)
- h+=sec("reading",2,"",`<h3>${esc(R.title)}</h3><div class="passage pl-passage" id="rPassage"></div><div id="rQuiz"></div>`);
+ h+=sec("reading",2,"",`<h3>${plW(R.title)}</h3><p class="muted">Tap any word to translate it. In the answers, this works after you check them.</p><div class="passage pl-passage" id="rPassage"></div><div id="rQuiz"></div>`);
  // 3. Summary
  h+=sec("summary",3,"3–4 sentences",`<p class="muted">Without looking at the passage, write a summary of <b>${esc(R.title)}</b> in 3–4 sentences (50–80 words). Use at least <b>three</b> key words from this topic. Then compare with the model.</p>
   <textarea class="pl-ta" id="sumTa" data-k="sum${n}" aria-label="Your summary">${esc(PL["sum"+n]||"")}</textarea>
   <div class="pl-row"><span class="muted pl-wc-n" id="sumWc"></span><button class="btn alt" id="sumShow">Show model summary</button></div>
-  <div class="pl-model" id="sumModel" hidden><b>Model summary</b><br>${esc(t.summary)}</div>`);
+  <div class="pl-model" id="sumModel" hidden><b>Model summary</b><br>${plW(t.summary)}</div>`);
  // 4. Missing letters
  let fi=0;
  const fp=t.fill.parts.map(p=>{
-  if(typeof p==="string")return esc(p);
+  if(typeof p==="string")return plW(p);
   const k=`f${n}-${fi++}`,saved=String(PL[k]||"");
   const slots=Array.from(p.miss,(_,i)=>{const c=saved[i]||"";return `<input class="pl-slot" type="text" maxlength="1" value="${/^[a-z]$/i.test(c)?c:""}" aria-label="Word ${fi}, letter ${i+1} of ${p.miss.length}" autocomplete="off" autocapitalize="off" spellcheck="false">`}).join("");
   return `<span class="pl-lw" data-fill-key="${k}" data-miss="${esc(p.miss)}">${esc(p.shown)}${slots}</span>`}).join("");
  h+=sec("letters",4,t.fill.title,`<p class="muted">Type one letter in each box to complete the words in the paragraph.</p><div class="pl-fill" id="fillp">${fp}</div>
   <div class="pl-row"><button class="btn" id="fCheck">Check</button><button class="btn alt" id="fShow">Show answers</button><b id="fScore" role="status"></b></div>`);
  // 5. Listening
- h+=sec("lecture",5,"",`<h3>${esc(Lc.label||Lc.title)}</h3>
+ h+=sec("lecture",5,"",`<h3>${plW(Lc.label||Lc.title)}</h3>
   <p class="muted">Listen to the talk and take notes. The questions open when the recording ends.</p>
   <audio id="lectureAudio" controls preload="metadata" src="${audioSrc(Lc.audio)}"></audio>
   <label class="pl-lbl" for="lectureNotes">Your notes</label>
   <textarea class="pl-ta" id="lectureNotes" data-k="notes${n}" rows="4">${esc(PL["notes"+n]||"")}</textarea>
-  <details class="ga" id="lectureScript"><summary>Lecture script</summary>${Lc.tr.split(/\n+| {3,}/).map(x=>`<p>${esc(x)}</p>`).join("")}</details>
+  <details class="ga" id="lectureScript"><summary>Lecture script</summary>${Lc.tr.split(/\n+| {3,}/).map(x=>`<p>${plW(x)}</p>`).join("")}</details>
   <div id="lLocked" class="pl-row"><button class="btn alt" id="lOpen">Go to questions</button></div>
   <div id="lQuiz" hidden></div>
   <div class="pl-box" id="retell" hidden><h3>Retell the talk</h3>
    <p class="muted">Use your notes and the key words to retell the talk in 60–90 seconds.</p>
    <div class="pl-row"><button class="btn" data-timer="90">Start 90-second retell</button><b class="timer pl-t"></b></div>
    <div class="pl-row"><button class="btn alt" data-done="lecture">I retold it</button><button class="btn alt" id="retellScript">Open lecture script</button></div>
-   <details class="ga"><summary>Key points</summary><ul>${Lc.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details></div>`);
+   <details class="ga"><summary>Key points</summary><ul>${Lc.points.map(p=>`<li>${plW(p)}</li>`).join("")}</ul></details></div>`);
  // 6. Speak & write
- h+=sec("speak",6,"use the key words",`<h3>Speaking (45 seconds)</h3><div class="gx">${esc(t.speak)}</div>
+ h+=sec("speak",6,"use the key words",`<h3>Speaking (45 seconds)</h3><div class="gx">${plW(t.speak)}</div>
   <p class="muted">Speak for 45 seconds. Try to use 2–3 key words.</p>
   <div class="pl-row"><button class="btn" data-timer="45">Start</button><b class="timer pl-t"></b></div>
-  <h3>Writing: academic discussion (10 minutes)</h3><div class="gx">${esc(t.write)}</div>
+  <h3>Writing: academic discussion (10 minutes)</h3><div class="gx">${plW(t.write)}</div>
   <textarea class="pl-ta" data-k="wr${n}" id="wrTa" aria-label="Your written response" style="min-height:160px">${esc(PL["wr"+n]||"")}</textarea>
   <div class="pl-row"><span class="muted" id="wrWc"></span><button class="btn alt" data-timer="600">Start 10 minutes</button><b class="timer pl-t"></b></div>
   <div class="pl-row"><button class="btn" data-done="speak">Done ✓</button></div>`);
@@ -109,7 +113,7 @@ async function planTopic(n,open){rs("planMenu");
   <div id="gB">${[...order].reverse().map((i,k)=>{const w=t.words[i];return `<div class="pl-gap">${k+1}. ${esc(w.s).replace("___",`<input type="text" data-k="g${n}-${i}" data-a="${esc(w.a)}" value="${esc(PL["g"+n+"-"+i]||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${k+1}">`)}<span class="pl-ans"></span></div>`}).join("")}</div>
   <div class="pl-row"><button class="btn" id="gCheck">Check</button><b id="gScore"></b></div>
   <h3>C. Self-check</h3><p class="muted">Answer aloud, then press Answer.</p>
-  ${t.check.map(([q,a],i)=>`<div class="pl-ck"><b>${i+1}. ${esc(q)}</b><details class="ga"><summary>Answer</summary><p>${esc(a)}</p></details></div>`).join("")}`);
+  ${t.check.map(([q,a],i)=>`<div class="pl-ck"><b>${i+1}. ${esc(q)}</b><details class="ga"><summary>Answer</summary><p>${plW(a)}</p></details></div>`).join("")}`);
  h+=`<div class="row"><button class="btn alt" id="bk">All weeks</button>${n<T.length?`<button class="btn" id="nx">Next topic ›</button>`:`<button class="btn" id="nx">Final test ›</button>`}</div>`;
  app.innerHTML=h;
 
@@ -158,21 +162,21 @@ function plQuiz(n,kind,qs,passage,onCheck){
   const count=qs.filter((_,i)=>ans(i)!==null).length,score=qs.filter((x,i)=>ans(i)===AB.indexOf(x.answer)).length;
   if(passage){
    const insert=q.options.every(o=>/^(Location|Square) /.test(o));
-   $p("rPassage").innerHTML=passage.map(p=>`<p>${p.replace(/<span class="sq">■\s*([A-E])<\/span>|<b>\[■([1-5])\]<\/b>/g,(_,l,num)=>{
+   $p("rPassage").innerHTML=passage.map(p=>{const sq=[];p=plWrap(p.replace(/<span class="sq">■\s*[A-E]<\/span>|<b>\[■[1-5]\]<\/b>/g,m=>{sq.push(m);return "\u0001"+(sq.length-1)+"\u0001"})).replace(/\u0001(\d+)\u0001/g,(_,i)=>sq[+i]);return `<p>${p.replace(/<span class="sq">■\s*([A-E])<\/span>|<b>\[■([1-5])\]<\/b>/g,(_,l,num)=>{
     if(!insert)return "";const i=l?AB.indexOf(l):Number(num)-1;
-    return ` <button class="pl-sq${picked===i?" sel":""}" type="button" data-sq="${i}" aria-label="${l?"Location "+l:"Square "+num}" ${ck?"disabled":""}>${l||num}</button> `})}</p>`).join("");
+    return ` <button class="pl-sq${picked===i?" sel":""}" type="button" data-sq="${i}" aria-label="${l?"Location "+l:"Square "+num}" ${ck?"disabled":""}>${l||num}</button> `})}</p>`}).join("");
    $p("rPassage").querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>pick(+b.dataset.sq));
   }
   host.innerHTML=`<div class="pl-qh"><b>Question ${pos+1} of ${qs.length}</b><span class="muted" role="status">${ck?`<b class="ok">${score}/${qs.length} correct</b>`:`${count}/${qs.length} answered`}</span></div>
    <div class="grid">${qs.map((_,i)=>{const a=ans(i),cls=ck?(a===AB.indexOf(qs[i].answer)?"pl-good":"pl-bad"):(a!==null?"done":"");return `<button class="${cls}${i===pos?" cur":""}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`}).join("")}</div>
-   <div class="q">${q.stem}</div>
-   ${q.options.map((o,i)=>`<button class="opt${ck&&i===right?" good":ck&&i===picked?" bad":!ck&&i===picked?" sel":""}" data-o="${i}" ${ck?"disabled":""}><b>${AB[i]}.</b> ${o}</button>`).join("")}
-   ${ck?`<div class="pl-why"><b>${picked===right?"Correct":"Correct answer: "+q.answer}</b>${q.why?`<p>${q.why}</p>`:""}${q.others&&q.others.length?`<details class="ga"><summary>Other choices</summary>${q.others.map(o=>`<p>${o}</p>`).join("")}</details>`:""}</div>`:""}
+   <div class="q">${plWrap(q.stem)}</div>
+   ${q.options.map((o,i)=>`<button class="opt${ck?" locked":""}${ck&&i===right?" good":ck&&i===picked?" bad":!ck&&i===picked?" sel":""}" data-o="${i}"><b>${AB[i]}.</b> ${plWrap(o)}</button>`).join("")}
+   ${ck?`<div class="pl-why"><b>${picked===right?"Correct":"Correct answer: "+q.answer}</b>${q.why?`<p>${plWrap(q.why)}</p>`:""}${q.others&&q.others.length?`<details class="ga"><summary>Other choices</summary>${q.others.map(o=>`<p>${plWrap(o)}</p>`).join("")}</details>`:""}</div>`:""}
    <div class="pl-row"><button class="btn alt" data-s="-1" ${pos===0?"disabled":""}>‹ Back</button><button class="btn alt" data-s="1" ${pos===qs.length-1?"disabled":""}>Next ›</button>
    ${ck?`<button class="btn alt pl-end" id="${key}rt">Try again</button>`:`<button class="btn pl-end" id="${key}ck" ${count===qs.length?"":"disabled"}>Check answers</button>`}</div>`;
   host.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{pos=+b.dataset.q;draw()});
   host.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{pos+= +b.dataset.s;draw()});
-  host.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  host.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(!ck)pick(+b.dataset.o)});
   const c=$p(key+"ck");if(c)c.onclick=()=>{PL.rev=PL.rev||{};PL.rev[key]=1;savePL();plMark(n,sec);pos=0;draw()};
   const r=$p(key+"rt");if(r)r.onclick=()=>{qs.forEach((_,i)=>delete PL[key+"-"+i]);delete PL.rev[key];if(PL.done)delete PL.done[n+":"+sec];savePL();
    const s=document.querySelector(`[data-sec="${sec}"] .pl-tick`);if(s)s.hidden=true;pos=0;draw()};
@@ -243,7 +247,7 @@ async function planCheck(){rs("planMenu");
  <h2 class="gh">Study habits</h2><div class="card">${habits.map((q,i)=>cb("h"+i,esc(q))).join("")}</div>`;
  for(let w=1;w<=8;w++){h+=`<h2 class="gh">Week ${w}</h2>`;
   T.filter(t=>t.week===w).forEach(t=>{h+=`<div class="card"><p class="eyebrow" style="margin-top:0">${esc(t.name.toUpperCase())}</p>`;
-   t.check.forEach(([q,a],i)=>{h+=cb(`${t.n}-${i}`,esc(q))+`<details class="ga pl-cba"><summary>Answer</summary><p>${esc(a)}</p></details>`});
+   t.check.forEach(([q,a],i)=>{h+=cb(`${t.n}-${i}`,esc(q))+`<details class="ga pl-cba"><summary>Answer</summary><p>${plW(a)}</p></details>`});
    h+=cb(`${t.n}-w`,`Can I explain all 10 words: ${t.words.map(x=>"<b>"+esc(x.w)+"</b>").join(", ")}?`)+`</div>`});
  }
  h+=`<div class="row"><button class="btn alt" id="bk">Back</button></div>`;

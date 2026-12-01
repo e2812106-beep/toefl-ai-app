@@ -113,3 +113,5 @@ body.sh main{padding-bottom:110px}
 .pl-cb input{flex:none;width:18px;height:18px;margin-top:3px;accent-color:var(--teal)}
 .pl-cba{margin:-4px 0 8px 28px}
 @media (max-width:480px){.pl-mrow{grid-template-columns:1fr}.pl-tag{display:none}}
+.pl-words.hide .pl-d .w,.pl-words.hide .pl-ex .w{pointer-events:none}
+.opt.locked{cursor:default}
