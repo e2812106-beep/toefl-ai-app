@@ -47,7 +47,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | File | What's in it |
 |---|---|
 | `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
-| `js/settings.js` | **Settings you may change:** `CFG` (Google Sheet links, exam minutes, hard/easy threshold) and `AI_URL` (the Worker address) |
+| `js/settings.js` | **Settings you may change:** `CFG` (Google Sheet links, exam minutes, hard/easy threshold), `LISTEN` (Listening tabs links and minutes) and `AI_URL` (the Worker address) |
 | `js/builtin-tests.js` | Built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`), used if the Google Sheet can't be loaded |
 | `js/sheet.js` | `load()` reads the Google Sheet; `parseCSV()` |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
