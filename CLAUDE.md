@@ -48,13 +48,13 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | File | What's in it |
 |---|---|
 | `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
-| `js/settings.js` | **Settings you may change:** `CFG` (Google Sheet links, exam minutes, hard/easy threshold), `LISTEN` (Listening tabs links and minutes) and `AI_URL` (the Worker address) |
-| `js/builtin-tests.js` | Built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`), used if the Google Sheet can't be loaded |
-| `js/sheet.js` | `load()` reads the Google Sheet; `parseCSV()` |
+| `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and minutes) and `AI_URL` (the Worker address) |
+| `js/builtin-tests.js` | Built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`), used if `tests/reading.json` can't be loaded |
+| `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening); `parseCSV()` (no longer used) |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
 | `js/exam.js` | TOEFL tab: exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
-| `js/listening.js` | Listening tests: loads the Listening tabs of the Sheet, plays each recording once (`lShow`, `lPlay`) |
+| `js/listening.js` | Listening tests: loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
 | `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved only on the device (`toefl_plan`), not in the cloud |
 | `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My vocabulary list |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
@@ -93,24 +93,24 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
 - `plan.json` → `plan.json?v=1` in `js/plan.js`
 
-## The Google Sheet (test library)
+## The test library (tests/reading.json)
 
-The saved TOEFL tests live in a Google Sheet that is **published to the web as CSV** (File → Share → Publish to web). The two links are in `CFG` in `js/settings.js`:
-- **`tasksUrl`** – the *Tasks* tab. Columns: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`ctw`, `daily`, `academic`), `title`, `text`.
+The saved TOEFL Reading tests live in **`tests/reading.json`** in this repo (they used to be in a Google Sheet; it was moved here on 2026-12-01 and the Sheet is no longer read). The file path is `CFG.file` in `js/settings.js`. **After editing the file, increase its `?v=` number there.** The file looks like `{"tasks": [...], "questions": [...]}`, one item per line, and each item uses the old sheet column names as its fields (empty fields can be left out):
+- **`tasks`** – fields: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`ctw`, `daily`, `academic`), `title`, `text`.
   - In `ctw` (Complete the Words) texts, write the hidden letters in brackets: `inves[tigate]`.
   - Markers `{A}` `{B}` `{C}` `{D}` in a text are used by "insert a sentence" questions.
   - Every test needs tasks for **Module 1** (level `all`) and for **Module 2 easy** and **Module 2 hard** (a Module 2 task with level `all` counts for both). If a part is empty, the test's start screen says "This test isn't ready yet" and names the empty part, instead of starting.
-- **`questionsUrl`** – the *Questions* tab. Columns: `task_id`, `question`, `option_a`–`option_d`, `correct` (A–D), `type` (empty, `insert`, `paragraph`, or `sentence`; for `sentence`, `correct` is the exact sentence).
+- **`questions`** – fields: `task_id`, `question`, `option_a`–`option_d`, `correct` (A–D), `type` (empty, `insert`, `paragraph`, or `sentence`; for `sentence`, `correct` is the exact sentence).
 
-How it works: when the app opens, `load()` downloads both CSVs, checks every row, and uses them **instead of** the built-in tests. If anything goes wrong, the app uses the built-in tests and shows the error message on the Saved tests screen. The app waits at most 8 seconds for the Sheet (`SHEET_WAIT_SECONDS` in `js/sheet.js`); if it takes longer, the app starts with the built-in tests instead. The sheet is public: anyone with the link can read it, including the answers.
+How it works: when the app opens, `load()` downloads the file, checks every item, and uses it **instead of** the built-in tests. Tasks and questions keep the order they have in the file. If anything goes wrong (for example a missing comma makes the JSON invalid), the app uses the built-in tests and shows the error message on the Saved tests screen. The app waits at most 8 seconds for the file (`SHEET_WAIT_SECONDS` in `js/sheet.js`). The file is public like the rest of the site, so anyone can read the answers.
 
 ## Listening tests (js/listening.js)
 
-Listening tests use the same exam engine as Reading (two modules, routing, results, AI explanations). They are in **two more tabs of the Google Sheet**, whose CSV links go in `LISTEN` in `js/settings.js` (with `minutes`, the answering time per module; the clock stops while a recording plays).
-- **Listening tasks** tab. Columns: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`response`, `conversation`, `announcement`, `talk`), `title` (optional), `audio`, `transcript` (optional, but needed for the AI explanation).
+Listening tests use the same exam engine as Reading (two modules, routing, results, AI explanations). They are in **`tests/listening.json`** (same shape as `tests/reading.json`), whose path is `LISTEN.file` in `js/settings.js` (with `minutes`, the answering time per module; the clock stops while a recording plays).
+- **`tasks`** – fields: `task_id`, `test_id`, `module` (1 or 2), `level` (`all`, `easy`, `hard`), `type` (`response`, `conversation`, `announcement`, `talk`), `title` (optional), `audio`, `transcript` (optional, but needed for the AI explanation).
   - `audio` is a file name inside the `audio/` folder of this repo, like `test1/m1-conv1.mp3`, or a full web address.
-  - Tasks play in the order of the rows (they are not re-sorted like Reading).
-- **Listening questions** tab: the same columns as the Reading *Questions* tab. `question` may be empty (it then says "Choose the best answer.").
+  - Tasks play in the order of the file (they are not re-sorted like Reading).
+- **`questions`**: the same fields as Reading questions. `question` may be empty (it then says "Choose the best answer.").
 - A test needs Module 1 and an easy Module 2. The hard Module 2 is optional: without it, everyone gets the easy version, and the results say so.
 - Each recording plays once, and students can't go back to an earlier question. In the mistakes review they can replay it.
 - Finished Listening tests are saved in `P` like Reading ones, with names starting `Listening · `.
@@ -141,7 +141,7 @@ If you change what the app sends or expects from the Worker, the Worker must be 
 
 It is a **static website**: the files in this repo are served as they are, with no build. It is hosted with **GitHub Pages** at `https://e2812106-beep.github.io/...` (this address is also in the Worker's `ALLOWED` setting), most likely from the `main` branch. Pushing to `main` updates the live site after a minute or two. Because file paths are relative (`grammar/…`, `exam-guide.json`), all files must stay in the same folder layout.
 
-The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. It only accepts requests from the GitHub Pages address, so if the site ever moves to a new address, `ALLOWED` in the Worker must be changed too. The Google Sheet is edited directly in Google Sheets; changes appear after Google refreshes the published CSV (a few minutes).
+The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. It only accepts requests from the GitHub Pages address, so if the site ever moves to a new address, `ALLOWED` in the Worker must be changed too.
 
 ## How to test a change
 
