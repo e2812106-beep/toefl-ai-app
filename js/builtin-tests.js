@@ -1,5 +1,5 @@
-// The two built-in TOEFL reading tests (Test 1 and Test 2). Used when the Google Sheet can't be loaded.
-// ===== SAMPLE MATERIAL (same columns as the sheet) =====
+// The two built-in TOEFL reading tests (Test 1 and Test 2). Used when tests/reading.json can't be loaded.
+// ===== SAMPLE MATERIAL (same fields as tests/reading.json) =====
 // type: ctw (complete the words) | daily (read in daily life) | academic (academic reading)
 // In a ctw text, write the hidden letters in brackets: inves[tigate]
 const SAMPLE_TASKS=[

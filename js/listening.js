@@ -5,28 +5,27 @@
 // ===== LISTENING =====
 const LTYPES={response:"Listen and choose a response",conversation:"Listen to a conversation",announcement:"Listen to an announcement",talk:"Listen to an academic talk"};
 let LALL=null,LERR="";
-// Audio files live in the audio/ folder. The sheet's "audio" column holds the file name, like test1/m1-conv1.mp3.
+// Audio files live in the audio/ folder. Each task's "audio" field holds the file name, like test1/m1-conv1.mp3.
 // A full web address (starting with http) also works.
 const audioSrc=a=>/^https?:\/\//i.test(a)?a:"audio/"+a.split("/").map(encodeURIComponent).join("/");
-// Downloads the two Listening tabs of the Google Sheet (only the first time Listening is opened).
+// Reads tests/listening.json (only the first time Listening is opened). getTests() is in js/sheet.js.
 async function loadListening(){
  if(LALL)return LALL;
- if(!(LISTEN.tasksUrl&&LISTEN.questionsUrl)){LALL={tasks:[],q:[]};LERR="";return LALL}
+ if(!LISTEN.file){LALL={tasks:[],q:[]};LERR="";return LALL}
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),SHEET_WAIT_SECONDS*1000);
  try{
-  const get=u=>fetch(u,{signal:stop.signal}).then(r=>r.text());
-  const [tt,qt]=await Promise.all([get(LISTEN.tasksUrl),get(LISTEN.questionsUrl)]);
-  const tasks=parseCSV(tt).map((r,i)=>{
+  const J=await getTests(LISTEN.file,stop.signal);
+  const tasks=J.tasks.map((r,i)=>{
    const type=(r.type||"").toLowerCase();
-   if(!r.task_id||!LTYPES[type]||!r.audio)throw new Error("Listening tasks sheet, row "+(i+2)+": needs task_id, audio and a type of response, conversation, announcement or talk.");
+   if(!r.task_id||!LTYPES[type]||!r.audio)throw new Error("listening.json, task "+(i+1)+": needs task_id, audio and a type of response, conversation, announcement or talk.");
    return {id:r.task_id,test:r.test_id||"",module:r.module,level:(r.level||"all").toLowerCase(),type,title:r.title||LTYPES[type],audio:r.audio,text:r.transcript||""}});
   const ids=tasks.map(t=>t.id);
-  const q=parseCSV(qt).map((r,i)=>{
+  const q=J.questions.map((r,i)=>{
    const o=[r.option_a,r.option_b,r.option_c,r.option_d];
-   if(!ids.includes(r.task_id)||o.some(x=>!x)||!/^[ABCD]$/i.test(r.correct))throw new Error("Listening questions sheet, row "+(i+2)+": needs a task_id that exists in Listening tasks, four options and a correct letter (A–D).");
+   if(!ids.includes(r.task_id)||o.some(x=>!x)||!/^[ABCD]$/i.test(r.correct))throw new Error("listening.json, question "+(i+1)+": needs a task_id that exists in tasks, four options and a correct letter (A–D).");
    return {task:r.task_id,q:r.question||"Choose the best answer.",opts:o,kind:"",correct:r.correct.toUpperCase()}});
   LALL={tasks,q};LERR="";
- }catch(e){LERR=stop.signal.aborted?"The Google Sheet took too long to load. Check your connection and try again.":e.message||"Could not load the Listening sheet.";return null}
+ }catch(e){LERR=stop.signal.aborted?"The Listening tests took too long to load. Check your connection and try again.":e.message||"Could not load the Listening tests.";return null}
  finally{clearTimeout(timer)}
  return LALL;
 }
@@ -55,7 +54,7 @@ function lIntro(name){
  <div class="card"><b>${LISTEN.minutes[0]} min</b> for Module 1 · <b>${LISTEN.minutes[1]} min</b> for Module 2<br>
  <span class="muted">The clock stops while a recording plays, so this is your time for answering. Use headphones.</span></div>
  ${noHard&&!empty.length?`<div class="card"><span class="muted">This test has only the easy version of Module 2, so everyone gets that one.</span></div>`:""}
- ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) columns for this test in the Listening tabs of the Google Sheet.</p></div>`:""}
+ ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/listening.json.</p></div>`:""}
  <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
  if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="listening";S.name="Listening · "+name;S.scores=[];S.hist=[];S.level=null;S.noHard=false;S.played={};S.items=build(1);go(()=>startMod(1))};
