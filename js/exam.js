@@ -17,10 +17,19 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
 function examMenu(){rs("examMenu");
- app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="pl"',"list","8-week plan","16 topics: words, reading, listening, speaking")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
- document.getElementById("st").onclick=()=>go(savedTests);
- document.getElementById("rx").onclick=randomExam;document.getElementById("ls").onclick=()=>go(listenTests);  document.getElementById("eg").onclick=()=>go(guide);document.getElementById("pl").onclick=()=>go(planMenu);
- document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));
+ app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="pl"',"list","8-week plan","16 topics: words, reading, listening, speaking")}${mcard('id="mk"',"exam","Mock exam","Full timed tests: Reading and Listening")}${mcard('id="pr"',"ai","Exam practice","Train text and random exams")}`;
+ document.getElementById("eg").onclick=()=>go(guide);document.getElementById("pl").onclick=()=>go(planMenu);
+ document.getElementById("mk").onclick=()=>go(mockMenu);document.getElementById("pr").onclick=()=>go(practiceMenu);
+}
+// TOEFL tab → Mock exam: the full timed tests
+function mockMenu(){rs("mockMenu");
+ app.innerHTML=`<h1>Mock exam</h1>${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("bk").onclick=goBack;
+}
+// TOEFL tab → Exam practice: AI tasks and random mixes
+function practiceMenu(){rs("practiceMenu");
+ app.innerHTML=`<h1>Exam practice</h1>${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;document.getElementById("bk").onclick=goBack;
 }
 function savedTests(){rs("savedTests");
  const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];

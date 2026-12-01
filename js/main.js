@@ -1,7 +1,7 @@
 // Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
 function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
 let TAB="account";
-const TM={home:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
+const TM={home:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
 function shell(){const on=!!ACC&&!guard;document.body.classList.toggle("sh",on);document.getElementById("top").hidden=!on;document.getElementById("tabs").hidden=!on;
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
 new MutationObserver(shell).observe(app,{childList:true});
@@ -9,9 +9,9 @@ document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.cl
 function rs(k){TAB=TM[k]||TAB;try{sessionStorage.setItem("toefl_where",k)}catch(e){}}
 const CH={
  examMenu:[home,examMenu],
- savedTests:[home,examMenu,savedTests],listenTests:[home,examMenu,listenTests],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],
+ savedTests:[home,examMenu,mockMenu,savedTests],listenTests:[home,examMenu,mockMenu,listenTests],mockMenu:[home,examMenu,mockMenu],practiceMenu:[home,examMenu,practiceMenu],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],
  
- textMenu:[home,examMenu,textMenu],
+ textMenu:[home,examMenu,practiceMenu,textMenu],
  vocabMenu:[home,vocab,vocabMenu],
  vocab:[home,vocab],
  acad:[home,vocab,acad],
