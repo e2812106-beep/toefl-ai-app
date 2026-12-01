@@ -8,7 +8,8 @@
       "icon": "clock",
       "file": "grammar/present-tenses.json",
       "lessons": [
-        { "id": "present-simple-meaning", "title": "Present Simple: Meaning and Uses", "level": "A1" }
+        { "id": "present-simple-meaning", "title": "Present Simple: Meaning and Uses", "level": "A1" },
+        { "id": "present-continuous-meaning", "title": "Present Continuous: Meaning and Uses", "level": "A1" }
       ]
     }
   ]
