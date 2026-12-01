@@ -459,6 +459,236 @@
    "title": "Inflation",
    "audio": "test2/m2e-talk1.mp3",
    "transcript": "Professor: Inflation refers to the general increase in prices over time. A small amount of inflation is considered normal in a healthy economy, but when inflation rises too quickly, it can cause problems. One reason inflation occurs is demand-pull inflation, when consumer demand exceeds supply. Another is cost-push inflation, when the cost of production — such as wages or raw materials — goes up. Central banks try to control inflation by adjusting interest rates. Higher interest rates make borrowing more expensive, which slows spending and investment. Lower rates encourage borrowing and stimulate the economy. Managing inflation is tricky, though, because too little spending can lead to recession, while too much spending drives inflation higher."
+  },
+  {
+   "task_id": "t3-m1-r1",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response1.mp3",
+   "transcript": "Woman: Can you save me a seat in the lecture hall?"
+  },
+  {
+   "task_id": "t3-m1-r2",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response2.mp3",
+   "transcript": "Man: Do you know where the student health center is?"
+  },
+  {
+   "task_id": "t3-m1-r3",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response3.mp3",
+   "transcript": ""
+  },
+  {
+   "task_id": "t3-m1-r4",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response4.mp3",
+   "transcript": "Man: Are you coming to the orientation tour tomorrow?"
+  },
+  {
+   "task_id": "t3-m1-r5",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response5.mp3",
+   "transcript": "Woman: Excuse me, does this bus go to the stadium?"
+  },
+  {
+   "task_id": "t3-m1-r6",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response6.mp3",
+   "transcript": "Man: Could you lend me your calculator?"
+  },
+  {
+   "task_id": "t3-m1-r7",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response7.mp3",
+   "transcript": "Woman: I didn't see you at the club meeting yesterday."
+  },
+  {
+   "task_id": "t3-m1-r8",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m1-response8.mp3",
+   "transcript": "Man: Did you hear about the canceled concert?"
+  },
+  {
+   "task_id": "t3-m1-c1",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "conversation",
+   "title": "Movie tickets",
+   "audio": "test3/m1-conversation1.mp3",
+   "transcript": "Woman: Did you buy the tickets for tonight's movie?\nMan: Not yet — I wanted to run it by you first. I wasn't sure which showtime you had in mind.\nWoman: Let's go to the earlier one. That way we won't be dragging our feet tomorrow morning.\nMan: Sounds good. I'll grab them online right now."
+  },
+  {
+   "task_id": "t3-m1-c2",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "conversation",
+   "title": "The group project",
+   "audio": "test3/m1-conversation2.mp3",
+   "transcript": "Man: Have you made any progress on the group project yet?\nWoman: Just a bit, but I'm still waiting to hear back from the others. They've been radio silent all week.\nMan: Same here. I've messaged them twice, but no one's replied.\nWoman: Maybe we should just split up the work ourselves and let them know what part they've got.\nMan: Yeah, that might be the only way to get the ball rolling."
+  },
+  {
+   "task_id": "t3-m1-a1",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "announcement",
+   "title": "The debate team",
+   "audio": "test3/m1-announcement1.mp3",
+   "transcript": "Speaker: Before we dive into today's lecture, I'd like to take a moment to recognize our university's debate team. They took first place at the regional championship last weekend — quite an impressive achievement. Their dedication and teamwork really paid off, and they've made us proud. Let's give them a well-deserved round of applause."
+  },
+  {
+   "task_id": "t3-m1-t1",
+   "test_id": "Test 3",
+   "module": "1",
+   "level": "all",
+   "type": "talk",
+   "title": "Social norms",
+   "audio": "test3/m1-talk1.mp3",
+   "transcript": "Professor: Social norms are the unwritten rules that guide behavior in society. For example, in many cultures, shaking hands is a way to greet someone, while in others, bowing is the norm. These expectations influence how people act without being explicitly taught. When norms are broken, the result can be disapproval, embarrassment, or even punishment. It's also important to note that norms change over time. For instance, smoking in public was once common, but now it's restricted in many countries. What's polite in one culture might be seen as rude in another. By studying norms, sociologists can better understand how societies maintain order and how cultural differences shape behavior."
+  },
+  {
+   "task_id": "t3-m2e-r1",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response1.mp3",
+   "transcript": "Man: Do you know how to print from these computers?"
+  },
+  {
+   "task_id": "t3-m2e-r2",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response2.mp3",
+   "transcript": "Woman: Could you explain this math problem to me?"
+  },
+  {
+   "task_id": "t3-m2e-r3",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response3.mp3",
+   "transcript": "Man: Are we supposed to register online or in person?"
+  },
+  {
+   "task_id": "t3-m2e-r4",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response4.mp3",
+   "transcript": "Woman: What did you think of the professor's lecture?"
+  },
+  {
+   "task_id": "t3-m2e-r5",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response5.mp3",
+   "transcript": "Man: Did you remember to submit the form?"
+  },
+  {
+   "task_id": "t3-m2e-r6",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response6.mp3",
+   "transcript": "Woman: How do you usually get to campus?"
+  },
+  {
+   "task_id": "t3-m2e-r7",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response7.mp3",
+   "transcript": "Man: The cafeteria was packed today!"
+  },
+  {
+   "task_id": "t3-m2e-r8",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "response",
+   "title": "",
+   "audio": "test3/m2e-response8.mp3",
+   "transcript": "Woman: Would you mind if I borrow your notes?"
+  },
+  {
+   "task_id": "t3-m2e-c1",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "conversation",
+   "title": "Dinner plans",
+   "audio": "test3/m2e-conversation1.mp3",
+   "transcript": "Woman: Did you manage to book a table for dinner?\nMan: I tried, but they were packed solid. No tables left.\nWoman: Oh great... So, what now? Should we look for another spot?\nMan: Yeah, there's a new place around the corner. I'll give them a ring and see if they've got room."
+  },
+  {
+   "task_id": "t3-m2e-a1",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "announcement",
+   "title": "A cash-free cafeteria",
+   "audio": "test3/m2e-announcement1.mp3",
+   "transcript": "Speaker: Attention everyone — a quick notice about an upcoming change. Starting next Monday, the cafeteria will move to a completely cash-free payment system. From that date onward, only student ID cards and bank cards will be accepted. Please make sure your accounts are active to avoid any inconvenience at the checkout. Thanks for your understanding."
+  },
+  {
+   "task_id": "t3-m2e-t1",
+   "test_id": "Test 3",
+   "module": "2",
+   "level": "easy",
+   "type": "talk",
+   "title": "Mutualism",
+   "audio": "test3/m2e-talk1.mp3",
+   "transcript": "Professor: Today we'll explore mutualism, a type of symbiotic relationship in which both species benefit. One classic example involves bees and flowering plants. Bees collect nectar for food and, in doing so, transfer pollen from one flower to another, enabling plant reproduction. Another example is the clownfish and the sea anemone. The clownfish finds shelter among the anemone's tentacles, which protects it from predators. In return, the anemone benefits because the fish removes debris and sometimes attracts prey. Mutualism highlights how deeply species depend on one another — showing that survival often relies on cooperation, not just competition. This perspective changes how we view evolution: not only as a struggle for existence, but also as a network of partnerships."
   }
  ],
  "questions": [
@@ -1072,6 +1302,312 @@
    "option_b": "High inflation creates unlimited growth",
    "option_c": "Central banks cannot raise rates",
    "option_d": "Low spending can harm the economy",
+   "correct": "D"
+  },
+  {
+   "task_id": "t3-m1-r1",
+   "question": "Choose the best response.",
+   "option_a": "The lecture starts at noon.",
+   "option_b": "Sure, I'll sit near the front.",
+   "option_c": "It's in room 204.",
+   "option_d": "I already handed it in.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-r2",
+   "question": "Choose the best response.",
+   "option_a": "It opens at nine.",
+   "option_b": "I think it's next to the gym.",
+   "option_c": "I forgot my ID card.",
+   "option_d": "She was absent yesterday.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-r3",
+   "question": "Choose the best response.",
+   "option_a": "Try asking for an extension.",
+   "option_b": "The professor's office is upstairs.",
+   "option_c": "Yes, the deadline is today.",
+   "option_d": "I liked the new textbook.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m1-r4",
+   "question": "Choose the best response.",
+   "option_a": "No, I missed the bus.",
+   "option_b": "Maybe, if I can finish work early.",
+   "option_c": "It's in the main library.",
+   "option_d": "I already paid the fee.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-r5",
+   "question": "Choose the best response.",
+   "option_a": "Only on weekends.",
+   "option_b": "The tickets are sold out.",
+   "option_c": "Yes, but it makes several stops first.",
+   "option_d": "I usually walk there.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m1-r6",
+   "question": "Choose the best response.",
+   "option_a": "I'll bring it after class.",
+   "option_b": "The library closes at 8.",
+   "option_c": "He didn't explain the formula.",
+   "option_d": "It costs too much.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m1-r7",
+   "question": "Choose the best response.",
+   "option_a": "The club is very popular.",
+   "option_b": "I was finishing a project in the lab.",
+   "option_c": "Yes, I joined last week.",
+   "option_d": "It's in the student center.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-r8",
+   "question": "Choose the best response.",
+   "option_a": "The lights were too bright.",
+   "option_b": "No, I prefer classical music.",
+   "option_c": "Yeah, it's being rescheduled for next month.",
+   "option_d": "Yes, I sat in the front row.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m1-c1",
+   "question": "Why hasn't the man bought the tickets yet?",
+   "option_a": "He forgot they were supposed to go.",
+   "option_b": "He was waiting to confirm the time with the woman.",
+   "option_c": "He didn't have his credit card handy.",
+   "option_d": "The showtimes weren't available online.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-c1",
+   "question": "What does the woman prefer?",
+   "option_a": "To skip the movie and rest at home.",
+   "option_b": "To watch the later screening.",
+   "option_c": "To go to the earlier showtime.",
+   "option_d": "To buy the tickets at the theater.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m1-c2",
+   "question": "What problem are the speakers facing?",
+   "option_a": "They're confused about the project topic.",
+   "option_b": "The other group members haven't been responding.",
+   "option_c": "They forgot to send the professor an update.",
+   "option_d": "They're missing some research materials.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-c2",
+   "question": "What does the woman suggest doing?",
+   "option_a": "Dividing the project tasks on their own.",
+   "option_b": "Doing all the work themselves.",
+   "option_c": "Waiting until everyone replies.",
+   "option_d": "Changing their group members.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m1-a1",
+   "question": "What is the main purpose of the announcement?",
+   "option_a": "To discuss the debate team's preparation process",
+   "option_b": "To recognize students for their recent accomplishment",
+   "option_c": "To invite students to join the debate team",
+   "option_d": "To explain how to participate in the next competition",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-a1",
+   "question": "Why does the professor ask the students to applaud?",
+   "option_a": "To test the sound system before beginning",
+   "option_b": "To signal the start of the lecture",
+   "option_c": "To celebrate the debate team's success",
+   "option_d": "To show respect to the visitors",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m1-t1",
+   "question": "What is the main focus of the lecture?",
+   "option_a": "How societies enforce written laws",
+   "option_b": "The influence and variability of social norms",
+   "option_c": "The importance of polite communication",
+   "option_d": "The reasons for changing cultural values",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-t1",
+   "question": "Why does the professor mention shaking hands?",
+   "option_a": "To illustrate a universal form of respect",
+   "option_b": "To compare modern and traditional forms of greeting",
+   "option_c": "To show how certain behaviors can cause embarrassment",
+   "option_d": "To provide an example of a social custom that reflects norms",
+   "correct": "D"
+  },
+  {
+   "task_id": "t3-m1-t1",
+   "question": "What point does the professor make about smoking in public?",
+   "option_a": "It demonstrates the role of government policies in shaping culture.",
+   "option_b": "It serves as an example of how social norms evolve.",
+   "option_c": "It shows how societies punish rule-breaking behavior.",
+   "option_d": "It reflects how people express politeness differently.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m1-t1",
+   "question": "What does the professor imply about social norms?",
+   "option_a": "They differ from one society to another and can shift over time.",
+   "option_b": "They are formal rules that rarely change.",
+   "option_c": "They are consistent across cultures.",
+   "option_d": "They are always based on written traditions.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m2e-r1",
+   "question": "Choose the best response.",
+   "option_a": "It's upstairs in the dorm.",
+   "option_b": "Yes, the lab opens tomorrow.",
+   "option_c": "I think you need your student card.",
+   "option_d": "No, it's not allowed.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-r2",
+   "question": "Choose the best response.",
+   "option_a": "I already returned the book.",
+   "option_b": "Sure, let's go step by step.",
+   "option_c": "I like history more than math.",
+   "option_d": "Yes, the cafeteria is crowded.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m2e-r3",
+   "question": "Choose the best response.",
+   "option_a": "I haven't eaten lunch.",
+   "option_b": "No, I'm not interested.",
+   "option_c": "Online, the link is on the website.",
+   "option_d": "It's in the morning.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-r4",
+   "question": "Choose the best response.",
+   "option_a": "The library was closed.",
+   "option_b": "Yes, I found the classroom.",
+   "option_c": "It was really clear and interesting.",
+   "option_d": "The test is on Friday.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-r5",
+   "question": "Choose the best response.",
+   "option_a": "The office opens at 10.",
+   "option_b": "It costs fifteen dollars.",
+   "option_c": "Yes, I emailed it to the office.",
+   "option_d": "No, I turned it in yesterday.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-r6",
+   "question": "Choose the best response.",
+   "option_a": "They'll post the results online.",
+   "option_b": "It's in the auditorium.",
+   "option_c": "Yes, I can't wait.",
+   "option_d": "I take the bus every morning.",
+   "correct": "D"
+  },
+  {
+   "task_id": "t3-m2e-r7",
+   "question": "Choose the best response.",
+   "option_a": "Yes, it opens at ten.",
+   "option_b": "True, it's always like that at noon.",
+   "option_c": "I forgot to bring my book.",
+   "option_d": "No, it's near the bus stop.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m2e-r8",
+   "question": "Choose the best response.",
+   "option_a": "I had class yesterday.",
+   "option_b": "It's in the second paragraph.",
+   "option_c": "Not at all, I'll send them to you.",
+   "option_d": "Yes, I got the email.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-c1",
+   "question": "Why didn't the man make a reservation?",
+   "option_a": "He couldn't reach the restaurant.",
+   "option_b": "The restaurant was already full.",
+   "option_c": "He forgot to make the call.",
+   "option_d": "The restaurant had closed permanently.",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m2e-c1",
+   "question": "What does the man plan to do next?",
+   "option_a": "Try calling a different restaurant.",
+   "option_b": "Postpone the dinner for another day.",
+   "option_c": "Find a different room in the same restaurant.",
+   "option_d": "Go to the same restaurant without a booking.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m2e-a1",
+   "question": "What change will soon take place in the cafeteria?",
+   "option_a": "The cafeteria will start accepting card payments.",
+   "option_b": "New payment counters will be added.",
+   "option_c": "The cafeteria will stop taking cash payments.",
+   "option_d": "Breakfast service will start earlier.",
+   "correct": "C"
+  },
+  {
+   "task_id": "t3-m2e-a1",
+   "question": "What does the speaker imply when saying \"to avoid any inconvenience\"?",
+   "option_a": "Students should update their payment methods in advance.",
+   "option_b": "The cafeteria will charge extra fees for cash transactions.",
+   "option_c": "The change will only affect staff members.",
+   "option_d": "There will be technical issues with the registers.",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m2e-t1",
+   "question": "What is the main topic of the lecture?",
+   "option_a": "How species compete for limited resources",
+   "option_b": "Examples of cooperative relationships in nature",
+   "option_c": "How bees adapt to changing environments",
+   "option_d": "The reproduction process of marine animals",
+   "correct": "B"
+  },
+  {
+   "task_id": "t3-m2e-t1",
+   "question": "Why does the professor mention clownfish?",
+   "option_a": "To give an example of mutualism among ocean species",
+   "option_b": "To contrast animals that use camouflage",
+   "option_c": "To explain the process of coral reef cleaning",
+   "option_d": "To describe how predators find food underwater",
+   "correct": "A"
+  },
+  {
+   "task_id": "t3-m2e-t1",
+   "question": "According to the lecture, how does the sea anemone benefit from clownfish?",
+   "option_a": "It becomes immune to other predators.",
+   "option_b": "It feeds on waste materials left by the fish.",
+   "option_c": "It grows faster due to nutrients from the clownfish.",
+   "option_d": "It gains protection and cleanliness, and attracts potential prey.",
+   "correct": "D"
+  },
+  {
+   "task_id": "t3-m2e-t1",
+   "question": "What does the professor suggest about evolution?",
+   "option_a": "It only affects plants and simple animals.",
+   "option_b": "It is primarily driven by conflict and competition.",
+   "option_c": "It no longer applies to symbiotic organisms.",
+   "option_d": "It sometimes advances through cooperation between species.",
    "correct": "D"
   }
  ]
