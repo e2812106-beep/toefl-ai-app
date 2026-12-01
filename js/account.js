@@ -70,8 +70,8 @@ function limitDialog(){
  document.body.appendChild(o);document.getElementById("limok").onclick=()=>o.remove();
 }
 function wipe(){
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
- V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};GP={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};GP={};PL={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){
