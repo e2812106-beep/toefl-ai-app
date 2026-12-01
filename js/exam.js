@@ -17,9 +17,9 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
 function examMenu(){rs("examMenu");
- app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
+ app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="pl"',"list","8-week plan","16 topics: words, reading, listening, speaking")}${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}`;
  document.getElementById("st").onclick=()=>go(savedTests);
- document.getElementById("rx").onclick=randomExam;document.getElementById("ls").onclick=()=>go(listenTests);  document.getElementById("eg").onclick=()=>go(guide);
+ document.getElementById("rx").onclick=randomExam;document.getElementById("ls").onclick=()=>go(listenTests);  document.getElementById("eg").onclick=()=>go(guide);document.getElementById("pl").onclick=()=>go(planMenu);
  document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));
 }
 function savedTests(){rs("savedTests");

@@ -15,7 +15,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 
 | Tab | What's in it |
 |---|---|
-| **TOEFL** | *Exam guide* (how the TOEFL works), *Saved tests* (timed reading exams), *Listening tests* (timed listening exams with audio), *Random exam* (a mix of saved tasks), *Train text* (AI writes a new reading task) |
+| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Saved tests* (timed reading exams), *Listening tests* (timed listening exams with audio), *Random exam* (a mix of saved tasks), *Train text* (AI writes a new reading task) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
@@ -35,6 +35,7 @@ index.html               The page itself: icons, the header, the empty screen ar
 css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold)
 js/                      All the JavaScript (see the table below)
 exam-guide.json          Text of the TOEFL Exam guide
+plan.json                Content of the 8-week plan (16 topics, final test). Talks are in audio/plan/
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
@@ -54,6 +55,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
 | `js/exam.js` | TOEFL tab: exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: loads the Listening tabs of the Sheet, plays each recording once (`lShow`, `lPlay`) |
+| `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved only on the device (`toefl_plan`), not in the cloud |
 | `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My vocabulary list |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
@@ -81,7 +83,7 @@ To add a grammar topic: add a JSON file in `grammar/` and add the topic (with it
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`. `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
@@ -89,6 +91,7 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - A grammar JSON file → `GRV` at the top of `js/grammar.js`
 - `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
+- `plan.json` → `plan.json?v=1` in `js/plan.js`
 
 ## The Google Sheet (test library)
 
