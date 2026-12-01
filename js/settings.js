@@ -6,4 +6,4 @@ const CFG={file:"tests/reading.json?v=1",minutes:[20,10],hardThreshold:0.6};
 const AI_URL="https://toefl-ai.e2812106.workers.dev/"; // the address of your Cloudflare Worker
 // Listening tests: file = the Listening tests file in this repo (increase ?v= after editing it).
 // minutes = answering time for [Module 1, Module 2]. The clock stops while a recording plays.
-const LISTEN={file:"tests/listening.json?v=1",minutes:[10,8]};
+const LISTEN={file:"tests/listening.json?v=2",minutes:[10,8]};
