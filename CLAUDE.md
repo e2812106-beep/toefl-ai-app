@@ -79,11 +79,13 @@ The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess` and
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`.
 
+**Russian mode:** a language button (globe icon) at the top of *Grammar library* switches the whole Grammar section between English (the default) and Russian. The choice is saved on the device only (`toefl_grlang`, not synced). In the JSON files, the Russian text sits next to the English one with `_ru` added to the field name (`title_ru`, `desc_ru`, `h_ru`, `x_ru`, `label_ru`, `head_ru`, `intro_ru`, `explain_ru`, `afterLabel_ru`, `note_ru`). Example sentences (`eg`) and word chips (`chips`) stay in English and get a small Russian translation from `tr` (one per sentence). In `mistakes`, the 4th item of each row is the Russian explanation. Exercises (questions and options) stay in English; only their explanations are translated. If a Russian text is missing, the English one is shown. Screen texts are translated in `js/grammar.js` with `grS("English", "Русский")`.
+
 ### Short variable names you will see
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_grlang` (Grammar language, `ru` or `en`, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**

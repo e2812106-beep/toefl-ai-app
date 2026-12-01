@@ -4,12 +4,14 @@
     {
       "id": "present-tenses",
       "title": "Present Tenses",
+      "title_ru": "Настоящие времена",
       "desc": "Present Simple, Present Continuous, Present Perfect and more.",
+      "desc_ru": "Present Simple, Present Continuous, Present Perfect и другие времена.",
       "icon": "clock",
       "file": "grammar/present-tenses.json",
       "lessons": [
-        { "id": "present-simple-meaning", "title": "Present Simple: Meaning and Uses", "level": "A1" },
-        { "id": "present-continuous-meaning", "title": "Present Continuous: Meaning and Uses", "level": "A1" }
+        { "id": "present-simple-meaning", "title": "Present Simple: Meaning and Uses", "title_ru": "Present Simple: значение и употребление", "level": "A1" },
+        { "id": "present-continuous-meaning", "title": "Present Continuous: Meaning and Uses", "title_ru": "Present Continuous: значение и употребление", "level": "A1" }
       ]
     }
   ]
