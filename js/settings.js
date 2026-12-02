@@ -6,7 +6,7 @@ const CFG={file:"tests/reading.json?v=1",minutes:[20,10],hardThreshold:0.6};
 const AI_URL="https://toefl-ai.e2812106.workers.dev/"; // the address of your Cloudflare Worker
 // Listening tests: file = the Listening tests file in this repo (increase ?v= after editing it).
 // minutes = answering time for [Module 1, Module 2]. The clock stops while a recording plays.
-const LISTEN={file:"tests/listening.json?v=5",minutes:[10,8]};
+const LISTEN={file:"tests/listening.json?v=6",minutes:[10,8]};
 // Writing practice, Build a Sentence: file = the questions file in this repo (increase ?v= after editing it).
 // minutes = the clock shown at the top. It only turns red at 0:00; it does not stop the test.
 const BAS={file:"tests/build-sentence.json?v=1",minutes:7};
