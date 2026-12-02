@@ -23,8 +23,9 @@ function examMenu(){rs("examMenu");
 }
 // TOEFL tab → Mock exam: the full timed tests
 function mockMenu(){rs("mockMenu");
- app.innerHTML=`<h1>Mock exam</h1>${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ app.innerHTML=`<h1>Mock exam</h1>${mcard('id="fe"',"exam","Full Exam","All four sections, like the real test")}${mcard('id="st"',"doc","Reading Section","Timed reading tests")}${mcard('id="ls"',"head","Listening Section","Timed listening tests with audio")}${mcard('id="wr"',"pencil","Writing Section","Timed writing tasks")}${mcard('id="sp"',"mic","Speaking Section","Timed speaking tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("bk").onclick=goBack;
+ ["fe","wr","sp"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
 }
 // TOEFL tab → Exam practice: AI tasks and random mixes
 function practiceMenu(){rs("practiceMenu");

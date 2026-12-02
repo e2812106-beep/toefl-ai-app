@@ -15,7 +15,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 
 | Tab | What's in it |
 |---|---|
-| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Saved tests*, timed reading exams, and *Listening tests*, timed listening exams with audio), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
+| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam*, *Writing Section* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, and *Listening Section* opens the timed listening tests with audio), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
