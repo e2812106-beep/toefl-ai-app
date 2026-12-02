@@ -10,8 +10,96 @@
       "icon": "clock",
       "file": "grammar/present-tenses.json",
       "lessons": [
-        { "id": "present-simple-meaning", "title": "Present Simple: Meaning and Uses", "title_ru": "Present Simple: значение и употребление", "level": "A1" },
-        { "id": "present-continuous-meaning", "title": "Present Continuous: Meaning and Uses", "title_ru": "Present Continuous: значение и употребление", "level": "A1" }
+        {
+          "id": "present-simple-meaning",
+          "title": "Present Simple: Meaning and Uses",
+          "title_ru": "Present Simple: значение и употребление",
+          "level": "A1"
+        },
+        {
+          "id": "present-simple-structure",
+          "title": "Present Simple: Sentence Structure",
+          "title_ru": "Present Simple: строение предложения",
+          "level": "A1"
+        },
+        {
+          "id": "frequency-adverbs",
+          "title": "Frequency Adverbs and Expressions",
+          "title_ru": "Наречия и выражения частотности",
+          "level": "A1–A2"
+        },
+        {
+          "id": "present-continuous-meaning",
+          "title": "Present Continuous: Meaning and Uses",
+          "title_ru": "Present Continuous: значение и употребление",
+          "level": "A1"
+        },
+        {
+          "id": "present-continuous-structure",
+          "title": "Present Continuous: Sentence Structure",
+          "title_ru": "Present Continuous: строение предложения",
+          "level": "A1"
+        },
+        {
+          "id": "simple-vs-continuous",
+          "title": "Present Simple vs Present Continuous",
+          "title_ru": "Present Simple или Present Continuous",
+          "level": "A1–A2"
+        },
+        {
+          "id": "stative-dynamic-verbs",
+          "title": "Stative and Dynamic Verbs",
+          "title_ru": "Глаголы состояния и действия",
+          "level": "B1"
+        },
+        {
+          "id": "present-perfect-form",
+          "title": "Present Perfect: Form and Structure",
+          "title_ru": "Present Perfect: форма и строение",
+          "level": "A2"
+        },
+        {
+          "id": "present-perfect-uses",
+          "title": "Present Perfect: Meaning and Uses",
+          "title_ru": "Present Perfect: значение и употребление",
+          "level": "A2"
+        },
+        {
+          "id": "present-perfect-time-expressions",
+          "title": "Present Perfect: Time Expressions",
+          "title_ru": "Present Perfect: выражения времени",
+          "level": "A2–B1"
+        },
+        {
+          "id": "for-since",
+          "title": "For, Since and Unfinished Time Periods",
+          "title_ru": "For, since и незаконченные периоды",
+          "level": "A2–B1"
+        },
+        {
+          "id": "perfect-vs-past-simple",
+          "title": "Present Perfect vs Past Simple",
+          "title_ru": "Present Perfect или Past Simple",
+          "level": "B1"
+        },
+        {
+          "id": "present-perfect-continuous",
+          "title": "Present Perfect Continuous: Form and Meaning",
+          "title_ru": "Present Perfect Continuous: форма и значение",
+          "level": "B1"
+        },
+        {
+          "id": "perfect-simple-vs-continuous",
+          "title": "Present Perfect Simple vs Continuous",
+          "title_ru": "Present Perfect Simple или Continuous",
+          "level": "B1–B2"
+        },
+        {
+          "id": "present-tenses-real-life",
+          "title": "Present Tenses in Real-Life Contexts",
+          "title_ru": "Настоящие времена в реальных ситуациях",
+          "level": "B1–B2"
+        }
       ]
     }
   ]
