@@ -372,6 +372,31 @@ export default {
         if (ev.length < 10 || ev.length > 500 || !passage.replace(/\s+/g, " ").includes(ev)) ev = "";
         return { explanation: t, evidence: ev };
       };
+    } else if (task === "grammar") {
+      // Grammar section: feedback on a free answer ("write") or "is this answer also correct?" ("check")
+      const { kind, question, answer, model, lang } = b;
+      const str = (s, n) => typeof s === "string" && s.length <= n;
+      if (!["write", "check", "why"].includes(kind) || !str(question, 1500) || !str(answer, 1500) || !str(model || "", 1500) || !answer.trim()) return reply({ error: "bad input" }, 400);
+      const ru = lang === "ru";
+      const inLang = ru ? "in simple Russian (keep English words and sentences in English)" : "in simple English (A2-B1 level)";
+      const opts = Array.isArray(b.options) && b.options.length <= 4 && b.options.every((o) => str(o, 400)) ? `Options: ${b.options.map((o, i) => "ABCD"[i] + ". " + clean(o)).join("  ")}\n` : "";
+      prompt = kind === "why"
+        ? `/no_think\nYou are a kind English grammar teacher for Russian-speaking learners (A1-B2).\nExercise: ${clean(question)}\n${opts}Correct answer: ${clean(model || "")}\nThe student answered: ${clean(answer)}\n` +
+          `Explain ${inLang} in 2 to 4 short sentences why the correct answer is right and what is wrong with the student's answer, naming the grammar rule. Never change which answer is correct. Do not use Markdown. ` +
+          `Reply with JSON only, no other text: {"feedback":"...","corrected":""}`
+        : kind === "check"
+        ? `/no_think\nYou are an English grammar teacher for Russian-speaking learners.\nExercise: ${clean(question)}\nExpected answer: ${clean(model || "")}\nThe student wrote: ${clean(answer)}\n` +
+          `Decide if the student's answer is also correct English and keeps the same meaning and the tense the exercise practises. Small differences in word choice are fine; spelling mistakes in the key verb are not. ` +
+          `Reply with JSON only, no other text: {"ok":true or false,"feedback":"1 or 2 sentences ${inLang} explaining why","corrected":"the student's sentence corrected (or the same if it is right)"}`
+        : `/no_think\nYou are a kind English grammar teacher for Russian-speaking learners (A1-B2).\nTask: ${clean(question)}\n` + (model ? `A model answer (one possible answer): ${clean(model)}\n` : "") + `The student wrote:\n"""\n${answer.trim()}\n"""\n` +
+          `Check mainly the grammar this task practises (present tenses, word order, verb forms). Give feedback ${inLang} in 2 to 5 short sentences: say what is good, then point out each grammar mistake and how to fix it. Do not rewrite their ideas. ` +
+          `Also give "corrected": the student's text with only the grammar mistakes fixed. Do not use Markdown. Reply with JSON only, no other text: {"feedback":"...","corrected":"..."}`;
+      max = 1200; temp = 0.2;
+      check = (j) => {
+        const f = String(j.feedback || "").replace(/\s+/g, " ").trim();
+        if (f.length < 10 || f.length > 2000) return null;
+        return { ok: j.ok === true || j.ok === "true", feedback: f, corrected: String(j.corrected || "").trim().slice(0, 2000) };
+      };
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";
       if (!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(word)) return reply({ error: "bad word" }, 400);
