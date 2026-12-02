@@ -28,11 +28,13 @@ async function loadBS(){
  j.tests.forEach(t=>t.items.forEach(it=>{it.key=bsSolve(it)}));
  return BSD=j;
 }
-// The two buttons: Build a Sentence and Write an E-mail
+// The three writing tasks, plus the templates page
 function writingMenu(){rs("writingMenu");
- app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order")}${mcard('id="em"',"chat","TOEFL Write an E-mail Questions","Write a short e-mail")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order")}${mcard('id="em"',"mail","TOEFL Write an E-mail Questions","Write a short e-mail")}${mcard('id="ds"',"chat","TOEFL Write for an Academic Discussion","Answer a professor's question in about 120 words")}${mcard('id="wt"',"list","Writing templates","Ready-made outlines for the e-mail and discussion tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("bs").onclick=()=>go(bsMenu);
  document.getElementById("em").onclick=()=>go(emMenu);
+ document.getElementById("ds").onclick=()=>go(dsMenu);
+ document.getElementById("wt").onclick=()=>go(wtPage);
  document.getElementById("bk").onclick=goBack;
 }
 // Opens the Writing part of the Exam guide, with one task already open ("Task 1: Build a Sentence" unless rx says otherwise)
@@ -244,4 +246,89 @@ async function emRun(ti){rs("emMenu");
  };
  document.getElementById("bk").onclick=goBack;
  document.getElementById("nx").onclick=()=>swap(()=>emRun(ti+1));
+}
+
+// ===== WRITE FOR AN ACADEMIC DISCUSSION =====
+// The tasks are in tests/academic-discussion.json (the path is DSC.file in js/settings.js). Each test has "name",
+// "professor": {"name","text"} (the question), "students": [{"name","text"}, {"name","text"}] (two replies) and "sample"
+// (a sample answer). It works like Write an E-mail. Drafts are saved on this device only (localStorage "toefl_discussion").
+let DSD=null;
+const DSI=["The last part of the TOEFL writing section is the “Write for an Academic Discussion” task. This looks like a question posted to a university discussion group or message board.","You will read a question posted by a professor, and then read two responses posted by students. Your job is to read everything and then answer the question. You should write about 120 words. You will have 10 minutes to do everything."];
+async function loadDS(){
+ if(DSD)return DSD;
+ const r=await fetch(DSC.file);
+ if(!r.ok)throw new Error("http "+r.status);
+ const j=await r.json();
+ if(!j||!Array.isArray(j.tests))throw new Error("bad data");
+ return DSD=j;
+}
+const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_discussion",JSON.stringify(d))}catch(e){}}
+async function dsMenu(){rs("dsMenu");
+ const tok=GEN;
+ app.innerHTML=`<h1>Academic Discussion</h1><p class="muted">Loading…</p>`;
+ let d=null;try{d=await loadDS()}catch(e){}
+ if(tok!==GEN)return;
+ const dr=dsDrafts();
+ app.innerHTML=`<h1>Write for an Academic Discussion</h1><div class="card">${DSI.map(p=>`<p>${esc(p)}</p>`).join("")}<p style="margin:0">Each test below includes a complete sample question and two possible responses. There are also some <a href="#" id="tpl" class="bs-link">templates for this task</a>.</p></div>
+ ${!d?`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`:d.tests.length?d.tests.map((t,i)=>{const m=t.name.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,(t.professor&&t.professor.name?t.professor.name:"")+(dr[i]?" · draft saved":""))}).join(""):`<div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">The discussion questions are being added. In the meantime, have a look at the templates.</p></div>`}
+ <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ document.getElementById("tpl").onclick=e=>{e.preventDefault();go(wtPage)};
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>dsRun(i))});
+ document.getElementById("bk").onclick=goBack;
+}
+async function dsRun(ti){rs("dsMenu");
+ const tok=GEN;
+ let d;try{d=await loadDS()}catch(e){if(tok===GEN)swap(dsMenu);return}
+ if(tok!==GEN)return;
+ const T=d.tests[ti];if(!T){swap(dsMenu);return}
+ let left=DSC.minutes*60,stop=false;scrollTo(0,0);
+ const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;
+ app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Academic Discussion</span><span class="timer" id="t">${fmt(left)}</span></div>
+ <div class="card" style="margin-top:12px">${post(T.professor||{},true)}${(T.students||[]).map(s=>post(s)).join("")}<p class="muted" style="font-size:14px;margin:8px 0 0">Tap any word to translate it.</p></div>
+ <label class="eyebrow" for="emta">YOUR RESPONSE</label>
+ <textarea id="emta" class="em-ta" spellcheck="false" autocomplete="off" placeholder="While I appreciate the points made by both ..."></textarea>
+ <div class="em-info"><span id="emwc">0 / 120 words</span><span id="emsv" class="muted"></span></div>
+ <div class="ds-bar" aria-hidden="true"><span id="dsb"></span></div>
+ <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv">Reveal sample answer</button></div>
+ <div id="emai"></div><div id="emsm"></div>
+ <div class="row"><button class="btn alt" id="bk">Back to tests</button><button class="btn alt" id="nx"${d.tests[ti+1]?"":" hidden"}>Next test ›</button></div>`;
+ const ta=document.getElementById("emta"),wc=document.getElementById("emwc"),sv=document.getElementById("emsv"),bar=document.getElementById("dsb");
+ ta.value=dsDrafts()[ti]||"";
+ const count=()=>{const n=emCount(ta.value);wc.textContent=n+" / 120 words";bar.style.width=Math.min(100,n/1.2)+"%";bar.classList.toggle("ok",n>=120)};count();
+ if(ta.value)sv.textContent="Your saved draft";
+ let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w)w.remove();clearTimeout(st);st=setTimeout(()=>{dsSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
+ // The clock is only there to watch: at 0:00 it turns red and stops. Nothing else happens.
+ const iv=setInterval(()=>{
+  if(tok!==GEN||stop){clearInterval(iv);return}
+  left=Math.max(left-1,0);const t=document.getElementById("t");
+  if(t){t.textContent=fmt(left);if(!left)t.classList.add("late")}
+  if(!left)clearInterval(iv)},1000);
+ const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(DSC.minutes*60-left)};
+ const reveal=()=>{
+  const b=document.getElementById("emsm");if(b.innerHTML)return;
+  b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample||"")}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample||"")} words.</p></div>`;
+  const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+ document.getElementById("ck").onclick=async e=>{
+  const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
+  if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your response first, then press Check with AI.</div>`;return}
+  endClock();dsSave(ti,ta.value);reveal();
+  btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your response… This can take up to a minute.</span></div>`;
+  const P=T.professor||{},q=`Professor ${P.name||""}: ${P.text||""}\n`+(T.students||[]).map(s=>`${s.name}: ${s.text}`).join("\n");
+  try{
+   const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(T.sample||"").slice(0,2000)});
+   if(tok!==GEN)return;
+   if(!r||!r.feedback)throw new Error("empty");
+   out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
+   <p style="margin:0">${esc(r.feedback)}</p>
+   ${r.corrected&&r.corrected.replace(/\s+/g," ")!==text.replace(/\s+/g," ")?`<details class="ga" style="margin:10px 0 0"><summary>Show your response with mistakes fixed</summary><div class="em-text" style="margin-top:6px">${esc(r.corrected.replace(/\\n/g,"\n"))}</div></details>`:""}</div>`;
+  }catch(er){
+   if(tok!==GEN)return;
+   out.innerHTML=`<div class="card warn">${er&&er.message=="limit"?"Today's AI allowance is used up. Compare your response with the sample answer instead.":"The AI check isn't available right now. Compare your response with the sample answer below, or try again later."}</div>`;
+  }
+  btn.disabled=false;btn.textContent="Check again with AI";
+ };
+ document.getElementById("bk").onclick=goBack;
+ document.getElementById("nx").onclick=()=>swap(()=>dsRun(ti+1));
 }

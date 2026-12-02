@@ -13,3 +13,5 @@ const BAS={file:"tests/build-sentence.json?v=1",minutes:7};
 // Writing practice, Write an E-mail: file = the e-mail tasks file in this repo (increase ?v= after editing it).
 // minutes = the clock shown at the top. It only turns red at 0:00; it does not stop the student.
 const EML={file:"tests/write-email.json?v=2",minutes:7};
+// Writing practice, Academic Discussion: file = the discussion tasks file (increase ?v= after editing it). minutes = the clock (only turns red at 0:00).
+const DSC={file:"tests/academic-discussion.json?v=1",minutes:10};
