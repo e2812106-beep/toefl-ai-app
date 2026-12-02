@@ -1,7 +1,7 @@
 // Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
 function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
 let TAB="account";
-const TM={home:"account",progress:"account",streakPage:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",bsMenu:"toefl",emMenu:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
+const TM={home:"account",progress:"account",streakPage:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
 function shell(){const on=!!ACC&&!guard;document.body.classList.toggle("sh",on);document.getElementById("top").hidden=!on;document.getElementById("tabs").hidden=!on;
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
 new MutationObserver(shell).observe(app,{childList:true});
@@ -12,7 +12,7 @@ const CH={
  savedTests:[home,examMenu,mockMenu,savedTests],listenTests:[home,examMenu,mockMenu,listenTests],mockMenu:[home,examMenu,mockMenu],practiceMenu:[home,examMenu,practiceMenu],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],
  
  textMenu:[home,examMenu,practiceMenu,textMenu],
- writingMenu:[home,examMenu,mockMenu,writingMenu],bsMenu:[home,examMenu,mockMenu,writingMenu,bsMenu],emMenu:[home,examMenu,mockMenu,writingMenu,emMenu],
+ writingMenu:[home,examMenu,mockMenu,writingMenu],bsMenu:[home,examMenu,mockMenu,writingMenu,bsMenu],emMenu:[home,examMenu,mockMenu,writingMenu,emMenu],dsMenu:[home,examMenu,mockMenu,writingMenu,dsMenu],wtPage:[home,examMenu,mockMenu,writingMenu,wtPage],stPage:[home,examMenu,mockMenu,writingMenu,wtPage,stPage],
  vocabMenu:[home,vocab,vocabMenu],
  vocab:[home,vocab],
  acad:[home,vocab,acad],

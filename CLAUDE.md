@@ -15,7 +15,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 
 | Tab | What's in it |
 |---|---|
-| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, tests 1–16), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
+| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, tests 1–16, *TOEFL Write for an Academic Discussion* (questions still to come) and *Writing templates*, which links to *Speaking templates*), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
@@ -61,7 +61,8 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
 | `js/vocabulary.js` | Vocabulary tab menu and the Dictionary |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
-| `js/writing.js` | Writing practice: `writingMenu`, Build a Sentence (`bsMenu`, `bsRun`, `bsCheck`), Write an E-mail (`emMenu`, `emRun`) |
+| `js/writing.js` | Writing practice: `writingMenu`, Build a Sentence (`bsMenu`, `bsRun`, `bsCheck`), Write an E-mail (`emMenu`, `emRun`), Academic Discussion (`dsMenu`, `dsRun`) |
+| `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
 | `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Account tab home screen, word of the day, My progress |
@@ -117,7 +118,7 @@ Each block of mini-topics ends with a midterm where the syllabus asks for one, a
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced), `toefl_discussion` (Academic Discussion drafts, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
@@ -157,6 +158,10 @@ The questions are in **`tests/build-sentence.json`** (path in `BAS.file` in `js/
 
 The tasks are in **`tests/write-email.json`** (path in `EML.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). Each test has `name`, `situation`, `task` (the "Write an email to … do the following:" line), `points` (the three things to include) and `sample` (the sample answer; new lines are kept). The student types in a box with a word counter; the text is saved on the device as they type (`toefl_email`, not synced). The sample answer stays hidden until *Check with AI* or *Reveal sample answer*; its words (and the task's) can be tapped to translate and save. *Check with AI* uses the Worker task `email` (sends `question`, `answer`, `model`; gets back `score` 0–5, `points` [true/false ×3], `feedback`, `corrected`).
 
+## Write for an Academic Discussion (js/writing.js)
+
+The tasks are in **`tests/academic-discussion.json`** (path in `DSC.file` in `js/settings.js`, `minutes`: 10). Each test: `{"name": "Test 1", "professor": {"name": "Dr. Diaz", "text": "the question"}, "students": [{"name": "Claire", "text": "..."}, {"name": "Paul", "text": "..."}], "sample": "a sample answer"}`. While the list is empty, the page shows "Coming soon". It works like Write an E-mail (word count with a 120-word bar, drafts in `toefl_discussion`, *Check with AI* uses the Worker task `discussion`).
+
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 
 The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in `js/settings.js`). It runs AI with Cloudflare Workers AI and stores accounts and progress in a Cloudflare D1 database.
@@ -175,6 +180,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
 | `explain` | Explain a mistake after a test |
 | `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback and a corrected version |
+| `discussion` | Academic Discussion: score (0–5), feedback and a corrected version |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
