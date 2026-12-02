@@ -68,7 +68,7 @@ function intro(name,rnd){
  ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/reading.json.</p></div>`:""}
  <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
- if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="reading";S.noHard=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
+ if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="reading";S.noHard=false;S.noEasy=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
  S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=mins()[m-1]*60;guard="test";
@@ -111,6 +111,7 @@ function endMod(){
  if(S.mod==1){
   S.level=r/t>=CFG.hardThreshold?"hard":"easy";S.items=build(2,S.level);
   if(!S.items.length&&S.level=="hard"){S.level="easy";S.noHard=true;S.items=build(2,"easy")} // a Listening test may have no hard version yet
+  else if(!S.items.length&&S.level=="easy"){S.level="hard";S.noEasy=true;S.items=build(2,"hard")} // ...or no easy version
   app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
   document.getElementById("m2").onclick=()=>startMod(2);
  }else{saveRun();results()}
@@ -175,7 +176,7 @@ function results(){
  <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>
  <div class="card"><b>Module 1:</b> ${a.r} of ${a.t} correct (${Math.round(100*a.r/a.t)}%)</div>
  <div class="card"><b>Module 2, ${S.level} version:</b> ${b.r} of ${b.t} correct<br>
- <span class="muted">${S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score at about 3.0–3.5.`}</span></div>
+ <span class="muted">${S.noEasy?"This test has only the hard version of Module 2, so everyone gets it, whatever their Module 1 score.":S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score at about 3.0–3.5.`}</span></div>
  <p class="muted">The 0–6 scaled score isn't calculated: ETS publishes no official conversion chart.</p>
  <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
  ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}

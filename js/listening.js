@@ -47,17 +47,18 @@ function lIntro(name){
  if(!LALL){swap(listenTests);return}
  D.tasks=LALL.tasks.filter(t=>t.test==name);D.q=LALL.q;S.sec="listening";
  // Module 1 and an easy Module 2 are needed. The hard Module 2 is optional: without it, everyone gets the easy one.
- const empty=[[1,"","Module 1"],[2,"easy","Module 2 (easy version)"]].filter(x=>!build(x[0],x[1]).length).map(x=>x[2]);
- const noHard=!build(2,"hard").length;
+ // Module 1 and at least one version of Module 2 (easy or hard) are needed. With only one version, everyone gets that one.
+ const noHard=!build(2,"hard").length,noEasy=!build(2,"easy").length;
+ const empty=[!build(1).length&&"Module 1",noHard&&noEasy&&"Module 2"].filter(Boolean);
  app.innerHTML=`<h1>${esc(name)} · Listening</h1>
  <p>Module 1 is the same for everyone. Your result decides whether Module 2 is easier or harder. Each recording plays once, then you answer its questions. You can't go back to an earlier question.</p>
  <div class="card"><b>${LISTEN.minutes[0]} min</b> for Module 1 · <b>${LISTEN.minutes[1]} min</b> for Module 2<br>
  <span class="muted">The clock stops while a recording plays, so this is your time for answering. Use headphones.</span></div>
- ${noHard&&!empty.length?`<div class="card"><span class="muted">This test has only the easy version of Module 2, so everyone gets that one.</span></div>`:""}
+ ${(noHard||noEasy)&&!empty.length?`<div class="card"><span class="muted">This test has only the ${noHard?"easy":"hard"} version of Module 2, so everyone gets that one.</span></div>`:""}
  ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/listening.json.</p></div>`:""}
  <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
- if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="listening";S.name="Listening · "+name;S.scores=[];S.hist=[];S.level=null;S.noHard=false;S.played={};S.items=build(1);go(()=>startMod(1))};
+ if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="listening";S.name="Listening · "+name;S.scores=[];S.hist=[];S.level=null;S.noHard=false;S.noEasy=false;S.played={};S.items=build(1);go(()=>startMod(1))};
 }
 // One screen of a Listening module. Called by show() in js/exam.js.
 function lShow(){
