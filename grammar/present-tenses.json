@@ -2190,26 +2190,31 @@
           ]
         },
         {
-          "h": "5. Plans for the near future",
-          "h_ru": "5. Планы на ближайшее будущее",
+          "h": "5. Annoying habits with always",
+          "h_ru": "5. Раздражающие привычки с always",
           "b": [
             {
               "t": "p",
-              "x": "We also use it for future plans that are already arranged: we know the time, and often other people know about the plan too. A future time word shows that we mean the future.",
-              "x_ru": "Мы также используем его для планов на будущее, о которых уже договорились: мы знаем время, и часто другие люди тоже знают об этом плане. Слово, обозначающее будущее время, показывает, что речь идёт о будущем."
+              "x": "*Always* (or *constantly*) with the Present Continuous shows a repeated action that annoys or surprises the speaker. It sounds emotional.",
+              "x_ru": "*Always* (или *constantly*) с Present Continuous показывает повторяющееся действие, которое раздражает или удивляет говорящего. Это звучит эмоционально."
             },
             {
               "t": "eg",
               "x": [
-                "I *am meeting* my teacher at 4 p.m. tomorrow.",
-                "We *are flying* to Istanbul on Friday.",
-                "What *are* you *doing* this weekend?"
+                "He*'s always losing* his keys!",
+                "My neighbours *are constantly arguing*.",
+                "You*'re always interrupting* me!"
               ],
               "tr": [
-                "Завтра в 4 часа дня я встречаюсь с учителем.",
-                "В пятницу мы летим в Стамбул.",
-                "Что ты делаешь в эти выходные?"
+                "Он вечно теряет ключи!",
+                "Мои соседи постоянно ссорятся.",
+                "Ты всё время меня перебиваешь!"
               ]
+            },
+            {
+              "t": "note",
+              "x": "Compare: *He always loses his keys* (a neutral fact) and *He's always losing his keys!* (I'm annoyed).",
+              "x_ru": "Сравните: *He always loses his keys* (нейтральный факт) и *He's always losing his keys!* (меня это раздражает)."
             }
           ]
         },
@@ -2246,9 +2251,9 @@
                   "I'm studying a lot *these days*."
                 ],
                 [
-                  "Future plans",
-                  "tonight, tomorrow, next week, on Friday",
-                  "We're playing football *tomorrow*."
+                  "Current period",
+                  "currently, these days, nowadays",
+                  "She's *currently* writing a book."
                 ]
               ],
               "x_ru": [
@@ -2263,9 +2268,9 @@
                   "I'm studying a lot *these days*."
                 ],
                 [
-                  "Планы на будущее",
-                  "tonight, tomorrow, next week, on Friday",
-                  "We're playing football *tomorrow*."
+                  "Текущий период",
+                  "currently, these days, nowadays",
+                  "She's *currently* writing a book."
                 ]
               ]
             }
@@ -2331,59 +2336,6 @@
               "t": "note",
               "x": "In questions, *am*, *is* or *are* comes before the subject: \"Are you listening?\", not \"You are listening?\"",
               "x_ru": "В вопросах *am*, *is* или *are* стоит перед подлежащим: \"Are you listening?\", а не \"You are listening?\""
-            }
-          ]
-        },
-        {
-          "h": "Spelling: adding -ing",
-          "h_ru": "Правописание: добавляем -ing",
-          "b": [
-            {
-              "t": "table",
-              "head": [
-                "Rule",
-                "Examples"
-              ],
-              "head_ru": [
-                "Правило",
-                "Примеры"
-              ],
-              "x": [
-                [
-                  "Most verbs: add -ing",
-                  "work → working, read → reading, play → playing"
-                ],
-                [
-                  "Verb ends in -e: drop the e",
-                  "make → making, write → writing, come → coming"
-                ],
-                [
-                  "Short verb ending in one vowel + one consonant: double the consonant",
-                  "run → running, sit → sitting, swim → swimming"
-                ],
-                [
-                  "Verb ends in -ie: change ie to y",
-                  "lie → lying, die → dying, tie → tying"
-                ]
-              ],
-              "x_ru": [
-                [
-                  "Большинство глаголов: добавьте -ing",
-                  "work → working, read → reading, play → playing"
-                ],
-                [
-                  "Глагол оканчивается на -e: уберите e",
-                  "make → making, write → writing, come → coming"
-                ],
-                [
-                  "Короткий глагол оканчивается на одну гласную + одну согласную: удвойте согласную",
-                  "run → running, sit → sitting, swim → swimming"
-                ],
-                [
-                  "Глагол оканчивается на -ie: замените ie на y",
-                  "lie → lying, die → dying, tie → tying"
-                ]
-              ]
             }
           ]
         },
@@ -2482,14 +2434,14 @@
               "x": [
                 "Use the Present Continuous for actions happening now or around now.",
                 "Use it for temporary situations and for things that are changing.",
-                "Use it for future plans that are already arranged, with a future time word.",
+                "Use it with *always* for repeated actions that annoy you: *He's always losing his keys!*",
                 "Form: *am*, *is* or *are* + verb-ing.",
                 "Don't use it with state verbs such as *know*, *like* and *want*."
               ],
               "x_ru": [
                 "Используйте Present Continuous для действий, которые происходят сейчас или в настоящий период.",
                 "Используйте его для временных ситуаций и того, что меняется.",
-                "Используйте его для планов на будущее, о которых уже договорились, со словом, обозначающим будущее время.",
+                "Используйте его с *always* для повторяющихся действий, которые раздражают: *He's always losing his keys!*",
                 "Форма: *am*, *is* или *are* + глагол с -ing.",
                 "Не используйте его с глаголами состояния, например *know*, *like* и *want*."
               ]
@@ -2499,213 +2451,208 @@
       ],
       "practice": [
         {
-          "id": "pc1",
-          "title": "Check your reading",
-          "title_ru": "Проверьте, как вы поняли",
-          "intro": "Quick questions about what you have just read.",
-          "intro_ru": "Короткие вопросы о том, что вы только что прочитали.",
+          "id": "pcm-p1",
+          "title": "Practice 1: Which situation? Which form?",
+          "title_ru": "Практика 1: какая ситуация? какая форма?",
+          "intro": "Multiple choice and gap-fill: spot situations that need the Present Continuous, then write the form.",
+          "intro_ru": "Выбор ответа и пропуски: найдите ситуации для Present Continuous, затем впишите форму.",
           "items": [
             {
               "t": "choice",
-              "q": "How do we make the Present Continuous?",
+              "q": "Which situation needs the Present Continuous?",
               "options": [
-                "do / does + verb",
-                "am / is / are + verb-ing",
-                "have / has + verb-ed",
-                "verb + -s"
+                "You describe your job.",
+                "You say what you are doing on the phone right now.",
+                "You say how often you go to the gym.",
+                "You state a scientific fact."
               ],
               "answer": 1,
-              "explain": "The Present Continuous is *am*, *is* or *are* + verb-ing: *I am reading*.",
-              "explain_ru": "Present Continuous — это *am*, *is* или *are* + глагол с -ing: *I am reading*."
+              "explain": "An action at the moment of speaking: Present Continuous.",
+              "explain_ru": "Действие в момент речи: Present Continuous."
             },
             {
               "t": "choice",
-              "q": "What does this sentence describe? “Look! It's snowing.”",
+              "q": "Which sentence describes a temporary situation?",
               "options": [
-                "Action happening now",
-                "Temporary situation",
-                "Changing situation",
-                "Future plan"
+                "She lives in Paris.",
+                "She's staying with her parents this week.",
+                "She works in a bank.",
+                "She speaks three languages."
+              ],
+              "answer": 1,
+              "explain": "*This week* shows it is only for a short time.",
+              "explain_ru": "*This week* показывает, что это ненадолго."
+            },
+            {
+              "t": "choice",
+              "q": "Which sentence describes a change?",
+              "options": [
+                "The weather is getting warmer.",
+                "The weather is warm in July.",
+                "It rains a lot in autumn.",
+                "I like warm weather."
               ],
               "answer": 0,
-              "explain": "*Look!* shows that it is happening at this moment.",
-              "explain_ru": "*Look!* показывает, что это происходит в данный момент."
+              "explain": "*Getting warmer* = changing: Present Continuous.",
+              "explain_ru": "*Getting warmer* = изменение: Present Continuous."
             },
             {
               "t": "choice",
-              "q": "What does this sentence describe? “I'm staying with my cousin this week.”",
+              "q": "Your friend loses things all the time and you are annoyed. You say:",
               "options": [
-                "Action happening now",
-                "Temporary situation",
-                "Changing situation",
-                "Future plan"
+                "He always loses his keys.",
+                "He's always losing his keys!",
+                "He lost his keys.",
+                "He loses always his keys."
               ],
               "answer": 1,
-              "explain": "*This week* shows that the situation is only for a short time.",
-              "explain_ru": "*This week* показывает, что ситуация продлится недолго."
+              "explain": "*Always* + Present Continuous shows annoyance.",
+              "explain_ru": "*Always* + Present Continuous выражает раздражение."
             },
             {
-              "t": "choice",
-              "q": "What does this sentence describe? “The weather is getting colder.”",
-              "options": [
-                "Action happening now",
-                "Temporary situation",
-                "Changing situation",
-                "Future plan"
+              "t": "typed",
+              "q": "Look! The children ___ (play) outside.",
+              "answers": [
+                "are playing"
               ],
-              "answer": 2,
-              "explain": "*Is getting colder* describes a change.",
-              "explain_ru": "*Is getting colder* описывает изменение."
+              "explain": "*Look!* = now. *The children* = they → *are playing*.",
+              "explain_ru": "*Look!* = сейчас. *The children* = they → *are playing*."
             },
             {
-              "t": "choice",
-              "q": "What does this sentence describe? “We're having dinner with Sara on Saturday.”",
-              "options": [
-                "Action happening now",
-                "Temporary situation",
-                "Changing situation",
-                "Future plan"
+              "t": "typed",
+              "q": "I'm currently ___ (work) on a new project.",
+              "answers": [
+                "working"
               ],
-              "answer": 3,
-              "explain": "*On Saturday* is a future time, so this is an arranged plan.",
-              "explain_ru": "*On Saturday* — это будущее время, значит, это план, о котором уже договорились."
+              "explain": "After *I'm*, add -ing.",
+              "explain_ru": "После *I'm* добавляем -ing."
             },
             {
-              "t": "choice",
-              "q": "Which time expression shows that an action is happening now?",
-              "options": [
-                "every day",
-                "at the moment",
-                "usually",
-                "last year"
+              "t": "typed",
+              "q": "Listen! Somebody ___ (sing) in the next room.",
+              "answers": [
+                "is singing"
               ],
-              "answer": 1,
-              "explain": "*At the moment* means now. It often goes with the Present Continuous.",
-              "explain_ru": "*At the moment* значит «сейчас». Это выражение часто употребляется с Present Continuous."
+              "explain": "*Somebody* = he/she → *is singing*.",
+              "explain_ru": "*Somebody* = он/она → *is singing*."
             },
             {
-              "t": "choice",
-              "q": "What is the -ing form of *swim*?",
-              "options": [
-                "swiming",
-                "swimming",
-                "swimeing",
-                "swimmming"
+              "t": "typed",
+              "q": "Prices ___ (rise) these days.",
+              "answers": [
+                "are rising"
               ],
-              "answer": 1,
-              "explain": "*Swim* is a short verb that ends in one vowel + one consonant, so we double the *m*.",
-              "explain_ru": "*Swim* — короткий глагол, который оканчивается на одну гласную + одну согласную, поэтому удваиваем *m*."
-            },
-            {
-              "t": "choice",
-              "q": "Which verb do we NOT usually use in the Present Continuous?",
-              "options": [
-                "read",
-                "run",
-                "know",
-                "watch"
-              ],
-              "answer": 2,
-              "explain": "*Know* is a state verb, not an action.",
-              "explain_ru": "*Know* — глагол состояния, а не действия."
+              "explain": "A changing situation; *rise* drops the e: *rising*.",
+              "explain_ru": "Меняющаяся ситуация; у *rise* убираем e: *rising*."
             }
           ]
         },
         {
-          "id": "pc2",
-          "title": "Halfway check",
-          "title_ru": "Проверка на полпути",
-          "intro": "A short mini-test in the middle of the lesson. Type the correct form, build sentences and write about what is happening around you.",
-          "intro_ru": "Короткий мини-тест в середине урока. Напишите правильную форму, составьте предложения и опишите, что происходит вокруг вас.",
+          "id": "pcm-p2",
+          "title": "Practice 2: Describe and match",
+          "title_ru": "Практика 2: опишите и сопоставьте",
+          "intro": "Situation matching, picture description and writing.",
+          "intro_ru": "Сопоставление с ситуацией, описание картинки и письмо.",
           "items": [
             {
-              "t": "typed",
-              "q": "Listen! Someone ___ (knock) at the door.",
-              "answers": [
-                "is knocking"
+              "t": "choice",
+              "q": "“I'm learning Spanish.” What does this sentence describe?",
+              "options": [
+                "An action at this exact moment",
+                "An activity around the present period",
+                "A permanent situation",
+                "A habit"
               ],
-              "explain": "*Someone* means *he or she*, so use *is* + knocking.",
-              "explain_ru": "*Someone* = *he* или *she*, поэтому используем *is* + knocking."
-            },
-            {
-              "t": "typed",
-              "q": "My parents ___ (travel) around Italy this month.",
-              "answers": [
-                "are traveling",
-                "are travelling"
-              ],
-              "explain": "*My parents* means *they*, so use *are*. Both *traveling* (US) and *travelling* (UK) are correct.",
-              "explain_ru": "*My parents* = *they*, поэтому используем *are*. Правильны оба варианта: *traveling* (американский) и *travelling* (британский)."
-            },
-            {
-              "t": "typed",
-              "q": "I ___ (not / watch) TV. You can turn it off.",
-              "answers": [
-                "am not watching"
-              ],
-              "explain": "The negative with *I* is *am not* + verb-ing.",
-              "explain_ru": "Отрицание с *I*: *am not* + глагол с -ing."
-            },
-            {
-              "t": "typed",
-              "q": "___ you listening to me?",
-              "answers": [
-                "Are"
-              ],
-              "explain": "Questions with *you* start with *Are*.",
-              "explain_ru": "Вопросы с *you* начинаются с *Are*."
-            },
-            {
-              "t": "typed",
-              "q": "The children ___ (sit) on the floor.",
-              "answers": [
-                "are sitting"
-              ],
-              "explain": "*Sit* doubles the *t*: *sitting*.",
-              "explain_ru": "В *sit* удваивается *t*: *sitting*."
-            },
-            {
-              "t": "typed",
-              "q": "He ___ (write) a new song these days.",
-              "answers": [
-                "is writing"
-              ],
-              "explain": "*Write* ends in -e, so drop the e: *writing*.",
-              "explain_ru": "*Write* оканчивается на -e, поэтому убираем e: *writing*."
+              "answer": 1,
+              "explain": "You are not speaking Spanish right now; it is your activity these days.",
+              "explain_ru": "Вы не говорите по-испански прямо сейчас: это ваше занятие в этот период."
             },
             {
               "t": "choice",
-              "q": "Choose the correct question.",
+              "q": "“Be quiet! The baby is sleeping.” What does this sentence describe?",
               "options": [
-                "Where you are going?",
-                "Where are you going?",
-                "Where are you go?",
-                "Where do you going?"
+                "An action happening now",
+                "A temporary situation this month",
+                "A change",
+                "An annoying habit"
+              ],
+              "answer": 0,
+              "explain": "It is happening at the moment of speaking.",
+              "explain_ru": "Это происходит в момент речи."
+            },
+            {
+              "t": "choice",
+              "q": "“More people are working from home nowadays.” What does it describe?",
+              "options": [
+                "A habit",
+                "A fact that never changes",
+                "A changing situation",
+                "A future plan"
+              ],
+              "answer": 2,
+              "explain": "*Nowadays* and *more people* show a trend that is developing.",
+              "explain_ru": "*Nowadays* и *more people* показывают развивающуюся тенденцию."
+            },
+            {
+              "t": "choice",
+              "q": "“You're always leaving the door open!” What does it describe?",
+              "options": [
+                "A neutral habit",
+                "An annoying repeated action",
+                "An action happening now",
+                "A permanent situation"
               ],
               "answer": 1,
-              "explain": "Question word + *are* + subject + verb-ing.",
-              "explain_ru": "Вопросительное слово + *are* + подлежащее + глагол с -ing."
+              "explain": "*Always* + continuous = the speaker is annoyed.",
+              "explain_ru": "*Always* + continuous = говорящий раздражён."
             },
             {
-              "t": "order",
-              "q": "Put the words in the correct order.",
-              "answer": "She isn't working today.",
-              "explain": "Subject + *isn't* + verb-ing + time.",
-              "explain_ru": "Подлежащее + *isn't* + глагол с -ing + время."
-            },
-            {
-              "t": "order",
-              "q": "Put the words in the correct order.",
-              "answer": "Are they playing football now?",
-              "explain": "In a question, *are* comes before the subject.",
-              "explain_ru": "В вопросе *are* стоит перед подлежащим."
+              "t": "gaps",
+              "q": "Complete the message.\n“Hi Mum! I ___ (sit) in a café and I ___ (wait) for Lena. It ___ (rain) outside, so we ___ (not / go) to the park today.”",
+              "a": [
+                "am sitting",
+                "am waiting",
+                "is raining",
+                "aren't going"
+              ],
+              "explain": "Everything is happening now or today.",
+              "explain_ru": "Всё происходит сейчас или сегодня."
             },
             {
               "t": "write",
-              "q": "Write four sentences about what is happening around you right now. Use the Present Continuous.",
-              "model": "I am sitting in my room. My brother is playing a computer game. It is raining outside. My mum is cooking dinner in the kitchen.",
-              "explain": "Check that every verb has *am*, *is* or *are* + -ing.",
-              "explain_ru": "Проверьте, что в каждом глаголе есть *am*, *is* или *are* + -ing."
+              "q": "Look at the picture of a busy restaurant and describe what is happening. Write 4–5 sentences.",
+              "model": "A waiter is carrying three plates. Two friends are laughing at a table by the window. The chef is cooking pasta. A little boy is drinking orange juice. A woman is paying at the counter.",
+              "pic": [
+                [
+                  "🧑‍🍳",
+                  "chef · cook · pasta"
+                ],
+                [
+                  "🍽️",
+                  "waiter · carry · plates"
+                ],
+                [
+                  "😂",
+                  "two friends · laugh"
+                ],
+                [
+                  "🧒",
+                  "boy · drink · juice"
+                ],
+                [
+                  "💳",
+                  "woman · pay"
+                ]
+              ],
+              "explain": "Use *am/is/are* + -ing for each action.",
+              "explain_ru": "Для каждого действия используйте *am/is/are* + -ing."
+            },
+            {
+              "t": "write",
+              "q": "What is happening around you right now? Write 4–5 sentences.",
+              "model": "I'm sitting on the sofa. My cat is sleeping next to me. My brother is playing a video game. It's getting dark outside. I'm drinking a cup of tea.",
+              "explain": "Describe actions happening at this moment.",
+              "explain_ru": "Опишите действия, которые происходят в этот момент."
             }
           ]
         }
@@ -2715,112 +2662,84 @@
         "items": [
           {
             "t": "choice",
-            "q": "A friend calls you. You say: “Sorry, I can't talk now. I ___ dinner.”",
+            "q": "Which sentence describes an action happening now?",
             "options": [
-              "cook",
-              "am cooking",
-              "cooking",
-              "am cook"
+              "I read the news every morning.",
+              "I'm reading the news.",
+              "I usually read at night.",
+              "I read fast."
             ],
-            "answer": 1,
-            "explain": "The action is happening now: *I am cooking*.",
-            "explain_ru": "Действие происходит сейчас: *I am cooking*."
+            "answer": 1
           },
           {
             "t": "choice",
             "q": "Which sentence describes a temporary situation?",
             "options": [
-              "Tom is working in a café this summer.",
-              "Look! The bus is coming.",
-              "The sea is getting warmer.",
-              "We're seeing a film tonight."
+              "He works in Moscow.",
+              "He's working in Moscow this month.",
+              "He always works hard.",
+              "He doesn't work on Sundays."
             ],
-            "answer": 0,
-            "explain": "*This summer* shows a situation that lasts only for a short time.",
-            "explain_ru": "*This summer* показывает ситуацию, которая длится недолго."
+            "answer": 1
           },
           {
             "t": "choice",
-            "q": "Which sentence talks about a plan for the future?",
+            "q": "Choose the best sentence for an annoying habit.",
             "options": [
-              "She's washing her hair.",
-              "I'm visiting my grandmother on Sunday.",
-              "The river is rising.",
-              "They're learning Spanish this year."
+              "She's always complaining!",
+              "She always complains every day.",
+              "She complains now.",
+              "She is complain always."
             ],
-            "answer": 1,
-            "explain": "*On Sunday* is a future time, so this is an arranged plan.",
-            "explain_ru": "*On Sunday* — это будущее время, значит, это план, о котором уже договорились."
-          },
-          {
-            "t": "typed",
-            "q": "Be careful! The dog ___ (run) towards the road.",
-            "answers": [
-              "is running"
-            ],
-            "explain": "*Run* doubles the *n*: *is running*.",
-            "explain_ru": "В *run* удваивается *n*: *is running*."
-          },
-          {
-            "t": "typed",
-            "q": "We ___ (not / use) the car this week. It's broken.",
-            "answers": [
-              "aren't using",
-              "are not using"
-            ],
-            "explain": "The negative with *we* is *aren't* + verb-ing. *Use* drops the e: *using*.",
-            "explain_ru": "Отрицание с *we*: *aren't* + глагол с -ing. В *use* убираем e: *using*."
-          },
-          {
-            "t": "typed",
-            "q": "Why ___ the baby crying?",
-            "answers": [
-              "is"
-            ],
-            "explain": "*The baby* means *he or she*, so the question uses *is*.",
-            "explain_ru": "*The baby* = *he* или *she*, поэтому в вопросе используется *is*."
-          },
-          {
-            "t": "typed",
-            "q": "My English ___ (improve) quickly. My teacher is happy.",
-            "answers": [
-              "is improving"
-            ],
-            "explain": "This is a change in progress: *is improving*.",
-            "explain_ru": "Это изменение в процессе: *is improving*."
+            "answer": 0
           },
           {
             "t": "choice",
-            "q": "Which sentence has a mistake?",
+            "q": "Which time expression goes with the Present Continuous?",
             "options": [
-              "They are making a cake.",
-              "He is lying on the sofa.",
-              "I am siting next to the window.",
-              "We aren't waiting for the bus."
+              "every day",
+              "usually",
+              "at the moment",
+              "on Mondays"
             ],
-            "answer": 2,
-            "explain": "It should be *sitting*, with a double *t*.",
-            "explain_ru": "Правильно: *sitting*, с двумя *t*."
+            "answer": 2
           },
           {
-            "t": "choice",
-            "q": "Choose the correct negative sentence.",
-            "options": [
-              "She not is studying.",
-              "She isn't studying.",
-              "She doesn't studying.",
-              "She isn't study."
-            ],
-            "answer": 1,
-            "explain": "Negative: *isn't* + verb-ing.",
-            "explain_ru": "Отрицание: *isn't* + глагол с -ing."
+            "t": "typed",
+            "q": "Hurry up! The bus ___ (leave).",
+            "answers": [
+              "is leaving"
+            ]
           },
           {
-            "t": "order",
-            "q": "Put the words in the correct order.",
-            "answer": "What are you doing this weekend?",
-            "explain": "Question word + *are* + subject + verb-ing. *This weekend* shows a plan.",
-            "explain_ru": "Вопросительное слово + *are* + подлежащее + глагол с -ing. *This weekend* показывает план."
+            "t": "typed",
+            "q": "My English ___ (get) better these days.",
+            "answers": [
+              "is getting"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Shh! I ___ (talk) on the phone.",
+            "answers": [
+              "am talking",
+              "'m talking"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "We ___ (stay) at a hotel until our flat is ready.",
+            "answers": [
+              "are staying"
+            ]
+          },
+          {
+            "t": "gaps",
+            "q": "“Where's Tom?” — “He ___ (have) a shower, and the kids ___ (watch) TV.”",
+            "a": [
+              "is having",
+              "are watching"
+            ]
           }
         ]
       }
@@ -2831,7 +2750,516 @@
       "title_ru": "Present Continuous: строение предложения",
       "desc": "am/is/are + -ing, negatives, questions and -ing spelling.",
       "desc_ru": "am/is/are + -ing, отрицания, вопросы и правописание -ing.",
-      "level": "A1"
+      "level": "A1",
+      "sections": [
+        {
+          "h": "The structure",
+          "h_ru": "Строение",
+          "b": [
+            {
+              "t": "p",
+              "x": "Every Present Continuous sentence has two parts: a form of *be* (*am, is, are*) and the main verb with *-ing*. You need both!",
+              "x_ru": "В каждом предложении Present Continuous две части: форма *be* (*am, is, are*) и основной глагол с *-ing*. Нужны обе!"
+            },
+            {
+              "t": "table",
+              "head": [
+                "Subject",
+                "be",
+                "verb-ing"
+              ],
+              "head_ru": [
+                "Подлежащее",
+                "be",
+                "глагол-ing"
+              ],
+              "x": [
+                [
+                  "I",
+                  "am ('m)",
+                  "working"
+                ],
+                [
+                  "he / she / it",
+                  "is ('s)",
+                  "working"
+                ],
+                [
+                  "you / we / they",
+                  "are ('re)",
+                  "working"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "I",
+                  "am ('m)",
+                  "working"
+                ],
+                [
+                  "he / she / it",
+                  "is ('s)",
+                  "working"
+                ],
+                [
+                  "you / we / they",
+                  "are ('re)",
+                  "working"
+                ]
+              ]
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I*'m reading* a great book.",
+                "She*'s cooking* dinner.",
+                "They*'re watching* a film at the moment."
+              ],
+              "tr": [
+                "Я читаю отличную книгу.",
+                "Она готовит ужин.",
+                "Сейчас они смотрят фильм."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Negative sentences",
+          "h_ru": "Отрицательные предложения",
+          "b": [
+            {
+              "t": "p",
+              "x": "Put *not* after *am, is, are*. Short forms: *I'm not, isn't, aren't*.",
+              "x_ru": "Поставьте *not* после *am, is, are*. Краткие формы: *I'm not, isn't, aren't*."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I*'m not working* today.",
+                "He *isn't listening* to me.",
+                "We *aren't going* out tonight."
+              ],
+              "tr": [
+                "Сегодня я не работаю.",
+                "Он меня не слушает.",
+                "Мы сегодня вечером никуда не идём."
+              ]
+            },
+            {
+              "t": "note",
+              "x": "Don't use *don't / doesn't* here: not “I don't working”.",
+              "x_ru": "Здесь не используйте *don't / doesn't*: не “I don't working”."
+            }
+          ]
+        },
+        {
+          "h": "Questions and short answers",
+          "h_ru": "Вопросы и краткие ответы",
+          "b": [
+            {
+              "t": "p",
+              "x": "Move *am, is, are* before the subject. Short answers repeat *am, is, are*.",
+              "x_ru": "Поставьте *am, is, are* перед подлежащим. В кратких ответах повторяется *am, is, are*."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "*Is* she *cooking* dinner? — Yes, she is. / No, she isn't.",
+                "*Are* you *listening*? — Yes, I am. / No, I'm not.",
+                "What *are* they *doing*?",
+                "Why *is* he *laughing*?"
+              ],
+              "tr": [
+                "Она готовит ужин? — Да. / Нет.",
+                "Ты слушаешь? — Да. / Нет.",
+                "Что они делают?",
+                "Почему он смеётся?"
+              ]
+            },
+            {
+              "t": "note",
+              "x": "Short answer “Yes, I am” — never “Yes, I'm”.",
+              "x_ru": "Краткий ответ “Yes, I am” — никогда не “Yes, I'm”."
+            }
+          ]
+        },
+        {
+          "h": "Spelling: adding -ing",
+          "h_ru": "Правописание: добавляем -ing",
+          "b": [
+            {
+              "t": "table",
+              "head": [
+                "Rule",
+                "Examples"
+              ],
+              "head_ru": [
+                "Правило",
+                "Примеры"
+              ],
+              "x": [
+                [
+                  "Most verbs: add -ing",
+                  "work → working, play → playing"
+                ],
+                [
+                  "Ends in -e: drop the e",
+                  "make → making, write → writing"
+                ],
+                [
+                  "One vowel + one consonant (short verb): double it",
+                  "run → running, sit → sitting, swim → swimming"
+                ],
+                [
+                  "Ends in -ie: ie → y",
+                  "lie → lying, die → dying"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "Большинство глаголов: + -ing",
+                  "work → working, play → playing"
+                ],
+                [
+                  "На -e: уберите e",
+                  "make → making, write → writing"
+                ],
+                [
+                  "Гласная + согласная (короткий глагол): удвойте",
+                  "run → running, sit → sitting, swim → swimming"
+                ],
+                [
+                  "На -ie: ie → y",
+                  "lie → lying, die → dying"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "x": "Not doubled: *w, x, y* at the end (*snowing, fixing, playing*), and two vowels before the consonant (*reading, raining*).",
+              "x_ru": "Не удваиваются: *w, x, y* на конце (*snowing, fixing, playing*), и когда перед согласной две гласные (*reading, raining*)."
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "h_ru": "Частые ошибки",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I am work now.",
+                  "I am working now.",
+                  "After *am/is/are*, add -ing.",
+                  "После *am/is/are* добавьте -ing."
+                ],
+                [
+                  "They are play football.",
+                  "They are playing football.",
+                  "The verb needs -ing.",
+                  "Глаголу нужно -ing."
+                ],
+                [
+                  "She working now.",
+                  "She is working now.",
+                  "Don't forget *is*.",
+                  "Не забудьте *is*."
+                ],
+                [
+                  "She isn't working?",
+                  "Isn't she working? / Is she working?",
+                  "In questions, *is* comes before the subject.",
+                  "В вопросах *is* стоит перед подлежащим."
+                ],
+                [
+                  "I don't working today.",
+                  "I'm not working today.",
+                  "Negative: *am not / isn't / aren't*, not *don't*.",
+                  "Отрицание: *am not / isn't / aren't*, а не *don't*."
+                ],
+                [
+                  "He is runing.",
+                  "He is running.",
+                  "Short verb, vowel + consonant: double it.",
+                  "Короткий глагол, гласная + согласная: удвойте."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "Affirmative: subject + *am/is/are* + verb-ing.",
+                "Negative: *am not / isn't / aren't* + verb-ing.",
+                "Question: *Am/Is/Are* + subject + verb-ing?",
+                "Short answers: *Yes, she is. No, they aren't.*",
+                "Spelling: make → making, run → running, lie → lying."
+              ],
+              "x_ru": [
+                "Утверждение: подлежащее + *am/is/are* + глагол-ing.",
+                "Отрицание: *am not / isn't / aren't* + глагол-ing.",
+                "Вопрос: *Am/Is/Are* + подлежащее + глагол-ing?",
+                "Краткие ответы: *Yes, she is. No, they aren't.*",
+                "Правописание: make → making, run → running, lie → lying."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "pcs-p1",
+          "title": "Practice 1: Forms and transformations",
+          "title_ru": "Практика 1: формы и преобразования",
+          "intro": "Gap-fill and sentence transformation: add *be* + -ing, then make negatives and questions.",
+          "intro_ru": "Пропуски и преобразование: добавьте *be* + -ing, затем постройте отрицания и вопросы.",
+          "items": [
+            {
+              "t": "typed",
+              "q": "They ___ (watch) a film at the moment.",
+              "answers": [
+                "are watching"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "I ___ (write) an email to my teacher.",
+              "answers": [
+                "am writing"
+              ],
+              "explain": "*write* → drop the e: *writing*.",
+              "explain_ru": "*write* → убираем e: *writing*."
+            },
+            {
+              "t": "typed",
+              "q": "Look, the dog ___ (lie) on your bed!",
+              "answers": [
+                "is lying"
+              ],
+              "explain": "-ie → -ying: *lying*.",
+              "explain_ru": "-ie → -ying: *lying*."
+            },
+            {
+              "t": "typed",
+              "q": "We ___ (swim) in the sea right now.",
+              "answers": [
+                "are swimming"
+              ],
+              "explain": "*swim* → double the m: *swimming*.",
+              "explain_ru": "*swim* → удваиваем m: *swimming*."
+            },
+            {
+              "t": "typed",
+              "q": "Make a question: She is cooking dinner.",
+              "answers": [
+                "Is she cooking dinner?"
+              ],
+              "explain": "*Is* goes first.",
+              "explain_ru": "*Is* — на первое место."
+            },
+            {
+              "t": "typed",
+              "q": "Make a question: They are playing tennis.",
+              "answers": [
+                "Are they playing tennis?"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Make it negative: He is listening to me.",
+              "answers": [
+                "He isn't listening to me.",
+                "He's not listening to me."
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Make it negative: I am working today.",
+              "answers": [
+                "I'm not working today.",
+                "I am not working today."
+              ],
+              "explain": "There is no “amn't”: use *I'm not*.",
+              "explain_ru": "Формы “amn't” нет: используйте *I'm not*."
+            }
+          ]
+        },
+        {
+          "id": "pcs-p2",
+          "title": "Practice 2: Correct, build and translate",
+          "title_ru": "Практика 2: исправьте, составьте, переведите",
+          "intro": "Error correction, word order and Russian → English translation.",
+          "intro_ru": "Исправление ошибок, порядок слов и перевод с русского.",
+          "items": [
+            {
+              "t": "typed",
+              "q": "Correct the sentence: I am study English now.",
+              "answers": [
+                "I am studying English now.",
+                "I'm studying English now."
+              ],
+              "explain": "*am* + -ing.",
+              "explain_ru": "*am* + -ing."
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: They are play in the garden.",
+              "answers": [
+                "They are playing in the garden.",
+                "They're playing in the garden."
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: Why you are laughing?",
+              "answers": [
+                "Why are you laughing?"
+              ],
+              "explain": "Question: Wh-word + *are* + subject.",
+              "explain_ru": "Вопрос: вопросительное слово + *are* + подлежащее."
+            },
+            {
+              "t": "order",
+              "answer": "What are you doing right now?",
+              "explain": "Wh-word + are + subject + verb-ing.",
+              "explain_ru": "Вопросительное слово + are + подлежащее + глагол-ing."
+            },
+            {
+              "t": "order",
+              "answer": "My sister isn't working this week."
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Мы сейчас не работаем.»",
+              "answers": [
+                "We aren't working now.",
+                "We're not working now.",
+                "We are not working now.",
+                "We aren't working at the moment.",
+                "We're not working at the moment.",
+                "We aren't working right now.",
+                "We're not working right now."
+              ],
+              "ai": true
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Ты меня слушаешь?»",
+              "answers": [
+                "Are you listening to me?"
+              ],
+              "ai": true,
+              "explain": "*listen to* someone.",
+              "explain_ru": "*listen to* кого-то."
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Она пишет письмо.»",
+              "answers": [
+                "She is writing a letter.",
+                "She's writing a letter."
+              ],
+              "ai": true
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "Choose the correct sentence.",
+            "options": [
+              "I am work now.",
+              "I working now.",
+              "I'm working now.",
+              "I'm workking now."
+            ],
+            "answer": 2
+          },
+          {
+            "t": "choice",
+            "q": "Choose the correct question.",
+            "options": [
+              "You are coming?",
+              "Are you coming?",
+              "Do you coming?",
+              "Are coming you?"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "A: Is it raining? B: No, it ___.",
+            "options": [
+              "doesn't",
+              "isn't",
+              "not",
+              "isn't raining it"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "Which spelling is correct?",
+            "options": [
+              "makeing",
+              "makking",
+              "making",
+              "maiking"
+            ],
+            "answer": 2
+          },
+          {
+            "t": "typed",
+            "q": "He ___ (run) in the park.",
+            "answers": [
+              "is running"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Make it negative: The children are sleeping.",
+            "answers": [
+              "The children aren't sleeping.",
+              "The children are not sleeping."
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Make a question: Your brother is studying.",
+            "answers": [
+              "Is your brother studying?"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: She don't working today.",
+            "answers": [
+              "She isn't working today.",
+              "She's not working today."
+            ]
+          },
+          {
+            "t": "order",
+            "answer": "Why is the baby crying?"
+          },
+          {
+            "t": "typed",
+            "q": "Translate: «Что ты делаешь?»",
+            "answers": [
+              "What are you doing?"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "simple-vs-continuous",
@@ -2839,7 +3267,507 @@
       "title_ru": "Present Simple или Present Continuous",
       "desc": "Choosing the right tense: habits and facts vs now and temporary.",
       "desc_ru": "Как выбрать время: привычки и факты или сейчас и временно.",
-      "level": "A1–A2"
+      "level": "A1–A2",
+      "sections": [
+        {
+          "h": "The big difference",
+          "h_ru": "Главное различие",
+          "b": [
+            {
+              "t": "p",
+              "x": "Both tenses talk about the present, but they look at it differently. The *Present Simple* shows the big picture: habits, facts, permanent situations. The *Present Continuous* zooms in on *now*: actions in progress and situations around the present that won't last.",
+              "x_ru": "Оба времени говорят о настоящем, но смотрят на него по-разному. *Present Simple* показывает общую картину: привычки, факты, постоянные ситуации. *Present Continuous* «приближает» *сейчас*: действия в процессе и временные ситуации вокруг настоящего момента."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "head_ru": [
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "x": [
+                [
+                  "habits and routines: I *drive* to work.",
+                  "actions now: I*'m driving*, I can't talk."
+                ],
+                [
+                  "facts: Water *boils* at 100°C.",
+                  "changes: The water *is getting* hot."
+                ],
+                [
+                  "permanent: She *lives* in London.",
+                  "temporary: She*'s living* in Paris this month."
+                ]
+              ],
+              "x_ru": [
+                [
+                  "привычки: I *drive* to work.",
+                  "действия сейчас: I*'m driving*, I can't talk."
+                ],
+                [
+                  "факты: Water *boils* at 100°C.",
+                  "изменения: The water *is getting* hot."
+                ],
+                [
+                  "постоянное: She *lives* in London.",
+                  "временное: She*'s living* in Paris this month."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Regular vs right now",
+          "h_ru": "Регулярно или прямо сейчас",
+          "b": [
+            {
+              "t": "p",
+              "x": "Often the two tenses appear in the same sentence: the usual situation and today's exception.",
+              "x_ru": "Часто оба времени стоят в одном предложении: обычная ситуация и сегодняшнее исключение."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I usually *drive* to work, but today I*'m taking* the bus.",
+                "She *works* in London, but this month she*'s staying* in Paris.",
+                "We normally *eat* at home, but tonight we*'re eating* out."
+              ],
+              "tr": [
+                "Обычно я езжу на работу на машине, но сегодня еду на автобусе.",
+                "Она работает в Лондоне, но в этом месяце живёт в Париже.",
+                "Обычно мы едим дома, но сегодня ужинаем в ресторане."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Time expressions help",
+          "h_ru": "Подсказки: выражения времени",
+          "b": [
+            {
+              "t": "table",
+              "head": [
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "head_ru": [
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "x": [
+                [
+                  "always, usually, often, never",
+                  "now, right now, at the moment"
+                ],
+                [
+                  "every day, once a week, on Mondays",
+                  "today, this week, this month"
+                ],
+                [
+                  "in general, normally",
+                  "currently, these days, Look! Listen!"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "always, usually, often, never",
+                  "now, right now, at the moment"
+                ],
+                [
+                  "every day, once a week, on Mondays",
+                  "today, this week, this month"
+                ],
+                [
+                  "in general, normally",
+                  "currently, these days, Look! Listen!"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "x": "Signal words help, but think about the *meaning*. “These days” can go with both: *I'm working a lot these days* (temporary) / *People use phones for everything these days* (general).",
+              "x_ru": "Слова-подсказки помогают, но думайте о *значении*. “These days” встречается с обоими: *I'm working a lot these days* (временно) / *People use phones for everything these days* (в целом)."
+            }
+          ]
+        },
+        {
+          "h": "One verb, two meanings",
+          "h_ru": "Один глагол, два значения",
+          "b": [
+            {
+              "t": "p",
+              "x": "The same verb can appear in both tenses. The tense changes the meaning.",
+              "x_ru": "Один и тот же глагол может быть в обоих временах. Время меняет смысл."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "What *do* you *do*? — I'm a nurse. (your job)",
+                "What *are* you *doing*? — I'm cooking. (right now)",
+                "He *plays* the guitar. (he can, it's his hobby)",
+                "He*'s playing* the guitar. (at this moment)"
+              ],
+              "tr": [
+                "Кем ты работаешь? — Я медсестра.",
+                "Что ты делаешь? — Готовлю.",
+                "Он играет на гитаре (умеет, это его хобби).",
+                "Он играет на гитаре (в этот момент)."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "When both seem possible",
+          "h_ru": "Когда подходят оба",
+          "b": [
+            {
+              "t": "p",
+              "x": "Sometimes both tenses are correct, but the message is different. *I live in Kazan* = it's my home. *I'm living in Kazan* = for now, I'll probably move. Ask yourself: is it permanent or temporary? Regular or happening now?",
+              "x_ru": "Иногда верны оба времени, но смысл разный. *I live in Kazan* = это мой дом. *I'm living in Kazan* = пока что, скорее всего, перееду. Спросите себя: это постоянно или временно? Регулярно или происходит сейчас?"
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "h_ru": "Частые ошибки",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I'm going to the gym every day.",
+                  "I go to the gym every day.",
+                  "A routine: Present Simple.",
+                  "Распорядок: Present Simple."
+                ],
+                [
+                  "Look! It rains.",
+                  "Look! It's raining.",
+                  "*Look!* = happening now.",
+                  "*Look!* = происходит сейчас."
+                ],
+                [
+                  "What do you do now? (= this moment)",
+                  "What are you doing now?",
+                  "Right now: Present Continuous.",
+                  "Прямо сейчас: Present Continuous."
+                ],
+                [
+                  "She's working in a bank for ten years.",
+                  "She works in a bank.",
+                  "A permanent job: Present Simple.",
+                  "Постоянная работа: Present Simple."
+                ],
+                [
+                  "Usually I'm having breakfast at 8.",
+                  "Usually I have breakfast at 8.",
+                  "*Usually* = habit.",
+                  "*Usually* = привычка."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "Simple = habits, facts, permanent. Continuous = now, temporary, changing.",
+                "Many sentences contrast the two: *usually… but today…*",
+                "Signal words help, but meaning decides.",
+                "*What do you do?* = job. *What are you doing?* = now."
+              ],
+              "x_ru": [
+                "Simple = привычки, факты, постоянное. Continuous = сейчас, временное, меняющееся.",
+                "Многие предложения противопоставляют их: *usually… but today…*",
+                "Подсказки помогают, но решает смысл.",
+                "*What do you do?* = работа. *What are you doing?* = сейчас."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "svc-p1",
+          "title": "Practice 1: Simple or Continuous?",
+          "title_ru": "Практика 1: Simple или Continuous?",
+          "intro": "Multiple choice and gap-fill: choose the tense, then complete a paragraph with both.",
+          "intro_ru": "Выбор ответа и пропуски: выберите время, затем заполните абзац обоими.",
+          "items": [
+            {
+              "t": "choice",
+              "q": "I ___ to work every day.",
+              "options": [
+                "walk",
+                "am walking",
+                "walks",
+                "walking"
+              ],
+              "answer": 0,
+              "explain": "*Every day* = routine.",
+              "explain_ru": "*Every day* = распорядок."
+            },
+            {
+              "t": "choice",
+              "q": "Be quiet! The baby ___.",
+              "options": [
+                "sleeps",
+                "is sleeping",
+                "sleep",
+                "are sleeping"
+              ],
+              "answer": 1,
+              "explain": "Happening now.",
+              "explain_ru": "Происходит сейчас."
+            },
+            {
+              "t": "choice",
+              "q": "My dad ___ for a car company. He's been there for years.",
+              "options": [
+                "works",
+                "is working",
+                "work",
+                "working"
+              ],
+              "answer": 0,
+              "explain": "Permanent job.",
+              "explain_ru": "Постоянная работа."
+            },
+            {
+              "t": "choice",
+              "q": "This week I ___ from home because the office is closed.",
+              "options": [
+                "work",
+                "works",
+                "am working",
+                "worked"
+              ],
+              "answer": 2,
+              "explain": "Temporary: *this week*.",
+              "explain_ru": "Временно: *this week*."
+            },
+            {
+              "t": "choice",
+              "q": "“What ___?” — “I'm an engineer.”",
+              "options": [
+                "are you doing",
+                "do you do",
+                "you do",
+                "are you do"
+              ],
+              "answer": 1,
+              "explain": "Asking about a job.",
+              "explain_ru": "Вопрос о профессии."
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the paragraph.\nMy brother Max ___ (live) in Kazan and he ___ (teach) history. He usually ___ (get up) at six. But this month he ___ (travel) around Japan, and right now he ___ (sit) on a train to Kyoto.",
+              "a": [
+                "lives",
+                "teaches",
+                "gets up",
+                "is travelling",
+                "is sitting"
+              ],
+              "explain": "Permanent and routine → Simple. This month / right now → Continuous.",
+              "explain_ru": "Постоянное и распорядок → Simple. This month / right now → Continuous."
+            }
+          ]
+        },
+        {
+          "id": "svc-p2",
+          "title": "Practice 2: Context, errors and dialogue",
+          "title_ru": "Практика 2: контекст, ошибки и диалог",
+          "intro": "Situation comparison, error correction, translation and dialogue completion.",
+          "intro_ru": "Сравнение ситуаций, исправление ошибок, перевод и диалог.",
+          "items": [
+            {
+              "t": "gaps",
+              "q": "I usually ___ (drive) to work, but today I ___ (take) the bus.",
+              "a": [
+                "drive",
+                [
+                  "am taking",
+                  "'m taking"
+                ]
+              ]
+            },
+            {
+              "t": "gaps",
+              "q": "She ___ (work) in London, but this month she ___ (stay) in Paris.",
+              "a": [
+                "works",
+                [
+                  "is staying",
+                  "'s staying"
+                ]
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: Look! It snows.",
+              "answers": [
+                "Look! It's snowing.",
+                "Look! It is snowing.",
+                "Look, it's snowing.",
+                "Look, it is snowing."
+              ],
+              "explain": "*Look!* → now.",
+              "explain_ru": "*Look!* → сейчас."
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: I'm having lunch at one o'clock every day.",
+              "answers": [
+                "I have lunch at one o'clock every day."
+              ],
+              "explain": "Routine → Simple.",
+              "explain_ru": "Распорядок → Simple."
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Обычно я работаю дома, но сегодня работаю в офисе.»",
+              "answers": [
+                "I usually work at home, but today I'm working in the office.",
+                "Usually I work at home, but today I'm working in the office.",
+                "I usually work from home, but today I'm working in the office.",
+                "I usually work at home, but today I am working in the office.",
+                "I usually work from home, but today I'm working at the office.",
+                "I usually work at home but today I'm working at the office."
+              ],
+              "ai": true
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the dialogue.\nA: Hi Kate! What ___ (you / do) here?\nB: I ___ (wait) for my sister. She ___ (finish) work at five on Fridays.\nA: ___ (you / usually / come) here?\nB: No, I ___ (not / come) here often. I usually ___ (meet) her at home.",
+              "a": [
+                "are you doing",
+                [
+                  "am waiting",
+                  "'m waiting"
+                ],
+                "finishes",
+                "Do you usually come",
+                [
+                  "don't come",
+                  "do not come"
+                ],
+                "meet"
+              ],
+              "dlg": true,
+              "explain": "Now → Continuous; routines → Simple.",
+              "explain_ru": "Сейчас → Continuous; распорядок → Simple."
+            },
+            {
+              "t": "write",
+              "q": "Write a short dialogue (4–6 lines) between two friends: one talks about their usual routine, the other about what they are doing today.",
+              "model": "A: What do you usually do on Saturdays?\nB: I usually play football in the park. What about you?\nA: I normally sleep late. But today I'm helping my parents.\nB: What are they doing?\nA: They're painting the kitchen!"
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "Water ___ at 0°C.",
+            "options": [
+              "is freezing",
+              "freezes",
+              "freeze",
+              "freezing"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "Why ___ an umbrella? It isn't raining!",
+            "options": [
+              "do you carry",
+              "are you carrying",
+              "you carry",
+              "carry you"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "He ___ his grandparents every Sunday.",
+            "options": [
+              "is visiting",
+              "visit",
+              "visits",
+              "visiting"
+            ],
+            "answer": 2
+          },
+          {
+            "t": "choice",
+            "q": "“I'm living with my aunt.” This means…",
+            "options": [
+              "it is my permanent home",
+              "it is temporary",
+              "it is a habit",
+              "it is a fact"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "typed",
+            "q": "Listen! Someone ___ (knock) at the door.",
+            "answers": [
+              "is knocking"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "She ___ (not / eat) meat. She's a vegetarian.",
+            "answers": [
+              "doesn't eat",
+              "does not eat"
+            ]
+          },
+          {
+            "t": "gaps",
+            "q": "They normally ___ (have) dinner at seven, but tonight they ___ (have) a party.",
+            "a": [
+              "have",
+              [
+                "are having",
+                "'re having"
+              ]
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: My dad is working in a bank. It's his job.",
+            "answers": [
+              "My dad works in a bank. It's his job.",
+              "My dad works in a bank."
+            ]
+          },
+          {
+            "t": "gaps",
+            "q": "A: What ___ (your brother / do)? B: He's a doctor. A: And what ___ (he / do) now? B: He ___ (sleep). He worked all night!",
+            "a": [
+              "does your brother do",
+              "is he doing",
+              [
+                "is sleeping",
+                "'s sleeping"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stative-dynamic-verbs",
@@ -2847,7 +3775,496 @@
       "title_ru": "Глаголы состояния и действия",
       "desc": "Know, want, belong… and verbs like think and have that change meaning.",
       "desc_ru": "Know, want, belong… и глаголы вроде think и have, меняющие значение.",
-      "level": "B1"
+      "level": "B1",
+      "sections": [
+        {
+          "h": "What are stative verbs?",
+          "h_ru": "Что такое глаголы состояния?",
+          "b": [
+            {
+              "t": "p",
+              "x": "*Dynamic* verbs describe actions: *run, eat, write*. They can be continuous. *Stative* verbs describe states: what we think, feel, have or perceive. A state is not an activity that develops, so we usually don't use these verbs in continuous forms.",
+              "x_ru": "*Динамические* глаголы описывают действия: *run, eat, write*. Они бывают в длительной форме. *Глаголы состояния* описывают состояния: что мы думаем, чувствуем, имеем, воспринимаем. Состояние — не процесс, поэтому эти глаголы обычно не используются в длительных формах."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I *know* the answer. (not: I'm knowing)",
+                "She *wants* a new phone. (not: She's wanting)"
+              ],
+              "tr": [
+                "Я знаю ответ.",
+                "Она хочет новый телефон."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Groups of stative verbs",
+          "h_ru": "Группы глаголов состояния",
+          "b": [
+            {
+              "t": "table",
+              "head": [
+                "Group",
+                "Verbs"
+              ],
+              "head_ru": [
+                "Группа",
+                "Глаголы"
+              ],
+              "x": [
+                [
+                  "thoughts",
+                  "know, believe, understand, think (= opinion), remember, mean"
+                ],
+                [
+                  "feelings",
+                  "love, like, hate, want, need, prefer"
+                ],
+                [
+                  "senses",
+                  "see, hear, smell, taste, sound, seem"
+                ],
+                [
+                  "possession and relationships",
+                  "have (= own), own, belong, contain, include"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "мысли",
+                  "know, believe, understand, think (= мнение), remember, mean"
+                ],
+                [
+                  "чувства",
+                  "love, like, hate, want, need, prefer"
+                ],
+                [
+                  "ощущения",
+                  "see, hear, smell, taste, sound, seem"
+                ],
+                [
+                  "владение и отношения",
+                  "have (= иметь), own, belong, contain, include"
+                ]
+              ]
+            },
+            {
+              "t": "eg",
+              "x": [
+                "This bag *belongs* to me.",
+                "I *don't understand* this word.",
+                "You *seem* tired."
+              ],
+              "tr": [
+                "Эта сумка моя.",
+                "Я не понимаю это слово.",
+                "Ты кажешься уставшим."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Verbs with two meanings",
+          "h_ru": "Глаголы с двумя значениями",
+          "b": [
+            {
+              "t": "p",
+              "x": "Some verbs are stative in one meaning and dynamic in another. The dynamic meaning can be continuous.",
+              "x_ru": "Некоторые глаголы в одном значении — глаголы состояния, а в другом — действия. В значении действия они бывают длительными."
+            },
+            {
+              "t": "table",
+              "head": [
+                "State (Simple)",
+                "Action (Continuous)"
+              ],
+              "head_ru": [
+                "Состояние (Simple)",
+                "Действие (Continuous)"
+              ],
+              "x": [
+                [
+                  "I *think* you're right. (opinion)",
+                  "I*'m thinking* about it. (the process of thinking)"
+                ],
+                [
+                  "I *have* a car. (own)",
+                  "I*'m having* lunch. (eating)"
+                ],
+                [
+                  "She *looks* tired. (seems)",
+                  "She*'s looking* at me. (directing her eyes)"
+                ],
+                [
+                  "This soup *tastes* great. (has a taste)",
+                  "The chef *is tasting* the soup. (testing it)"
+                ],
+                [
+                  "I *see* what you mean. (understand)",
+                  "I*'m seeing* the doctor at 5. (meeting)"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "I *think* you're right. (мнение)",
+                  "I*'m thinking* about it. (процесс размышления)"
+                ],
+                [
+                  "I *have* a car. (владею)",
+                  "I*'m having* lunch. (обедаю)"
+                ],
+                [
+                  "She *looks* tired. (выглядит)",
+                  "She*'s looking* at me. (смотрит)"
+                ],
+                [
+                  "This soup *tastes* great. (имеет вкус)",
+                  "The chef *is tasting* the soup. (пробует)"
+                ],
+                [
+                  "I *see* what you mean. (понимаю)",
+                  "I*'m seeing* the doctor at 5. (встречаюсь)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Exceptions and less common uses",
+          "h_ru": "Исключения и редкие случаи",
+          "b": [
+            {
+              "t": "p",
+              "x": "In informal English you may hear *I'm loving it!* or *I'm liking this course*. This shows a strong feeling about something happening now. It's fine in speech, but in exams use the simple form.",
+              "x_ru": "В разговорном английском можно услышать *I'm loving it!* или *I'm liking this course*. Так передаётся сильная эмоция о происходящем сейчас. В речи это нормально, но на экзамене используйте простую форму."
+            },
+            {
+              "t": "p",
+              "x": "*Be* is usually stative, but *He's being silly* means he is behaving silly right now, which is temporary.",
+              "x_ru": "*Be* обычно глагол состояния, но *He's being silly* значит «он сейчас ведёт себя глупо» — временно."
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "h_ru": "Частые ошибки",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I'm knowing the answer.",
+                  "I know the answer.",
+                  "*Know* is stative.",
+                  "*Know* — глагол состояния."
+                ],
+                [
+                  "She's wanting a coffee.",
+                  "She wants a coffee.",
+                  "*Want* is stative.",
+                  "*Want* — глагол состояния."
+                ],
+                [
+                  "This book is belonging to me.",
+                  "This book belongs to me.",
+                  "*Belong* is stative.",
+                  "*Belong* — глагол состояния."
+                ],
+                [
+                  "I'm not understanding.",
+                  "I don't understand.",
+                  "*Understand* is stative.",
+                  "*Understand* — глагол состояния."
+                ],
+                [
+                  "We have dinner now, call later.",
+                  "We're having dinner now.",
+                  "*Have* = eat is dynamic.",
+                  "*Have* = есть — глагол действия."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "Stative verbs describe thoughts, feelings, senses and possession.",
+                "They usually aren't continuous: *I know*, not *I'm knowing*.",
+                "Verbs like *think, have, look, taste, see* can be both. The meaning decides."
+              ],
+              "x_ru": [
+                "Глаголы состояния описывают мысли, чувства, ощущения и владение.",
+                "Обычно они не бывают длительными: *I know*, а не *I'm knowing*.",
+                "Глаголы вроде *think, have, look, taste, see* бывают и теми и другими. Решает значение."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "sd-p1",
+          "title": "Practice 1: Classify and choose",
+          "title_ru": "Практика 1: классифицируйте и выберите",
+          "intro": "Classification and multiple choice: sort verbs and pick the form that fits the meaning.",
+          "intro_ru": "Классификация и выбор ответа: распределите глаголы и выберите форму по смыслу.",
+          "items": [
+            {
+              "t": "choice",
+              "q": "“believe” is usually…",
+              "options": [
+                "stative (a state)",
+                "dynamic (an action)",
+                "both, depending on meaning",
+                "neither"
+              ],
+              "answer": 0
+            },
+            {
+              "t": "choice",
+              "q": "“cook” is…",
+              "options": [
+                "stative (a state)",
+                "dynamic (an action)",
+                "both, depending on meaning",
+                "neither"
+              ],
+              "answer": 1
+            },
+            {
+              "t": "choice",
+              "q": "“have” is…",
+              "options": [
+                "stative (a state)",
+                "dynamic (an action)",
+                "both, depending on meaning",
+                "neither"
+              ],
+              "answer": 2,
+              "explain": "*have* a car (state) / *having* lunch (action).",
+              "explain_ru": "*have* a car (состояние) / *having* lunch (действие)."
+            },
+            {
+              "t": "choice",
+              "q": "“belong” is…",
+              "options": [
+                "stative (a state)",
+                "dynamic (an action)",
+                "both, depending on meaning",
+                "neither"
+              ],
+              "answer": 0
+            },
+            {
+              "t": "choice",
+              "q": "I ___ this is a bad idea.",
+              "options": [
+                "think",
+                "am thinking",
+                "thinks",
+                "thinking"
+              ],
+              "answer": 0,
+              "explain": "Opinion → stative.",
+              "explain_ru": "Мнение → состояние."
+            },
+            {
+              "t": "choice",
+              "q": "She ___ about changing her job.",
+              "options": [
+                "thinks",
+                "is thinking",
+                "think",
+                "are thinking"
+              ],
+              "answer": 1,
+              "explain": "The process of thinking → dynamic.",
+              "explain_ru": "Процесс размышления → действие."
+            },
+            {
+              "t": "choice",
+              "q": "Mmm, this cake ___ delicious!",
+              "options": [
+                "is tasting",
+                "tastes",
+                "taste",
+                "tasting"
+              ],
+              "answer": 1,
+              "explain": "Has a taste → stative.",
+              "explain_ru": "Имеет вкус → состояние."
+            },
+            {
+              "t": "choice",
+              "q": "Why ___ at me like that?",
+              "options": [
+                "do you look",
+                "are you looking",
+                "you look",
+                "you are looking"
+              ],
+              "answer": 1,
+              "explain": "Directing eyes → dynamic.",
+              "explain_ru": "Направлять взгляд → действие."
+            }
+          ]
+        },
+        {
+          "id": "sd-p2",
+          "title": "Practice 2: Correct, compare and complete",
+          "title_ru": "Практика 2: исправьте, сравните, дополните",
+          "intro": "Error correction, meaning comparison and contextual gap-fill.",
+          "intro_ru": "Исправление ошибок, сравнение значений и пропуски в тексте.",
+          "items": [
+            {
+              "t": "typed",
+              "q": "Correct the sentence: I'm knowing the answer.",
+              "answers": [
+                "I know the answer."
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: This car is belonging to my uncle.",
+              "answers": [
+                "This car belongs to my uncle."
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: Are you understanding me?",
+              "answers": [
+                "Do you understand me?"
+              ]
+            },
+            {
+              "t": "choice",
+              "q": "What's the difference? (a) I have a car. (b) I'm having lunch.",
+              "options": [
+                "No difference.",
+                "(a) = I own it; (b) = I'm eating now.",
+                "(a) = I'm eating; (b) = I own it.",
+                "Both are wrong."
+              ],
+              "answer": 1
+            },
+            {
+              "t": "write",
+              "q": "Explain the difference: “She looks tired.” and “She's looking at the photo.”",
+              "model": "“She looks tired” means she seems tired: it's a state, so it's simple. “She's looking at the photo” is an action happening now: she is directing her eyes at it."
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the text.\nRight now I ___ (sit) in a café. The coffee ___ (smell) wonderful. I ___ (wait) for Anna. I ___ (not / know) why she is late, but I ___ (think) she's stuck in traffic.",
+              "a": [
+                [
+                  "am sitting",
+                  "'m sitting"
+                ],
+                "smells",
+                [
+                  "am waiting",
+                  "'m waiting"
+                ],
+                [
+                  "don't know",
+                  "do not know"
+                ],
+                "think"
+              ]
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "Choose the correct sentence.",
+            "options": [
+              "I'm needing help.",
+              "I need help.",
+              "I needing help.",
+              "I am need help."
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "We ___ a great time at the party!",
+            "options": [
+              "have",
+              "are having",
+              "has",
+              "having"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "This box ___ old letters.",
+            "options": [
+              "contains",
+              "is containing",
+              "contain",
+              "containing"
+            ],
+            "answer": 0
+          },
+          {
+            "t": "choice",
+            "q": "I ___ of buying a new laptop.",
+            "options": [
+              "think",
+              "am thinking",
+              "thinks",
+              "thought of"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "typed",
+            "q": "He ___ (own) three houses.",
+            "answers": [
+              "owns"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: She's preferring tea.",
+            "answers": [
+              "She prefers tea."
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "I ___ (not / remember) his name.",
+            "answers": [
+              "don't remember",
+              "do not remember"
+            ]
+          },
+          {
+            "t": "gaps",
+            "q": "The chef ___ (taste) the soup. It ___ (taste) salty.",
+            "a": [
+              [
+                "is tasting",
+                "'s tasting"
+              ],
+              "tastes"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "present-perfect-form",
@@ -3100,8 +4517,14 @@
       "kind": "midterm",
       "title": "Midterm 2: Present Simple and Present Continuous",
       "title_ru": "Промежуточный тест 2: Present Simple и Present Continuous",
-      "desc": "",
-      "desc_ru": "",
+      "desc": "20 mixed questions on Blocks 1–3, including a short dialogue.",
+      "desc_ru": "20 смешанных вопросов по блокам 1–3, включая короткий диалог.",
+      "afterLabel": "After mini-topic 7",
+      "afterLabel_ru": "После мини-темы 7",
+      "note": "Recommended after mini-topics 1–7. You can take it at any time.",
+      "note_ru": "Рекомендуется после мини-тем 1–7. Пройти можно в любое время.",
+      "minutes": 15,
+      "pass": 70,
       "after": [
         "present-simple-meaning",
         "present-simple-structure",
@@ -3111,8 +4534,225 @@
         "simple-vs-continuous",
         "stative-dynamic-verbs"
       ],
-      "pass": 70,
-      "items": []
+      "items": [
+        {
+          "t": "choice",
+          "q": "The sun ___ in the west.",
+          "options": [
+            "is setting",
+            "sets",
+            "set",
+            "setting"
+          ],
+          "answer": 1,
+          "explain": "A fact.",
+          "explain_ru": "Факт."
+        },
+        {
+          "t": "choice",
+          "q": "Look! The cat ___ the milk.",
+          "options": [
+            "drinks",
+            "is drinking",
+            "drink",
+            "drinking"
+          ],
+          "answer": 1,
+          "explain": "*Look!* = now.",
+          "explain_ru": "*Look!* = сейчас."
+        },
+        {
+          "t": "choice",
+          "q": "I ___ late for class.",
+          "options": [
+            "am never",
+            "never am",
+            "never is",
+            "am not never"
+          ],
+          "answer": 0,
+          "explain": "Adverb after *be*.",
+          "explain_ru": "Наречие после *be*."
+        },
+        {
+          "t": "choice",
+          "q": "She ___ her sister this week because her flat is being repaired.",
+          "options": [
+            "stays with",
+            "is staying with",
+            "stay with",
+            "staying with"
+          ],
+          "answer": 1,
+          "explain": "Temporary.",
+          "explain_ru": "Временно."
+        },
+        {
+          "t": "choice",
+          "q": "Which sentence is correct?",
+          "options": [
+            "I'm understanding you.",
+            "I understand you.",
+            "I understanding you.",
+            "I am understand you."
+          ],
+          "answer": 1,
+          "explain": "*Understand* is stative.",
+          "explain_ru": "*Understand* — глагол состояния."
+        },
+        {
+          "t": "choice",
+          "q": "My brother ___ his phone! It's so annoying.",
+          "options": [
+            "always loses",
+            "is always losing",
+            "always is losing",
+            "loses always"
+          ],
+          "answer": 1,
+          "explain": "Annoying habit: *always* + continuous.",
+          "explain_ru": "Раздражающая привычка: *always* + continuous."
+        },
+        {
+          "t": "choice",
+          "q": "“How often ___ to the cinema?” — “About once a month.”",
+          "options": [
+            "are you going",
+            "do you go",
+            "you go",
+            "go you"
+          ],
+          "answer": 1
+        },
+        {
+          "t": "choice",
+          "q": "He ___ a lot of money in his job.",
+          "options": [
+            "earns",
+            "is earning",
+            "earn",
+            "earning"
+          ],
+          "answer": 0,
+          "explain": "Permanent situation.",
+          "explain_ru": "Постоянная ситуация."
+        },
+        {
+          "t": "typed",
+          "q": "My aunt ___ (teach) maths at a university.",
+          "answers": [
+            "teaches"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "The children ___ (swim) in the lake right now.",
+          "answers": [
+            "are swimming"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "___ (your sister / like) jazz? Write the question words.",
+          "answers": [
+            "Does your sister like"
+          ],
+          "explain": "A preference → Simple question.",
+          "explain_ru": "Предпочтение → вопрос в Simple."
+        },
+        {
+          "t": "typed",
+          "q": "It ___ (get) colder every day.",
+          "answers": [
+            "is getting"
+          ],
+          "explain": "A change in progress.",
+          "explain_ru": "Изменение в процессе."
+        },
+        {
+          "t": "typed",
+          "q": "Make it negative: She speaks Chinese.",
+          "answers": [
+            "She doesn't speak Chinese."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Make a question: They are building a new bridge.",
+          "answers": [
+            "Are they building a new bridge?"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: I'm going to the gym three times a week.",
+          "answers": [
+            "I go to the gym three times a week."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: This bag is belonging to Anna.",
+          "answers": [
+            "This bag belongs to Anna."
+          ]
+        },
+        {
+          "t": "choice",
+          "q": "I ___ what you mean, but I don't agree.",
+          "options": [
+            "see",
+            "am seeing",
+            "sees",
+            "seeing"
+          ],
+          "answer": 0,
+          "explain": "*See* = understand → stative.",
+          "explain_ru": "*See* = понимать → состояние."
+        },
+        {
+          "t": "choice",
+          "q": "Which sentence describes a temporary situation?",
+          "options": [
+            "I work as a waiter.",
+            "I'm working as a waiter this summer.",
+            "I always work hard.",
+            "I like my work."
+          ],
+          "answer": 1,
+          "explain": "*This summer* = temporary.",
+          "explain_ru": "*This summer* = временно."
+        },
+        {
+          "t": "order",
+          "answer": "Why are you wearing a coat today?",
+          "explain": "Wh-word + are + subject + verb-ing.",
+          "explain_ru": "Вопросительное слово + are + подлежащее + глагол-ing."
+        },
+        {
+          "t": "gaps",
+          "q": "A: Hi! What ___ (you / do)?\nB: I ___ (look) for a present for my mum. She ___ (love) flowers, but she ___ (not / like) roses.\nA: ___ (you / know) the shop on the corner? They ___ (sell) beautiful tulips.",
+          "a": [
+            [
+              "are you doing"
+            ],
+            [
+              "am looking",
+              "'m looking"
+            ],
+            "loves",
+            [
+              "doesn't like",
+              "does not like"
+            ],
+            "Do you know",
+            "sell"
+          ],
+          "dlg": true,
+          "explain": "Now → Continuous; feelings, knowledge and facts → Simple.",
+          "explain_ru": "Сейчас → Continuous; чувства, знания и факты → Simple."
+        }
+      ]
     },
     {
       "id": "present-tenses-midterm-3",
