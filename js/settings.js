@@ -12,4 +12,4 @@ const LISTEN={file:"tests/listening.json?v=4",minutes:[10,8]};
 const BAS={file:"tests/build-sentence.json?v=1",minutes:7};
 // Writing practice, Write an E-mail: file = the e-mail tasks file in this repo (increase ?v= after editing it).
 // minutes = the clock shown at the top. It only turns red at 0:00; it does not stop the student.
-const EML={file:"tests/write-email.json?v=1",minutes:7};
+const EML={file:"tests/write-email.json?v=2",minutes:7};
