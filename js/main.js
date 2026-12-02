@@ -12,7 +12,7 @@ const CH={
  savedTests:[home,examMenu,mockMenu,savedTests],listenTests:[home,examMenu,mockMenu,listenTests],mockMenu:[home,examMenu,mockMenu],practiceMenu:[home,examMenu,practiceMenu],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],
  
  textMenu:[home,examMenu,practiceMenu,textMenu],
- writingMenu:[home,examMenu,practiceMenu,writingMenu],bsMenu:[home,examMenu,practiceMenu,writingMenu,bsMenu],
+ writingMenu:[home,examMenu,mockMenu,writingMenu],bsMenu:[home,examMenu,mockMenu,writingMenu,bsMenu],
  vocabMenu:[home,vocab,vocabMenu],
  vocab:[home,vocab],
  acad:[home,vocab,acad],
