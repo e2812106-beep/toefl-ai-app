@@ -37,7 +37,7 @@ const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
 
 // Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
 const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
-const FALLBACK = { lookup: 3, define: 3, explain: 9, vocab: 17, ctw: 5, daily_short: 14, daily_long: 24, academic: 35 };
+const FALLBACK = { lookup: 3, define: 3, explain: 9, vocab: 17, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25 };
 
 async function gen(env, prompt, max, temp, check, meter, model) {
   const mdl = model || MODEL;
@@ -396,6 +396,28 @@ export default {
         const f = String(j.feedback || "").replace(/\s+/g, " ").trim();
         if (f.length < 10 || f.length > 2000) return null;
         return { ok: j.ok === true || j.ok === "true", feedback: f, corrected: String(j.corrected || "").trim().slice(0, 2000) };
+      };
+    } else if (task === "email") {
+      // TOEFL Writing, "Write an E-mail": feedback and an estimated score (0-5) on the student's e-mail
+      const { question, answer, model } = b;
+      const str = (s, n) => typeof s === "string" && s.length <= n;
+      if (!str(question, 2000) || !str(answer, 4000) || !str(model || "", 2000) || answer.trim().length < 20) return reply({ error: "bad input" }, 400);
+      prompt = `/no_think\nYou are an experienced TOEFL iBT writing rater and a kind teacher for Russian-speaking learners (B1-C1).\n` +
+        `This is the 2026 TOEFL "Write an E-mail" task. The student had about 7 minutes.\nTask:\n"""\n${question.trim()}\n"""\n` +
+        (model ? `A sample high-scoring answer (one possible answer, for reference only):\n"""\n${model.trim()}\n"""\n` : "") +
+        `The student's e-mail:\n"""\n${answer.trim()}\n"""\n` +
+        `Score it on the TOEFL 0-5 scale for this task: 5 = all three required points fully done, clear organisation, appropriate polite tone, varied and accurate grammar and vocabulary with only minor slips; ` +
+        `4 = all points done, mostly clear and appropriate, a few errors; 3 = points mostly done but some unclear or underdeveloped, noticeable errors; 2 = one point missing or very unclear, frequent errors; ` +
+        `1 = very little relevant content; 0 = blank, off-topic or not English. Do not punish a short answer if it is complete and accurate. ` +
+        `For each of the three required points, say if the e-mail does it (true or false). Then give feedback in simple English (A2-B1) in 3 to 6 short sentences: what is good, then the most important problems (missing points, tone, organisation, grammar, word choice) and how to fix them. ` +
+        `Also give "corrected": the student's e-mail with grammar, spelling and word-choice mistakes fixed, keeping their ideas and structure (use \\n for new lines). Do not use Markdown. ` +
+        `Reply with JSON only, no other text: {"score":0-5,"points":[true,false,true],"feedback":"...","corrected":"..."}`;
+      max = 2500; temp = 0.2;
+      check = (j) => {
+        const f = String(j.feedback || "").replace(/\s+/g, " ").trim(), sc = Number(j.score);
+        if (f.length < 20 || f.length > 3000 || !(sc >= 0 && sc <= 5)) return null;
+        const pts = Array.isArray(j.points) ? j.points.slice(0, 3).map((x) => x === true || x === "true") : [];
+        return { score: Math.round(sc * 2) / 2, points: pts, feedback: f, corrected: String(j.corrected || "").trim().slice(0, 4000) };
       };
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";

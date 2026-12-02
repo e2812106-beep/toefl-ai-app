@@ -3,7 +3,7 @@
 let GD=null;
 async function loadGuide(){
  if(GD)return GD;
- const r=await fetch("exam-guide.json?v=2");
+ const r=await fetch("exam-guide.json?v=3");
  if(!r.ok)throw new Error("http "+r.status);
  const j=await r.json();
  if(!j||!j.intro||!Array.isArray(j.sections))throw new Error("bad data");
@@ -14,7 +14,8 @@ const GGO={
  saved:["folder","Saved tests","Real timed practice",()=>go(savedTests)],
  train:["doc","Train text","AI reading tasks in the exam format",()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)))],
  acad:["grad","Academic list","Word families common in academic texts",()=>go(acad)],
- sentence:["pencil","Build a Sentence","Put mixed-up words in order, tests 1\u20138",()=>go(bsMenu)]
+ sentence:["pencil","Build a Sentence","Put mixed-up words in order, tests 1\u20138",()=>go(bsMenu)],
+ email:["chat","Write an E-mail","16 e-mail tasks with sample answers and AI feedback",()=>go(emMenu)]
 };
 const gli=a=>a.map(i=>`<li>${esc(i)}</li>`).join("");
 function gblock(b){

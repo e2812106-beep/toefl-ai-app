@@ -12,7 +12,7 @@ If the two copies ever differ, the one in Cloudflare is what students are really
 
 The website (`callAI()` in `js/ai.js`) sends every request here as `POST` JSON with a `task` and the student's `code`. The Worker:
 - checks the student code against the database (and blocks an internet address after 10 wrong codes for 1 hour);
-- runs the AI jobs (`lookup`, `define`, `vocab`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`) with Cloudflare Workers AI;
+- runs the AI jobs (`lookup`, `define`, `vocab`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`, `email`) with Cloudflare Workers AI;
 - loads and saves each student's progress (`load`, `save`);
 - counts each student's AI use per day and refuses when the daily allowance is used up.
 
