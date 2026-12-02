@@ -165,6 +165,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `vocab` | Vocabulary exercises (`type`: `fill`, `translate`, `match`) |
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
 | `explain` | Explain a mistake after a test |
+| `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
 
