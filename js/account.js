@@ -9,7 +9,7 @@ try{const s=JSON.parse(localStorage.getItem("toefl_sync")||"{}");if(s&&typeof s=
 const saveSY=()=>{try{localStorage.setItem("toefl_sync",JSON.stringify(SY))}catch(e){}};
 let ST=null,SYNCING=false,PEND=false,CHG=0,LS=0; let GP={};try{const x=JSON.parse(localStorage.getItem("toefl_grammar")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))GP=x}catch(e){} const saveGP=()=>{try{localStorage.setItem("toefl_grammar",JSON.stringify(GP))}catch(e){}changed()};
 function changed(){CHG++;SY.dirty=true;saveSY();if(!ACC)return;clearTimeout(ST);ST=setTimeout(syncNow,2000)}
-const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{}};
+const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{},k:{}};
 const st=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
 // Combines two copies of a student's data. Words and learned marks are merged one by one
 // (the newest change wins, and removals are remembered); finished tests are joined together.
@@ -24,10 +24,11 @@ function mergeDoc(a,b){
  const pm={};
  [...arr(a.p),...arr(b.p)].forEach(x=>{if(x&&Array.isArray(x.s)&&x.s.length==2&&x.s.every(y=>y&&y.t>0))pm[x.d]=x});
  const p=Object.keys(pm).map(k=>pm[k]).sort((x,y)=>x.d-y.d).slice(-200);
- const gn=x=>({t:x.t||0,o:x.o||0,pr:Array.isArray(x.pr)?[...x.pr].sort():[],sc:typeof x.sc=="number"?x.sc:null,ok:x.ok?1:0}),g={};  [obj(a.g),obj(b.g)].forEach(s=>{for(const k in s){const x=s[k];if(!x||typeof x!="object")continue;const u=gn(x),y=g[k];if(!y){g[k]=u;continue}const nw=u.t>=y.t?u:y,od=nw===u?y:u,os=[u.o,y.o].filter(Boolean);g[k]={t:Math.max(u.t,y.t),o:os.length?Math.min(...os):0,pr:[...new Set([...u.pr,...y.pr])].sort(),sc:nw.sc!=null?nw.sc:od.sc,ok:u.ok||y.ok?1:0}}});  return {v,vd,p,la,ad,g};
+ const gn=x=>({t:x.t||0,o:x.o||0,pr:Array.isArray(x.pr)?[...x.pr].sort():[],sc:typeof x.sc=="number"?x.sc:null,ok:x.ok?1:0}),g={};  [obj(a.g),obj(b.g)].forEach(s=>{for(const k in s){const x=s[k];if(!x||typeof x!="object")continue;const u=gn(x),y=g[k];if(!y){g[k]=u;continue}const nw=u.t>=y.t?u:y,od=nw===u?y:u,os=[u.o,y.o].filter(Boolean);g[k]={t:Math.max(u.t,y.t),o:os.length?Math.min(...os):0,pr:[...new Set([...u.pr,...y.pr])].sort(),sc:nw.sc!=null?nw.sc:od.sc,ok:u.ok||y.ok?1:0}}});  const k={};[obj(a.k),obj(b.k)].forEach(s=>{for(const d in s){const x=obj(s[d]),y=k[d]||{};if(/^\d{4}-\d\d-\d\d$/.test(d))k[d]={w:x.w||y.w?1:0,v:x.v||y.v?1:0,t:x.t||y.t?1:0}}});
+ return {v,vd,p,la,ad,g,k};
 }
 function applyDoc(d){
- V=d.v;P=d.p;AL=d.la;SY.vd=d.vd;SY.ad=d.ad;GP=d.g||{};try{localStorage.setItem("toefl_grammar",JSON.stringify(GP))}catch(e){}
+ V=d.v;P=d.p;AL=d.la;SY.vd=d.vd;SY.ad=d.ad;GP=d.g||{};SK=d.k||{};try{localStorage.setItem("toefl_grammar",JSON.stringify(GP));localStorage.setItem("toefl_streak",JSON.stringify(SK))}catch(e){}
  try{localStorage.setItem("toefl_vocab",JSON.stringify(V));localStorage.setItem("toefl_progress",JSON.stringify(P));localStorage.setItem("toefl_academic",JSON.stringify({learned:AL}))}catch(e){}
  saveSY();
 }
@@ -41,7 +42,7 @@ async function syncNow(){
    const r=await callAI({task:"load"});
    if(ACC!==acc)return;
    const cloud=r&&r.data&&typeof r.data=="object"?r.data:EMPTYD;
-   const merged=mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP},cloud);
+   const merged=mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP,k:SK},cloud);
    applyDoc(merged);
    if(st(merged)===st(mergeDoc(cloud,EMPTYD))){if(CHG===c0)SY.dirty=false;saveSY();break}
    const s=await callAI({task:"save",data:merged,base:(r&&r.ver)||0});
@@ -70,8 +71,8 @@ function limitDialog(){
  document.body.appendChild(o);document.getElementById("limok").onclick=()=>o.remove();
 }
 function wipe(){
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
- V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};GP={};PL={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){

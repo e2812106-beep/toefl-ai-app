@@ -115,3 +115,26 @@ body.sh main{padding-bottom:110px}
 @media (max-width:480px){.pl-mrow{grid-template-columns:1fr}.pl-tag{display:none}}
 .pl-words.hide .pl-d .w,.pl-words.hide .pl-ex .w{pointer-events:none}
 .opt.locked{cursor:default}
+/* Daily streak page (js/streak.js) */
+.skh{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:16px;border-radius:14px;background:rgba(50,133,104,.18);color:var(--dg)}
+.skh .mi{width:44px;height:44px;flex:none}.skh .big{color:var(--dg);font-size:48px}.skh .muted{color:var(--dg)}
+.sks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sks .card{margin:0}
+.skt2{font:700 22px Inter,system-ui,sans-serif;margin:22px 0 8px}
+.skc{display:flex;align-items:center;gap:12px}.skc .btn{flex:none;padding:8px 16px}
+.skx{flex:1;min-width:0}
+.skb{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;font-weight:700;color:#fff}
+.skc.ok .skb{background:var(--teal);border-color:var(--teal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.skm .btn{padding:4px 14px;font-size:20px;line-height:1}
+.skg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.skg b{font-size:12px;color:var(--muted);padding:2px 0}
+.skg span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-height:44px;border-radius:50%;font-size:14px;font-variant-numeric:tabular-nums}
+.skg .on{background:var(--teal);color:#fff;font-weight:700}
+.skg .part{box-shadow:inset 0 0 0 2px var(--teal)}
+.skg .now{outline:2px solid var(--gold);outline-offset:1px}
+.skg .fut{color:var(--muted);opacity:.5}
+.skl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;margin:10px 0 0}
+.skd{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px}.skd.on{background:var(--teal)}.skd.part{box-shadow:inset 0 0 0 2px var(--teal)}
+.skt{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--dg);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:60;white-space:nowrap;animation:skin .3s ease}
+.skt .mi{width:20px;height:20px}
+@keyframes skin{from{opacity:0;transform:translate(-50%,10px)}}

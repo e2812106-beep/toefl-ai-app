@@ -14,13 +14,13 @@ function failed(e){
  app.innerHTML=`<h1>Something went wrong</h1><div class="card"><p class="warn" style="margin:0">The AI could not create the exercise. Try again in a moment. If this keeps happening, the free daily limit may be used up.</p></div>${dg}<div class="row"><button class="btn alt" id="bk">Back to menu</button></div>`;
  document.getElementById("bk").onclick=goBack;
 }
-function quiz(head,top,items,again,back){
+function quiz(head,top,items,again,back,done){
  const got=[];guard="exercise";
  app.innerHTML=`<h1>${esc(head)}</h1>${top}${items.map((it,i)=>`<div class="q">${i+1}. ${wrap(it.prompt)}</div>${it.options.map((o,k)=>`<button class="opt" data-i="${i}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${wrap(o)}</button>`).join("")}`).join("")}<div class="card" id="sc" hidden></div><div class="row"><button class="btn alt" id="rs">Reset</button><button class="btn" id="bk">Back to menu</button></div>`;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const i=+b.dataset.i,k=+b.dataset.k;if(got[i]!=null)return;got[i]=k;
   app.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>{const kk=+x.dataset.k;x.classList.add("locked");if(kk==items[i].answer)x.classList.add("good");else if(kk==k)x.classList.add("bad")});
-  if(items.every((_,j)=>got[j]!=null)){guard=false;const sc=document.getElementById("sc");sc.hidden=false;sc.innerHTML=`<b>Score: ${items.filter((it,j)=>got[j]==it.answer).length} / ${items.length}</b>`}
+  if(items.every((_,j)=>got[j]!=null)){guard=false;if(done)done();const sc=document.getElementById("sc");sc.hidden=false;sc.innerHTML=`<b>Score: ${items.filter((it,j)=>got[j]==it.answer).length} / ${items.length}</b>`}
  });
  document.getElementById("rs").onclick=again;document.getElementById("bk").onclick=goBack;
 }
@@ -48,7 +48,7 @@ function ctwQuiz(text,again){
  document.getElementById("ck").onclick=e=>{
   let ok=0;
   app.querySelectorAll(".blank").forEach(inp=>{const k=+inp.dataset.b,good=inp.value.trim().toLowerCase()==hid[k].toLowerCase();inp.disabled=true;inp.classList.add(good?"ok":"bad");if(good)ok++;else inp.insertAdjacentHTML("afterend",`<b class="ok"> \u2192 ${esc(full[k])}</b>`)});
-  guard=false;e.target.disabled=true;
+  guard=false;e.target.disabled=true;skMark("t");
   const sc=document.getElementById("sc");sc.hidden=false;
   sc.innerHTML=`<b>Score: ${ok} / ${hid.length}</b><p class="muted" style="margin:6px 0 0">Click any word in the completed paragraph to translate it.</p><div class="passage" style="max-height:none;margin:10px 0 0">${wrap(text.replace(RX,"$1$2"))}</div>`;
  };
@@ -63,7 +63,7 @@ function passHTML(text,q,sel){
 function readQuiz(head,task,qs,again){
  let i=0;const got=[];guard="exercise";
  const finish=()=>{
-  guard=false;const n=qs.filter((q,j)=>got[j]==q.answer).length;
+  guard=false;skMark("t");const n=qs.filter((q,j)=>got[j]==q.answer).length;
   app.innerHTML=`<h1>${esc(head)}</h1><div class="card"><div class="big">${n} / ${qs.length}</div><p class="muted" style="margin:6px 0 0">correct answers</p></div><div class="row"><button class="btn alt" id="rs">Reset</button><button class="btn" id="bk">Back to menu</button></div>`;
   document.getElementById("rs").onclick=again;document.getElementById("bk").onclick=goBack;
  };
@@ -94,6 +94,6 @@ async function vocabRun(t){
  try{
   const r=await callAI({task:"vocab",type:t,words});
   if(tok!==GEN)return;
-  quiz(VT[t],`<p class="muted">${VH[t]}</p>`,r.items,()=>swap(()=>confirmScreen(VT[t],()=>vocabRun(t))));
+  quiz(VT[t],`<p class="muted">${VH[t]}</p>`,r.items,()=>swap(()=>confirmScreen(VT[t],()=>vocabRun(t))),null,()=>skMark("v"));
  }catch(e){if(tok===GEN)failed(e)}
 }
