@@ -1,0 +1,98 @@
+{"tests": [
+{"name": "Test 1", "items": [
+{"prompt": "Did Maria submit the lab report?", "line": "No, ___ ___ ___ ___ ___ ___.", "words": ["it", "not", "she", "finished", "has", "writing"], "answer": "No, she has not finished writing it."},
+{"prompt": "Is the computer lab open right now?", "line": "___ ___ ___ ___ until ___.", "words": ["noon", "open", "does", "it", "not"], "answer": "It does not open until noon."},
+{"prompt": "We’ll get together in the library to study for the chemistry exam.", "line": "___ ___ ___ ___ ___ ___?", "words": ["there", "textbooks", "we", "should", "our", "bring"], "answer": "Should we bring our textbooks there?"},
+{"prompt": "Professor Jenkins said the quiz is postponed.", "line": "___ ___ ___ ___ ___ ___ soon?", "words": ["date", "new", "she", "will", "announce", "the"], "answer": "Will she announce the new date soon?"},
+{"prompt": "It looks like you need help getting somewhere.", "line": "___ ___ ___ find ___ chemistry ___?", "words": ["building", "I", "can", "the", "where"], "answer": "Where can I find the chemistry building?"},
+{"prompt": "If you need extra help, the tutoring center has a few openings this week.", "line": "___ ___ ___ ___ ___ ___?", "words": ["appointment", "should", "schedule", "I", "an", "when"], "answer": "When should I schedule an appointment?"},
+{"prompt": "I missed the announcement about the final project’s new deadline.", "line": "Don’t worry, ___ ___ ___ ___ ___ ___.", "words": ["when", "know", "due", "I", "is", "it"], "answer": "Don’t worry, I know when it is due."},
+{"prompt": "Can I help you locate what you need on the library website?", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["are", "know", "the", "do", "databases", "where", "you"], "answer": "Do you know where the databases are?"},
+{"prompt": "Why didn’t you review your notes before taking the test?", "line": "___ ___ ___ ___ used in class ___ ___.", "words": ["went missing", "notebook", "I", "the", "that", "yesterday"], "answer": "The notebook that I used in class went missing yesterday."},
+{"prompt": "Which student ended up winning the research award?", "line": "___ ___ ___ ___ ___ ___ ___.", "words": ["it", "presented", "who", "student", "won", "the", "first"], "answer": "The student who presented first won it."}
+]},
+{"name": "Test 2", "items": [
+{"prompt": "Did the dining hall managers add more vegetarian meals?", "line": "No, ___ ___ ___ ___ ___.", "words": ["tomorrow", "the menu", "not", "changed", "they", "have", "has"], "answer": "No, they have not changed the menu."},
+{"prompt": "By the time I arrived, the lecture was already over.", "line": "___ ___ ___ ___ ___ ___?", "words": ["why", "know", "ended early", "do", "the lecture", "you"], "answer": "Do you know why the lecture ended early?"},
+{"prompt": "Did the art department approve your mural design?", "line": "No, ___ ___ ___ ___ ___ ___.", "words": ["my", "idea", "they", "did", "like", "not"], "answer": "No, they did not like my idea."},
+{"prompt": "The campus bike shop is closed for repairs.", "line": "___ ___ ___ ___ ___ ___?", "words": ["a bike", "can", "nearby", "yesterday", "where", "I", "rent"], "answer": "Where can I rent a bike nearby?"},
+{"prompt": "I’m surprised that you’ve already picked all your classes.", "line": "___ ___ ___ last Friday ___ ___ ___.", "words": ["really", "called me", "with my schedule", "the advisor", "helped", "who"], "answer": "The advisor who called me last Friday really helped with my schedule."},
+{"prompt": "Has the housing office told you who your roommate will be?", "line": "No, ___ ___ ___ ___ ___ yet.", "words": ["assigned", "one", "have", "not", "they"], "answer": "No, they have not assigned one yet."},
+{"prompt": "It looks like the balance on your transit card is too low.", "line": "___ ___ ___ ___ ___ ___?", "words": ["add", "online", "can", "more funds", "I", "how"], "answer": "How can I add more funds online?"},
+{"prompt": "Which artwork did the visitors to the gallery like most?", "line": "___ ___ ___ ___ ___ ___.", "words": ["impressed", "located", "the sculpture", "near the fountain", "them", "a lot"], "answer": "The sculpture located near the fountain impressed them a lot."},
+{"prompt": "The campus parking rules changed again.", "line": "___ ___ ___ where ___ can ___ ___?", "words": ["now", "you", "tell me", "park", "students", "would"], "answer": "Would you tell me where students can park now?"},
+{"prompt": "The biology club’s beach cleanup will start tomorrow at nine o’clock.", "line": "___ ___ ___ ___ ___ ___?", "words": ["bring", "should", "gloves", "we", "for everyone", "extra"], "answer": "Should we bring extra gloves for everyone?"}
+]},
+{"name": "Test 3", "items": [
+{"prompt": "Simon told me that there won’t be a chemistry demonstration today.", "line": "___ ___ ___ ___ ___ ___?", "words": ["canceled it", "heard", "the instructor", "have", "why", "you"], "answer": "Have you heard why the instructor canceled it?"},
+{"prompt": "I need someone to translate the poster for the international festival.", "line": "___ ___ ___ ___ ___ ___.", "words": ["help you", "Korean", "an exchange student", "can", "who", "speaks"], "answer": "An exchange student who speaks Korean can help you."},
+{"prompt": "Is the elevator working again?", "line": "No, ___ ___ ___ ___ ___.", "words": ["completed", "has", "the repairs", "not", "the maintenance crew", "but"], "answer": "No, the maintenance crew has not completed the repairs."},
+{"prompt": "The orchestra is rehearsing in the auditorium.", "line": "___ ___ ___ ___ ___ ___?", "words": ["the balcony", "listen", "can", "to it", "visitors", "from"], "answer": "Can visitors listen to it from the balcony?"},
+{"prompt": "The biology department has new rules about using the labs.", "line": "___ ___ when ___ ___ ___ ___.", "words": ["to use them", "first year", "wonder", "students", "I", "are allowed"], "answer": "I wonder when first year students are allowed to use them."},
+{"prompt": "This new app helps students find quiet places to work on assignments.", "line": "___ ___ ___ ___ ___ ___.", "words": ["useful", "study room availability", "that", "the feature", "seems", "shows"], "answer": "The feature that shows study room availability seems useful."},
+{"prompt": "The campus radio station is looking for student hosts.", "line": "___ ___ ___ to ___ ___ ___?", "words": ["the morning show", "sign up", "should", "we", "audition", "for"], "answer": "Should we sign up to audition for the morning show?"},
+{"prompt": "I can’t tell which bag belongs to Maya.", "line": "___ think ___ ___ ___ ___ ___ ___.", "words": ["hers", "a green tag", "the backpack", "is", "that", "has", "I"], "answer": "I think hers is the backpack that has a green tag."},
+{"prompt": "I can’t remember the code to open my locker.", "line": "___ ___ ___ ___ ___ ___.", "words": ["at the", "security desk", "who", "the employee", "works", "resets them"], "answer": "The employee who resets them works at the security desk."},
+{"prompt": "The projector keeps turning off during my presentation.", "line": "___ ___ ___ ___ ___ ___?", "words": ["is loose", "you", "whether", "know", "the power cable", "do"], "answer": "Do you know whether the power cable is loose?"}
+]},
+{"name": "Test 4", "items": [
+{"prompt": "The campus app won’t show my schedule.", "line": "___ ___ ___ ___ ___ ___?", "words": ["expired", "have", "your account", "checked", "whether", "you"], "answer": "Have you checked whether your account expired?"},
+{"prompt": "Did the health center confirm your appointment?", "line": "No, ___ ___ ___ ___ ___ ___.", "words": ["message", "send", "did", "a", "not", "they", "results"], "answer": "No, they did not send a message."},
+{"prompt": "You should consider joining the environmental club.", "line": "___ ___ ___ ___ first ___ ___?", "words": ["about", "membership", "I", "email", "should", "who"], "answer": "Who should I email first about membership?"},
+{"prompt": "I can’t figure out the new schedule for our rehearsal.", "line": "___ ___ ___ ___ ___ ___.", "words": ["posted", "I", "where", "the update", "know", "is"], "answer": "I know where the update is posted."},
+{"prompt": "A lot of students have submitted photos to the photography contest.", "line": "___ ___ ___ ___ ___ ___?", "words": ["pictures", "should", "too", "class", "send", "our"], "answer": "Should our class send pictures too?"},
+{"prompt": "I’m not sure which bus goes to the sports complex.", "line": "___ ___ ___ ___ ___ ___ ___.", "words": ["the gym", "stops", "take", "the", "one", "behind", "that"], "answer": "Take the one that stops behind the gym."},
+{"prompt": "Did the cashier accept your meal card?", "line": "Unfortunately, ___ ___ ___ ___ ___ ___.", "words": ["it", "not", "scanner", "could", "read", "the"], "answer": "Unfortunately, the scanner could not read it."},
+{"prompt": "I heard the tutoring center changed its sign-up process.", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["students", "know", "register", "do", "how", "you", "can", "already"], "answer": "Do you know how students can register?"},
+{"prompt": "I forgot which lab assistant handles equipment requests.", "line": "___ ___ ___ ___ ___ ___.", "words": ["works", "the assistant", "in storage", "who", "can help", "you"], "answer": "The assistant who works in storage can help you."},
+{"prompt": "For some reason, the printer charged me twice.", "line": "___ ___ ___ ___ ___ ___?", "words": ["know", "do", "refunds", "who", "handles", "you"], "answer": "Do you know who handles refunds?"}
+]},
+{"name": "Test 5", "items": [
+{"prompt": "The advising office moved to a different building.", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["located", "tell me", "it", "can", "where", "you", "is"], "answer": "Can you tell me where it is located?"},
+{"prompt": "I don’t recognize the person at the front desk.", "line": "___ ___ ___ ___ ___.", "words": ["new customers", "works", "who", "handles", "the employee", "that’s"], "answer": "That’s the employee who handles new customers."},
+{"prompt": "Did the driver pick everyone up from the north gate?", "line": "No, ___ ___ ___ ___ ___.", "words": ["stop", "there", "he", "not", "did"], "answer": "No, he did not stop there."},
+{"prompt": "The lights in the studio suddenly went out.", "line": "___ probably ___ ___ ___ ___.", "words": ["I", "failed", "why", "know", "the power", "think"], "answer": "I probably know why the power failed."},
+{"prompt": "Our professor assigned five novels this semester.", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["of", "them", "copies", "can", "borrow", "where", "I"], "answer": "Where can I borrow copies of them?"},
+{"prompt": "I need help choosing classes for next term.", "line": "___ ___ ___ ___ ___ ___.", "words": ["advisor", "who", "new students", "works with", "the", "is available"], "answer": "The advisor who works with new students is available."},
+{"prompt": "Did you locate the receipt for your new lab goggles?", "line": "Yes, ___ ___ ___ ___ ___ ___ ___.", "words": ["found", "the cashier", "it", "who", "sold them", "me", "to"], "answer": "Yes, the cashier who sold them to me found it."},
+{"prompt": "The copy machine jammed while I was printing the handouts.", "line": "___ ___ ___ ___ ___ ___.", "words": ["fixes it", "is", "who", "downstairs", "the technician", "probably"], "answer": "The technician who fixes it is probably downstairs."},
+{"prompt": "The advising website lists two different office locations.", "line": "___ ___ which ___ ___ ___.", "words": ["correct", "I", "address", "wonder", "is"], "answer": "I wonder which address is correct."},
+{"prompt": "The bike rack outside the library is completely full.", "line": "___ ___ ___ ___ ___ ___?", "words": ["park", "my bike", "where", "should", "I", "go to"], "answer": "Where should I go to park my bike?"}
+]},
+{"name": "Test 6", "items": [
+{"prompt": "The elevator in the science building is out of service.", "line": "___ ___ ___ ___ ___ ___ ___ the lab?", "words": ["stairs", "I", "reach", "should", "which", "use", "to"], "answer": "Which stairs should I use to reach the lab?"},
+{"prompt": "The equipment closet is locked, and the class starts soon.", "line": "___ ___ ___ ___ ___ ___ downstairs.", "words": ["is", "technician", "has", "who", "the keys", "the"], "answer": "The technician who has the keys is downstairs."},
+{"prompt": "Did the store get the package I sent back?", "line": "No, ___ ___ ___ ___ ___.", "words": ["received", "it", "did", "not", "they", "have"], "answer": "No, they have not received it."},
+{"prompt": "I found a jacket in the practice room.", "line": "___ ___ ___ who ___ ___ ___.", "words": ["it", "belongs to", "because", "a student", "was", "rehearsing", "today"], "answer": "It belongs to a student who was rehearsing today."},
+{"prompt": "Did the bookstore make you pay a fee for the workbook?", "line": "No, ___ ___ ___ ___ ___ ___.", "words": ["did", "charge", "it", "not", "me", "because", "extra"], "answer": "No, it did not charge me extra."},
+{"prompt": "The new parking meters aren’t working.", "line": "___ ___ ___ ___ ___ ___?", "words": ["know", "do", "who", "fixes", "those machines", "you"], "answer": "Do you know who fixes those machines?"},
+{"prompt": "The main entrance to the stadium is closed.", "line": "___ ___ ___ ___ ___ ___?", "words": ["should", "use", "which", "instead", "door", "I"], "answer": "Which door should I use instead?"},
+{"prompt": "I accidentally bought the wrong book at the campus bookstore.", "line": "___ ___ where ___ ___ ___ ___.", "words": ["exchange", "it", "can", "I", "know", "you"], "answer": "I know where you can exchange it."},
+{"prompt": "This seminar room is too cold for our review session.", "line": "___ ___ ___ ___ ___ ___ ___.", "words": ["studied before", "warmer", "lounge", "where", "is", "we", "the"], "answer": "The lounge where we studied before is warmer."},
+{"prompt": "The online form wants me to enter a department code.", "line": "___ ___ ___ ___ ___ ___.", "words": ["where", "I", "found", "the code", "know", "can be", "find"], "answer": "I know where the code can be found."}
+]},
+{"name": "Test 7", "items": [
+{"prompt": "I can’t find the registration form for the study abroad opportunity.", "line": "___ ___ ___ ___ ___ ___ ___ ___.", "words": ["need", "my office", "you", "is", "form", "the", "in", "which"], "answer": "The form which you need is in my office."},
+{"prompt": "My campus mailbox is empty, but the grant letter should have arrived.", "line": "___ ___ ___ ___ ___ ___ ___ ___?", "words": ["whether", "asked", "mailed", "office", "have", "it", "you", "the"], "answer": "Have you asked whether the office mailed it?"},
+{"prompt": "Did the gym lend you a lock for the locker?", "line": "No, ___ ___ ___ ___ ___ ___.", "words": ["give", "did", "me", "they", "one", "not"], "answer": "No, they did not give me one."},
+{"prompt": "The planetarium show still has open seats.", "line": "___ ___ ___ two ___?", "words": ["reserve", "should", "we", "tickets"], "answer": "Should we reserve two tickets?"},
+{"prompt": "The rehearsal schedule is completely different today.", "line": "___ ___ ___ ___ ___ ___?", "words": ["know", "who", "changed", "it", "do", "you", "because"], "answer": "Do you know who changed it?"},
+{"prompt": "Someone left a violin case outside the practice rooms.", "line": "___ probably ___ ___ ___ whose ___ ___ ___.", "words": ["lesson", "it", "belongs to", "ended", "a", "student", "early"], "answer": "It probably belongs to a student whose lesson ended early."},
+{"prompt": "Sorry, but the archive room only allows pencils.", "line": "___ ___ ___ ___ ___ ___?", "words": ["outside", "should", "leave", "pen", "I", "my", "after"], "answer": "Should I leave my pen outside?"},
+{"prompt": "I need to return this sweater, but I lost the receipt.", "line": "___ ___ ___ ___ ___ ___ ___.", "words": ["the", "can", "manager", "who", "probably help", "handles", "returns"], "answer": "The manager who handles returns can probably help."},
+{"prompt": "The laundry machine took my coins, but didn’t start.", "line": "___ ___ ___ ___ ___ ___.", "words": ["how", "a refund", "gives", "know", "I", "to", "get"], "answer": "I know how to get a refund."},
+{"prompt": "The movie starts in twenty minutes, but the line for tickets is really long.", "line": "___ ___ buy ___ ___ ___?", "words": ["should", "get", "them", "we", "online", "instead"], "answer": "Should we buy them online instead?"}
+]},
+{"name": "Test 8", "items": [
+{"prompt": "I need to return this textbook since I dropped the class.", "line": "___ ___ ___ ___ ___ ___.", "words": ["inside", "handles", "who", "the clerk", "refunds", "is"], "answer": "The clerk who handles refunds is inside."},
+{"prompt": "The apartment manager said all visitors need parking permits.", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["guests", "can get", "do", "where", "know", "them", "you"], "answer": "Do you know where guests can get them?"},
+{"prompt": "The dryer stopped before my clothes were dry.", "line": "___ ___ ___ ___ ___ nearby.", "words": ["who", "repairs", "the dryers", "is", "the attendant"], "answer": "The attendant who repairs the dryers is nearby."},
+{"prompt": "Did the café give you the student discount?", "line": "No, ___ ___ ___ ___ ___.", "words": ["apply", "the cashier", "did", "not", "the discount"], "answer": "No, the cashier did not apply the discount."},
+{"prompt": "I have to run to the package pickup desk before it closes!", "line": "___ ___ ___ here ___?", "words": ["wait", "for you", "should", "I"], "answer": "Should I wait here for you?"},
+{"prompt": "The front desk gave me two different Wi-Fi passwords.", "line": "___ ___, ___ ___ ___ ___ ___.", "words": ["don’t", "one", "I", "works", "know", "which", "worry"], "answer": "Don’t worry, I know which one works."},
+{"prompt": "I left my water bottle in the yoga studio.", "line": "___ ___ whose ___ ___ ___ ___ ___.", "words": ["found", "class", "the", "it", "instructor", "ended", "just"], "answer": "The instructor whose class just ended found it."},
+{"prompt": "I heard the copy shop sells really great lab notebooks.", "line": "___ ___ ___ ___ ___?", "words": ["I", "buy", "where", "one", "can"], "answer": "Where can I buy one?"},
+{"prompt": "There are several repair shops beside the station.", "line": "___ ___ ___ ___ ___ ___ ___?", "words": ["cheapest", "do", "one", "know", "which", "you", "is", "although"], "answer": "Do you know which one is cheapest?"},
+{"prompt": "Did the pharmacy text you about the refill?", "line": "No, ___ ___ ___ ___ ___.", "words": ["send", "it", "a message", "did", "not"], "answer": "No, it did not send a message."}
+]}
+]}
