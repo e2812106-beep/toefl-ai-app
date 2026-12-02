@@ -23,8 +23,9 @@ function examMenu(){rs("examMenu");
 }
 // TOEFL tab → Mock exam: the full timed tests
 function mockMenu(){rs("mockMenu");
- app.innerHTML=`<h1>Mock exam</h1>${mcard('id="st"',"folder","Saved tests","Real timed practice")}${mcard('id="ls"',"head","Listening tests","Timed practice with audio")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ app.innerHTML=`<h1>Mock exam</h1>${mcard('id="fe"',"exam","Full Exam","All four sections, like the real test")}${mcard('id="st"',"doc","Reading Section","Timed reading tests")}${mcard('id="ls"',"head","Listening Section","Timed listening tests with audio")}${mcard('id="wr"',"pencil","Writing Section","Timed writing tasks")}${mcard('id="sp"',"mic","Speaking Section","Timed speaking tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("bk").onclick=goBack;
+ ["fe","wr","sp"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
 }
 // TOEFL tab → Exam practice: AI tasks and random mixes
 function practiceMenu(){rs("practiceMenu");
@@ -33,7 +34,7 @@ function practiceMenu(){rs("practiceMenu");
 }
 function savedTests(){rs("savedTests");
  const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];
- app.innerHTML=`<h1>Saved tests</h1>${D.error?`<div class="card warn">${esc(D.error)}</div>`:""}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):'<div class="card">No tests yet.</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
+ app.innerHTML=`<h1>Reading Section</h1>${D.error?`<div class="card warn">${esc(D.error)}</div>`:""}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):'<div class="card">No tests yet.</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
  document.getElementById("hm").onclick=goBack;
 }
