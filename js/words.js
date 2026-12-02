@@ -35,7 +35,7 @@ async function lookup(sp){
   if(document.getElementById("pop")!==p)return;
   const base=r.base||word,saved=hasV(base);
   p.innerHTML=`<div class="muted">${esc(r.pos||"")}</div><b>${esc(base)}</b><div class="tr">${esc(r.translation)}</div><p style="margin:8px 0">${esc(r.example)}<br><span class="muted">${esc(r.example_ru||"")}</span></p><button class="btn" id="sv" ${saved?"disabled":""}>${saved?"Saved ✓":"Save to vocabulary"}</button>`;
-  document.getElementById("sv").onclick=e=>{V.push({word:base,pos:r.pos||"",translation:r.translation,example:r.example,example_ru:r.example_ru||""});saveV();e.target.textContent="Saved ✓";e.target.disabled=true};
+  document.getElementById("sv").onclick=e=>{V.push({word:base,pos:r.pos||"",translation:r.translation,example:r.example,example_ru:r.example_ru||""});saveV();skMark("w");e.target.textContent="Saved ✓";e.target.disabled=true};
   place(p,sp);
  }catch(e){
   if(document.getElementById("pop")!==p)return;

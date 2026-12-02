@@ -18,7 +18,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 | **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Saved tests*, timed reading exams, and *Listening tests*, timed listening exams with audio), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
-| **Account** | Welcome screen, "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
+| **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
 
 Other features:
 - **Click any word** in a reading passage to get an AI translation into Russian, and save it to your vocabulary.
@@ -62,6 +62,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/vocabulary.js` | Vocabulary tab menu and the Dictionary |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
 | `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
+| `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Account tab home screen, word of the day, My progress |
 | `js/account.js` | Sign in, sign out, syncing progress with the cloud, the daily AI allowance bar |
 | `js/main.js` | Tab bar, reopening the last screen after a reload, and starting the app (`load().then(start)`). **Must stay last** |
@@ -85,7 +86,7 @@ To add a grammar topic: add a JSON file in `grammar/` and add the topic (with it
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_grlang` (Grammar language, `ru` or `en`, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
