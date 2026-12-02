@@ -2,6 +2,8 @@
 
 Guide for Claude (and humans) working on **Your English Studio** (`toefl-ai-app`).
 
+> **Start here: read [`ROADMAP.md`](ROADMAP.md) first.** It says what is live, what is waiting on Eldar, the next ideas, known bugs and limitations, and the decisions already made. **At the end of your work, update `ROADMAP.md`** in the same pull request (current state, new ideas, bugs, decisions and the "Last updated" line).
+
 ## Rules for working on this project
 
 1. **The owner is a beginner.** Explain every change in simple, plain language: what you changed, why, and how to check it works. Avoid jargon, or explain it when you must use it.
@@ -39,6 +41,7 @@ plan.json                Content of the 8-week plan (16 topics, final test). Tal
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
+ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
 worker/README.md         How the Worker is set up (bindings, database tables)
 ```

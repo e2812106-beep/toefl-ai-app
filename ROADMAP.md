@@ -1,0 +1,117 @@
+# ROADMAP.md
+
+The project's status file for **Your English Studio** (`toefl-ai-app`): what is live, what is waiting, what comes next, known problems, and the decisions Eldar has made.
+
+**How to use this file**
+- **Read it first**, before starting any work (together with `CLAUDE.md`, which explains how the code works).
+- **Update it at the end** of every piece of work, in the same pull request: move finished items to *Current state*, add new ideas, bugs and decisions, and change the "Last updated" line.
+- Only call something **live** once its pull request is merged into `main`.
+- Write in plain, simple language. Eldar is a beginner.
+
+_Last updated: 2026-12-02, after PR #30._
+
+---
+
+## 1. Current state (live on the site)
+
+Everything below is merged into `main` (PRs #11–#30) and live on GitHub Pages.
+
+### TOEFL tab
+| Part | What's live | Where the content is |
+|---|---|---|
+| **Exam guide** | How the TOEFL works, section by section. The Writing part links to the writing practice pages. | `exam-guide.json`, `js/exam-guide.js` |
+| **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
+| **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
+| **Mock exam → Reading Section** | **4 Reading tests**, two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
+| **Mock exam → Listening Section** | **3 Listening tests** (Tests 1–3), each with Module 1 and an **easy** Module 2 (23 clips, 34 questions per test). Each clip plays once, the clock stops while audio plays. No hard Module 2 yet, so everyone gets the easy one (the results screen says so). PR #13, #18, #19, #21. | `tests/listening.json`, `audio/test1–3/` |
+| **Mock exam → Writing Section** | *Writing practice* with: **Build a Sentence** tests 1–8 (drag or tap words, 7-min clock, Check answers); **Write an E-mail** tests 1–16 (7-min clock, word count, drafts, Check with AI, hidden sample answer); **Academic Discussion** tests 1–25 (10-min clock, 120-word bar, Check with AI, 0–2 sample answers); **Writing templates** page and **Speaking templates** page. Done tests get a "✓ Done" mark with the last score. PR #26–#30. | `tests/build-sentence.json`, `tests/write-email.json`, `tests/academic-discussion.json`, `js/writing.js`, `js/templates.js` |
+| **Mock exam → Speaking Section** | "Coming soon" (only the Speaking templates page exists, reached from Writing templates) | |
+| **Exam practice** | *Train text* (AI writes a new reading task) and *Random exam* (a mix of saved Reading tasks) | `js/ai-practice.js`, `js/exam.js` |
+
+### Grammar tab
+- **Grammar library → Present Tenses**: the full course to Eldar's syllabus (PR #25): 5 blocks, 15 mini-topics, Midterms 1–3 and a Final mini-exam (80% to pass). Each mini-topic: Learn → Practice 1 → Practice 2 → Mini-test. AI buttons: *Check with AI* (writing), *Why is my answer wrong?*, *Is my translation also right?* (Worker task `grammar`).
+- **Russian mode** (globe button in Grammar library): explanations in Russian, example sentences in English with a small Russian translation (PR #22).
+- **Course**, **Exam** and **Random practice** on the Grammar menu: "Coming soon".
+- Present Tenses is the **only** grammar topic so far.
+
+### Vocabulary tab
+- **Dictionary** (AI word lookup), **My vocabulary** (saved words), **Train vocabulary** (AI exercises from saved words: fill, translate, match).
+- **Academic list**: *Explore the word list* has sublists **1–3** (180 words) with "Mark as learned". Sublists 4+ and *Start practice* show "Coming soon".
+- Tap any word in reading passages, the 8-week plan and writing samples to translate it and save it.
+
+### Account tab
+- Sign in with a 5-character code from the teacher, sign out.
+- **Daily streak** (PR #23): a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise. Streak page with current and best streak, today's checklist and a calendar. Synced to the cloud.
+- "AI left today" bar, test count, word count, Word of the day, My progress page, bug-report link.
+
+### Behind the scenes
+- **Cloudflare Worker** (`https://toefl-ai.e2812106.workers.dev/`) does AI, sign-in and cloud saving. Its tasks now include `grammar`, `email` and `discussion`. Eldar pasted the latest `worker/worker.js` into Cloudflare on 2026-12-02 and confirmed the AI buttons work.
+- All test content is in **JSON files in this repo** (moved from Google Sheets on 2026-12-01, PR #17).
+- Synced to the cloud: saved words, finished tests, learned academic words, grammar progress, streak.
+
+---
+
+## 2. In progress / waiting on Eldar
+
+| Item | What's needed | From whom |
+|---|---|---|
+| **Listening Test 3, one missing transcript line** | The PDF repeated line 2 instead of the real line 3 of Module 1 (clip `audio/test3/m1-response3.mp3`, task `t3-m1-r3`). The answer is "Try asking for an extension." That one question has no AI explanation until Eldar listens to the clip and sends the line. | Eldar |
+| **Listening Tests 4–10** | Eldar has audio for about 10 mock exams. For each test, send the full mp3 and the PDF (questions, answer key, transcripts); Claude cuts the clips and adds the test. | Eldar sends files, then Claude |
+| **Listening module times** | `LISTEN.minutes` is `[10, 8]` (answering time for Module 1 and 2). This was a first guess; Eldar hasn't confirmed it. | Eldar to confirm |
+
+No pull requests are open right now (checked 2026-12-02).
+
+---
+
+## 3. Next ideas
+
+Roughly in the order they came up. Nothing here is started.
+
+- **Listening Tests 4–10** (see above).
+- **Hard Module 2 for Listening**, if Eldar finds audio for it.
+- **Speaking Section** in Mock exam (now "Coming soon"). The Speaking templates page already exists and could be linked from it.
+- **Full Exam** in Mock exam (all four sections in one go, now "Coming soon").
+- **More grammar topics** after Present Tenses (Present Tenses was only the first). Follow the grammar rules in `CLAUDE.md`, with Russian for everything.
+- Grammar menu parts still "Coming soon": **Course**, **Exam**, **Random practice**.
+- **Academic Word List sublists 4+**, and **Start practice** for the academic list.
+- **More Reading tests** (4 so far).
+- Possible later: Russian explanations in TOEFL mock exam mistakes (needs a Worker change), cloud sync for writing done marks and drafts, cloud sync for 8-week plan progress. Eldar chose to leave these out for now (see Decisions log).
+
+---
+
+## 4. Known bugs and limitations
+
+- **Worker changes are manual.** Editing `worker/worker.js` doesn't change the live Worker. After a PR that changes it, Eldar must paste the whole file into Cloudflare (Workers & Pages → toefl-ai → Edit code → Deploy). Until then, the new AI buttons say "isn't available right now".
+- **AI and sign-in can't be tested on localhost.** The Worker only accepts requests from the GitHub Pages address, so AI features are only checked on the live site after merging.
+- **Saved on the device only, not synced:** writing done marks and last scores (`toefl_writing`), E-mail and Discussion drafts (`toefl_email`, `toefl_discussion`), 8-week plan progress (`toefl_plan`), Grammar language choice (`toefl_grlang`). On another phone or computer these start empty.
+- **Streak uses the device's date.** A day is counted by the phone's or computer's local date.
+- **Listening:** no hard Module 2 for any test yet; Test 3 has one question without an AI explanation (missing transcript line).
+- **Answers are public.** The tests JSON files are part of the website, so anyone who knows where to look can read the answers.
+- **Russian mode is Grammar only.** TOEFL exam explanations, writing feedback and the rest of the app are in English.
+- **Academic Discussion tests 9 and 10 have no sample answer** (the button says "No sample answer for this one"). The 25 discussion texts were cleaned of extra spaces but not proofread word by word.
+- **Old copies in the browser.** After an update, a student may need to reload once. Remember to raise the `?v=` numbers (see `CLAUDE.md`).
+- **No automatic tests.** Every change is checked by hand on a phone-sized screen.
+
+---
+
+## 5. Decisions log
+
+Newest first. Add a line whenever Eldar makes a choice that future work should follow.
+
+| Date | Decision | Why / notes |
+|---|---|---|
+| 2026-12-02 | Writing done marks stay **on the device only**, not synced. | Eldar: "no need for now". Syncing would change how progress is saved. |
+| 2026-12-02 | Writing Section has three tasks (Build a Sentence, Write an E-mail, Academic Discussion) plus Writing and Speaking templates pages. Clocks are only a guide: they turn red at 0:00 and don't stop the student. | Eldar's design. |
+| 2026-12-02 | Writing practice lives under **Mock exam → Writing Section**, not Exam practice. | Eldar asked to move it (PR #27). |
+| 2026-12-02 | Writing samples and templates keep Eldar's wording; only obvious typos are fixed, and every change is reported. No links to outside websites. | Agreed while adding E-mail and templates. |
+| 2026-12-02 | Present Tenses rebuilt to Eldar's 5-block, 15-mini-topic syllabus. Open answers get **AI feedback plus a model answer**. | Eldar chose AI feedback over model-answer-only. |
+| 2026-12-02 | **Grammar content rules** (exercise library, Learn → Practice 1 → Practice 2 → Mini-test → AI help) apply to every grammar topic. They live in `CLAUDE.md`, "Grammar content guidelines". | Eldar's standing rules. |
+| 2026-12-02 | Mock exam has five buttons: Full Exam, Reading, Listening, Writing, Speaking. Reading screen renamed "Reading Section". | Eldar's layout (PR #24). |
+| 2026-12-02 | Daily streak = save a word + finish a Train vocabulary exercise + finish a Train text exercise, synced to the cloud. | Eldar's rule (PR #23). |
+| 2026-12-01 | **Russian option in Grammar only.** TOEFL exam mistake explanations stay in English for now. | Would need a Worker change; can be a separate step later. |
+| 2026-12-01 | **Test data moved from Google Sheets to JSON files** in the repo. Editing the Sheets no longer changes the app. | Faster, doesn't break if Google changes, every edit has history. Cost: each change needs a commit. |
+| 2026-12-01 | Listening audio is cut into **one clip per recording** at the silent gaps (not one long file). Each clip plays once. The ~17 s intro, the module break and the ending are left out. | Easier to keep audio in step with the questions. |
+| 2026-12-01 | Listening tests without a hard Module 2 send everyone to the easy one. | Eldar only has audio for the routing and easy modules. |
+| 2026-12-01 | TOEFL tab order: Exam guide, 8-week plan, Mock exam, Exam practice. | Eldar's layout (PR #16). |
+| 2026-12-01 | 8-week plan restyled to the site, its Telegram link and source labels removed. Progress saved on the device only. | PR #14. |
+| 2026-12-01 | **Ask before pushing or opening a pull request.** Keep the exam engine style (two modules, routing, results, AI explanations). | Project instructions. |
