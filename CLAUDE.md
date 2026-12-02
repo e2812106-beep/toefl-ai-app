@@ -118,7 +118,7 @@ Each block of mini-topics ends with a midterm where the syllabus asks for one, a
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced), `toefl_discussion` (Academic Discussion drafts, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced), `toefl_discussion` (Academic Discussion drafts, not synced), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
@@ -152,7 +152,9 @@ Listening tests use the same exam engine as Reading (two modules, routing, resul
 
 ## Build a Sentence (js/writing.js)
 
-The questions are in **`tests/build-sentence.json`** (path in `BAS.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). The file is `{"tests": [{"name": "Test 1", "items": [...]}]}`. Each item has `prompt` (what the other person says), `line` (the reply, with `___` for each gap), `words` (the word bank; a chip can be several words, like `the menu`; extra words that aren't used are allowed) and `answer` (the full correct sentence). The app works out which word goes in which gap by comparing `line`, `words` and `answer`, so they must fit together; if they don't, the question shows a warning. Students drag words into gaps (or tap a word to fill the next gap, tap a filled gap to empty it). Nothing is checked until *Check answers*. Results are not saved.
+The questions are in **`tests/build-sentence.json`** (path in `BAS.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). The file is `{"tests": [{"name": "Test 1", "items": [...]}]}`. Each item has `prompt` (what the other person says), `line` (the reply, with `___` for each gap), `words` (the word bank; a chip can be several words, like `the menu`; extra words that aren't used are allowed) and `answer` (the full correct sentence). The app works out which word goes in which gap by comparing `line`, `words` and `answer`, so they must fit together; if they don't, the question shows a warning. Students drag words into gaps (or tap a word to fill the next gap, tap a filled gap to empty it). Nothing is checked until *Check answers*.
+
+**Done marks (all three writing tasks):** a test counts as done when the student presses *Check answers* (Build a Sentence) or *Check with AI* / *Reveal sample answer* after writing (E-mail, Discussion). It is saved in `toefl_writing` (`wMark()` in `js/writing.js`) and the test list shows "✓ Done" with the last score.
 
 ## Write an E-mail (js/writing.js)
 
@@ -160,7 +162,7 @@ The tasks are in **`tests/write-email.json`** (path in `EML.file` in `js/setting
 
 ## Write for an Academic Discussion (js/writing.js)
 
-The tasks are in **`tests/academic-discussion.json`** (path in `DSC.file` in `js/settings.js`, `minutes`: 10). Each test: `{"name": "Test 1", "professor": {"name": "Dr. Diaz", "text": "the question"}, "students": [{"name": "Claire", "text": "..."}, {"name": "Paul", "text": "..."}], "sample": "a sample answer"}`. While the list is empty, the page shows "Coming soon". It works like Write an E-mail (word count with a 120-word bar, drafts in `toefl_discussion`, *Check with AI* uses the Worker task `discussion`).
+The tasks are in **`tests/academic-discussion.json`** (path in `DSC.file` in `js/settings.js`, `minutes`: 10). 25 tests so far. Each test: `{"name": "Test 1", "topic": "Medicine", "directions": {"head": "Your professor is teaching…", "bullets": [...], "note": "An effective response…"}, "professor": {"name": "Dr. Kim", "text": "the question"}, "students": [{"name": "Sam", "text": "..."}, {"name": "Tanya", "text": "..."}], "samples": [{"label": "Sample Answer 1 (with template)", "text": "..."}]}`. `samples` can have 0, 1 or 2 answers (0 = the reveal button says "No sample answer for this one"; a label with "template" links to the templates page). It works like Write an E-mail (word count with a 120-word bar, drafts in `toefl_discussion`, *Check with AI* uses the Worker task `discussion`).
 
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 

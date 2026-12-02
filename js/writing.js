@@ -5,6 +5,13 @@
 // The questions are in tests/build-sentence.json (the path is BAS.file in js/settings.js).
 // ===== WRITING PRACTICE =====
 let BSD=null,BSE="";
+// Finished writing tests, saved on this device only (localStorage "toefl_writing"):
+// {bs: {test number: sentences right}, em: {test number: AI score or true}, ds: {...}}. Shown as a ✓ in the test lists.
+const wDone=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;try{localStorage.setItem("toefl_writing",JSON.stringify(d))}catch(e){}}
+// "✓ Done" text for a test card (with the last score if there is one)
+const wTick=(v,of)=>v==null?"":"\u2713 Done"+(typeof v=="number"?" \u00B7 "+v+" / "+of:"");
+const wCount=(part,n)=>{const d=wDone()[part]||{};return Object.keys(d).filter(k=>+k<n).length};
 const BSI="The first part of the TOEFL writing section is “Build a Sentence.” You will see ten sentences. Each sentence will have a reply, but the words will be mixed up. You must put the words back in order. You will have about seven minutes to fix all ten sentences.";
 const bsTok=s=>String(s).toLowerCase().replace(/’/g,"'").split(/[^a-z0-9']+/).filter(Boolean);
 // Works out which word belongs in each gap by comparing the gaps line with the answer.
@@ -30,7 +37,8 @@ async function loadBS(){
 }
 // The three writing tasks, plus the templates page
 function writingMenu(){rs("writingMenu");
- app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order")}${mcard('id="em"',"mail","TOEFL Write an E-mail Questions","Write a short e-mail")}${mcard('id="ds"',"chat","TOEFL Write for an Academic Discussion","Answer a professor's question in about 120 words")}${mcard('id="wt"',"list","Writing templates","Ready-made outlines for the e-mail and discussion tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ const dn=wDone(),k=p=>Object.keys(dn[p]||{}).length,pr=p=>k(p)?` \u00B7 ${k(p)} done \u2713`:"";
+ app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order"+pr("bs"))}${mcard('id="em"',"mail","TOEFL Write an E-mail Questions","Write a short e-mail"+pr("em"))}${mcard('id="ds"',"chat","TOEFL Write for an Academic Discussion","Answer a professor's question in about 120 words"+pr("ds"))}${mcard('id="wt"',"list","Writing templates","Ready-made outlines for the e-mail and discussion tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("bs").onclick=()=>go(bsMenu);
  document.getElementById("em").onclick=()=>go(emMenu);
  document.getElementById("ds").onclick=()=>go(dsMenu);
@@ -49,7 +57,7 @@ async function bsMenu(){rs("bsMenu");
  let d=null;try{d=await loadBS()}catch(e){BSE="Couldn't load the questions. Check your connection and try again."}
  if(tok!==GEN)return;
  app.innerHTML=`<h1>Build a Sentence</h1><div class="card"><p style="margin:0">${esc(BSI)} You can check the detailed guide <a href="#" id="gl" class="bs-link">here</a>.</p></div>
- ${d?d.tests.map((t,i)=>{const m=t.name.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"pencil",t.name,t.items.length+" questions")}).join(""):`<div class="card warn">${esc(BSE)}</div>`}
+ ${d?(()=>{const dn=wDone().bs||{};return d.tests.map((t,i)=>{const m=t.name.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"pencil",t.name,dn[i]!=null?wTick(dn[i],t.items.length):t.items.length+" questions",dn[i]!=null?" wdone":"")}).join("")})():`<div class="card warn">${esc(BSE)}</div>`}
  <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide()};
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>bsRun(i))});
@@ -154,6 +162,7 @@ function bsCheck(){
  BS.checked=true;BS.sel=null;guard=false;
  const n=BS.T.items.filter((it,i)=>it.key&&BS.fill[i].every((j,g)=>j!=null&&bsTok(it.words[j]).join(" ")==bsTok(it.words[it.key[g]]).join(" "))).length;
  BS.T.items.forEach((_,i)=>bsItem(i));
+ wMark("bs",BS.t,n);
  const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(BAS.minutes*60-BS.left);
  document.getElementById("bsc").innerHTML=`<div class="card" style="margin-top:12px"><span class="big">${n} / ${BS.T.items.length}</span><p style="margin:6px 0 0">sentences fully correct. On the real test you get a point only when every word in the sentence is in the right place.</p></div>`;
  document.getElementById("bsb").innerHTML=`<button class="btn alt" id="bk">Back to tests</button><button class="btn" id="ag">Try again</button>`;
@@ -187,7 +196,7 @@ async function emMenu(){rs("emMenu");
  if(tok!==GEN)return;
  const dr=emDrafts();
  app.innerHTML=`<h1>Write an E-mail</h1><div class="card"><p style="margin:0">${esc(EMI)} You can see the complete guide of the writing section <a href="#" id="gl" class="bs-link">here</a>.</p></div>
- ${d?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),to=(t.task.match(/^Write an e-?mail to (.+?)\. In your/i)||[])[1];return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,(to?"To "+to:"")+(dr[i]?" · draft saved":""))}).join(""):`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`}
+ ${d?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),to=(t.task.match(/^Write an e-?mail to (.+?)\. In your/i)||[])[1],dn=(wDone().em||{})[i];return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,dn!=null?wTick(dn,5)+(to?" \u00B7 to "+to:""):(to?"To "+to:"")+(dr[i]?" \u00B7 draft saved":""),dn!=null?" wdone":"")}).join(""):`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`}
  <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide(/write an e-?mail/i)};
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>emRun(i))});
@@ -223,17 +232,18 @@ async function emRun(ti){rs("emMenu");
   const b=document.getElementById("emsm");if(b.innerHTML)return;
   b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample)} words.</p></div>`;
   const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
- document.getElementById("rv").onclick=()=>{endClock();reveal();document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("em",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
   if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your e-mail first, then press Check with AI.</div>`;return}
-  endClock();emSave(ti,ta.value);reveal();
+  endClock();emSave(ti,ta.value);reveal();wMark("em",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your e-mail… This can take up to a minute.</span></div>`;
   const q=T.situation+"\n"+T.task+"\n"+T.points.map(p=>"- "+p).join("\n");
   try{
    const r=await callAI({task:"email",question:q.slice(0,2000),answer:text.slice(0,4000),model:T.sample.slice(0,2000)});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
+   if(typeof r.score=="number")wMark("em",ti,r.score);
    const pts=T.points.map((p,k)=>{const ok=r.points&&r.points[k];return `<li class="${ok?"ok":"warn"}">${ok?"✓":"✗"} ${esc(p)}</li>`}).join("");
    out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
    ${r.points&&r.points.length?`<b>The three points</b><ul class="em-chk">${pts}</ul>`:""}<p style="margin:0">${esc(r.feedback)}</p>
@@ -271,7 +281,7 @@ async function dsMenu(){rs("dsMenu");
  if(tok!==GEN)return;
  const dr=dsDrafts();
  app.innerHTML=`<h1>Write for an Academic Discussion</h1><div class="card">${DSI.map(p=>`<p>${esc(p)}</p>`).join("")}<p style="margin:0">Each test below includes a complete sample question and two possible responses. There are also some <a href="#" id="tpl" class="bs-link">templates for this task</a>.</p></div>
- ${!d?`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`:d.tests.length?d.tests.map((t,i)=>{const m=t.name.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,(t.professor&&t.professor.name?t.professor.name:"")+(dr[i]?" · draft saved":""))}).join(""):`<div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">The discussion questions are being added. In the meantime, have a look at the templates.</p></div>`}
+ ${!d?`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`:d.tests.length?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),dn=(wDone().ds||{})[i],tp=[t.topic,t.professor&&t.professor.name].filter(Boolean).join(" \u00B7 ");return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,dn!=null?wTick(dn,5)+(tp?" \u00B7 "+tp:""):tp+(dr[i]?" \u00B7 draft saved":""),dn!=null?" wdone":"")}).join(""):`<div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">The discussion questions are being added. In the meantime, have a look at the templates.</p></div>`}
  <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("tpl").onclick=e=>{e.preventDefault();go(wtPage)};
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>dsRun(i))});
@@ -284,13 +294,15 @@ async function dsRun(ti){rs("dsMenu");
  const T=d.tests[ti];if(!T){swap(dsMenu);return}
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
  const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;
+ const D=T.directions||{},SM=(T.samples||[]).filter(x=>x&&x.text);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Academic Discussion</span><span class="timer" id="t">${fmt(left)}</span></div>
+ ${D.head?`<details class="card ds-dir"${dsDrafts()[ti]?"":" open"}><summary>Directions</summary><p>${wrap(D.head)}</p>${D.bullets&&D.bullets.length?`<ul class="em-pts">${D.bullets.map(b=>`<li>${wrap(b)}</li>`).join("")}</ul>`:""}${D.note?`<p style="margin:0"><b>${wrap(D.note)}</b></p>`:""}</details>`:""}
  <div class="card" style="margin-top:12px">${post(T.professor||{},true)}${(T.students||[]).map(s=>post(s)).join("")}<p class="muted" style="font-size:14px;margin:8px 0 0">Tap any word to translate it.</p></div>
  <label class="eyebrow" for="emta">YOUR RESPONSE</label>
  <textarea id="emta" class="em-ta" spellcheck="false" autocomplete="off" placeholder="While I appreciate the points made by both ..."></textarea>
  <div class="em-info"><span id="emwc">0 / 120 words</span><span id="emsv" class="muted"></span></div>
  <div class="ds-bar" aria-hidden="true"><span id="dsb"></span></div>
- <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv">Reveal sample answer</button></div>
+ <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv"${SM.length?"":" disabled"}>${SM.length?(SM.length>1?"Reveal sample answers":"Reveal sample answer"):"No sample answer for this one"}</button></div>
  <div id="emai"></div><div id="emsm"></div>
  <div class="row"><button class="btn alt" id="bk">Back to tests</button><button class="btn alt" id="nx"${d.tests[ti+1]?"":" hidden"}>Next test ›</button></div>`;
  const ta=document.getElementById("emta"),wc=document.getElementById("emwc"),sv=document.getElementById("emsv"),bar=document.getElementById("dsb");
@@ -306,20 +318,22 @@ async function dsRun(ti){rs("dsMenu");
   if(!left)clearInterval(iv)},1000);
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(DSC.minutes*60-left)};
  const reveal=()=>{
-  const b=document.getElementById("emsm");if(b.innerHTML)return;
-  b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample||"")}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample||"")} words.</p></div>`;
-  const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
- document.getElementById("rv").onclick=()=>{endClock();reveal();document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+  const b=document.getElementById("emsm");if(b.innerHTML||!SM.length)return;
+  b.innerHTML=SM.map(x=>`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">${esc(x.label||"Sample answer").toUpperCase()}</p><div class="em-text">${wrap(x.text)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">${emCount(x.text)} words${/template/i.test(x.label||"")?` \u00B7 <a href="#" class="bs-link" data-tpl>see the templates</a>`:""}</p></div>`).join("")+`<p class="muted" style="font-size:14px;margin:0 2px 10px">Tap any word in a sample to translate it and save it to your vocabulary.</p>`;
+  b.querySelectorAll("[data-tpl]").forEach(a=>a.onclick=ev=>{ev.preventDefault();go(wtPage)});
+  const r=document.getElementById("rv");r.disabled=true;r.textContent=SM.length>1?"Sample answers shown below":"Sample answer shown below"};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("ds",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
   if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your response first, then press Check with AI.</div>`;return}
-  endClock();dsSave(ti,ta.value);reveal();
+  endClock();dsSave(ti,ta.value);reveal();wMark("ds",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your response… This can take up to a minute.</span></div>`;
   const P=T.professor||{},q=`Professor ${P.name||""}: ${P.text||""}\n`+(T.students||[]).map(s=>`${s.name}: ${s.text}`).join("\n");
   try{
-   const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(T.sample||"").slice(0,2000)});
+   const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(SM[0]?SM[0].text:"").slice(0,2000)});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
+   if(typeof r.score=="number")wMark("ds",ti,r.score);
    out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
    <p style="margin:0">${esc(r.feedback)}</p>
    ${r.corrected&&r.corrected.replace(/\s+/g," ")!==text.replace(/\s+/g," ")?`<details class="ga" style="margin:10px 0 0"><summary>Show your response with mistakes fixed</summary><div class="em-text" style="margin-top:6px">${esc(r.corrected.replace(/\\n/g,"\n"))}</div></details>`:""}</div>`;

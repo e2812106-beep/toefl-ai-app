@@ -195,3 +195,7 @@ body.sh main{padding-bottom:110px}
 .tp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tp-chip{padding:7px 14px;border-radius:999px;border:1.5px solid var(--teal);color:var(--dg);font-weight:600;font-size:14px;text-decoration:none;background:var(--surface)}
 .tp-q{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg)}.tp-q p{margin:6px 0 0;font-style:italic}
 .tp-a{margin:10px 0 0}.tp-a p{line-height:1.7}
+/* Writing: finished tests get a green tick in the list, and the discussion directions box */
+.mc.wdone .mb{background:#2e9a5b;color:#fff}.mc.wdone .mb .mn{color:#fff}
+.mc.wdone .md{font-weight:600}
+details.ds-dir{margin-top:12px}details.ds-dir>summary{cursor:pointer;font-weight:700;color:var(--dg)}details.ds-dir[open]>summary{margin-bottom:8px}details.ds-dir p{line-height:1.6}
