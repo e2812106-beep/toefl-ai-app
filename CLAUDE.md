@@ -77,9 +77,39 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 Every screen is a function that replaces the contents of `<main id="app">` (for example `home()`, `examMenu()`, `vocab()`).
 
 ### Grammar (js/grammar.js)
-The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess` and `grRunPage`. Exercise types: `choice` (A–D), `typed` (type the answer), `order` (put words in order), `write` (free writing, shows a model answer).
+The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess` and `grRunPage`. Exercise types: `choice` (A–D), `typed` (type the answer), `gaps` (several gaps in a text or dialogue), `order` (put words in order), `write` (free writing, shows a model answer and has AI feedback). Details below.
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`.
+
+**Blocks:** a topic file can have `blocks` (for example Present Tenses has 5): each block is `{id, title, desc, lessons: [lesson ids], assess: "<assessment id>"}`, and the topic page shows the blocks in order with the assessment (midterm or final) right after its block. A lesson without `sections` shows as "Coming soon". Assessments can have `minutes` (a suggested time; the clock is only a guide).
+
+**Exercise item types** (in `practice[].items`, `test.items` and `assessments[].items`): `choice` (`q`, `options`, `answer` 0–3), `typed` (`q` with one `___` or none, `answers`: accepted answers; `ai: true` lets the student ask the AI if their different answer is also right, used for translations), `gaps` (`q` with several `___`, `\n` for new lines, `a`: one entry per gap, each a string or a list; `dlg: true` shows it as a dialogue; each gap is one point), `order` (`answer`, optional `extra` words), `write` (`q`, `model` answer, optional `pic`: `[["emoji","label"], ...]`; not scored; has a *Check with AI* button). Every item can have `explain` / `explain_ru`. Short forms are accepted automatically ("doesn't" = "does not", "she's" = "she is" / "she has"). The AI checks use the Worker task `grammar` (`kind`: `write`, `check` or `why`).
+
+### Grammar content guidelines (Eldar's rules, follow them for every grammar topic)
+
+**Exercise library.** Don't use the same exercise types in every mini-topic. Pick the most relevant ones for each lesson from this library:
+
+| Exercise type | What it tests | Best suited for |
+|---|---|---|
+| Multiple choice | Recognising the correct grammar form or meaning | All mini-topics |
+| Fill in the gaps | Applying a grammar rule in a sentence or text | All mini-topics |
+| Sentence transformation | Changing affirmative, negative, question or tense structures | Form and comparison lessons |
+| Error correction | Recognising and fixing common grammatical mistakes | All mini-topics |
+| Word order | Understanding sentence structure | Simple and Continuous forms |
+| Russian → English translation | Applying grammar when producing English sentences | All mini-topics |
+| Dialogue completion | Applying grammar in realistic communication | Tense comparison and mixed practice |
+| Text completion | Using several grammar structures in context | Mixed and advanced lessons |
+| Meaning comparison | Understanding how grammar choices change meaning | Stative verbs and tense contrasts |
+| Short writing | Producing original sentences or paragraphs | All mini-topics, especially contextual lessons |
+
+**Every mini-topic has the same learning flow:**
+1. **Learn**: 5–7 minutes of explanations, rules, examples and common mistakes.
+2. **Practice 1 (controlled practice)**: 5–8 questions: gap-fills, multiple choice or sentence transformations.
+3. **Practice 2 (apply the grammar)**: 5–8 questions: translation, dialogue completion, error correction or writing.
+4. **Mini-test**: 5–10 questions without hints, to check whether the student understands the concept.
+5. **Optional AI assistance**: explain a wrong answer, or review the student's own sentences.
+
+Each block of mini-topics ends with a midterm where the syllabus asks for one, and each topic ends with a final mini-exam. Everything has a Russian version (see Russian mode below).
 
 **Russian mode:** a language button (globe icon) at the top of *Grammar library* switches the whole Grammar section between English (the default) and Russian. The choice is saved on the device only (`toefl_grlang`, not synced). In the JSON files, the Russian text sits next to the English one with `_ru` added to the field name (`title_ru`, `desc_ru`, `h_ru`, `x_ru`, `label_ru`, `head_ru`, `intro_ru`, `explain_ru`, `afterLabel_ru`, `note_ru`). Example sentences (`eg`) and word chips (`chips`) stay in English and get a small Russian translation from `tr` (one per sentence). In `mistakes`, the 4th item of each row is the Russian explanation. Exercises (questions and options) stay in English; only their explanations are translated. If a Russian text is missing, the English one is shown. Screen texts are translated in `js/grammar.js` with `grS("English", "Русский")`.
 
@@ -140,6 +170,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `vocab` | Vocabulary exercises (`type`: `fill`, `translate`, `match`) |
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
 | `explain` | Explain a mistake after a test |
+| `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
 

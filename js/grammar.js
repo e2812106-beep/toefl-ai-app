@@ -2,7 +2,7 @@
 // Loaded by index.html before the other js/ files. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
 // Content lives in JSON files: grammar/index.json (topics, lesson titles and levels, used by the library and the search)
 // and one file per big topic, for example grammar/present-tenses.json (lessons, practice, tests, midterms, final exam).
-const GRV = "3"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
+const GRV = "5"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
 
 (function () {
   const css = `
@@ -72,6 +72,32 @@ const GRV = "3"; // bump (and in index.html: js/grammar.js?v=) when a grammar fi
 .gr-lm{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:170px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px}
 .gr-lo{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .gr-lo:hover,.gr-lo.on{background:rgba(50,133,104,.12)}.gr-lo .gr-ck{width:20px;height:20px}
+.gr-cont{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 18px;padding:14px 16px;border:0;border-radius:14px;background:var(--dg);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.gr-cont small{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}.gr-cont b{display:block;font-size:17px;line-height:1.3}.gr-cont span{flex:1}.gr-cont i{font-style:normal;font-size:24px}
+.gr-blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin:0 0 14px}
+.gr-bh{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.gr-bn{flex:none;width:42px;height:42px;border-radius:12px;background:var(--dg);color:#fff;display:grid;place-items:center;font:800 19px Inter,system-ui,sans-serif}
+.gr-bk{display:block;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gr-bt{display:block;font:700 19px/1.2 Inter,system-ui,sans-serif;color:var(--dg)}
+.gr-bd{color:var(--muted);font-size:15px;margin:0 0 8px}
+.gr-bp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0 0 6px}.gr-bp .gr-pb{flex:1;margin:0;height:8px}
+.gr-mt{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gr-mt:focus-visible,.gr-cont:focus-visible,.gr-aib:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gr-mt .num{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px Inter,system-ui,sans-serif;color:var(--muted)}
+.gr-mt.done .num{background:var(--teal);border-color:var(--teal);color:#fff}
+.gr-mt .bx{flex:1;min-width:0}.gr-mt .bx b{display:block;font-size:16px;line-height:1.3}
+.gr-mt .s{display:block;font-size:13px;color:var(--muted)}.gr-mt .s.ok{color:var(--teal);font-weight:600}
+.gr-mt.off{cursor:default;opacity:.55}
+.gr-mt.as .num{border-radius:9px;background:#fde8d6;border-color:#e2a15f;color:#9a4a0c}
+.gr-mt.as.fin .num{background:#ece3f8;border-color:#b79be0;color:#5a35a0}
+.gr-mt.as.done .num{background:var(--teal);border-color:var(--teal);color:#fff}
+.gr-ln{margin:0 0 4px}.gr-ln:last-child{margin:0}
+.gr-dlg{background:color-mix(in srgb,var(--teal) 6%,var(--surface));border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 0;line-height:1.9}
+.gr-pic{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.gr-pic span{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px}.gr-pic i{font-style:normal;font-size:22px;margin-right:6px;vertical-align:-3px}
+.gr-tmr{position:sticky;top:6px;z-index:6;margin:0 0 12px}
+.gr-aib{margin:8px 0 0;padding:8px 14px;border:1.5px solid var(--teal);border-radius:999px;background:var(--surface);color:var(--teal);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.gr-aib:disabled{opacity:.6;cursor:default}
+.gr-air{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface));border-radius:6px;font-size:15px}
 `;
   const st = document.createElement("style");
   st.textContent = css;
@@ -86,7 +112,18 @@ const GRV = "3"; // bump (and in index.html: js/grammar.js?v=) when a grammar fi
 // ----- small helpers -----
 const GRLV = ["A1", "A2", "B1", "B2", "C1"];
 const grEm = (s) => esc(s).replace(/\*([^*]+)\*/g, "<b>$1</b>"); // *word* becomes bold
-const grN = (s) => String(s == null ? "" : s).toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ").trim();
+const grN = (s) => String(s == null ? "" : s).toLowerCase().replace(/[\u2018\u2019`\u00b4]/g, "'").replace(/[\u201c\u201d"\u00ab\u00bb]/g, "").replace(/[,;]/g, " ").replace(/\s+([.!?:])/g, "$1").replace(/[.!?:]+$/g, "").replace(/\s+/g, " ").trim();
+// Short forms count the same as full forms: "doesn't" = "does not", "I'm" = "I am", "she's" = "she is" or "she has".
+const GRSHORT = { "won't": "will not", "can't": "cannot", "can not": "cannot", "shan't": "shall not", "dont": "do not", "doesnt": "does not", "isnt": "is not", "arent": "are not", "havent": "have not", "hasnt": "has not", "didnt": "did not", "wasnt": "was not", "werent": "were not", "cant": "cannot", "wont": "will not", "im": "i am", "ive": "i have" };
+function grForms(s) { // all the full-form spellings of an answer
+  let t = " " + grN(s) + " ";
+  Object.keys(GRSHORT).forEach((k) => { t = t.split(" " + k + " ").join(" " + GRSHORT[k] + " "); });
+  t = t.replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/\s+/g, " ").trim();
+  const sx = /\b(he|she|it|that|what|who|where|there|here|everyone|someone|nobody|everybody|somebody|this)'s\b/g;
+  return sx.test(t) ? [t.replace(sx, "$1 is"), t.replace(sx, "$1 has")] : [t];
+}
+const grSame = (mine, acc) => { const m = grForms(mine); return acc.some((a) => grForms(a).some((f) => m.includes(f))); };
+const grLines = (s) => String(s || "").split("\n").map((x) => `<div class="gr-ln">${x}</div>`).join(""); // a text with line breaks (already made safe)
 function grShuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function grLevels(s) { // "A1", "A2-B1" or "A2–B1" becomes a list of levels
   const m = String(s || "").toUpperCase().match(/[ABC][12]/g) || [];
@@ -245,7 +282,10 @@ async function grLib() {
   document.getElementById("bk").onclick = goBack;
 }
 
-// ----- Big topic page -----
+// ----- Big topic page: blocks of mini-topics, each midterm right after its block -----
+// In the topic JSON, "blocks" lists the blocks in order: {id, title, desc, lessons: [lesson ids], assess: assessment id or ""}.
+// A lesson with no "sections" yet is shown as "Coming soon". A topic without "blocks" shows one plain list.
+const grReady = (l) => (l.sections || []).length > 0;
 async function grTopic(id) {
   rs("gLib");
   const tok = GEN;
@@ -259,14 +299,43 @@ async function grTopic(id) {
   const finished = n > 0 && done === n && passed === real.length;
   const levels = GRLV.filter((x) => ls.some((l) => grLevels(l.level).includes(x)));
   const pct = n ? Math.round(100 * done / n) : 0;
+  const blocks = Array.isArray(d.blocks) && d.blocks.length ? d.blocks : [{ id: "all", lessons: ls.map((l) => l.id), assess: "" }];
+  const num = (lid) => ls.findIndex((l) => l.id === lid) + 1;
+  // the "Continue" card: the first ready mini-topic (or assessment) that isn't finished yet
+  let next = null;
+  for (const bl of blocks) {
+    for (const lid of bl.lessons) { const l = ls.find((x) => x.id === lid); if (l && grReady(l) && !grDone(l)) { next = { l }; break; } }
+    if (next) break;
+    const a = as.find((x) => x.id === bl.assess);
+    if (a && grAsHas(a) && !(grRec(a.id) && grRec(a.id).ok)) { next = { a }; break; }
+  }
+  const lessonRow = (lid) => {
+    const l = ls.find((x) => x.id === lid); if (!l) return "";
+    const ready = grReady(l), dn = grDone(l), s = ready ? grStatus(l) : { c: "", t: grS("Coming soon", "Скоро") };
+    return `<button class="gr-mt${dn ? " done" : ""}${ready ? "" : " off"}" data-l="${esc(l.id)}"${ready ? "" : " disabled"}><span class="num" aria-hidden="true">${dn ? "✓" : num(lid)}</span><span class="bx"><b>${num(lid)}. ${esc(grF(l, "title"))}</b><span class="s ${s.c}">${s.t}</span></span>${grChip(l.level)}</button>`;
+  };
+  const asRow = (aid) => {
+    const a = as.find((x) => x.id === aid); if (!a) return "";
+    const has = grAsHas(a), s = grAsStatus(a), ok = grRec(a.id) && grRec(a.id).ok, fin = a.kind === "final";
+    const info = has ? grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов") + (a.minutes ? ` · ~${a.minutes} ${grS("min", "мин")}` : "") + " · " : "";
+    return `<button class="gr-mt as${fin ? " fin" : ""}${ok ? " done" : ""}${has ? "" : " off"}" data-a="${esc(a.id)}"${has ? "" : " disabled"}><span class="num" aria-hidden="true">${ok ? "✓" : fin ? "F" : "M"}</span><span class="bx"><b>${esc(grF(a, "title"))}</b><span class="s ${s.c}">${info}${s.t}</span></span></button>`;
+  };
+  const blockCard = (bl, k) => {
+    const bls = bl.lessons.map((x) => ls.find((l) => l.id === x)).filter(Boolean), bd = bls.filter(grDone).length;
+    const bp = bls.length ? Math.round(100 * bd / bls.length) : 0;
+    const head = bl.title ? `<div class="gr-bh"><span class="gr-bn" aria-hidden="true">${k + 1}</span><span><span class="gr-bk">${grS("Block", "Блок")} ${k + 1} · ${grPl(bls.length, "mini-topic", "mini-topics", "мини-тема", "мини-темы", "мини-тем")}</span><span class="gr-bt">${esc(grF(bl, "title"))}</span></span></div>${bl.desc ? `<p class="gr-bd">${esc(grF(bl, "desc"))}</p>` : ""}<div class="gr-bp"><div class="gr-pb" role="progressbar" aria-label="${grS("Block progress", "Прогресс блока")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${bp}"><div style="width:${bp}%"></div></div><span>${bd} / ${bls.length}</span></div>` : "";
+    return `<section class="gr-blk">${head}${bl.lessons.map(lessonRow).join("")}${bl.assess ? asRow(bl.assess) : ""}</section>`;
+  };
+  const nextTitle = next ? (next.l ? `${num(next.l.id)}. ${grF(next.l, "title")}` : grF(next.a, "title")) : "";
   app.innerHTML = `<h1>${esc(grF(d, "title"))}</h1><p class="muted" style="margin:0 0 8px">${esc(grF(d, "desc") || "")}</p><div class="gr-chips" style="margin:0 0 14px">${levels.map(grChip).join("")}</div>
-<div class="gr-prog"><div class="top"><b>${grS("Your progress", "Ваш прогресс")}</b><span class="muted">${done} / ${n}</span></div><div class="gr-pb" role="progressbar" aria-label="${grS("Topic progress", "Прогресс по теме")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><span class="muted">${grS(`You've completed ${done} ${done === 1 ? "mini-topic" : "mini-topics"}.`, `Пройдено мини-тем: ${done}.`)}${real.length ? grS(" Assessments passed: ", " Сдано контрольных: ") + passed + grS(" of ", " из ") + real.length + "." : ""}</span>${finished ? `<p class="ok" style="margin:8px 0 0"><b>${grS("Topic completed", "Тема пройдена")} \u2713</b></p>` : ""}</div>
-<h2 class="gr-h2" style="margin-top:0">${grS("Mini-topics", "Мини-темы")}</h2>
-${n ? ls.map((l, i) => { const s = grStatus(l); return `<button class="gr-row" data-i="${i}"><span class="gr-rh">${grChip(l.level)}<b>${i + 1}. ${esc(grF(l, "title"))}</b>${grDone(l) ? grCheck : ""}</span><span class="gr-rd">${esc(grF(l, "desc") || "")}</span><span class="gr-st ${s.c}">${s.t}</span></button>`; }).join("") : `<div class="card">${grS("The lessons are coming soon.", "Уроки скоро появятся.")}</div>`}
-${as.length ? `<h2 class="gr-h2">${grS("Assessments", "Контрольные работы")}</h2>` + as.map((a, i) => { const s = grAsStatus(a), has = grAsHas(a); return `<button class="gr-row${has ? "" : " off"}" data-a="${i}"${has ? "" : " disabled"}><span class="gr-rh"><b>${esc(grF(a, "title"))}</b><span class="gr-tag ${a.kind === "final" ? "gr-tg-f" : "gr-tg-m"}">${esc(grF(a, "afterLabel") || (a.kind === "final" ? grS("Final assessment", "Итоговая работа") : grS("Midterm", "Промежуточный тест")))}</span></span><span class="gr-rd">${esc(grF(a, "desc") || "")}</span>${a.note ? `<span class="gr-rd">${esc(grF(a, "note"))}</span>` : ""}<span class="gr-st ${s.c}">${s.t}</span></button>`; }).join("") : ""}
+<div class="gr-prog"><div class="top"><b>${grS("Your progress", "Ваш прогресс")}</b><span class="muted">${done} / ${n}</span></div><div class="gr-pb" role="progressbar" aria-label="${grS("Topic progress", "Прогресс по теме")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><span class="muted">${grS(`You've completed ${done} of ${n} mini-topics.`, `Пройдено мини-тем: ${done} из ${n}.`)}${real.length ? grS(" Tests passed: ", " Сдано контрольных: ") + passed + grS(" of ", " из ") + real.length + "." : ""}</span>${finished ? `<p class="ok" style="margin:8px 0 0"><b>${grS("Topic completed", "Тема пройдена")} ✓</b></p>` : ""}</div>
+${next ? `<button class="gr-cont" id="grc"><span><small>${done || passed ? grS("Continue", "Продолжить") : grS("Start here", "Начните отсюда")}</small><b>${esc(nextTitle)}</b></span><i aria-hidden="true">›</i></button>` : ""}
+${blocks.map(blockCard).join("")}
 <div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button></div>`;
-  app.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => go(() => grLesson(id, ls[+b.dataset.i].id, "learn")));
-  app.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => go(() => grAssess(id, as[+b.dataset.a].id)));
+  app.querySelectorAll(".gr-mt[data-l]").forEach((b) => b.onclick = () => go(() => grLesson(id, b.dataset.l, "learn")));
+  app.querySelectorAll(".gr-mt[data-a]").forEach((b) => b.onclick = () => go(() => grAssess(id, b.dataset.a)));
+  const c = document.getElementById("grc");
+  if (c) c.onclick = () => go(next.l ? () => grLesson(id, next.l.id, "learn") : () => grAssess(id, next.a.id));
   document.getElementById("bk").onclick = goBack;
 }
 
@@ -297,8 +366,10 @@ async function grLesson(tid, lid, stage) {
   if (!d) { grLoading(grS("Grammar", "Грамматика")); try { d = await grTopicData(tid); } catch (e) { if (tok === GEN) grFail(grS("Grammar", "Грамматика"), () => swap(() => grLesson(tid, lid, stage))); return; } }
   if (tok !== GEN) return;
   const i = d.lessons.findIndex((x) => x.id === lid), l = d.lessons[i];
-  if (!l) { swap(() => grTopic(tid)); return; }
+  if (!l || !grReady(l)) { swap(() => grTopic(tid)); return; }
   scrollTo(0, 0);
+  const blk = (d.blocks || []).find((b) => (b.lessons || []).includes(lid));
+  const nxt = d.lessons.slice(i + 1).find(grReady);
   grSet(lid, (r) => { if (!r.o) r.o = Date.now(); });
   const r = grRec(lid) || {}, ps = l.practice || [], tst = l.test || { items: [] }, pass = tst.pass || 70;
   const go2 = (s) => swap(() => grLesson(tid, lid, s));
@@ -306,19 +377,20 @@ async function grLesson(tid, lid, stage) {
   const qInfo = (k) => grS(`${k} questions. Pass mark: ${pass}%.`, `Вопросов: ${k}. Проходной балл: ${pass}%.`);
   let body = "";
   if (stage === "practice") {
-    body = `<p class="muted">${grS("Practice what you have just learned. Your answers are checked straight away.", "Потренируйте то, что вы только что изучили. Ответы проверяются сразу.")}</p>${ps.length ? ps.map((p, k) => { const dn = (r.pr || []).includes(p.id); return `<button class="gr-row" data-p="${k}"><span class="gr-rh"><b>${esc(grF(p, "title"))}</b>${dn ? grCheck : ""}</span><span class="gr-rd">${grPl((p.items || []).length, "exercise", "exercises", "упражнение", "упражнения", "упражнений")}</span><span class="gr-st ${dn ? "ok" : ""}">${dn ? grS("Done", "Выполнено") : grS("Not done yet", "Ещё не выполнено")}</span></button>`; }).join("") : `<div class="card">${grS("Practice exercises are coming soon.", "Упражнения скоро появятся.")}</div>`}<div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="nx">${grS("Go to the test", "Перейти к тесту")} \u203A</button></div>`;
+    body = `<p class="muted">${grS("Practice what you have just learned. Your answers are checked straight away.", "Потренируйте то, что вы только что изучили. Ответы проверяются сразу.")}</p>${ps.length ? ps.map((p, k) => { const dn = (r.pr || []).includes(p.id); return `<button class="gr-row" data-p="${k}"><span class="gr-rh"><b>${esc(grF(p, "title"))}</b>${dn ? grCheck : ""}</span><span class="gr-rd">${p.intro ? esc(grF(p, "intro")) + " \u00B7 " : ""}${grPl((p.items || []).length, "exercise", "exercises", "упражнение", "упражнения", "упражнений")}</span><span class="gr-st ${dn ? "ok" : ""}">${dn ? grS("Done", "Выполнено") : grS("Not done yet", "Ещё не выполнено")}</span></button>`; }).join("") : `<div class="card">${grS("Practice exercises are coming soon.", "Упражнения скоро появятся.")}</div>`}<div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="nx">${grS("Go to the test", "Перейти к тесту")} \u203A</button></div>`;
   } else if (stage === "test") {
     const has = (tst.items || []).length > 0;
-    body = `<div class="card"><b>${grS("Mini-test", "Мини-тест")}</b><p class="muted" style="margin:6px 0 0">${has ? qInfo(tst.items.length) : grS("The test is coming soon.", "Тест скоро появится.")}</p>${r.sc != null ? `<p style="margin:8px 0 0">${grS("Last score", "Последний результат")}: <b>${Math.round(r.sc)}%</b> \u00B7 <span class="${r.ok ? "ok" : "warn"}">${r.ok ? grS("Passed", "Сдан") : grS("Not passed yet", "Пока не сдан")}</span></p>` : ""}</div><div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button>${has ? `<button class="btn" id="st">${r.sc != null ? grS("Retake the test", "Пройти тест ещё раз") : grS("Start the test", "Начать тест")}</button>` : ""}</div>`;
+    body = `<div class="card"><b>${grS("Mini-test", "Мини-тест")}</b><p class="muted" style="margin:6px 0 0">${has ? qInfo(tst.items.length) : grS("The test is coming soon.", "Тест скоро появится.")}</p>${r.sc != null ? `<p style="margin:8px 0 0">${grS("Last score", "Последний результат")}: <b>${Math.round(r.sc)}%</b> \u00B7 <span class="${r.ok ? "ok" : "warn"}">${r.ok ? grS("Passed", "Сдан") : grS("Not passed yet", "Пока не сдан")}</span></p>` : ""}</div><div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button>${has ? `<button class="btn" id="st">${r.sc != null ? grS("Retake the test", "Пройти тест ещё раз") : grS("Start the test", "Начать тест")}</button>` : ""}</div>${r.ok && nxt ? `<div class="row"><span></span><button class="btn" id="nl">${grS("Next mini-topic", "Следующая мини-тема")} ›</button></div>` : ""}`;
   } else {
     stage = "learn";
     body = `${(l.sections || []).map((s) => `<section class="gr-sec">${s.h ? `<h2>${esc(grF(s, "h"))}</h2>` : ""}${(s.b || []).map(grBlock).join("")}</section>`).join("") || `<div class="card">${grS("This lesson is coming soon.", "Этот урок скоро появится.")}</div>`}<div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="nx">${grS("Go to practice", "Перейти к практике")} \u203A</button></div>`;
   }
-  app.innerHTML = `<h1 style="margin-bottom:6px">${esc(grF(l, "title"))}</h1><div class="gr-meta">${grChip(l.level)}<span>${grS(`Mini-topic ${i + 1} of ${d.lessons.length}`, `Мини-тема ${i + 1} из ${d.lessons.length}`)}</span></div>
+  app.innerHTML = `<h1 style="margin-bottom:6px">${esc(grF(l, "title"))}</h1><div class="gr-meta">${grChip(l.level)}<span>${grS(`Mini-topic ${i + 1} of ${d.lessons.length}`, `Мини-тема ${i + 1} из ${d.lessons.length}`)}${blk && blk.title ? ` · ${esc(grF(blk, "title"))}` : ""}</span></div>
 <div class="gr-steps" role="group" aria-label="${grS("Lesson steps", "Шаги урока")}">${steps.map((s) => `<button class="gr-step${s[0] === stage ? " on" : ""}" data-s="${s[0]}"${s[0] === stage ? ' aria-current="step"' : ""}>${s[1]}</button>`).join("")}</div>${body}`;
   app.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { if (b.dataset.s !== stage) go2(b.dataset.s); });
   const bk = document.getElementById("bk"); if (bk) bk.onclick = goBack;
   const nx = document.getElementById("nx"); if (nx) nx.onclick = () => go2(stage === "learn" ? "practice" : "test");
+  const nl = document.getElementById("nl"); if (nl) nl.onclick = () => swap(() => grLesson(tid, nxt.id, "learn"));
   app.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
     const p = ps[+b.dataset.p];
     go(() => grRunPage({ kind: "practice", title: grF(p, "title"), intro: grF(p, "intro"), items: p.items, onCheck: () => grSet(lid, (x) => { if (!x.pr.includes(p.id)) x.pr.push(p.id); }) }));
@@ -344,31 +416,61 @@ async function grAssess(tid, aid) {
   const qInfo = grS(`${a.items.length} questions. Pass mark: ${pass}%.`, `Вопросов: ${a.items.length}. Проходной балл: ${pass}%.`);
   app.innerHTML = `<h1>${esc(grF(a, "title"))}</h1><p class="muted">${esc(grF(a, "desc") || "")}</p>
 ${lack.length ? `<div class="gr-warnbox"><b>${grS("Heads up.", "Обратите внимание.")}</b> ${esc(grF(a, "note") || grS("This assessment is recommended after the related mini-topics.", "Эту работу лучше проходить после соответствующих мини-тем."))} ${grS("You haven't completed all of them yet. You can still start, but some questions may be difficult.", "Вы прошли ещё не все из них. Начать можно, но некоторые вопросы могут показаться трудными.")}</div>` : ""}
-<div class="card"><b>${grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов")}</b><p class="muted" style="margin:6px 0 0">${grS("Pass mark", "Проходной балл")}: ${pass}%.</p>${r && r.sc != null ? `<p style="margin:8px 0 0">${esc(s.t)}</p>` : ""}</div>
+<div class="card"><b>${grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов")}</b><p class="muted" style="margin:6px 0 0">${grS("Pass mark", "Проходной балл")}: ${pass}%.${a.minutes ? grS(` Suggested time: about ${a.minutes} minutes (the clock is only a guide; you can take longer).`, ` Рекомендуемое время: около ${a.minutes} минут (таймер только для ориентира, можно дольше).`) : ""}</p>${r && r.sc != null ? `<p style="margin:8px 0 0">${esc(s.t)}</p>` : ""}</div>
 <div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="st">${r && r.sc != null ? grS("Retake", "Пройти ещё раз") : grS("Start", "Начать")}</button></div>`;
   document.getElementById("bk").onclick = goBack;
-  document.getElementById("st").onclick = () => swap(() => grRunPage({ kind: final ? "final" : "midterm", title: grF(a, "title"), intro: qInfo, items: a.items, pass, onCheck: (ok, tot, pc, passed) => grSet(aid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) }));
+  document.getElementById("st").onclick = () => swap(() => grRunPage({ kind: final ? "final" : "midterm", title: grF(a, "title"), intro: qInfo, items: a.items, pass, minutes: a.minutes, onCheck: (ok, tot, pc, passed) => grSet(aid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) }));
 }
 
-// ----- Exercises: choice, typed, order, write -----
+// ----- Exercises: choice, typed, gaps, order, write -----
+// choice: {q, options, answer (0-3)} · typed: {q with one ___ or none, answers: [accepted answers], ai: true to offer an AI check}
+// gaps: {q with several ___ (and \n for new lines), a: [one entry per gap: an answer or a list of accepted answers], dlg: true for a dialogue}
+// order: {answer: the sentence, extra: [extra words]} · write: {q, model: model answer, pic: [[emoji, label], ...]}
+// Every item may have explain / explain_ru. Each gap counts as one point; write items are not scored.
 function grTokens(it) {
   const words = String(it.answer).trim().split(/\s+/), base = words.concat(it.extra || []);
   let t = grShuffle(base), k = 0;
   while (words.length > 1 && !(it.extra || []).length && t.join(" ") === words.join(" ") && k++ < 8) t = grShuffle(base);
   return t;
 }
-function grItem(it, i, toks) {
+const grAcc = (x) => (Array.isArray(x) ? x : [x]).map(String);
+const grBox = (i, g, acc, label) => `<input class="gr-in" data-in="${i}" data-g="${g}" size="${Math.min(Math.max(...acc.map((x) => x.length)) + 2, 24)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${label}">`;
+function grItem(it, i) {
   const q = it.q || "";
-  if (it.t === "choice") return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q)}</div>${it.options.map((o, k) => `<button class="opt" data-i="${i}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${grEm(o)}</button>`).join("")}<div class="gr-fb" hidden></div></div>`;
+  const ansLbl = grS("Your answer for question", "Ваш ответ на вопрос") + " " + (i + 1);
+  const pic = Array.isArray(it.pic) ? `<div class="gr-pic">${it.pic.map((x) => `<span><i aria-hidden="true">${esc(x[0])}</i>${esc(x[1])}</span>`).join("")}</div>` : "";
+  if (it.t === "choice") return `<div class="gr-it" data-i="${i}"><div class="q">${grLines(`${i + 1}. ` + grEm(q))}</div>${it.options.map((o, k) => `<button class="opt" data-i="${i}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${grEm(o)}</button>`).join("")}<div class="gr-fb" hidden></div></div>`;
   if (it.t === "typed") {
-    const len = Math.max(...(it.answers || [it.answer]).map((a) => String(a).length)) + 2;
-    const inline = q.includes("___");
-    const inp = `<input class="gr-in${inline ? "" : " gr-full"}" data-in="${i}" size="${Math.min(len, 22)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${grS("Your answer for question", "Ваш ответ на вопрос")} ${i + 1}">`;
-    return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${inline ? grEm(q).replace("___", inp) : grEm(q)}</div>${inline ? "" : inp}<div class="gr-fb" hidden></div></div>`;
+    const inline = q.includes("___"), acc = grAcc(it.answers || it.answer);
+    const inp = inline ? grBox(i, 0, acc, ansLbl) : `<input class="gr-in gr-full" data-in="${i}" data-g="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${ansLbl}">`;
+    return `<div class="gr-it" data-i="${i}"><div class="q">${grLines(`${i + 1}. ` + (inline ? grEm(q).replace("___", inp) : grEm(q)))}</div>${inline ? "" : inp}<div class="gr-fb" hidden></div></div>`;
   }
-  if (it.t === "order") return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q || "Put the words in the correct order.")}</div><div class="gr-ord" data-i="${i}"><div class="gr-built" aria-label="${grS("Your sentence", "Ваше предложение")}"></div><div class="gr-bank"></div></div><div class="gr-fb" hidden></div></div>`;
-  if (it.t === "write") return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q)}</div><textarea class="gr-ta" data-ta="${i}" aria-label="${grS("Your answer for question", "Ваш ответ на вопрос")} ${i + 1}"></textarea><div class="gr-fb" hidden></div></div>`;
+  if (it.t === "gaps") {
+    const parts = grEm(q).split("___");
+    let html = parts[0];
+    for (let g = 1; g < parts.length; g++) html += grBox(i, g - 1, grAcc((it.a || [])[g - 1] || ""), ansLbl + ", " + grS("gap", "пропуск") + " " + g) + parts[g];
+    if (it.dlg) { const k = q.indexOf("\n"); return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q.slice(0, k))}</div><div class="gr-dlg">${grLines(html.slice(html.indexOf("\n") + 1))}</div><div class="gr-fb" hidden></div></div>`; }
+    return `<div class="gr-it" data-i="${i}"><div class="q">${grLines(`${i + 1}. ` + html)}</div><div class="gr-fb" hidden></div></div>`;
+  }
+  if (it.t === "order") return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q || grS("Put the words in the correct order.", "Расставьте слова в правильном порядке."))}</div><div class="gr-ord" data-i="${i}"><div class="gr-built" aria-label="${grS("Your sentence", "Ваше предложение")}"></div><div class="gr-bank"></div></div><div class="gr-fb" hidden></div></div>`;
+  if (it.t === "write") return `<div class="gr-it" data-i="${i}"><div class="q">${grLines(`${i + 1}. ` + grEm(q))}</div>${pic}<textarea class="gr-ta" data-ta="${i}" aria-label="${ansLbl}"></textarea><button class="gr-aib" data-ai="${i}">${grS("Check with AI", "Проверить с ИИ")}</button><div class="gr-air" data-air="${i}" hidden></div><div class="gr-fb" hidden></div></div>`;
   return "";
+}
+// AI feedback (the Worker's "grammar" task). kind "write": comments on a free answer. kind "check": is this answer also correct?
+async function grAskAI(it, answer, out, kind) {
+  out.hidden = false;
+  out.innerHTML = `<span class="muted">${grS("Asking the AI", "Спрашиваем ИИ")}…</span>`;
+  const plain = (x) => String(x || "").replace(/\*/g, "");
+  try {
+    const r = await callAI({ task: "grammar", kind, question: plain(it.q).slice(0, 1500), answer: String(answer).slice(0, 1500), model: plain(it.model || grAcc(it.answers || it.answer)[0]).slice(0, 1500), options: it.t === "choice" ? it.options.map(plain) : undefined, lang: grRu() ? "ru" : "en" });
+    if (!out.isConnected) return;
+    if (!r || !r.feedback) throw new Error("empty");
+    const head = kind === "why" ? `<b>${grS("AI explanation", "Объяснение ИИ")}</b><br>` : kind === "check" ? `<b>${r.ok ? grS("AI: your answer is also correct ✓", "ИИ: ваш ответ тоже верный ✓") : grS("AI: this answer isn't quite right.", "ИИ: этот ответ не совсем верный.")}</b><br>` : `<b>${grS("AI feedback", "Отзыв ИИ")}</b><br>`;
+    out.innerHTML = head + esc(r.feedback) + (r.corrected && grN(r.corrected) !== grN(answer) ? `<br><b>${grS("Corrected version", "Исправленный вариант")}:</b> ${esc(r.corrected)}` : "");
+  } catch (e) {
+    if (!out.isConnected) return;
+    out.innerHTML = e && e.message === "limit" ? grS("Today's AI allowance is used up. Compare your answer with the model answer instead.", "Лимит ИИ на сегодня исчерпан. Сравните свой ответ с примером ответа.") : grS("The AI check isn't available right now. Compare your answer with the model answer, or try again later.", "Проверка ИИ сейчас недоступна. Сравните свой ответ с примером ответа или попробуйте позже.");
+  }
 }
 function grRunPage(cfg) {
   rs("gLib");
@@ -376,7 +478,18 @@ function grRunPage(cfg) {
   const ans = items.map(() => null), toks = items.map((it) => it.t === "order" ? grTokens(it) : null);
   let done = false;
   guard = test ? "test" : false;
-  app.innerHTML = `<h1>${esc(cfg.title)}</h1>${cfg.intro ? `<p class="muted">${esc(cfg.intro)}</p>` : ""}${items.map((it, i) => grItem(it, i, toks[i])).join("")}<div class="card" id="grs" hidden></div><div class="row"><button class="btn" id="grck">${grS("Check answers", "Проверить ответы")}</button></div><div class="row"><button class="btn alt" id="grbk">${grS("Back", "Назад")}</button></div>`;
+  const timer = cfg.minutes ? `<div class="bar gr-tmr"><span>${grS("Suggested time", "Рекомендуемое время")}</span><span class="timer" id="grtm">${cfg.minutes}:00</span></div>` : "";
+  app.innerHTML = `<h1>${esc(cfg.title)}</h1>${cfg.intro ? `<p class="muted">${esc(cfg.intro)}</p>` : ""}${timer}${items.map((it, i) => grItem(it, i)).join("")}<div class="card" id="grs" hidden></div><div class="row"><button class="btn" id="grck">${grS("Check answers", "Проверить ответы")}</button></div><div class="row"><button class="btn alt" id="grbk">${grS("Back", "Назад")}</button></div>`;
+  if (cfg.minutes) { // a guide only: when the time is up the student can still finish
+    const end = Date.now() + cfg.minutes * 60000;
+    const iv = setInterval(() => {
+      const el = document.getElementById("grtm");
+      if (!el || done) { clearInterval(iv); return; }
+      const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      el.textContent = left ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : grS("Time's up · you can still finish", "Время вышло · можно закончить");
+      if (!left) clearInterval(iv);
+    }, 1000);
+  }
   const orderDraw = (i) => {
     const box = app.querySelector(`.gr-ord[data-i="${i}"]`), s = ans[i] || [];
     box.querySelector(".gr-built").innerHTML = s.map((j) => `<button class="gr-tok" data-j="${j}">${esc(toks[i][j])}</button>`).join("");
@@ -398,6 +511,11 @@ function grRunPage(cfg) {
     const i = +b.dataset.i; ans[i] = +b.dataset.k;
     app.querySelectorAll(`.opt[data-i="${i}"]`).forEach((x) => x.classList.toggle("sel", x === b));
   });
+  app.querySelectorAll(".gr-aib[data-ai]").forEach((b) => b.onclick = () => {
+    const i = +b.dataset.ai, txt = app.querySelector(`.gr-ta[data-ta="${i}"]`).value.trim(), out = app.querySelector(`.gr-air[data-air="${i}"]`);
+    if (txt.split(/\s+/).length < 3) { out.hidden = false; out.textContent = grS("Write a little more first (at least one full sentence).", "Сначала напишите чуть больше (хотя бы одно полное предложение)."); return; }
+    b.disabled = true; grAskAI(items[i], txt, out, "write").then(() => { b.disabled = false; b.textContent = grS("Check again with AI", "Проверить ещё раз с ИИ"); });
+  });
   document.getElementById("grbk").onclick = goBack;
   document.getElementById("grck").onclick = (ev) => {
     if (done) return;
@@ -405,17 +523,25 @@ function grRunPage(cfg) {
     let ok = 0, tot = 0;
     items.forEach((it, i) => {
       const el = app.querySelector(`.gr-it[data-i="${i}"]`), fb = el.querySelector(".gr-fb");
-      let good = null, correct = "", mine = "";
+      let good = null, correct = "", mine = "", pts = 1, got = 0;
       if (it.t === "choice") {
         good = ans[i] === it.answer; correct = "ABCD"[it.answer] + ". " + it.options[it.answer];
         el.querySelectorAll(".opt").forEach((x) => { const k = +x.dataset.k; x.classList.add("locked"); x.classList.remove("sel"); if (k === it.answer) x.classList.add("good"); else if (k === ans[i]) x.classList.add("bad"); });
       } else if (it.t === "typed") {
-        const inp = el.querySelector(".gr-in"), acc = (it.answers || [it.answer]);
-        mine = inp.value.trim(); good = acc.map(grN).includes(grN(mine)); correct = acc[0];
+        const inp = el.querySelector(".gr-in"), acc = grAcc(it.answers || it.answer);
+        mine = inp.value.trim(); good = grSame(mine, acc); correct = acc[0];
         inp.disabled = true; inp.classList.add(good ? "ok" : "bad");
+      } else if (it.t === "gaps") {
+        const wrong = [];
+        el.querySelectorAll(".gr-in").forEach((inp) => {
+          const g = +inp.dataset.g, acc = grAcc((it.a || [])[g] || ""), y = grSame(inp.value.trim(), acc);
+          inp.disabled = true; inp.classList.add(y ? "ok" : "bad");
+          if (y) got++; else wrong.push(`${g + 1}) <b>${esc(acc[0])}</b>`);
+        });
+        pts = (it.a || []).length; good = got === pts; correct = wrong.join(" · ");
       } else if (it.t === "order") {
-        const built = (ans[i] || []).map((j) => toks[i][j]).join(" "), acc = (it.answers || [it.answer]);
-        good = acc.map(grN).includes(grN(built)); correct = acc[0]; mine = built;
+        const built = (ans[i] || []).map((j) => toks[i][j]).join(" "), acc = grAcc(it.answers || it.answer);
+        good = grSame(built, acc); correct = acc[0]; mine = built;
         el.querySelectorAll(".gr-tok").forEach((x) => { x.disabled = true; });
       } else if (it.t === "write") {
         el.querySelector(".gr-ta").disabled = true;
@@ -424,11 +550,22 @@ function grRunPage(cfg) {
       const ex = grF(it, "explain"); // the explanation in the chosen language
       if (good === null) {
         fb.className = "gr-fb nt";
-        fb.innerHTML = `<b>${grS("Model answer", "Пример ответа")}</b><br>${grEm(it.model || "")}${ex ? `<br>${grEm(ex)}` : ""}`;
-      } else {
-        tot++; if (good) ok++;
-        fb.className = "gr-fb" + (good ? " ok" : "");
-        fb.innerHTML = `<b>${good ? grS("Correct.", "Верно.") : grS("Not quite.", "Неверно.")}</b>${good ? "" : ` ${grS("Correct answer", "Правильный ответ")}: <b>${esc(correct)}</b>.${it.t === "choice" ? "" : ` ${grS("Your answer", "Ваш ответ")}: ${esc(mine || grS("(empty)", "(пусто)"))}.`}${it.t === "choice" && ans[i] == null ? grS(" You didn't choose an answer.", " Вы не выбрали ответ.") : ""}`}${ex ? ` ${grEm(ex)}` : ""}`;
+        fb.innerHTML = `<b>${grS("Model answer", "Пример ответа")}</b><br>${grLines(grEm(it.model || ""))}${ex ? `<br>${grEm(ex)}` : ""}`;
+        return;
+      }
+      if (it.t === "gaps") { tot += pts; ok += got; } else { tot++; if (good) ok++; }
+      fb.className = "gr-fb" + (good ? " ok" : "");
+      if (it.t === "gaps") fb.innerHTML = `<b>${good ? grS("Correct.", "Верно.") : grS(`${got} of ${pts} correct.`, `Верно ${got} из ${pts}.`)}</b>${good ? "" : ` ${grS("Correct answers", "Правильные ответы")}: ${correct}.`}${ex ? ` ${grEm(ex)}` : ""}`;
+      else fb.innerHTML = `<b>${good ? grS("Correct.", "Верно.") : grS("Not quite.", "Неверно.")}</b>${good ? "" : ` ${grS("Correct answer", "Правильный ответ")}: <b>${esc(correct)}</b>${/[.!?]$/.test(correct) ? "" : "."}${it.t === "choice" ? "" : ` ${grS("Your answer", "Ваш ответ")}: ${esc(mine || grS("(empty)", "(пусто)"))}${/[.!?]$/.test(mine) ? "" : "."}`}${it.t === "choice" && ans[i] == null ? grS(" You didn't choose an answer.", " Вы не выбрали ответ.") : ""}`}${ex ? ` ${grEm(ex)}` : ""}`;
+      if (!good) { // optional AI help: is my (different) translation also right? / why is my answer wrong?
+        const chk = it.ai && mine.split(/\s+/).length >= 2;
+        const my = it.t === "choice" ? (ans[i] == null ? "" : it.options[ans[i]]) : it.t === "gaps" ? [...el.querySelectorAll(".gr-in")].map((x) => x.value.trim() || "(empty)").join(" / ") : mine;
+        const right = it.t === "choice" ? it.options[it.answer] : it.t === "gaps" ? (it.a || []).map((x) => grAcc(x)[0]).join(" / ") : correct;
+        if (chk || my) {
+          fb.insertAdjacentHTML("beforeend", `<br><button class="gr-aib">${chk ? grS("I think my answer is also right: check with AI", "Думаю, мой ответ тоже верный: проверить с ИИ") : grS("Why is my answer wrong? Ask AI", "Почему мой ответ неверный? Спросить ИИ")}</button><div class="gr-air" hidden></div>`);
+          const b = fb.querySelector(".gr-aib");
+          b.onclick = () => { b.disabled = true; grAskAI({ ...it, model: right, answers: [right] }, my, fb.querySelector(".gr-air"), chk ? "check" : "why"); };
+        }
       }
     });
     const pc = tot ? 100 * ok / tot : 0, passed = test && tot > 0 && pc >= cfg.pass - 1e-9;
@@ -437,7 +574,7 @@ function grRunPage(cfg) {
     const sc = document.getElementById("grs"); sc.hidden = false;
     const again = `<div class="row" style="margin:12px 0 0"><button class="btn alt" id="gra">${test ? grS("Retake", "Пройти ещё раз") : grS("Try again", "Попробовать ещё раз")}</button></div>`;
     sc.innerHTML = test
-      ? `<div class="big">${ok} / ${tot}</div><p class="muted" style="margin:6px 0 0">${Math.round(pc)}% \u00B7 ${grS("pass mark", "проходной балл")} ${cfg.pass}%</p><p class="${passed ? "ok" : "warn"}" style="margin:8px 0 0"><b>${passed ? grS("Passed \u2713", "Сдано \u2713") : grS("Not passed yet", "Пока не сдано")}</b>${passed ? "" : grS(" Read the feedback below, then try again.", " Прочитайте пояснения ниже и попробуйте ещё раз.")}</p>${again}`
+      ? `<div class="big">${ok} / ${tot}</div><p class="muted" style="margin:6px 0 0">${Math.round(pc)}% · ${grS("pass mark", "проходной балл")} ${cfg.pass}%</p><p class="${passed ? "ok" : "warn"}" style="margin:8px 0 0"><b>${passed ? grS("Passed ✓", "Сдано ✓") : grS("Not passed yet", "Пока не сдано")}</b>${passed ? "" : grS(" Read the feedback below, then try again.", " Прочитайте пояснения ниже и попробуйте ещё раз.")}</p>${again}`
       : `<b>${grS("Score", "Результат")}: ${ok} / ${tot}</b>${again}`;
     document.getElementById("gra").onclick = () => swap(() => grRunPage(cfg));
     if (typeof shell == "function") shell();
