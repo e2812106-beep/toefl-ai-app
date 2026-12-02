@@ -3,7 +3,7 @@
 let GD=null;
 async function loadGuide(){
  if(GD)return GD;
- const r=await fetch("exam-guide.json?v=1");
+ const r=await fetch("exam-guide.json?v=2");
  if(!r.ok)throw new Error("http "+r.status);
  const j=await r.json();
  if(!j||!j.intro||!Array.isArray(j.sections))throw new Error("bad data");
@@ -13,7 +13,8 @@ const GICON={reading:"book",listening:"head",writing:"pencil",speaking:"mic"};
 const GGO={
  saved:["folder","Saved tests","Real timed practice",()=>go(savedTests)],
  train:["doc","Train text","AI reading tasks in the exam format",()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)))],
- acad:["grad","Academic list","Word families common in academic texts",()=>go(acad)]
+ acad:["grad","Academic list","Word families common in academic texts",()=>go(acad)],
+ sentence:["pencil","Build a Sentence","Put mixed-up words in order, tests 1\u20138",()=>go(bsMenu)]
 };
 const gli=a=>a.map(i=>`<li>${esc(i)}</li>`).join("");
 function gblock(b){
@@ -47,7 +48,7 @@ async function guide(){rs("guide");
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>guideSec(i))});
  document.getElementById("bk").onclick=goBack;
 }
-async function guideSec(i){rs("guide");
+async function guideSec(i,op){rs("guide"); // op = number of a part to open (optional)
  const tok=GEN;
  let g;try{g=await loadGuide()}catch(e){if(tok===GEN)guideFail();return}
  if(tok!==GEN)return;
@@ -57,10 +58,11 @@ async function guideSec(i){rs("guide");
  const nx=g.sections[i+1],pr=s.practice||{go:[]};
  app.innerHTML=`<div class="hd"><span class="mb"><svg class="mi" aria-hidden="true"><use href="#i-${GICON[s.id]||"book"}"/></svg></span><h1>${esc(s.title)}</h1></div><p class="eyebrow">SECTION ${String(i+1).padStart(2,"0")} \u00B7 ${esc(s.time.toUpperCase())}</p>
  <div class="card">${s.quick.map(q=>`<div class="gq"><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join("")}</div>
- ${s.parts.map(p=>`<details class="gd"${p.open?" open":""}><summary>${esc(p.h)}</summary><div class="gb">${p.b.map(gblock).join("")}</div></details>`).join("")}
+ ${s.parts.map((p,k)=>`<details class="gd"${p.open||k===op?" open":""}${k===op?' id="gop"':""}><summary>${esc(p.h)}</summary><div class="gb">${p.b.map(gblock).join("")}</div></details>`).join("")}
  <h2 class="gh">Practice</h2>${pr.text?`<p class="muted">${esc(pr.text)}</p>`:""}${(pr.go||[]).filter(k=>GGO[k]).map(k=>mcard(`data-go="${k}"`,GGO[k][0],GGO[k][1],GGO[k][2])).join("")}
  <div class="row"><button class="btn alt" id="bk">Back to the guide</button>${nx?`<button class="btn" id="nx">Next: ${esc(nx.title)} \u203A</button>`:""}</div>`;
  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>GGO[b.dataset.go][3]());
  document.getElementById("bk").onclick=goBack;
  if(nx)document.getElementById("nx").onclick=()=>swap(()=>guideSec(i+1));
+ const gop=document.getElementById("gop");if(gop)gop.scrollIntoView();
 }

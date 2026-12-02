@@ -15,7 +15,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 
 | Tab | What's in it |
 |---|---|
-| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam*, *Writing Section* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, and *Listening Section* opens the timed listening tests with audio), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
+| **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam*, *Writing Section* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, and *Listening Section* opens the timed listening tests with audio), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, *Random exam*, a mix of saved tasks, and *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, "Coming soon") |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
@@ -61,6 +61,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
 | `js/vocabulary.js` | Vocabulary tab menu and the Dictionary |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
+| `js/writing.js` | Writing practice: `writingMenu`, Build a Sentence (`bsMenu`, `bsRun`, `bsCheck`) |
 | `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Account tab home screen, word of the day, My progress |
@@ -117,6 +118,10 @@ Listening tests use the same exam engine as Reading (two modules, routing, resul
 - A test needs Module 1 and an easy Module 2. The hard Module 2 is optional: without it, everyone gets the easy version, and the results say so.
 - Each recording plays once, and students can't go back to an earlier question. In the mistakes review they can replay it.
 - Finished Listening tests are saved in `P` like Reading ones, with names starting `Listening · `.
+
+## Build a Sentence (js/writing.js)
+
+The questions are in **`tests/build-sentence.json`** (path in `BAS.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). The file is `{"tests": [{"name": "Test 1", "items": [...]}]}`. Each item has `prompt` (what the other person says), `line` (the reply, with `___` for each gap), `words` (the word bank; a chip can be several words, like `the menu`; extra words that aren't used are allowed) and `answer` (the full correct sentence). The app works out which word goes in which gap by comparing `line`, `words` and `answer`, so they must fit together; if they don't, the question shows a warning. Students drag words into gaps (or tap a word to fill the next gap, tap a filled gap to empty it). Nothing is checked until *Check answers*. Results are not saved.
 
 ## The Cloudflare Worker (AI + accounts + cloud saving)
 
