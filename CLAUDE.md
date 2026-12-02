@@ -149,7 +149,7 @@ Listening tests use the same exam engine as Reading (two modules, routing, resul
   - `audio` is a file name inside the `audio/` folder of this repo, like `test1/m1-conv1.mp3`, or a full web address.
   - Tasks play in the order of the file (they are not re-sorted like Reading).
 - **`questions`**: the same fields as Reading questions. `question` may be empty (it then says "Choose the best answer.").
-- A test needs Module 1 and an easy Module 2. The hard Module 2 is optional: without it, everyone gets the easy version, and the results say so.
+- A test needs Module 1 and at least one version of Module 2 (easy or hard). If only one version exists, everyone gets that one, and the start screen and results say so.
 - Each recording plays once, and students can't go back to an earlier question. In the mistakes review they can replay it.
 - Finished Listening tests are saved in `P` like Reading ones, with names starting `Listening · `.
 
