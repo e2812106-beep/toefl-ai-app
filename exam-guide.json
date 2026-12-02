@@ -182,7 +182,7 @@
 {"t": "p", "x": "What comes next: Writing is followed by Speaking, which begins with “Listen and Repeat.”"}
 ]}
 ],
-"practice": {"text": "Practice Task 1, Build a Sentence. E-mail practice is coming later.", "go": ["sentence"]}
+"practice": {"text": "Practice Task 1, Build a Sentence, and Task 2, Write an E-mail.", "go": ["sentence", "email"]}
 },
 {
 "id": "speaking",

@@ -28,17 +28,17 @@ async function loadBS(){
  j.tests.forEach(t=>t.items.forEach(it=>{it.key=bsSolve(it)}));
  return BSD=j;
 }
-// The two buttons: Build a Sentence (ready) and Write an E-mail (coming soon)
+// The two buttons: Build a Sentence and Write an E-mail
 function writingMenu(){rs("writingMenu");
  app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order")}${mcard('id="em"',"chat","TOEFL Write an E-mail Questions","Write a short e-mail")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("bs").onclick=()=>go(bsMenu);
- document.getElementById("em").onclick=e=>comingSoon(e.currentTarget);
+ document.getElementById("em").onclick=()=>go(emMenu);
  document.getElementById("bk").onclick=goBack;
 }
-// Opens the Writing part of the Exam guide, with "Task 1: Build a Sentence" already open
-async function bsGuide(){
+// Opens the Writing part of the Exam guide, with one task already open ("Task 1: Build a Sentence" unless rx says otherwise)
+async function bsGuide(rx){
  let g;try{g=await loadGuide()}catch(e){go(guide);return}
- const i=g.sections.findIndex(s=>s.id=="writing"),p=i<0?-1:g.sections[i].parts.findIndex(x=>/build a sentence/i.test(x.h));
+ const i=g.sections.findIndex(s=>s.id=="writing"),p=i<0?-1:g.sections[i].parts.findIndex(x=>(rx||/build a sentence/i).test(x.h));
  go(i<0?guide:()=>guideSec(i,p));
 }
 async function bsMenu(){rs("bsMenu");
@@ -158,4 +158,90 @@ function bsCheck(){
  document.getElementById("bk").onclick=goBack;
  const ti=BS.t;document.getElementById("ag").onclick=()=>swap(()=>bsRun(ti));
  shell();scrollTo(0,0);
+}
+
+// ===== WRITE AN E-MAIL =====
+// The tasks are in tests/write-email.json (the path is EML.file in js/settings.js). Each test has "situation", "task",
+// three "points" the e-mail must cover, and a "sample" answer. The sample stays hidden until the student presses
+// "Check with AI" or "Reveal sample answer". What the student types is saved on this device only (localStorage "toefl_email").
+let EMD=null;
+const EMI="The second part of the 2026 TOEFL is the “Write an E-Mail” question. You must write an email about a specific situation. You will be given the topic and three details that you must include in your email. You should write as much as you can. Check out the sample questions and answers below.";
+async function loadEM(){
+ if(EMD)return EMD;
+ const r=await fetch(EML.file);
+ if(!r.ok)throw new Error("http "+r.status);
+ const j=await r.json();
+ if(!j||!Array.isArray(j.tests))throw new Error("bad data");
+ return EMD=j;
+}
+// Drafts: {test number: text}
+const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_email",JSON.stringify(d))}catch(e){}}
+const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
+async function emMenu(){rs("emMenu");
+ const tok=GEN;
+ app.innerHTML=`<h1>Write an E-mail</h1><p class="muted">Loading…</p>`;
+ let d=null;try{d=await loadEM()}catch(e){}
+ if(tok!==GEN)return;
+ const dr=emDrafts();
+ app.innerHTML=`<h1>Write an E-mail</h1><div class="card"><p style="margin:0">${esc(EMI)} You can see the complete guide of the writing section <a href="#" id="gl" class="bs-link">here</a>.</p></div>
+ ${d?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),to=(t.task.match(/^Write an e-?mail to (.+?)\. In your/i)||[])[1];return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,(to?"To "+to:"")+(dr[i]?" · draft saved":""))}).join(""):`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`}
+ <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide(/write an e-?mail/i)};
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>emRun(i))});
+ document.getElementById("bk").onclick=goBack;
+}
+async function emRun(ti){rs("emMenu");
+ const tok=GEN;
+ let d;try{d=await loadEM()}catch(e){if(tok===GEN)swap(emMenu);return}
+ if(tok!==GEN)return;
+ const T=d.tests[ti];if(!T){swap(emMenu);return}
+ let left=EML.minutes*60,stop=false;scrollTo(0,0);
+ app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
+ <div class="card" style="margin-top:12px"><p class="em-sit">${wrap(T.situation)}</p><p style="margin:0 0 6px"><b>${wrap(T.task)}</b></p><ul class="em-pts">${T.points.map(p=>`<li>${wrap(p)}</li>`).join("")}</ul><p class="muted" style="font-size:14px;margin:0">Tap any word to translate it.</p></div>
+ <label class="eyebrow" for="emta">YOUR E-MAIL</label>
+ <textarea id="emta" class="em-ta" spellcheck="false" autocomplete="off" placeholder="Dear ...,&#10;&#10;I am writing because ..."></textarea>
+ <div class="em-info"><span id="emwc">0 words</span><span id="emsv" class="muted"></span></div>
+ <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv">Reveal sample answer</button></div>
+ <div id="emai"></div><div id="emsm"></div>
+ <div class="row"><button class="btn alt" id="bk">Back to tests</button><button class="btn alt" id="nx"${d.tests[ti+1]?"":" hidden"}>Next test ›</button></div>`;
+ const ta=document.getElementById("emta"),wc=document.getElementById("emwc"),sv=document.getElementById("emsv");
+ ta.value=emDrafts()[ti]||"";
+ const count=()=>{const n=emCount(ta.value);wc.textContent=n+(n==1?" word":" words")};count();
+ if(ta.value)sv.textContent="Your saved draft";
+ let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w&&!w.closest("[data-ai]"))w.remove();clearTimeout(st);st=setTimeout(()=>{emSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
+ // The clock is only there to watch: at 0:00 it turns red and stops. Nothing else happens.
+ const iv=setInterval(()=>{
+  if(tok!==GEN||stop){clearInterval(iv);return}
+  left=Math.max(left-1,0);const t=document.getElementById("t");
+  if(t){t.textContent=fmt(left);if(!left)t.classList.add("late")}
+  if(!left)clearInterval(iv)},1000);
+ const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(EML.minutes*60-left)};
+ const reveal=()=>{
+  const b=document.getElementById("emsm");if(b.innerHTML)return;
+  b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample)} words.</p></div>`;
+  const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+ document.getElementById("ck").onclick=async e=>{
+  const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
+  if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your e-mail first, then press Check with AI.</div>`;return}
+  endClock();emSave(ti,ta.value);reveal();
+  btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your e-mail… This can take up to a minute.</span></div>`;
+  const q=T.situation+"\n"+T.task+"\n"+T.points.map(p=>"- "+p).join("\n");
+  try{
+   const r=await callAI({task:"email",question:q.slice(0,2000),answer:text.slice(0,4000),model:T.sample.slice(0,2000)});
+   if(tok!==GEN)return;
+   if(!r||!r.feedback)throw new Error("empty");
+   const pts=T.points.map((p,k)=>{const ok=r.points&&r.points[k];return `<li class="${ok?"ok":"warn"}">${ok?"✓":"✗"} ${esc(p)}</li>`}).join("");
+   out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
+   ${r.points&&r.points.length?`<b>The three points</b><ul class="em-chk">${pts}</ul>`:""}<p style="margin:0">${esc(r.feedback)}</p>
+   ${r.corrected&&r.corrected.replace(/\s+/g," ")!==text.replace(/\s+/g," ")?`<details class="ga" style="margin:10px 0 0"><summary>Show your e-mail with mistakes fixed</summary><div class="em-text" style="margin-top:6px">${esc(r.corrected.replace(/\\n/g,"\n"))}</div></details>`:""}</div>`;
+  }catch(er){
+   if(tok!==GEN)return;
+   out.innerHTML=`<div class="card warn">${er&&er.message=="limit"?"Today's AI allowance is used up. Compare your e-mail with the sample answer instead.":"The AI check isn't available right now. Compare your e-mail with the sample answer below, or try again later."}</div>`;
+  }
+  btn.disabled=false;btn.textContent="Check again with AI";
+ };
+ document.getElementById("bk").onclick=goBack;
+ document.getElementById("nx").onclick=()=>swap(()=>emRun(ti+1));
 }
