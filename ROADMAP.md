@@ -8,13 +8,13 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-02, after the Listening Tests 5–16 PR._
+_Last updated: 2026-12-02, after adding Eldar's review list (fix now / add / upgrade or change) to sections 3 and 4._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#30) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -23,7 +23,7 @@ Everything below is merged into `main` (PRs #11–#30) and live on GitHub Pages.
 | **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
 | **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
 | **Mock exam → Reading Section** | **4 Reading tests**, two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
-| **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4. PR #13, #18, #19, #21 and the Tests 5–16 PR. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
+| **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4. PR #13, #18, #19, #21 and #32. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
 | **Mock exam → Writing Section** | *Writing practice* with: **Build a Sentence** tests 1–8 (drag or tap words, 7-min clock, Check answers); **Write an E-mail** tests 1–16 (7-min clock, word count, drafts, Check with AI, hidden sample answer); **Academic Discussion** tests 1–25 (10-min clock, 120-word bar, Check with AI, 0–2 sample answers); **Writing templates** page and **Speaking templates** page. Done tests get a "✓ Done" mark with the last score. PR #26–#30. | `tests/build-sentence.json`, `tests/write-email.json`, `tests/academic-discussion.json`, `js/writing.js`, `js/templates.js` |
 | **Mock exam → Speaking Section** | "Coming soon" (only the Speaking templates page exists, reached from Writing templates) | |
 | **Exam practice** | *Train text* (AI writes a new reading task) and *Random exam* (a mix of saved Reading tasks) | `js/ai-practice.js`, `js/exam.js` |
@@ -56,7 +56,7 @@ Everything below is merged into `main` (PRs #11–#30) and live on GitHub Pages.
 | Item | What's needed | From whom |
 |---|---|---|
 | **Listening Test 3, one missing transcript line** | The PDF repeated line 2 instead of the real line 3 of Module 1 (clip `audio/test3/m1-response3.mp3`, task `t3-m1-r3`). The answer is "Try asking for an extension." That one question has no AI explanation until Eldar listens to the clip and sends the line. | Eldar |
-| **Listening module times** | `LISTEN.minutes` is `[10, 8]` (answering time for Module 1 and 2). This was a first guess; Eldar hasn't confirmed it. | Eldar to confirm |
+| **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 
 No pull requests are open right now (checked 2026-12-02).
 
@@ -74,11 +74,38 @@ Roughly in the order they came up. Nothing here is started.
 - Grammar menu parts still "Coming soon": **Course**, **Exam**, **Random practice**.
 - **Academic Word List sublists 4+**, and **Start practice** for the academic list.
 - **More Reading tests** (4 so far).
-- Possible later: Russian explanations in TOEFL mock exam mistakes (needs a Worker change), cloud sync for writing done marks and drafts, cloud sync for 8-week plan progress. Eldar chose to leave these out for now (see Decisions log).
+- Possible later: cloud sync for writing done marks and drafts, cloud sync for 8-week plan progress. Eldar chose to leave these out for now (see Decisions log and section 4). Russian explanations outside Grammar are in the "upgrade or change" list below.
+
+
+### From Eldar's review (2026-12-02): what to add
+- **Content checker script.** It would read every test file and warn about: a test with an empty part, a missing audio file, a missing transcript, or a typo in a field name. With 48 reading tasks, 582 listening questions and about 385 audio clips, mistakes will happen. Today a mistake is found only when a student hits it.
+- **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck. Without it Eldar can't see how students are doing.
+- **Free flashcards with spaced repetition** for saved words. Train vocabulary uses AI, which costs the daily allowance. Flashcards run on the phone and use none.
+- **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them later, and show weak areas such as "inference questions: 40%".
+- **Install on the home screen.** There's no web app manifest, no icon and no offline support. A small file plus an icon would let students install it like an app. Later, caching would let the 8-week plan and audio work offline.
+- **Speaking section** (also listed above). Students could record themselves, and Cloudflare's speech-to-text plus the AI feedback could comment on the answer. Check the free limits first.
+- **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more Reading tests (only 4), more grammar topics.
+
+### From Eldar's review (2026-12-02): what to upgrade or change
+- **Russian explanations everywhere.** Russian mode is Grammar only. Mistake explanations after TOEFL tests and writing feedback are English-only, which hurts weaker students most. (Earlier decision: Grammar only for now, see Decisions log.)
+- **Show Reading and Listening scores as one progress picture.** Right now the progress page counts tests, but a student can't see whether they're improving over time or by skill.
+- **Make the Worker easier to change.** Pasting `worker.js` into Cloudflare by hand has already caused a "buttons say not available" period. A simple deploy command from GitHub would remove that step. This is bigger and needs Eldar's approval.
+- **Keep answers off the public site.** Anyone can open `tests/*.json` and read the answers. The only way to truly hide them is to check answers in the Worker. That's a big redesign, and it matters only if cheating is a concern.
+- **Page structure.** All JS files share names globally. It works, but the more files there are, the easier a duplicate name breaks everything. Moving to modules, or at least a rule check, would make growth safer.
 
 ---
 
 ## 4. Known bugs and limitations
+
+### From Eldar's review (2026-12-02): what to fix now
+- **Dark mode never turns on.** The dark colours are in `css/styles.css`, but the rule that applies them is switched off (`@media not all`), and nothing in the app lets a student switch it on. Students on phones set to dark mode get the bright theme at night. Either finish it or delete the dead code.
+- **Failed cloud saves are still hidden** (the old #5). Second part: the Worker refuses saves over 200,000 characters (`text.length > 200000`). Every feature that syncs adds to that one blob: words, grammar progress, streak, tests. A heavy user could hit the limit one day, and progress would then silently stop syncing.
+- **Some progress exists on only one device:** writing marks and drafts, 8-week plan progress, and the Grammar language choice. A student who changes phones loses them. Eldar decided to leave this for now, but it will bother students who use two devices. (Details in the list below.)
+- **Listening never really routes.** Tests 1–3 give everyone the easy Module 2 and tests 5–16 give everyone the hard one, so "your result decides the next module" isn't true there. Listening test 3 is also missing one transcript line. (Details below and in section 2.)
+- **The exam timer is still the "tick counter".** Eldar decided to leave it; listed only so the list is complete.
+- **Old code that's no longer needed:** `parseCSV()` (Google Sheets reader, in `js/sheet.js`) and the built-in tests in `js/builtin-tests.js`. The built-in tests are still a fallback, but the real content now loads from `tests/*.json`.
+
+### Other known limitations
 
 - **Worker changes are manual.** Editing `worker/worker.js` doesn't change the live Worker. After a PR that changes it, Eldar must paste the whole file into Cloudflare (Workers & Pages → toefl-ai → Edit code → Deploy). Until then, the new AI buttons say "isn't available right now".
 - **AI and sign-in can't be tested on localhost.** The Worker only accepts requests from the GitHub Pages address, so AI features are only checked on the live site after merging.
@@ -99,6 +126,9 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-02 | Eldar's review list added to this file: "fix now" items are at the top of section 4, "add" and "upgrade or change" items at the end of section 3. None of them is started. | Eldar asked to keep the review in the project documentation. |
+| 2026-12-02 | The exam timer stays the "tick counter" for now. | Eldar's choice; listed in the review only for completeness. |
+| 2026-12-02 | Listening timers stay **10 / 8 minutes**, also for the hard tests 5–16, until more module material arrives. Then timing and routing get finalized. | Eldar's choice. |
 | 2026-12-02 | Writing done marks stay **on the device only**, not synced. | Eldar: "no need for now". Syncing would change how progress is saved. |
 | 2026-12-02 | Writing Section has three tasks (Build a Sentence, Write an E-mail, Academic Discussion) plus Writing and Speaking templates pages. Clocks are only a guide: they turn red at 0:00 and don't stop the student. | Eldar's design. |
 | 2026-12-02 | Writing practice lives under **Mock exam → Writing Section**, not Exam practice. | Eldar asked to move it (PR #27). |
