@@ -6449,7 +6449,413 @@
       "title_ru": "Present Perfect Continuous: форма и значение",
       "desc": "have/has been + -ing for duration and recent activities.",
       "desc_ru": "have/has been + -ing для длительности и недавних занятий.",
-      "level": "B1"
+      "level": "B1",
+      "sections": [
+        {
+          "h": "The structure",
+          "h_ru": "Строение",
+          "b": [
+            {
+              "t": "p",
+              "x": "*have / has + been + verb-ing*. It combines the Present Perfect (a link to now) with the Continuous (an activity in progress).",
+              "x_ru": "*have / has + been + глагол-ing*. Это сочетание Present Perfect (связь с настоящим) и Continuous (действие в процессе)."
+            },
+            {
+              "t": "table",
+              "head": [
+                "",
+                "Example"
+              ],
+              "head_ru": [
+                "",
+                "Пример"
+              ],
+              "x": [
+                [
+                  "Affirmative",
+                  "She*'s been working* here for ten years."
+                ],
+                [
+                  "Negative",
+                  "I *haven't been sleeping* well lately."
+                ],
+                [
+                  "Question",
+                  "*Have* you *been waiting* long? — Yes, I have. / No, I haven't."
+                ]
+              ],
+              "x_ru": [
+                [
+                  "Утверждение",
+                  "She*'s been working* here for ten years."
+                ],
+                [
+                  "Отрицание",
+                  "I *haven't been sleeping* well lately."
+                ],
+                [
+                  "Вопрос",
+                  "*Have* you *been waiting* long? — Yes, I have. / No, I haven't."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "1. Started in the past, still continuing",
+          "h_ru": "1. Началось в прошлом и продолжается",
+          "b": [
+            {
+              "t": "eg",
+              "x": [
+                "I*'ve been learning* English for three years.",
+                "It*'s been raining* since this morning.",
+                "How long *have* you *been living* here?"
+              ],
+              "tr": [
+                "Я изучаю английский уже три года.",
+                "Дождь идёт с самого утра.",
+                "Как долго ты здесь живёшь?"
+              ]
+            },
+            {
+              "t": "note",
+              "x": "Russian uses the present tense («изучаю уже три года»), English uses *have been + -ing*.",
+              "x_ru": "В русском настоящее время («изучаю уже три года»), в английском — *have been + -ing*."
+            }
+          ]
+        },
+        {
+          "h": "2. Recent activity with a visible result",
+          "h_ru": "2. Недавнее занятие с видимым результатом",
+          "b": [
+            {
+              "t": "p",
+              "x": "The activity has just stopped (or stopped recently), and we can see the result now.",
+              "x_ru": "Занятие только что (или недавно) закончилось, и сейчас виден результат."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "Why are your hands dirty? — I*'ve been painting*.",
+                "Your eyes are red. *Have* you *been crying*?",
+                "I'm tired because I*'ve been running*."
+              ],
+              "tr": [
+                "Почему у тебя грязные руки? — Я красил.",
+                "У тебя красные глаза. Ты плакал?",
+                "Я устал, потому что бегал."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "3. Focus on duration and process",
+          "h_ru": "3. Акцент на длительности и процессе",
+          "b": [
+            {
+              "t": "p",
+              "x": "We choose this tense when *how long* or the *activity itself* is important, often with *for, since, all day, recently, lately*.",
+              "x_ru": "Мы выбираем это время, когда важно, *как долго* или само *занятие*, часто с *for, since, all day, recently, lately*."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "We*'ve been working* on this project *all day*.",
+                "She*'s been feeling* unwell *lately*."
+              ],
+              "tr": [
+                "Мы весь день работаем над этим проектом.",
+                "В последнее время она плохо себя чувствует."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "h_ru": "Частые ошибки",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I'm learning English for three years.",
+                  "I've been learning English for three years.",
+                  "Duration up to now → *have been + -ing*.",
+                  "Длительность до настоящего → *have been + -ing*."
+                ],
+                [
+                  "She has been work here.",
+                  "She has been working here.",
+                  "Don't forget -ing.",
+                  "Не забудьте -ing."
+                ],
+                [
+                  "He have been waiting.",
+                  "He has been waiting.",
+                  "*he* → *has*.",
+                  "*he* → *has*."
+                ],
+                [
+                  "I've been knowing him for years.",
+                  "I've known him for years.",
+                  "Stative verbs stay simple.",
+                  "Глаголы состояния остаются в простой форме."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "*have/has been + verb-ing*.",
+                "Still continuing: *I've been learning English for three years.*",
+                "Recent activity with a result: *I've been painting.*",
+                "Stative verbs (*know, have = own*) use the Present Perfect Simple."
+              ],
+              "x_ru": [
+                "*have/has been + глагол-ing*.",
+                "Продолжается: *I've been learning English for three years.*",
+                "Недавнее занятие с результатом: *I've been painting.*",
+                "Глаголы состояния (*know, have = иметь*) — в Present Perfect Simple."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "ppc-p1",
+          "title": "Practice 1: Form it",
+          "title_ru": "Практика 1: постройте форму",
+          "intro": "Gap-fill and sentence transformation.",
+          "intro_ru": "Пропуски и преобразование предложений.",
+          "items": [
+            {
+              "t": "typed",
+              "q": "She ___ (work) here for ten years.",
+              "answers": [
+                "has been working",
+                "'s been working"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Why are your hands dirty? — I ___ (paint).",
+              "answers": [
+                "have been painting",
+                "'ve been painting"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "It ___ (snow) since last night.",
+              "answers": [
+                "has been snowing",
+                "'s been snowing"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "We ___ (wait) for the bus for twenty minutes.",
+              "answers": [
+                "have been waiting",
+                "'ve been waiting"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Make a question: They have been waiting for an hour.",
+              "answers": [
+                "Have they been waiting for an hour?"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Make it negative: He has been sleeping well.",
+              "answers": [
+                "He hasn't been sleeping well.",
+                "He has not been sleeping well."
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Make a How long question: you / study / Spanish",
+              "answers": [
+                "How long have you been studying Spanish?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ppc-p2",
+          "title": "Practice 2: Situations and translation",
+          "title_ru": "Практика 2: ситуации и перевод",
+          "intro": "Situation matching, context description and translation.",
+          "intro_ru": "Сопоставление с ситуацией, описание и перевод.",
+          "items": [
+            {
+              "t": "choice",
+              "q": "You're out of breath. Which sentence explains why?",
+              "options": [
+                "I've run.",
+                "I've been running.",
+                "I run.",
+                "I'm running every day."
+              ],
+              "answer": 1
+            },
+            {
+              "t": "choice",
+              "q": "Your friend's eyes are red. You ask:",
+              "options": [
+                "Did you cry?",
+                "Have you been crying?",
+                "Are you cry?",
+                "Do you cry?"
+              ],
+              "answer": 1
+            },
+            {
+              "t": "choice",
+              "q": "Which sentence focuses on duration?",
+              "options": [
+                "I've read the book.",
+                "I've been reading for two hours.",
+                "I read the book.",
+                "I'm reading now."
+              ],
+              "answer": 1
+            },
+            {
+              "t": "write",
+              "q": "Look at the picture. What has this person been doing? Write 2–3 sentences.",
+              "model": "She's been gardening all morning. She's been planting flowers and her hands are dirty. She's been working in the sun, so she's tired.",
+              "pic": [
+                [
+                  "👩‍🌾",
+                  "woman · tired"
+                ],
+                [
+                  "🌷",
+                  "new flowers"
+                ],
+                [
+                  "🧤",
+                  "dirty gloves"
+                ],
+                [
+                  "☀️",
+                  "hot sun · all morning"
+                ]
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Я изучаю английский уже три года.»",
+              "answers": [
+                "I have been learning English for three years.",
+                "I've been learning English for three years.",
+                "I've been studying English for three years.",
+                "I have been studying English for three years."
+              ],
+              "ai": true
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Как долго ты ждёшь?»",
+              "answers": [
+                "How long have you been waiting?"
+              ],
+              "ai": true
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "Choose the correct sentence.",
+            "options": [
+              "I've been wait for you.",
+              "I've been waiting for you.",
+              "I'm waiting for you since 5.",
+              "I been waiting for you."
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "“It's been raining all day.” Is it still raining?",
+            "options": [
+              "Probably yes",
+              "Definitely no",
+              "It never rained",
+              "It will rain"
+            ],
+            "answer": 0
+          },
+          {
+            "t": "choice",
+            "q": "He's tired because he ___ all day.",
+            "options": [
+              "has worked hard",
+              "has been working",
+              "works",
+              "is work"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "typed",
+            "q": "They ___ (play) tennis since two o'clock.",
+            "answers": [
+              "have been playing",
+              "'ve been playing"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "I ___ (not / feel) well recently.",
+            "answers": [
+              "haven't been feeling",
+              "have not been feeling"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Make a question: She has been crying.",
+            "answers": [
+              "Has she been crying?"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: I'm living here for five years.",
+            "answers": [
+              "I've been living here for five years.",
+              "I have been living here for five years.",
+              "I've lived here for five years.",
+              "I have lived here for five years."
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: He has been knowing her for ages.",
+            "answers": [
+              "He has known her for ages.",
+              "He's known her for ages."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "perfect-simple-vs-continuous",
@@ -6457,7 +6863,397 @@
       "title_ru": "Present Perfect Simple или Continuous",
       "desc": "Result vs process: “I've written five emails” or “I've been writing emails”.",
       "desc_ru": "Результат или процесс: “I've written five emails” или “I've been writing emails”.",
-      "level": "B1–B2"
+      "level": "B1–B2",
+      "sections": [
+        {
+          "h": "Result or process?",
+          "h_ru": "Результат или процесс?",
+          "b": [
+            {
+              "t": "p",
+              "x": "The *Present Perfect Simple* focuses on the *result*: what is finished, how many, how much. The *Present Perfect Continuous* focuses on the *activity*: how long, what you have been doing.",
+              "x_ru": "*Present Perfect Simple* делает акцент на *результате*: что сделано, сколько. *Present Perfect Continuous* — на *занятии*: как долго, чем вы занимались."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Result (Simple)",
+                "Activity (Continuous)"
+              ],
+              "head_ru": [
+                "Результат (Simple)",
+                "Занятие (Continuous)"
+              ],
+              "x": [
+                [
+                  "I*'ve written* five emails.",
+                  "I*'ve been writing* emails all morning."
+                ],
+                [
+                  "She*'s read* the book. (finished)",
+                  "She*'s been reading* the book. (not finished)"
+                ],
+                [
+                  "He*'s cleaned* the kitchen. (it's clean)",
+                  "He*'s been cleaning* the kitchen. (that's why he's tired)"
+                ]
+              ],
+              "x_ru": [
+                [
+                  "I*'ve written* five emails.",
+                  "I*'ve been writing* emails all morning."
+                ],
+                [
+                  "She*'s read* the book. (дочитала)",
+                  "She*'s been reading* the book. (ещё читает)"
+                ],
+                [
+                  "He*'s cleaned* the kitchen. (кухня чистая)",
+                  "He*'s been cleaning* the kitchen. (поэтому устал)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How many vs how long",
+          "h_ru": "Сколько или как долго",
+          "b": [
+            {
+              "t": "p",
+              "x": "Numbers and quantities (*how many, how much, three chapters*) → Simple. Time (*how long, for two hours, all day*) → Continuous.",
+              "x_ru": "Количество (*how many, how much, three chapters*) → Simple. Время (*how long, for two hours, all day*) → Continuous."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I*'ve read* three chapters today.",
+                "I*'ve been reading* for two hours."
+              ],
+              "tr": [
+                "Сегодня я прочитал три главы.",
+                "Я читаю уже два часа."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Verbs that stay simple",
+          "h_ru": "Глаголы, которые остаются простыми",
+          "b": [
+            {
+              "t": "p",
+              "x": "Stative verbs (*know, believe, have = own, like, understand*) and short actions (*break, lose, find*) normally use the Simple form.",
+              "x_ru": "Глаголы состояния (*know, believe, have = иметь, like, understand*) и мгновенные действия (*break, lose, find*) обычно используются в простой форме."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "I*'ve known* him for years. (not: been knowing)",
+                "I*'ve lost* my keys. (not: been losing)"
+              ],
+              "tr": [
+                "Я знаю его много лет.",
+                "Я потерял ключи."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "When both are possible",
+          "h_ru": "Когда подходят оба",
+          "b": [
+            {
+              "t": "p",
+              "x": "With verbs like *live, work, study, teach*, both forms are often fine with *for / since*: *I've lived here for years* = *I've been living here for years*. The continuous sounds a little more temporary or active.",
+              "x_ru": "С глаголами вроде *live, work, study, teach* с *for / since* часто подходят обе формы: *I've lived here for years* = *I've been living here for years*. Длительная звучит чуть более временно или активно."
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes",
+          "h_ru": "Частые ошибки",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I've been writing five emails.",
+                  "I've written five emails.",
+                  "A number = result → Simple.",
+                  "Число = результат → Simple."
+                ],
+                [
+                  "I've read for two hours.",
+                  "I've been reading for two hours.",
+                  "How long → Continuous (more natural).",
+                  "Как долго → Continuous (естественнее)."
+                ],
+                [
+                  "She's been knowing him since May.",
+                  "She's known him since May.",
+                  "*Know* is stative.",
+                  "*Know* — глагол состояния."
+                ],
+                [
+                  "I've been breaking my phone.",
+                  "I've broken my phone.",
+                  "A short, single action → Simple.",
+                  "Однократное мгновенное действие → Simple."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "Simple = result, finished, how many.",
+                "Continuous = activity, process, how long.",
+                "Stative and short actions → Simple.",
+                "*live, work, study* + for/since: both are possible."
+              ],
+              "x_ru": [
+                "Simple = результат, сделано, сколько.",
+                "Continuous = занятие, процесс, как долго.",
+                "Глаголы состояния и мгновенные действия → Simple.",
+                "*live, work, study* + for/since: возможны оба."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "pps-p1",
+          "title": "Practice 1: Choose and complete",
+          "title_ru": "Практика 1: выберите и дополните",
+          "intro": "Multiple choice and gap-fill with both forms.",
+          "intro_ru": "Выбор ответа и пропуски с обеими формами.",
+          "items": [
+            {
+              "t": "typed",
+              "q": "I've ___ (read) three chapters today.",
+              "answers": [
+                "read"
+              ]
+            },
+            {
+              "t": "typed",
+              "q": "I've ___ (read) for two hours.",
+              "answers": [
+                "been reading"
+              ]
+            },
+            {
+              "t": "choice",
+              "q": "She ___ the whole cake! There's nothing left.",
+              "options": [
+                "has eaten",
+                "has been eating",
+                "eats",
+                "is eating"
+              ],
+              "answer": 0
+            },
+            {
+              "t": "choice",
+              "q": "Someone ___ my chocolate. There's only half left!",
+              "options": [
+                "has eaten",
+                "has been eating",
+                "eats",
+                "ate yesterday"
+              ],
+              "answer": 1,
+              "explain": "Half is left: the activity, not a finished result.",
+              "explain_ru": "Осталась половина: важен процесс, а не законченный результат."
+            },
+            {
+              "t": "choice",
+              "q": "How many cups of coffee ___ today?",
+              "options": [
+                "have you been drinking",
+                "have you drunk",
+                "are you drinking",
+                "do you drink"
+              ],
+              "answer": 1
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the text.\nI ___ (work) on my essay all day. I ___ (write) 1,500 words so far, but I ___ (not / finish) it yet.",
+              "a": [
+                [
+                  "have been working",
+                  "'ve been working"
+                ],
+                [
+                  "have written",
+                  "'ve written"
+                ],
+                [
+                  "haven't finished",
+                  "have not finished"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pps-p2",
+          "title": "Practice 2: Meaning and dialogue",
+          "title_ru": "Практика 2: смысл и диалог",
+          "intro": "Situation interpretation, meaning comparison, error correction and dialogue completion.",
+          "intro_ru": "Интерпретация ситуации, сравнение смысла, исправление ошибок и диалог.",
+          "items": [
+            {
+              "t": "choice",
+              "q": "“She's been cleaning the kitchen.” The emphasis is on…",
+              "options": [
+                "the result: the kitchen is clean",
+                "the activity: she was busy cleaning",
+                "the future",
+                "a habit"
+              ],
+              "answer": 1
+            },
+            {
+              "t": "choice",
+              "q": "“She's cleaned the kitchen.” The emphasis is on…",
+              "options": [
+                "the result: the kitchen is clean now",
+                "how long she cleaned",
+                "a temporary job",
+                "an annoying habit"
+              ],
+              "answer": 0
+            },
+            {
+              "t": "write",
+              "q": "Explain the difference: “She's read the book.” and “She's been reading the book.”",
+              "model": "“She's read the book” means she has finished it (result). “She's been reading the book” means she has spent time reading it, and she probably hasn't finished."
+            },
+            {
+              "t": "typed",
+              "q": "Correct the sentence: I've been writing three letters today.",
+              "answers": [
+                "I've written three letters today.",
+                "I have written three letters today."
+              ]
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the conversation between a manager and an employee.\nManager: How's the report going?\nEmployee: I ___ (work) on it since nine. I ___ (finish) the first two parts.\nManager: Good. ___ (you / check) the numbers?\nEmployee: Not yet. I ___ (collect) data from the sales team all morning.",
+              "a": [
+                [
+                  "have been working",
+                  "'ve been working"
+                ],
+                [
+                  "have finished",
+                  "'ve finished"
+                ],
+                "Have you checked",
+                [
+                  "have been collecting",
+                  "'ve been collecting"
+                ]
+              ],
+              "dlg": true
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "I've ___ ten pages so far.",
+            "options": [
+              "been writing",
+              "written",
+              "write",
+              "wrote"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "You look hot. ___?",
+            "options": [
+              "Have you run",
+              "Have you been running",
+              "Did you run",
+              "Do you run"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "I ___ her since we were children.",
+            "options": [
+              "have known",
+              "have been knowing",
+              "know",
+              "am knowing"
+            ],
+            "answer": 0
+          },
+          {
+            "t": "choice",
+            "q": "He ___ his leg, so he can't play.",
+            "options": [
+              "has been breaking",
+              "has broken",
+              "breaks",
+              "is breaking"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "typed",
+            "q": "They've ___ (talk) on the phone for an hour.",
+            "answers": [
+              "been talking"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "We've ___ (visit) four museums this week.",
+            "answers": [
+              "visited"
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: I've been losing my keys again!",
+            "answers": [
+              "I've lost my keys again!",
+              "I have lost my keys again!"
+            ]
+          },
+          {
+            "t": "gaps",
+            "q": "I ___ (paint) the fence all morning, and I ___ (paint) half of it.",
+            "a": [
+              [
+                "have been painting",
+                "'ve been painting"
+              ],
+              [
+                "have painted",
+                "'ve painted"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "present-tenses-real-life",
@@ -6465,7 +7261,419 @@
       "title_ru": "Настоящие времена в реальных ситуациях",
       "desc": "All four present tenses working together in texts and conversations.",
       "desc_ru": "Все четыре настоящих времени вместе в текстах и разговорах.",
-      "level": "B1–B2"
+      "level": "B1–B2",
+      "sections": [
+        {
+          "h": "Four tenses, one conversation",
+          "h_ru": "Четыре времени — один разговор",
+          "b": [
+            {
+              "t": "p",
+              "x": "In real life we mix all four present tenses, often in the same paragraph. Each one answers a different question.",
+              "x_ru": "В реальной жизни мы смешиваем все четыре настоящих времени, часто в одном абзаце. Каждое отвечает на свой вопрос."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Tense",
+                "Question it answers",
+                "Example"
+              ],
+              "head_ru": [
+                "Время",
+                "На какой вопрос отвечает",
+                "Пример"
+              ],
+              "x": [
+                [
+                  "Present Simple",
+                  "What's usual or always true?",
+                  "I *work* as a designer."
+                ],
+                [
+                  "Present Continuous",
+                  "What's happening now / these days?",
+                  "I*'m working* on a new app."
+                ],
+                [
+                  "Present Perfect",
+                  "What have I done or experienced? What's the result?",
+                  "I*'ve designed* over 30 websites."
+                ],
+                [
+                  "Present Perfect Continuous",
+                  "How long has this activity been going on?",
+                  "I*'ve been working* here since 2021."
+                ]
+              ],
+              "x_ru": [
+                [
+                  "Present Simple",
+                  "Что обычно или всегда верно?",
+                  "I *work* as a designer."
+                ],
+                [
+                  "Present Continuous",
+                  "Что происходит сейчас / в этот период?",
+                  "I*'m working* on a new app."
+                ],
+                [
+                  "Present Perfect",
+                  "Что я сделал или испытал? Какой результат?",
+                  "I*'ve designed* over 30 websites."
+                ],
+                [
+                  "Present Perfect Continuous",
+                  "Как долго длится занятие?",
+                  "I*'ve been working* here since 2021."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "A text with all four",
+          "h_ru": "Текст со всеми четырьмя",
+          "b": [
+            {
+              "t": "eg",
+              "x": [
+                "My name is Lena and I *teach* chemistry at a school in Samara.",
+                "I*'ve taught* there for eight years, and I*'ve won* two teaching awards.",
+                "This year I*'m doing* an online course in data science.",
+                "I*'ve been studying* every evening, so I*'m* quite tired these days, but I *love* it!"
+              ],
+              "tr": [
+                "Меня зовут Лена, я преподаю химию в школе в Самаре.",
+                "Я преподаю там восемь лет и получила две награды.",
+                "В этом году я прохожу онлайн-курс по анализу данных.",
+                "Я занимаюсь каждый вечер, поэтому в последнее время довольно устаю, но мне это нравится!"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Meaning first, signal words second",
+          "h_ru": "Сначала смысл, потом подсказки",
+          "b": [
+            {
+              "t": "p",
+              "x": "Signal words help, but don't memorise lists. Ask: Is it general or temporary? Finished result or ongoing activity? Is the time finished? The meaning decides the tense.",
+              "x_ru": "Слова-подсказки помогают, но не заучивайте списки. Спросите себя: это в целом или временно? Законченный результат или продолжающееся занятие? Закончилось ли время? Смысл определяет время."
+            },
+            {
+              "t": "eg",
+              "x": [
+                "*Today* I*'m working* from home. / I*'ve had* three calls *today*.",
+                "*These days* I*'m reading* a lot. / I*'ve been reading* a lot *these days*."
+              ],
+              "tr": [
+                "Сегодня я работаю из дома. / Сегодня у меня было три звонка.",
+                "В последнее время я много читаю."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Common mistakes in longer texts",
+          "h_ru": "Частые ошибки в длинных текстах",
+          "b": [
+            {
+              "t": "mistakes",
+              "x": [
+                [
+                  "I work here since 2020.",
+                  "I've worked (I've been working) here since 2020.",
+                  "Since + still true → Perfect.",
+                  "Since + всё ещё верно → Perfect."
+                ],
+                [
+                  "At the moment I write my thesis.",
+                  "At the moment I'm writing my thesis.",
+                  "Now → Continuous.",
+                  "Сейчас → Continuous."
+                ],
+                [
+                  "I'm knowing a lot about this topic.",
+                  "I know a lot about this topic.",
+                  "Stative verb.",
+                  "Глагол состояния."
+                ],
+                [
+                  "I've visited Rome last year.",
+                  "I visited Rome last year.",
+                  "Finished time → Past Simple.",
+                  "Законченное время → Past Simple."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Key points",
+          "h_ru": "Главное",
+          "b": [
+            {
+              "t": "tips",
+              "x": [
+                "Simple: usual, permanent, facts, feelings.",
+                "Continuous: now, temporary, changing.",
+                "Perfect: experiences, results, unfinished time.",
+                "Perfect Continuous: duration of an ongoing or recent activity.",
+                "Choose by meaning, then check the form."
+              ],
+              "x_ru": [
+                "Simple: обычное, постоянное, факты, чувства.",
+                "Continuous: сейчас, временное, меняющееся.",
+                "Perfect: опыт, результаты, незаконченное время.",
+                "Perfect Continuous: длительность продолжающегося или недавнего занятия.",
+                "Выбирайте по смыслу, затем проверьте форму."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "rl-p1",
+          "title": "Practice 1: Text and dialogue",
+          "title_ru": "Практика 1: текст и диалог",
+          "intro": "Text completion and dialogue completion with all four present tenses.",
+          "intro_ru": "Заполнение текста и диалога всеми четырьмя настоящими временами.",
+          "items": [
+            {
+              "t": "gaps",
+              "q": "Complete the text.\nHi! I'm Tom. I ___ (come) from Canada, but I ___ (live) in Moscow at the moment. I ___ (be) here for six months. I ___ (study) Russian since I arrived, and I ___ (already / learn) about 800 words. Right now I ___ (look) for a part-time job.",
+              "a": [
+                "come",
+                [
+                  "am living",
+                  "'m living"
+                ],
+                [
+                  "have been",
+                  "'ve been"
+                ],
+                [
+                  "have been studying",
+                  "'ve been studying"
+                ],
+                [
+                  "have already learned",
+                  "'ve already learned",
+                  "have already learnt",
+                  "'ve already learnt"
+                ],
+                [
+                  "am looking",
+                  "'m looking"
+                ]
+              ]
+            },
+            {
+              "t": "gaps",
+              "q": "Complete the interview.\nQ: What ___ (you / do)?\nA: I'm a software engineer. I ___ (work) for a bank.\nQ: How long ___ (you / work) there?\nA: Since 2019. I ___ (have) three different roles so far.\nQ: And what ___ (you / work) on at the moment?\nA: We ___ (build) a new mobile app.",
+              "a": [
+                "do you do",
+                "work",
+                [
+                  "have you been working",
+                  "have you worked"
+                ],
+                [
+                  "have had",
+                  "'ve had"
+                ],
+                "are you working",
+                [
+                  "are building",
+                  "'re building"
+                ]
+              ],
+              "dlg": true
+            },
+            {
+              "t": "choice",
+              "q": "“I ___ this city. I ___ here all my life.”",
+              "options": [
+                "love / have lived",
+                "am loving / live",
+                "love / am living",
+                "have loved / lived"
+              ],
+              "answer": 0
+            },
+            {
+              "t": "choice",
+              "q": "“Sorry I'm late! ___ long?”",
+              "options": [
+                "Do you wait",
+                "Have you been waiting",
+                "Did you wait",
+                "Are you wait"
+              ],
+              "answer": 1
+            },
+            {
+              "t": "choice",
+              "q": "“My English ___ better since I started this course.”",
+              "options": [
+                "is getting",
+                "has got",
+                "gets",
+                "got"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "rl-p2",
+          "title": "Practice 2: Correct, translate and write",
+          "title_ru": "Практика 2: исправьте, переведите, напишите",
+          "intro": "Error correction, translation and writing.",
+          "intro_ru": "Исправление ошибок, перевод и письмо.",
+          "items": [
+            {
+              "t": "gaps",
+              "q": "Correct the verbs. Type the correct form of each underlined verb.\n“I work (1: ___) here since 2018. At the moment I write (2: ___) a big report. I'm knowing (3: ___) the topic well, because I've studied (4: ___) it at university in 2015.”",
+              "a": [
+                [
+                  "have worked",
+                  "'ve worked",
+                  "have been working",
+                  "'ve been working"
+                ],
+                [
+                  "am writing",
+                  "'m writing"
+                ],
+                "know",
+                "studied"
+              ],
+              "explain": "1) since → Perfect; 2) at the moment → Continuous; 3) *know* is stative; 4) *in 2015* → Past Simple.",
+              "explain_ru": "1) since → Perfect; 2) at the moment → Continuous; 3) *know* — глагол состояния; 4) *in 2015* → Past Simple."
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Я работаю в этой компании пять лет, и сейчас я веду новый проект.»",
+              "answers": [
+                "I have worked at this company for five years, and now I'm leading a new project.",
+                "I've been working at this company for five years, and now I'm leading a new project.",
+                "I've worked for this company for five years and now I'm leading a new project.",
+                "I've been working for this company for five years, and I'm leading a new project now."
+              ],
+              "ai": true
+            },
+            {
+              "t": "typed",
+              "q": "Translate: «Я никогда не был в Китае, но сейчас учу китайский.»",
+              "answers": [
+                "I have never been to China, but now I'm learning Chinese.",
+                "I've never been to China, but I'm learning Chinese now.",
+                "I've never been to China but now I'm studying Chinese.",
+                "I've never been to China, but I'm studying Chinese now."
+              ],
+              "ai": true
+            },
+            {
+              "t": "write",
+              "q": "Write 100–120 words about your life: your routine, what you are doing these days, your experiences and achievements, and something you have been doing for a long time.",
+              "model": "I'm a nurse and I work in a big hospital in Kazan. I usually start work at 7 a.m., and I often work at weekends. These days I'm also taking an English course online, because I want to work abroad one day. I've been learning English for two years, and I've already passed my B1 exam. I've visited five countries, but I've never been to Britain. At the moment I'm saving money for a trip to London next summer. I've been running for three years too, and I've finished two half-marathons. I love my busy life!"
+            }
+          ]
+        }
+      ],
+      "test": {
+        "pass": 70,
+        "items": [
+          {
+            "t": "choice",
+            "q": "I ___ in a bank, but this week I ___ from home.",
+            "options": [
+              "work / am working",
+              "am working / work",
+              "have worked / work",
+              "work / work"
+            ],
+            "answer": 0
+          },
+          {
+            "t": "choice",
+            "q": "She ___ three novels and she ___ a fourth one now.",
+            "options": [
+              "has written / is writing",
+              "is writing / has written",
+              "writes / has been writing",
+              "wrote / writes"
+            ],
+            "answer": 0
+          },
+          {
+            "t": "choice",
+            "q": "How long ___ for this company?",
+            "options": [
+              "do you work",
+              "have you been working",
+              "are you working",
+              "did you work"
+            ],
+            "answer": 1
+          },
+          {
+            "t": "choice",
+            "q": "Which sentence is correct?",
+            "options": [
+              "I've seen him yesterday.",
+              "I'm knowing the answer.",
+              "I've known her since 2010.",
+              "He work here."
+            ],
+            "answer": 2
+          },
+          {
+            "t": "gaps",
+            "q": "I ___ (live) in Sochi, but right now I ___ (stay) in Moscow. I ___ (be) here since Monday.",
+            "a": [
+              "live",
+              [
+                "am staying",
+                "'m staying"
+              ],
+              [
+                "have been",
+                "'ve been"
+              ]
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: At the moment we prepare for the exam.",
+            "answers": [
+              "At the moment we're preparing for the exam.",
+              "At the moment we are preparing for the exam."
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: She's been writing four emails.",
+            "answers": [
+              "She's written four emails.",
+              "She has written four emails."
+            ]
+          },
+          {
+            "t": "typed",
+            "q": "Correct the sentence: I study here since September.",
+            "answers": [
+              "I have studied here since September.",
+              "I've studied here since September.",
+              "I've been studying here since September.",
+              "I have been studying here since September."
+            ]
+          }
+        ]
+      }
     }
   ],
   "assessments": [
@@ -7123,11 +8331,297 @@
       "kind": "final",
       "title": "Final mini-exam: Present Tenses",
       "title_ru": "Итоговый мини-экзамен: настоящие времена",
-      "desc": "A comprehensive test on all Present Tenses topics.",
-      "desc_ru": "Полная проверка по всем темам настоящих времён.",
-      "after": "all",
+      "desc": "10 multiple choice, 10 gap-fill, 5 error correction, a dialogue and a short writing task on all four present tenses.",
+      "desc_ru": "10 вопросов с выбором ответа, 10 пропусков, 5 исправлений ошибок, диалог и короткое письменное задание по всем четырём временам.",
+      "afterLabel": "After mini-topic 15",
+      "afterLabel_ru": "После мини-темы 15",
+      "note": "Recommended after all 15 mini-topics and the midterms. Pass mark: 80%.",
+      "note_ru": "Рекомендуется после всех 15 мини-тем и промежуточных тестов. Проходной балл: 80%.",
+      "minutes": 30,
       "pass": 80,
-      "items": []
+      "after": "all",
+      "items": [
+        {
+          "t": "choice",
+          "q": "Water ___ at 100°C.",
+          "options": [
+            "is boiling",
+            "boils",
+            "has boiled",
+            "has been boiling"
+          ],
+          "answer": 1,
+          "explain": "A fact → Present Simple.",
+          "explain_ru": "Факт → Present Simple."
+        },
+        {
+          "t": "choice",
+          "q": "Shh! The baby ___.",
+          "options": [
+            "sleeps",
+            "is sleeping",
+            "has slept",
+            "sleep"
+          ],
+          "answer": 1,
+          "explain": "Now → Present Continuous.",
+          "explain_ru": "Сейчас → Present Continuous."
+        },
+        {
+          "t": "choice",
+          "q": "I ___ this song! Play it again.",
+          "options": [
+            "love",
+            "am loving",
+            "have been loving",
+            "loving"
+          ],
+          "answer": 0,
+          "explain": "*Love* is stative.",
+          "explain_ru": "*Love* — глагол состояния."
+        },
+        {
+          "t": "choice",
+          "q": "___ to Brazil?",
+          "options": [
+            "Did you ever go",
+            "Have you ever been",
+            "Are you ever going",
+            "Do you ever be"
+          ],
+          "answer": 1,
+          "explain": "Experience → Present Perfect.",
+          "explain_ru": "Опыт → Present Perfect."
+        },
+        {
+          "t": "choice",
+          "q": "We ___ here since 2015.",
+          "options": [
+            "live",
+            "are living",
+            "have lived",
+            "lived"
+          ],
+          "answer": 2,
+          "explain": "*Since* + still true → Perfect.",
+          "explain_ru": "*Since* + всё ещё верно → Perfect."
+        },
+        {
+          "t": "choice",
+          "q": "Your hands are covered in flour! ___?",
+          "options": [
+            "Have you been baking",
+            "Do you bake",
+            "Did you bake yesterday",
+            "Are you baked"
+          ],
+          "answer": 0,
+          "explain": "Recent activity with a visible result.",
+          "explain_ru": "Недавнее занятие с видимым результатом."
+        },
+        {
+          "t": "choice",
+          "q": "She usually ___ by bus, but today she ___.",
+          "options": [
+            "goes / is walking",
+            "is going / walks",
+            "has gone / walks",
+            "goes / walks"
+          ],
+          "answer": 0
+        },
+        {
+          "t": "choice",
+          "q": "I ___ my homework. Can I watch TV?",
+          "options": [
+            "have finished",
+            "have been finishing",
+            "finish",
+            "am finishing"
+          ],
+          "answer": 0,
+          "explain": "Result now → Perfect Simple.",
+          "explain_ru": "Результат сейчас → Perfect Simple."
+        },
+        {
+          "t": "choice",
+          "q": "He ___ his phone during dinner! It's so annoying.",
+          "options": [
+            "always checks",
+            "is always checking",
+            "has always checked",
+            "always is checking"
+          ],
+          "answer": 1,
+          "explain": "Annoying habit → *always* + continuous.",
+          "explain_ru": "Раздражающая привычка → *always* + continuous."
+        },
+        {
+          "t": "choice",
+          "q": "I saw Anna ___.",
+          "options": [
+            "already",
+            "yet",
+            "last week",
+            "since Monday"
+          ],
+          "answer": 2,
+          "explain": "Past Simple → finished time.",
+          "explain_ru": "Past Simple → законченное время."
+        },
+        {
+          "t": "typed",
+          "q": "My sister ___ (study) law at university.",
+          "answers": [
+            "studies"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Look! It ___ (start) to snow.",
+          "answers": [
+            "is starting",
+            "'s starting"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "I ___ (not / understand) this question.",
+          "answers": [
+            "don't understand",
+            "do not understand"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "They ___ (just / arrive).",
+          "answers": [
+            "have just arrived",
+            "'ve just arrived"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "She ___ (know) him for ten years.",
+          "answers": [
+            "has known",
+            "'s known"
+          ]
+        },
+        {
+          "t": "gaps",
+          "q": "How long ___ you ___ (wait)?",
+          "a": [
+            "have",
+            "been waiting"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "I ___ (read) four books this month.",
+          "answers": [
+            "have read",
+            "'ve read"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "The weather ___ (get) colder these days.",
+          "answers": [
+            "is getting",
+            "'s getting"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "He ___ (never / be) to Africa.",
+          "answers": [
+            "has never been",
+            "'s never been"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "We ___ (work) on this project since January.",
+          "answers": [
+            "have been working",
+            "'ve been working",
+            "have worked",
+            "'ve worked"
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: She don't like coffee.",
+          "answers": [
+            "She doesn't like coffee."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: I'm knowing the answer.",
+          "answers": [
+            "I know the answer."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: I've met him two years ago.",
+          "answers": [
+            "I met him two years ago."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: He goes always to the gym.",
+          "answers": [
+            "He always goes to the gym."
+          ]
+        },
+        {
+          "t": "typed",
+          "q": "Correct the sentence: I live in this flat since 2019.",
+          "answers": [
+            "I have lived in this flat since 2019.",
+            "I've lived in this flat since 2019.",
+            "I've been living in this flat since 2019.",
+            "I have been living in this flat since 2019."
+          ]
+        },
+        {
+          "t": "gaps",
+          "q": "Complete the dialogue.\nA: Hi Sam! What ___ (you / do) these days?\nB: I ___ (train) for a marathon. I ___ (run) every morning for three months.\nA: Wow! ___ (you / ever / run) a marathon before?\nB: No, never. But I ___ (finish) two half-marathons.\nA: I usually ___ (go) to the gym, but I ___ (not / like) running!",
+          "a": [
+            [
+              "are you doing"
+            ],
+            [
+              "am training",
+              "'m training"
+            ],
+            [
+              "have been running",
+              "'ve been running"
+            ],
+            "Have you ever run",
+            [
+              "have finished",
+              "'ve finished"
+            ],
+            "go",
+            [
+              "don't like",
+              "do not like"
+            ]
+          ],
+          "dlg": true
+        },
+        {
+          "t": "write",
+          "q": "Write 80–100 words about yourself: your routine, what you are doing these days, an experience you've had, and something you've been doing for a while.",
+          "model": "I'm a student and I live in Yekaterinburg. I usually get up at seven and take the tram to university. This semester I'm studying economics and I'm also working part-time in a café. I've been to Turkey and Georgia, but I've never travelled to Europe. I've been learning English for four years, and I've just started preparing for the TOEFL. I love learning languages, so I'm enjoying it a lot!"
+        }
+      ]
     }
   ]
 }
