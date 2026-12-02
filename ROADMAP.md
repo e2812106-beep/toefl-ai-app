@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-02, after adding Eldar's review list (fix now / add / upgrade or change) to sections 3 and 4._
+_Last updated: 2026-12-02, after adding the missing Listening Test 3 line and dropping Test 4._
 
 ---
 
@@ -23,7 +23,7 @@ Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
 | **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
 | **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
 | **Mock exam → Reading Section** | **4 Reading tests**, two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
-| **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4. PR #13, #18, #19, #21 and #32. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
+| **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4 (and won't be). PR #13, #18, #19, #21 and #32. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
 | **Mock exam → Writing Section** | *Writing practice* with: **Build a Sentence** tests 1–8 (drag or tap words, 7-min clock, Check answers); **Write an E-mail** tests 1–16 (7-min clock, word count, drafts, Check with AI, hidden sample answer); **Academic Discussion** tests 1–25 (10-min clock, 120-word bar, Check with AI, 0–2 sample answers); **Writing templates** page and **Speaking templates** page. Done tests get a "✓ Done" mark with the last score. PR #26–#30. | `tests/build-sentence.json`, `tests/write-email.json`, `tests/academic-discussion.json`, `js/writing.js`, `js/templates.js` |
 | **Mock exam → Speaking Section** | "Coming soon" (only the Speaking templates page exists, reached from Writing templates) | |
 | **Exam practice** | *Train text* (AI writes a new reading task) and *Random exam* (a mix of saved Reading tasks) | `js/ai-practice.js`, `js/exam.js` |
@@ -55,7 +55,6 @@ Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Listening Test 3, one missing transcript line** | The PDF repeated line 2 instead of the real line 3 of Module 1 (clip `audio/test3/m1-response3.mp3`, task `t3-m1-r3`). The answer is "Try asking for an extension." That one question has no AI explanation until Eldar listens to the clip and sends the line. | Eldar |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 
 No pull requests are open right now (checked 2026-12-02).
@@ -111,7 +110,7 @@ Roughly in the order they came up. Nothing here is started.
 - **AI and sign-in can't be tested on localhost.** The Worker only accepts requests from the GitHub Pages address, so AI features are only checked on the live site after merging.
 - **Saved on the device only, not synced:** writing done marks and last scores (`toefl_writing`), E-mail and Discussion drafts (`toefl_email`, `toefl_discussion`), 8-week plan progress (`toefl_plan`), Grammar language choice (`toefl_grlang`). On another phone or computer these start empty.
 - **Streak uses the device's date.** A day is counted by the phone's or computer's local date.
-- **Listening:** no test has both an easy and a hard Module 2, so Listening never really routes. Test 3 has one question without an AI explanation (missing transcript line).
+- **Listening:** no test has both an easy and a hard Module 2, so Listening never really routes.
 - **Answers are public.** The tests JSON files are part of the website, so anyone who knows where to look can read the answers.
 - **Russian mode is Grammar only.** TOEFL exam explanations, writing feedback and the rest of the app are in English.
 - **Academic Discussion tests 9 and 10 have no sample answer** (the button says "No sample answer for this one"). The 25 discussion texts were cleaned of extra spaces but not proofread word by word.
@@ -141,6 +140,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 | 2026-12-01 | **Test data moved from Google Sheets to JSON files** in the repo. Editing the Sheets no longer changes the app. | Faster, doesn't break if Google changes, every edit has history. Cost: each change needs a commit. |
 | 2026-12-01 | Listening audio is cut into **one clip per recording** at the silent gaps (not one long file). Each clip plays once. The ~17 s intro, the module break and the ending are left out. | Easier to keep audio in step with the questions. |
 | 2026-12-02 | Listening tests with only a **hard** Module 2 (Tests 5–16) send everyone to the hard one. | Eldar chose it; the recordings themselves say "in this practice test the second module is hard". |
+| 2026-12-02 | **No Listening Test 4.** The numbering goes 1–3, then 5–16. | Eldar no longer has the material. |
 | 2026-12-01 | Listening tests without a hard Module 2 send everyone to the easy one. | Eldar only has audio for the routing and easy modules. |
 | 2026-12-01 | TOEFL tab order: Exam guide, 8-week plan, Mock exam, Exam practice. | Eldar's layout (PR #16). |
 | 2026-12-01 | 8-week plan restyled to the site, its Telegram link and source labels removed. Progress saved on the device only. | PR #14. |
