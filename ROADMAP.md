@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-03, after PR #37 (sync across devices) was merged and while adding Reading Tests 5–9 (PR #38, not merged yet)._
+_Last updated: 2026-12-03, after PR #37 (sync across devices) was merged and while adding Reading Tests 5–10 (PR #38, not merged yet)._
 
 ---
 
@@ -22,7 +22,7 @@ Everything below is merged into `main` (PRs #11–#37) and live on GitHub Pages.
 | **Exam guide** | How the TOEFL works, section by section. The Writing part links to the writing practice pages. | `exam-guide.json`, `js/exam-guide.js` |
 | **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
 | **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
-| **Mock exam → Reading Section** | **4 Reading tests** (Tests 5–9 are in PR #38, not merged yet), two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
+| **Mock exam → Reading Section** | **4 Reading tests** (Tests 5–10 are in PR #38, not merged yet; then there will be 10), two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
 | **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4 (and won't be). PR #13, #18, #19, #21 and #32. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
 | **Mock exam → Writing Section** | *Writing practice* with: **Build a Sentence** tests 1–8 (drag or tap words, 7-min clock, Check answers); **Write an E-mail** tests 1–16 (7-min clock, word count, drafts, Check with AI, hidden sample answer); **Academic Discussion** tests 1–25 (10-min clock, 120-word bar, Check with AI, 0–2 sample answers); **Writing templates** page and **Speaking templates** page. Done tests get a "✓ Done" mark with the last score. PR #26–#30. | `tests/build-sentence.json`, `tests/write-email.json`, `tests/academic-discussion.json`, `js/writing.js`, `js/templates.js` |
 | **Mock exam → Speaking Section** | "Coming soon" (only the Speaking templates page exists, reached from Writing templates) | |
@@ -58,8 +58,7 @@ Everything below is merged into `main` (PRs #11–#37) and live on GitHub Pages.
 | Item | What's needed | From whom |
 |---|---|---|
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
-| **Reading Tests 5–9** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–9 and take each once. | Eldar |
-| **Reading Test 10** | Eldar is sending the material. | Eldar |
+| **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
 
 ---
@@ -75,7 +74,7 @@ Roughly in the order they came up. Nothing here is started.
 - **More grammar topics** after Present Tenses (Present Tenses was only the first). Follow the grammar rules in `CLAUDE.md`, with Russian for everything.
 - Grammar menu parts still "Coming soon": **Course**, **Exam**, **Random practice**.
 - **Academic Word List sublists 4+**, and **Start practice** for the academic list.
-- **More Reading tests**: Tests 5–9 are in PR #38; Test 10 is coming from Eldar (goal: 10 in total).
+- **More Reading tests**: Tests 5–10 are in PR #38, which reaches Eldar's goal of 10. Test 8 could get 10 more Complete the Words blanks (two passages) if Eldar wants 35 questions in its Module 1.
 - Cloud sync for writing marks and drafts, 8-week plan progress and the Grammar language is live (PR #37). Russian explanations outside Grammar are in the "upgrade or change" list below.
 
 
@@ -86,7 +85,7 @@ Roughly in the order they came up. Nothing here is started.
 - **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them later, and show weak areas such as "inference questions: 40%".
 - **Install on the home screen.** There's no web app manifest, no icon and no offline support. A small file plus an icon would let students install it like an app. Later, caching would let the 8-week plan and audio work offline.
 - **Speaking section** (also listed above). Students could record themselves, and Cloudflare's speech-to-text plus the AI feedback could comment on the answer. Check the free limits first.
-- **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more Reading tests (only 4), more grammar topics.
+- **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more Reading tests (10 once PR #38 is merged), more grammar topics.
 
 ### From Eldar's review (2026-12-02): what to upgrade or change
 - **Russian explanations everywhere.** Russian mode is Grammar only. Mistake explanations after TOEFL tests and writing feedback are English-only, which hurts weaker students most. (Earlier decision: Grammar only for now, see Decisions log.)
@@ -133,7 +132,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
-| 2026-12-03 | **Reading tests: Eldar wants 10 in total** (6 more after Test 4), sent one at a time. Each new test is checked before it's added: every answer word in Complete the Words must really be blanked in the passage, the hidden letters must match the answer, and answers must match the passage. Module 2 hard needs 21 of 35 in Module 1 (60%, the app's `hardThreshold`). | Eldar's request with Test 5. Tests 5–9 share PR #38. Test 8's Module 1 has only 25 questions (not 35); the app's 60% rule makes that 15 of 25 for the hard module, so no code change was needed. |
+| 2026-12-03 | **Reading tests: Eldar wants 10 in total** (6 more after Test 4), sent one at a time. Each new test is checked before it's added: every answer word in Complete the Words must really be blanked in the passage, the hidden letters must match the answer, and answers must match the passage. Module 2 hard needs 21 of 35 in Module 1 (60%, the app's `hardThreshold`). | Eldar's request with Test 5. Tests 5–10 share PR #38. Test 8's Module 1 has only 25 questions (not 35); the app's 60% rule makes that 15 of 25 for the hard module, so no code change was needed. |
 | 2026-12-03 | **Sync everything except Colours.** Writing marks and scores, E-mail and Discussion drafts, 8-week plan progress and the Grammar language are synced (replaces the 2026-12-02 "writing marks on the device only" decision). Colours stays per device, since a phone can be dark while a computer is light. Each piece remembers when it changed and the newest change wins; a real score beats a plain "done" mark. Signing out now also clears these from the device. The Worker was not changed. | Eldar picked this plan (PR #37). |
 | 2026-12-03 | **Removed the built-in backup Reading tests and `parseCSV()`.** When `tests/reading.json` fails to load, the Reading screens now show the error and a *Try again* button. | Eldar asked to clean up unused code. The backup tests were old copies of Test 1 and 2 and hid real loading errors. |
 | 2026-12-03 | **Dark mode is on**: it follows the device by default, with a *Colours* switch (Auto / Light / Dark) on the Account screen, saved on the device only (`toefl_theme`). Dark colours are dark green to match the app, not the old navy. | Eldar chose to fix the "fix now" items 1 and 2 together. |
