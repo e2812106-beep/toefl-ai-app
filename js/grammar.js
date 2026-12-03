@@ -136,7 +136,7 @@ const grChip = (s) => { const t = grLvText(s); return t ? `<span class="gr-lv gr
 const grCheck = '<svg class="mi gr-ck" aria-hidden="true"><use href="#i-check"/></svg>';
 
 // ----- language: English (the default) or Russian, chosen in Grammar library -----
-// Saved on this device only (localStorage "toefl_grlang"). In the JSON files a Russian text sits next to the English one,
+// Saved on the device (localStorage "toefl_grlang") and synced to the cloud (box "gl" in js/account.js). In the JSON files a Russian text sits next to the English one,
 // with "_ru" added to the name (title_ru, x_ru, explain_ru...). If a Russian text is missing, the English one is shown.
 let GRLANG = "en"; try { if (localStorage.getItem("toefl_grlang") === "ru") GRLANG = "ru"; } catch (e) {}
 const grRu = () => GRLANG === "ru";
@@ -277,6 +277,7 @@ async function grLib() {
     if (b.dataset.lang === GRLANG) return;
     GRLANG = b.dataset.lang === "ru" ? "ru" : "en";
     try { localStorage.setItem("toefl_grlang", GRLANG); } catch (e) {}
+    xNote("gl"); // synced to the cloud
     swap(grLib); // draw the library again in the new language
   };
   document.getElementById("bk").onclick = goBack;
