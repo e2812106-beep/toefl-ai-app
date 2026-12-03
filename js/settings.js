@@ -2,7 +2,7 @@
 // ===== SETTINGS =====
 // file = the Reading tests file in this repo (increase ?v= after editing it). Empty = no Reading tests.
 // minutes = [routing module, second module].
-const CFG={file:"tests/reading.json?v=5",minutes:[20,10],hardThreshold:0.6};
+const CFG={file:"tests/reading.json?v=6",minutes:[20,10],hardThreshold:0.6};
 const AI_URL="https://toefl-ai.e2812106.workers.dev/"; // the address of your Cloudflare Worker
 // Listening tests: file = the Listening tests file in this repo (increase ?v= after editing it).
 // minutes = answering time for [Module 1, Module 2]. The clock stops while a recording plays.
