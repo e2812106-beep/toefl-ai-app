@@ -1,6 +1,6 @@
 // Settings you may want to change: where the tests are saved, exam timing, and the Cloudflare Worker address.
 // ===== SETTINGS =====
-// file = the Reading tests file in this repo (increase ?v= after editing it). Empty = built-in sample tests.
+// file = the Reading tests file in this repo (increase ?v= after editing it). Empty = no Reading tests.
 // minutes = [routing module, second module].
 const CFG={file:"tests/reading.json?v=1",minutes:[20,10],hardThreshold:0.6};
 const AI_URL="https://toefl-ai.e2812106.workers.dev/"; // the address of your Cloudflare Worker
