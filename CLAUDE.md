@@ -53,8 +53,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/theme.js` | Light and dark colours. Loaded in `<head>` (before the rest) so the page never flashes the wrong colours. `setTheme("auto"/"light"/"dark")`; "auto" follows the device's dark mode setting |
 | `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
 | `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and minutes) and `AI_URL` (the Worker address) |
-| `js/builtin-tests.js` | Built-in Test 1 and Test 2 (`SAMPLE_TASKS`, `SAMPLE_Q`, `T2_TASKS`, `T2_Q`), used if `tests/reading.json` can't be loaded |
-| `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening); `parseCSV()` (no longer used) |
+| `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
 | `js/exam.js` | TOEFL tab: exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
@@ -74,7 +73,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/main.js` | Tab bar, reopening the last screen after a reload, and starting the app (`load().then(start)`). **Must stay last** |
 
 **How the files share code:** these are ordinary scripts, not modules, so a function or variable made in one file can be used in all the others. This means:
-- **Load order matters.** Code that runs straight away (not inside a function) can only use things from files loaded *before* it. That's why `js/main.js` is last and `js/builtin-tests.js` comes before `js/sheet.js`.
+- **Load order matters.** Code that runs straight away (not inside a function) can only use things from files loaded *before* it. That's why `js/main.js` is last.
 - **Names must be unique across all files.** Two files must not both declare the same name with `const`, `let` or `function`.
 - **Renaming is risky.** Before renaming something, search all files for the name. For example, `js/grammar.js` uses `app`, `go`, `swap`, `goBack`, `esc`, `mcard`, `rs`, `GEN`, `guard`, `GP`, `saveGP`, `comingSoon` and `shell` from the other files.
 - **Adding a new JS file:** add a `<script src="js/NAME.js?v=1"></script>` line to `index.html`, before `js/main.js`.
@@ -141,7 +140,7 @@ The saved TOEFL Reading tests live in **`tests/reading.json`** in this repo (the
   - Every test needs tasks for **Module 1** (level `all`) and for **Module 2 easy** and **Module 2 hard** (a Module 2 task with level `all` counts for both). If a part is empty, the test's start screen says "This test isn't ready yet" and names the empty part, instead of starting.
 - **`questions`** – fields: `task_id`, `question`, `option_a`–`option_d`, `correct` (A–D), `type` (empty, `insert`, `paragraph`, or `sentence`; for `sentence`, `correct` is the exact sentence).
 
-How it works: when the app opens, `load()` downloads the file, checks every item, and uses it **instead of** the built-in tests. Tasks and questions keep the order they have in the file. If anything goes wrong (for example a missing comma makes the JSON invalid), the app uses the built-in tests and shows the error message on the Saved tests screen. The app waits at most 8 seconds for the file (`SHEET_WAIT_SECONDS` in `js/sheet.js`). The file is public like the rest of the site, so anyone can read the answers.
+How it works: when the app opens, `load()` downloads the file, checks every item and uses it. Tasks and questions keep the order they have in the file. If anything goes wrong (for example a missing comma makes the JSON invalid), there are no Reading tests: the Reading Section screen (and Random exam) shows the error message with a *Try again* button, which reloads the page. There are no built-in backup tests any more. The app waits at most 8 seconds for the file (`SHEET_WAIT_SECONDS` in `js/sheet.js`). The file is public like the rest of the site, so anyone can read the answers.
 
 ## Listening tests (js/listening.js)
 

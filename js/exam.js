@@ -34,10 +34,14 @@ function practiceMenu(){rs("practiceMenu");
 }
 function savedTests(){rs("savedTests");
  const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];
- app.innerHTML=`<h1>Reading Section</h1>${D.error?`<div class="card warn">${esc(D.error)}</div>`:""}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):'<div class="card">No tests yet.</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
+ app.innerHTML=`<h1>Reading Section</h1>${loadErr()}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):(D.error?"":'<div class="card">No tests yet.</div>')}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
- document.getElementById("hm").onclick=goBack;
+ document.getElementById("hm").onclick=goBack;retryBtn();
 }
+// The card shown when tests/reading.json could not be loaded, with a "Try again" button (reloads the page,
+// which reopens the same screen). retryBtn() makes the button work after the screen is drawn.
+function loadErr(){return D.error?`<div class="card warn"><b>The Reading tests could not be loaded.</b><p style="margin:6px 0 0">${esc(D.error)}</p><button class="btn" id="lretry" style="margin-top:8px">Try again</button></div>`:""}
+function retryBtn(){const b=document.getElementById("lretry");if(b)b.onclick=()=>location.reload()}
 function randomSet(){
  const T=ALL.tasks,pk=a=>[...a].sort(()=>Math.random()-.5);
  const qn=t=>t.type=="ctw"?[...t.text.matchAll(RX)].length:ALL.q.filter(q=>q.task==t.id).length;
@@ -62,12 +66,10 @@ function intro(name,rnd){
  const empty=[[1,"","Module 1"],[2,"easy","Module 2 (easy version)"],[2,"hard","Module 2 (hard version)"]].filter(x=>!build(x[0],x[1]).length).map(x=>x[2]);
  app.innerHTML=`<h1>${esc(name)}</h1>
  <p>Module 1 (routing) is the same for everyone. Your result decides whether Module 2 is easier or harder. Each module has one timer, and you can move back and forth inside it. Once you finish Module 1, you can't return to it.</p>
- <div class="card"><b>${CFG.minutes[0]} min</b> for Module 1 · <b>${CFG.minutes[1]} min</b> for Module 2 · ${n} tasks in this exam<br>
- <span class="muted">${D.source=="file"?"":"Using the built-in tests."}</span>
- ${D.error?`<p class="warn">${esc(D.error)}</p>`:""}</div>
- ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/reading.json.</p></div>`:""}
+ <div class="card"><b>${CFG.minutes[0]} min</b> for Module 1 · <b>${CFG.minutes[1]} min</b> for Module 2 · ${n} tasks in this exam</div>
+ ${!ALL.tasks.length&&D.error?loadErr():empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/reading.json.</p></div>`:""}
  <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
- document.getElementById("hm").onclick=goBack;
+ document.getElementById("hm").onclick=goBack;retryBtn();
  if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="reading";S.noHard=false;S.noEasy=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
