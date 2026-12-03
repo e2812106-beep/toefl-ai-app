@@ -8,13 +8,13 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-03, after removing the old unused code (not merged yet)._
+_Last updated: 2026-12-03, after merging the cloud save warning and dark mode (PR #35) and opening PR #36 (old unused code removed, not merged yet)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#35) and live on GitHub Pages.
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -43,6 +43,8 @@ Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
 - Sign in with a 5-character code from the teacher, sign out.
 - **Daily streak** (PR #23): a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise. Streak page with current and best streak, today's checklist and a calendar. Synced to the cloud.
 - "AI left today" bar, test count, word count, Word of the day, My progress page, bug-report link.
+- **Colours** switch (Auto / Light / Dark); the app follows the phone's dark mode by default (PR #35).
+- A warning bar above the tabs when progress can't be saved to the cloud, with *Try again* (PR #35).
 
 ### Behind the scenes
 - **Cloudflare Worker** (`https://toefl-ai.e2812106.workers.dev/`) does AI, sign-in and cloud saving. Its tasks now include `grammar`, `email` and `discussion`. Eldar pasted the latest `worker/worker.js` into Cloudflare on 2026-12-02 and confirmed the AI buttons work.
@@ -57,7 +59,7 @@ Everything below is merged into `main` (PRs #11–#32) and live on GitHub Pages.
 |---|---|---|
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 
-| **Remove old unused code** | Branch `claude/project-thread-1398pd`, waiting for Eldar's OK to push and open a pull request. After merging: open Reading Section and check Tests 1–4 still appear and start. | Eldar |
+| **Remove old unused code** | Pull request #36, waiting for Eldar to merge it. After merging: open Reading Section and check Tests 1–4 still appear and start. | Eldar |
 
 ---
 
@@ -97,12 +99,12 @@ Roughly in the order they came up. Nothing here is started.
 ## 4. Known bugs and limitations
 
 ### From Eldar's review (2026-12-02): what to fix now
-- **Dark mode never turns on.** The dark colours are in `css/styles.css`, but the rule that applies them is switched off (`@media not all`), and nothing in the app lets a student switch it on. Students on phones set to dark mode get the bright theme at night. Either finish it or delete the dead code.
-- **Failed cloud saves are still hidden** (the old #5). Second part: the Worker refuses saves over 200,000 characters (`text.length > 200000`). Every feature that syncs adds to that one blob: words, grammar progress, streak, tests. A heavy user could hit the limit one day, and progress would then silently stop syncing.
+- ~~**Dark mode never turns on.**~~ Fixed in PR #35 (merged 2026-12-03): the app follows the device's dark mode, and the Account screen has a *Colours* switch (Auto / Light / Dark).
+- ~~**Failed cloud saves are still hidden.**~~ Fixed in PR #35 (merged 2026-12-03): a bar above the tabs says when progress isn't saved to the cloud, with *Try again*; the app retries every minute and when the connection comes back. Near the Worker's 200,000-character limit the app first drops old "removed word" notes (older than 90 days) and then keeps fewer old test results (100, 50, 20). If it is still too big, the bar asks the student to tell the teacher. My progress shows how full the cloud space is from 75%.
 - **Some progress exists on only one device:** writing marks and drafts, 8-week plan progress, and the Grammar language choice. A student who changes phones loses them. Eldar decided to leave this for now, but it will bother students who use two devices. (Details in the list below.)
 - **Listening never really routes.** Tests 1–3 give everyone the easy Module 2 and tests 5–16 give everyone the hard one, so "your result decides the next module" isn't true there. Listening test 3 is also missing one transcript line. (Details below and in section 2.)
 - **The exam timer is still the "tick counter".** Eldar decided to leave it; listed only so the list is complete.
-- ~~**Old code that's no longer needed.**~~ Removed on branch `claude/project-thread-1398pd` (not merged yet): `parseCSV()` (the old Google Sheets reader) and the built-in backup tests (`js/builtin-tests.js`) are gone.
+- ~~**Old code that's no longer needed.**~~ Removed in PR #36 (not merged yet): `parseCSV()` (the old Google Sheets reader) and the built-in backup tests (`js/builtin-tests.js`) are gone.
 
 ### Other known limitations
 
@@ -115,6 +117,8 @@ Roughly in the order they came up. Nothing here is started.
 - **Answers are public.** The tests JSON files are part of the website, so anyone who knows where to look can read the answers.
 - **Russian mode is Grammar only.** TOEFL exam explanations, writing feedback and the rest of the app are in English.
 - **Academic Discussion tests 9 and 10 have no sample answer** (the button says "No sample answer for this one"). The 25 discussion texts were cleaned of extra spaces but not proofread word by word.
+- **Cloud space is 200,000 characters per student** (a Worker setting). About 700–900 saved words with examples fill it. Raising it means changing `worker/worker.js` and `SAVE_MAX` in `js/account.js` together, then pasting the Worker into Cloudflare.
+- **Dark mode and fixed colours.** New CSS that uses fixed colours (like `#fff`) instead of the variables (`var(--surface)`) can look wrong in dark mode. Check new screens in dark mode too.
 - **Old copies in the browser.** After an update, a student may need to reload once. Remember to raise the `?v=` numbers (see `CLAUDE.md`).
 - **No automatic tests.** Every change is checked by hand on a phone-sized screen.
 
@@ -127,6 +131,8 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 | Date | Decision | Why / notes |
 |---|---|---|
 | 2026-12-03 | **Removed the built-in backup Reading tests and `parseCSV()`.** When `tests/reading.json` fails to load, the Reading screens now show the error and a *Try again* button. | Eldar asked to clean up unused code. The backup tests were old copies of Test 1 and 2 and hid real loading errors. |
+| 2026-12-03 | **Dark mode is on**: it follows the device by default, with a *Colours* switch (Auto / Light / Dark) on the Account screen, saved on the device only (`toefl_theme`). Dark colours are dark green to match the app, not the old navy. | Eldar chose to fix the "fix now" items 1 and 2 together. |
+| 2026-12-03 | **Failed cloud saves are shown** in a bar above the tabs. When the data gets near the 200,000-character limit, the app slims it (old removed-word notes, then old test results) instead of stopping silently. The Worker was not changed. | Same. |
 | 2026-12-02 | Eldar's review list added to this file: "fix now" items are at the top of section 4, "add" and "upgrade or change" items at the end of section 3. None of them is started. | Eldar asked to keep the review in the project documentation. |
 | 2026-12-02 | The exam timer stays the "tick counter" for now. | Eldar's choice; listed in the review only for completeness. |
 | 2026-12-02 | Listening timers stay **10 / 8 minutes**, also for the hard tests 5–16, until more module material arrives. Then timing and routing get finalized. | Eldar's choice. |

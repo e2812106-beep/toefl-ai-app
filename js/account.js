@@ -32,26 +32,62 @@ function applyDoc(d){
  try{localStorage.setItem("toefl_vocab",JSON.stringify(V));localStorage.setItem("toefl_progress",JSON.stringify(P));localStorage.setItem("toefl_academic",JSON.stringify({learned:AL}))}catch(e){}
  saveSY();
 }
+// ----- cloud save status -----
+// The Worker refuses saves bigger than 200,000 characters. SAVE_MAX stays a little under that.
+const SAVE_MAX=195000;
+// SYE = why the last cloud save failed: "" (it worked), "net" (no connection / server problem) or "big" (too large).
+let SYE="",SYSIZE=0,SYRT=null;
+const docSize=d=>JSON.stringify(d).length;
+// Makes the saved data smaller when it gets close to the limit, without losing anything the student uses:
+// first it forgets very old "this word was removed" notes, then it keeps fewer old test results.
+function slimDoc(d){
+ if(docSize(d)<=SAVE_MAX)return d;
+ const old=Date.now()-90*864e5,keep=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,t])=>t>old));
+ d={...d,vd:keep(d.vd),ad:keep(d.ad)};
+ for(const n of [100,50,20]){if(docSize(d)<=SAVE_MAX)break;d={...d,p:d.p.slice(-n)}}
+ return d;
+}
+// A small bar above the tabs that says when progress isn't saved to the cloud, with a "Try again" button.
+function syncBar(){
+ let b=document.getElementById("syb");
+ const show=!!ACC&&!guard&&SY.dirty&&!!SYE;
+ const ps=document.getElementById("sys");if(ps)ps.innerHTML=syncStatusHTML();
+ document.body.classList.toggle("syo",show);
+ if(!show){if(b)b.remove();return}
+ if(!b){b=document.createElement("div");b.id="syb";b.setAttribute("role","status");document.body.appendChild(b)}
+ const msg=SYE==="big"?"Your progress is too big to save to the cloud. It's still saved on this device. Please tell your teacher.":"Your latest progress isn't saved to the cloud yet. It's safe on this device.";
+ b.className="syb"+(SYE==="big"?" big":"");
+ b.innerHTML=`<svg class="mi" aria-hidden="true"><use href="#i-bug"/></svg><span>${msg}</span>${SYE==="big"?"":'<button id="sybt">Try again</button>'}`;
+ const t=document.getElementById("sybt");if(t)t.onclick=()=>{t.disabled=true;t.textContent="Saving\u2026";syncNow()};
+}
+// A line for the My progress page: is everything saved, and how full is the cloud space?
+function syncStatusHTML(){
+ const pc=SYSIZE?Math.round(100*SYSIZE/200000):0;
+ const s=SYE==="big"?'<span class="warn">Your progress is too big to save to the cloud. It is still saved on this device.</span>':SY.dirty?(SYE?'<span class="warn">Your latest changes are not saved to the cloud yet. They are safe on this device.</span>':"Saving your latest changes\u2026"):"Your progress is saved to your account.";
+ return s+(pc>=75&&SYE!=="big"?` <span class="warn">Your cloud space is ${pc}% full.</span>`:"");
+}
 // Loads the cloud copy, merges it with this device, and saves the result back if it has anything new.
 async function syncNow(){
  if(!ACC)return;
  if(SYNCING){PEND=true;return}
- SYNCING=true;const acc=ACC,c0=CHG;
+ SYNCING=true;const acc=ACC,c0=CHG;let err="net";
  try{
   for(let n=0;n<3;n++){
    const r=await callAI({task:"load"});
-   if(ACC!==acc)return;
+   if(ACC!==acc){err="";return}
    const cloud=r&&r.data&&typeof r.data=="object"?r.data:EMPTYD;
-   const merged=mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP,k:SK},cloud);
-   applyDoc(merged);
-   if(st(merged)===st(mergeDoc(cloud,EMPTYD))){if(CHG===c0)SY.dirty=false;saveSY();break}
+   const merged=slimDoc(mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP,k:SK},cloud));
+   applyDoc(merged);SYSIZE=docSize(merged);
+   if(st(merged)===st(mergeDoc(cloud,EMPTYD))){if(CHG===c0)SY.dirty=false;saveSY();err="";break}
+   if(SYSIZE>SAVE_MAX){err="big";break}
    const s=await callAI({task:"save",data:merged,base:(r&&r.ver)||0});
-   if(ACC!==acc)return;
-   if(s&&s.ok){if(CHG===c0)SY.dirty=false;saveSY();break}
+   if(ACC!==acc){err="";return}
+   if(s&&s.ok){if(CHG===c0)SY.dirty=false;saveSY();err="";break}
   }
- }catch(e){}
- finally{SYNCING=false;if(PEND){PEND=false;syncNow()}}
+ }catch(e){if(e&&e.message=="http 413")err="big";else if(e&&e.message=="auth")err=""}
+ finally{SYNCING=false;SYE=err;syncBar();clearTimeout(SYRT);if(err==="net"&&SY.dirty&&ACC)SYRT=setTimeout(syncNow,60000);if(PEND){PEND=false;syncNow()}}
 }
+window.addEventListener("online",()=>{if(ACC&&SY.dirty)syncNow()});
 // ----- daily AI allowance -----
 let QT=null;
 function noteQuota(j){if(j&&j.quota&&typeof j.quota.limit=="number"&&typeof j.quota.used=="number"){QT=j.quota;paintQuota()}}
@@ -72,7 +108,7 @@ function limitDialog(){
 }
 function wipe(){
  ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
- V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
+ V=[];P=[];AL={};SY={vd:{},ad:{},dirty:false};SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){

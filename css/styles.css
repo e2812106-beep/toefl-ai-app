@@ -1,7 +1,7 @@
 :root{color-scheme:light;--bg:#eaf4ee;--surface:#fff;--ink:#173a2e;--muted:#4a6658;--teal:#328568;--gold:#c9a227;--line:#c3d8cc;--bad:#b3402f;--dg:#1a5a43;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media not all{:root:not([data-theme="light"]){--bg:#0e1a30;--surface:#16264a;--ink:#eef2f8;--muted:#9fb0cc;--teal:#4fc1c1;--gold:#e0bd4a;--line:#2b3d63;--bad:#e8806e;--dg:#7fd6d6}}
-:root[data-theme="dark"]{--bg:#0e1a30;--surface:#16264a;--ink:#eef2f8;--muted:#9fb0cc;--teal:#4fc1c1;--gold:#e0bd4a;--line:#2b3d63;--bad:#e8806e;--dg:#7fd6d6}
+/* Dark colours: js/theme.js sets data-theme="dark" when the device is in dark mode or the student picks Dark. */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1b16;--surface:#182a22;--ink:#e4efe8;--muted:#a3bcaf;--teal:#5cbf98;--gold:#e0bd4a;--line:#2f4a3d;--bad:#ef8a78;--dg:#8fd9b8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -199,3 +199,22 @@ body.sh main{padding-bottom:110px}
 .mc.wdone .mb{background:#2e9a5b;color:#fff}.mc.wdone .mb .mn{color:#fff}
 .mc.wdone .md{font-weight:600}
 details.ds-dir{margin-top:12px}details.ds-dir>summary{cursor:pointer;font-weight:700;color:var(--dg)}details.ds-dir[open]>summary{margin-bottom:8px}details.ds-dir p{line-height:1.6}
+
+/* Cloud save warning bar (js/account.js, syncBar) */
+.syb{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:10px;width:calc(100% - 24px);max-width:696px;padding:10px 12px;border:1.5px solid #e2a15f;border-radius:12px;background:#fdf1e4;color:#6b3a07;font:500 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.syb .mi{flex:none;width:20px;height:20px}.syb span{flex:1;min-width:0}
+.syb button{flex:none;padding:7px 12px;border:0;border-radius:8px;background:#9a4a0c;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}.syb button:disabled{opacity:.6}
+.syb.big{border-color:var(--bad)}
+body.sh.syo main{padding-bottom:180px}
+/* Colours switch on the Account screen */
+.thm{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.thm span{flex:1;padding-left:8px;font-weight:700;font-size:14px}
+.thm button{padding:7px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.thm button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.thm button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Dark mode fixes for parts that use fixed light colours */
+:root[data-theme="dark"] #top,:root[data-theme="dark"] #tabs{background:var(--surface)}
+:root[data-theme="dark"] .sm{color:var(--ink)}
+:root[data-theme="dark"] .wdb{color:#0f3d2e}
+:root[data-theme="dark"] .syb{background:#3a2a17;color:#f6d9b8;border-color:#a8692c}
+:root[data-theme="dark"] .syb button{background:#e2a15f;color:#2a1a08}

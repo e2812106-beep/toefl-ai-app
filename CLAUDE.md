@@ -20,7 +20,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 | **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, tests 1–16, *TOEFL Write for an Academic Discussion* (questions still to come) and *Writing templates*, which links to *Speaking templates*), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
 | **Vocabulary** | *Dictionary* (AI word lookup), *My vocabulary* (saved words), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
-| **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out |
+| **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out, *Colours* switch (Auto / Light / Dark) |
 
 Other features:
 - **Click any word** in a reading passage to get an AI translation into Russian, and save it to your vocabulary.
@@ -34,7 +34,7 @@ There is **no build step** and no framework. It is plain HTML, CSS and JavaScrip
 
 ```
 index.html               The page itself: icons, the header, the empty screen area, the tab bar, and the list of files to load
-css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold)
+css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold; dark colours are on :root[data-theme="dark"])
 js/                      All the JavaScript (see the table below)
 exam-guide.json          Text of the TOEFL Exam guide
 plan.json                Content of the 8-week plan (16 topics, final test). Talks are in audio/plan/
@@ -50,6 +50,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 
 | File | What's in it |
 |---|---|
+| `js/theme.js` | Light and dark colours. Loaded in `<head>` (before the rest) so the page never flashes the wrong colours. `setTheme("auto"/"light"/"dark")`; "auto" follows the device's dark mode setting |
 | `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
 | `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and minutes) and `AI_URL` (the Worker address) |
 | `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
@@ -68,7 +69,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Account tab home screen, word of the day, My progress |
-| `js/account.js` | Sign in, sign out, syncing progress with the cloud, the daily AI allowance bar |
+| `js/account.js` | Sign in, sign out, syncing progress with the cloud (`syncNow`), the warning bar when a cloud save fails (`syncBar`), keeping the saved data under the Worker's 200,000-character limit (`slimDoc`), the daily AI allowance bar |
 | `js/main.js` | Tab bar, reopening the last screen after a reload, and starting the app (`load().then(start)`). **Must stay last** |
 
 **How the files share code:** these are ordinary scripts, not modules, so a function or variable made in one file can be used in all the others. This means:
@@ -120,7 +121,7 @@ Each block of mini-topics ends with a midterm where the syllabus asks for one, a
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced), `toefl_discussion` (Academic Discussion drafts, not synced), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, not synced), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, not synced), `toefl_email` (Write an E-mail drafts, not synced), `toefl_discussion` (Academic Discussion drafts, not synced), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, not synced), `toefl_theme` (the Colours choice on the Account screen, `light` or `dark`; missing means Auto; not synced). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### Cache-busting numbers (`?v=`)
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
