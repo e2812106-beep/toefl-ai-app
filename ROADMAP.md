@@ -8,13 +8,13 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-03, after merging the cloud save warning and dark mode (PR #35) and opening PR #36 (old unused code removed, not merged yet)._
+_Last updated: 2026-12-03, after merging PR #36 (old unused code removed) and opening PR #37 (sync writing, 8-week plan and Grammar language across devices, not merged yet)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#35) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#36) and live on GitHub Pages.
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -50,6 +50,7 @@ Everything below is merged into `main` (PRs #11–#35) and live on GitHub Pages.
 - **Cloudflare Worker** (`https://toefl-ai.e2812106.workers.dev/`) does AI, sign-in and cloud saving. Its tasks now include `grammar`, `email` and `discussion`. Eldar pasted the latest `worker/worker.js` into Cloudflare on 2026-12-02 and confirmed the AI buttons work.
 - All test content is in **JSON files in this repo** (moved from Google Sheets on 2026-12-01, PR #17).
 - Synced to the cloud: saved words, finished tests, learned academic words, grammar progress, streak.
+- **Coming in PR #37 (not merged yet):** also synced: writing ✓ Done marks and scores, E-mail and Discussion drafts, all 8-week plan progress, and the Grammar language choice. Only the *Colours* choice stays on the device.
 
 ---
 
@@ -59,7 +60,7 @@ Everything below is merged into `main` (PRs #11–#35) and live on GitHub Pages.
 |---|---|---|
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 
-| **Remove old unused code** | Pull request #36, waiting for Eldar to merge it. After merging: open Reading Section and check Tests 1–4 still appear and start. | Eldar |
+| **Sync across devices** | Pull request #37, waiting for Eldar to merge it. After merging: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
 
 ---
 
@@ -75,7 +76,7 @@ Roughly in the order they came up. Nothing here is started.
 - Grammar menu parts still "Coming soon": **Course**, **Exam**, **Random practice**.
 - **Academic Word List sublists 4+**, and **Start practice** for the academic list.
 - **More Reading tests** (4 so far).
-- Possible later: cloud sync for writing done marks and drafts, cloud sync for 8-week plan progress. Eldar chose to leave these out for now (see Decisions log and section 4). Russian explanations outside Grammar are in the "upgrade or change" list below.
+- Cloud sync for writing marks and drafts, 8-week plan progress and the Grammar language is in PR #37 (see section 2). Russian explanations outside Grammar are in the "upgrade or change" list below.
 
 
 ### From Eldar's review (2026-12-02): what to add
@@ -101,17 +102,19 @@ Roughly in the order they came up. Nothing here is started.
 ### From Eldar's review (2026-12-02): what to fix now
 - ~~**Dark mode never turns on.**~~ Fixed in PR #35 (merged 2026-12-03): the app follows the device's dark mode, and the Account screen has a *Colours* switch (Auto / Light / Dark).
 - ~~**Failed cloud saves are still hidden.**~~ Fixed in PR #35 (merged 2026-12-03): a bar above the tabs says when progress isn't saved to the cloud, with *Try again*; the app retries every minute and when the connection comes back. Near the Worker's 200,000-character limit the app first drops old "removed word" notes (older than 90 days) and then keeps fewer old test results (100, 50, 20). If it is still too big, the bar asks the student to tell the teacher. My progress shows how full the cloud space is from 75%.
-- **Some progress exists on only one device:** writing marks and drafts, 8-week plan progress, and the Grammar language choice. A student who changes phones loses them. Eldar decided to leave this for now, but it will bother students who use two devices. (Details in the list below.)
+- ~~**Some progress exists on only one device.**~~ Fixed in PR #37 (not merged yet): writing marks and drafts, 8-week plan progress and the Grammar language choice now sync. Only the *Colours* choice stays per device, on purpose.
 - **Listening never really routes.** Tests 1–3 give everyone the easy Module 2 and tests 5–16 give everyone the hard one, so "your result decides the next module" isn't true there. Listening test 3 is also missing one transcript line. (Details below and in section 2.)
 - **The exam timer is still the "tick counter".** Eldar decided to leave it; listed only so the list is complete.
-- ~~**Old code that's no longer needed.**~~ Removed in PR #36 (not merged yet): `parseCSV()` (the old Google Sheets reader) and the built-in backup tests (`js/builtin-tests.js`) are gone.
+- ~~**Old code that's no longer needed.**~~ Removed in PR #36 (merged 2026-12-03): `parseCSV()` (the old Google Sheets reader) and the built-in backup tests (`js/builtin-tests.js`) are gone.
 
 ### Other known limitations
 
 - **Worker changes are manual.** Editing `worker/worker.js` doesn't change the live Worker. After a PR that changes it, Eldar must paste the whole file into Cloudflare (Workers & Pages → toefl-ai → Edit code → Deploy). Until then, the new AI buttons say "isn't available right now".
 - **No backup Reading tests.** If `tests/reading.json` can't be loaded (no internet, or a mistake in the file), the Reading Section and Random exam show the error with a *Try again* button instead of the old built-in Test 1 and Test 2. Listening already worked this way.
 - **AI and sign-in can't be tested on localhost.** The Worker only accepts requests from the GitHub Pages address, so AI features are only checked on the live site after merging.
-- **Saved on the device only, not synced:** writing done marks and last scores (`toefl_writing`), E-mail and Discussion drafts (`toefl_email`, `toefl_discussion`), 8-week plan progress (`toefl_plan`), Grammar language choice (`toefl_grlang`). On another phone or computer these start empty.
+- **Saved on the device only, not synced:** the *Colours* choice (`toefl_theme`), on purpose. (Until PR #37 is merged, also writing marks, drafts, 8-week plan progress and the Grammar language.)
+- **Two devices editing the same thing.** Sync works piece by piece (one draft, one plan answer, one tick), and the newest change wins. If a student edits the same draft on two devices before they sync, the later edit replaces the other one; texts are not combined. Devices with a wrong clock can win when they shouldn't.
+- **Synced texts use cloud space.** A student who finishes the whole 8-week plan and every writing test may use about 100,000 of the 200,000 characters. Near the limit the app drops drafts of tests already marked done, then the oldest drafts, before cutting old test results.
 - **Streak uses the device's date.** A day is counted by the phone's or computer's local date.
 - **Listening:** no test has both an easy and a hard Module 2, so Listening never really routes.
 - **Answers are public.** The tests JSON files are part of the website, so anyone who knows where to look can read the answers.
@@ -130,13 +133,14 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-03 | **Sync everything except Colours.** Writing marks and scores, E-mail and Discussion drafts, 8-week plan progress and the Grammar language are synced (replaces the 2026-12-02 "writing marks on the device only" decision). Colours stays per device, since a phone can be dark while a computer is light. Each piece remembers when it changed and the newest change wins; a real score beats a plain "done" mark. Signing out now also clears these from the device. The Worker was not changed. | Eldar picked this plan (PR #37). |
 | 2026-12-03 | **Removed the built-in backup Reading tests and `parseCSV()`.** When `tests/reading.json` fails to load, the Reading screens now show the error and a *Try again* button. | Eldar asked to clean up unused code. The backup tests were old copies of Test 1 and 2 and hid real loading errors. |
 | 2026-12-03 | **Dark mode is on**: it follows the device by default, with a *Colours* switch (Auto / Light / Dark) on the Account screen, saved on the device only (`toefl_theme`). Dark colours are dark green to match the app, not the old navy. | Eldar chose to fix the "fix now" items 1 and 2 together. |
 | 2026-12-03 | **Failed cloud saves are shown** in a bar above the tabs. When the data gets near the 200,000-character limit, the app slims it (old removed-word notes, then old test results) instead of stopping silently. The Worker was not changed. | Same. |
 | 2026-12-02 | Eldar's review list added to this file: "fix now" items are at the top of section 4, "add" and "upgrade or change" items at the end of section 3. None of them is started. | Eldar asked to keep the review in the project documentation. |
 | 2026-12-02 | The exam timer stays the "tick counter" for now. | Eldar's choice; listed in the review only for completeness. |
 | 2026-12-02 | Listening timers stay **10 / 8 minutes**, also for the hard tests 5–16, until more module material arrives. Then timing and routing get finalized. | Eldar's choice. |
-| 2026-12-02 | Writing done marks stay **on the device only**, not synced. | Eldar: "no need for now". Syncing would change how progress is saved. |
+| 2026-12-02 | ~~Writing done marks stay **on the device only**, not synced.~~ Replaced on 2026-12-03: now synced. | Eldar: "no need for now". Syncing would change how progress is saved. |
 | 2026-12-02 | Writing Section has three tasks (Build a Sentence, Write an E-mail, Academic Discussion) plus Writing and Speaking templates pages. Clocks are only a guide: they turn red at 0:00 and don't stop the student. | Eldar's design. |
 | 2026-12-02 | Writing practice lives under **Mock exam → Writing Section**, not Exam practice. | Eldar asked to move it (PR #27). |
 | 2026-12-02 | Writing samples and templates keep Eldar's wording; only obvious typos are fixed, and every change is reported. No links to outside websites. | Agreed while adding E-mail and templates. |

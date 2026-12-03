@@ -5,10 +5,10 @@
 // The questions are in tests/build-sentence.json (the path is BAS.file in js/settings.js).
 // ===== WRITING PRACTICE =====
 let BSD=null,BSE="";
-// Finished writing tests, saved on this device only (localStorage "toefl_writing"):
+// Finished writing tests, saved on the device (localStorage "toefl_writing") and synced to the cloud (box "w" in js/account.js):
 // {bs: {test number: sentences right}, em: {test number: AI score or true}, ds: {...}}. Shown as a ✓ in the test lists.
 const wDone=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;try{localStorage.setItem("toefl_writing",JSON.stringify(d))}catch(e){}}
+function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;try{localStorage.setItem("toefl_writing",JSON.stringify(d))}catch(e){}xNote("w")}
 // "✓ Done" text for a test card (with the last score if there is one)
 const wTick=(v,of)=>v==null?"":"\u2713 Done"+(typeof v=="number"?" \u00B7 "+v+" / "+of:"");
 const wCount=(part,n)=>{const d=wDone()[part]||{};return Object.keys(d).filter(k=>+k<n).length};
@@ -174,7 +174,7 @@ function bsCheck(){
 // ===== WRITE AN E-MAIL =====
 // The tasks are in tests/write-email.json (the path is EML.file in js/settings.js). Each test has "situation", "task",
 // three "points" the e-mail must cover, and a "sample" answer. The sample stays hidden until the student presses
-// "Check with AI" or "Reveal sample answer". What the student types is saved on this device only (localStorage "toefl_email").
+// "Check with AI" or "Reveal sample answer". What the student types is saved on the device (localStorage "toefl_email") and synced to the cloud.
 let EMD=null;
 const EMI="The second part of the 2026 TOEFL is the “Write an E-Mail” question. You must write an email about a specific situation. You will be given the topic and three details that you must include in your email. You should write as much as you can. Check out the sample questions and answers below.";
 async function loadEM(){
@@ -187,7 +187,7 @@ async function loadEM(){
 }
 // Drafts: {test number: text}
 const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_email",JSON.stringify(d))}catch(e){}}
+function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_email",JSON.stringify(d))}catch(e){}xNote("em")}
 const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
 async function emMenu(){rs("emMenu");
  const tok=GEN;
@@ -261,7 +261,7 @@ async function emRun(ti){rs("emMenu");
 // ===== WRITE FOR AN ACADEMIC DISCUSSION =====
 // The tasks are in tests/academic-discussion.json (the path is DSC.file in js/settings.js). Each test has "name",
 // "professor": {"name","text"} (the question), "students": [{"name","text"}, {"name","text"}] (two replies) and "sample"
-// (a sample answer). It works like Write an E-mail. Drafts are saved on this device only (localStorage "toefl_discussion").
+// (a sample answer). It works like Write an E-mail. Drafts are saved on the device (localStorage "toefl_discussion") and synced to the cloud.
 let DSD=null;
 const DSI=["The last part of the TOEFL writing section is the “Write for an Academic Discussion” task. This looks like a question posted to a university discussion group or message board.","You will read a question posted by a professor, and then read two responses posted by students. Your job is to read everything and then answer the question. You should write about 120 words. You will have 10 minutes to do everything."];
 async function loadDS(){
@@ -273,7 +273,7 @@ async function loadDS(){
  return DSD=j;
 }
 const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_discussion",JSON.stringify(d))}catch(e){}}
+function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_discussion",JSON.stringify(d))}catch(e){}xNote("ds")}
 async function dsMenu(){rs("dsMenu");
  const tok=GEN;
  app.innerHTML=`<h1>Academic Discussion</h1><p class="muted">Loading…</p>`;

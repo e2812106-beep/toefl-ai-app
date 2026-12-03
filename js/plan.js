@@ -1,10 +1,10 @@
 // TOEFL tab → "8-week plan": 16 topics (2 a week). Each topic has 7 steps:
 // key words, reading, summary, missing letters, listening, speak & write, revision.
 // Plus a final vocabulary test and a self-check page.
-// The content is in plan.json; the talks are in audio/plan/. Progress is saved on this device only (toefl_plan).
+// The content is in plan.json; the talks are in audio/plan/. Progress is saved on the device (toefl_plan) and synced to the cloud (box "pl" in js/account.js).
 
 let PL={};try{const x=JSON.parse(localStorage.getItem("toefl_plan")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))PL=x}catch(e){}
-const savePL=()=>{try{localStorage.setItem("toefl_plan",JSON.stringify(PL))}catch(e){}};
+const savePL=()=>{try{localStorage.setItem("toefl_plan",JSON.stringify(PL))}catch(e){}xNote("pl")};
 let PLD=null;
 function loadPlan(){if(!PLD)PLD=fetch("plan.json?v=1").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).catch(e=>{PLD=null;throw e});return PLD}
 
@@ -30,7 +30,7 @@ async function planMenu(){rs("planMenu");
  app.innerHTML=`<h1>8-week plan</h1><div class="card"><span class="muted">Loading…</span></div>`;
  const d=await plGet();if(!d||tok!==GEN)return;
  const T=d.topics;let h=`<p class="eyebrow">8 WEEKS · 16 TOPICS · 2 TOPICS A WEEK</p><h1>8-week plan</h1>
- <p class="gi">For each topic, learn 10 key words, answer Reading and Listening questions, write a short summary, and practise speaking and writing. Your answers are saved on this device.</p>
+ <p class="gi">For each topic, learn 10 key words, answer Reading and Listening questions, write a short summary, and practise speaking and writing. Your answers are saved to your account.</p>
  <h2 class="gh">Every week</h2><div class="card">
   <div class="gq"><b>Days 1–3</b><span>Topic A: words, reading and summary, missing letters, listening, speak and write</span></div>
   <div class="gq"><b>Days 4–6</b><span>Topic B: the same steps</span></div>
