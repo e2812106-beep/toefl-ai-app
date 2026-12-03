@@ -2,7 +2,7 @@
 function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
 let TAB="account";
 const TM={home:"account",progress:"account",streakPage:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
-function shell(){const on=!!ACC&&!guard;document.body.classList.toggle("sh",on);document.getElementById("top").hidden=!on;document.getElementById("tabs").hidden=!on;
+function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle("sh",on);document.getElementById("top").hidden=!on;document.getElementById("tabs").hidden=!on;
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
 new MutationObserver(shell).observe(app,{childList:true});
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;const f={toefl:examMenu,grammar:grammar,vocab:vocab,account:home}[b.dataset.tab];if(R[idx]!==f)go(f)});
