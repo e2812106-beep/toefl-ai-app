@@ -241,7 +241,7 @@ async function emRun(ti){rs("emMenu");
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your e-mail… This can take up to a minute.</span></div>`;
   const q=T.situation+"\n"+T.task+"\n"+T.points.map(p=>"- "+p).join("\n");
   try{
-   const r=await callAI({task:"email",question:q.slice(0,2000),answer:text.slice(0,4000),model:T.sample.slice(0,2000)});
+   const r=await callAI({task:"email",question:q.slice(0,2000),answer:text.slice(0,4000),model:T.sample.slice(0,2000),lang:GRLANG});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
    if(typeof r.score=="number")wMark("em",ti,r.score);
@@ -332,7 +332,7 @@ async function dsRun(ti){rs("dsMenu");
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your response… This can take up to a minute.</span></div>`;
   const P=T.professor||{},q=`Professor ${P.name||""}: ${P.text||""}\n`+(T.students||[]).map(s=>`${s.name}: ${s.text}`).join("\n");
   try{
-   const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(SM[0]?SM[0].text:"").slice(0,2000)});
+   const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(SM[0]?SM[0].text:"").slice(0,2000),lang:GRLANG});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
    if(typeof r.score=="number")wMark("ds",ti,r.score);

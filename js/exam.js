@@ -213,12 +213,12 @@ async function explain(i,b){
  if(!box||!e)return;
  b.disabled=true;b.textContent="Thinking\u2026";box.innerHTML="";
  try{
-  const r=EXC[i]||(EXC[i]=await callAI({task:"explain",...e}));
+  const k=i+":"+GRLANG,r=EXC[k]||(EXC[k]=await callAI({task:"explain",...e,lang:GRLANG})); // lang: the Explanations language (Profile)
   if(!r||!r.explanation)throw new Error("empty");
   showExpl(i,e,r,box);
   b.remove();
  }catch(err){
-  delete EXC[i];b.disabled=false;b.textContent="Try again";
+  delete EXC[i+":"+GRLANG];b.disabled=false;b.textContent="Try again";
   box.innerHTML=`<p class="warn" style="margin:10px 0 0">Couldn't get an explanation. Try again in a moment. If this keeps happening, the free daily limit may be used up.</p>`;
  }
 }

@@ -367,3 +367,6 @@ button.chip{border:0;cursor:pointer}
 .fc{padding:22px}.fct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.fct>div{display:flex;flex-direction:column;gap:2px}
 .fcw{font:800 30px/1.2 var(--hf);color:var(--ink);word-break:break-word}.fca{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .fcb .btn{flex:1}
+.sl .lr .lab .lsub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.sl .lr>.mi{flex:none}
+.sl .lr .seg{flex:none}.sl .seg button{padding:0 10px}.sl .lr .lab{min-width:0}
