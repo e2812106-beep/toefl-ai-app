@@ -8,6 +8,13 @@ const saveP=()=>{try{localStorage.setItem("toefl_progress",JSON.stringify(P))}ca
 const hasV=w=>V.some(x=>x.word.toLowerCase()==w.toLowerCase());
 const CACHE={};
 const wrap=s=>{let o="",l=0;for(const m of s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){o+=esc(s.slice(l,m.index))+`<span class="w">${m[0]}</span>`;l=m.index+m[0].length}return o+esc(s.slice(l))};
+// Where a word was saved from, shown under it in the Words tab ("from Reading Test 5"). Uses the screen the student is on.
+function wSrc(){
+ let k="";try{k=sessionStorage.getItem("toefl_where")||""}catch(e){}
+ const n=String(S&&S.name||"");
+ if(k=="savedTests"||k=="listenTests"||(k=="practiceMenu"&&n))return n?"from "+(n.startsWith("Listening \u00B7 ")?"Listening "+n.slice(12):n=="Random exam"?"a Random exam":"Reading "+n):"from a TOEFL test";
+ return {textMenu:"from Train text",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",vocabMenu:"from Train vocabulary",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen"}[k]||"";
+}
 function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
 function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px"}
 document.addEventListener("click",e=>{
@@ -35,7 +42,7 @@ async function lookup(sp){
   if(document.getElementById("pop")!==p)return;
   const base=r.base||word,saved=hasV(base);
   p.innerHTML=`<div class="muted">${esc(r.pos||"")}</div><b>${esc(base)}</b><div class="tr">${esc(r.translation)}</div><p style="margin:8px 0">${esc(r.example)}<br><span class="muted">${esc(r.example_ru||"")}</span></p><button class="btn" id="sv" ${saved?"disabled":""}>${saved?"Saved ✓":"Save to vocabulary"}</button>`;
-  document.getElementById("sv").onclick=e=>{V.push({word:base,pos:r.pos||"",translation:r.translation,example:r.example,example_ru:r.example_ru||""});saveV();skMark("w");e.target.textContent="Saved ✓";e.target.disabled=true};
+  document.getElementById("sv").onclick=e=>{V.push({word:base,pos:r.pos||"",translation:r.translation,example:r.example,example_ru:r.example_ru||"",src:wSrc()});saveV();skMark("w");e.target.textContent="Saved ✓";e.target.disabled=true};
   place(p,sp);
  }catch(e){
   if(document.getElementById("pop")!==p)return;
@@ -45,7 +52,7 @@ async function lookup(sp){
 }
 function myVocab(){
  closePop();
- app.innerHTML=`<h1>My vocabulary</h1>${V.length?V.map((x,i)=>`<div class="card"><b>${esc(x.word)}</b> <span class="muted">${esc(x.pos||"")}</span><div class="big" style="font-size:24px">${esc(x.translation)}</div><p style="margin:8px 0 10px">${wrap(x.example)}<br><span class="muted">${esc(x.example_ru||"")}</span></p><button class="btn alt" data-i="${i}">Remove</button></div>`).join(""):'<div class="card">No saved words yet. Look words up in the Dictionary, or click words in the AI text practice, and press "Save to vocabulary".</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=V.splice(+b.dataset.i,1)[0];if(x)SY.vd[x.word.toLowerCase()]=Date.now();saveV();myVocab()});
+ app.innerHTML=`<h1>My vocabulary</h1>${V.length?V.map((x,i)=>`<div class="card"><b>${esc(x.word)}</b> <span class="muted">${esc(x.pos||"")}</span><div class="muted" style="font-size:13px">${esc(srNext(x.word))}${x.src?" \u00B7 "+esc(x.src):""}</div><div class="big" style="font-size:24px">${esc(x.translation)}</div><p style="margin:8px 0 10px">${wrap(x.example)}<br><span class="muted">${esc(x.example_ru||"")}</span></p><button class="btn alt" data-i="${i}">Remove</button></div>`).join(""):'<div class="card">No saved words yet. Look words up in the Dictionary, or click words in the AI text practice, and press "Save to vocabulary".</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=V.splice(+b.dataset.i,1)[0];if(x){SY.vd[x.word.toLowerCase()]=Date.now();srSet(x.word,null)}saveV();myVocab()});
  document.getElementById("hm").onclick=goBack;
 }

@@ -1,10 +1,10 @@
 // Daily streak: a day counts when the student does all three tasks that day
-// (saves a word, finishes a Train vocabulary exercise, finishes a Train text exercise).
+// (saves a word, finishes a word review or a Train vocabulary exercise, finishes a Train text exercise).
 // SK is saved on the device (toefl_streak) and synced to the cloud as "k" (see mergeDoc in js/account.js).
 // SK looks like {"2026-12-02":{w:1,v:1,t:1}}. Days use the student's own local date.
 let SK={};try{const x=JSON.parse(localStorage.getItem("toefl_streak")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))SK=x}catch(e){}
 const saveSK=()=>{try{localStorage.setItem("toefl_streak",JSON.stringify(SK))}catch(e){}changed()};
-const SKT=[["w","Save a new word","Look a word up in the Dictionary or tap a word in a text, then save it.","vocab"],["v","Do a Train vocabulary exercise","Vocabulary → Train vocabulary. Answer every question.","vocabMenu"],["t","Do a Train text exercise","TOEFL → Exam practice → Train text. Finish the task.","textMenu"]];
+const SKT=[["w","Save a new word","Look a word up in the Dictionary or tap a word in a text, then save it.","vocab"],["v","Review your words","Words → Start review (flashcards), or finish a Train vocabulary exercise.","vocab"],["t","Do a Train text exercise","TOEFL → Exam practice → Train text. Finish the task.","textMenu"]];
 const skKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const skDone=k=>{const x=SK[k];return !!(x&&x.w&&x.v&&x.t)};
 // Days in a row ending today (or yesterday, so the streak doesn't drop to 0 before today's tasks are done).

@@ -17,7 +17,7 @@ const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{},k:{},x:{}};
 // like "sum3" or "done|3:words"), and each piece is [when it last changed, value]. A removed piece
 // is [when it was removed]. When two devices are merged, the newer change of each piece wins.
 // SY.xt remembers on this device when each piece last changed. XS is the box as it was at the last check.
-const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last"};
+const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last",sr:"toefl_srs"};
 const XSLOW={pl:1,em:1,ds:1}; // boxes the student types into: wait 10 seconds before saving to the cloud
 const xRead=b=>{try{if(b==="gl"){const l=localStorage.getItem(XB.gl);return l?{lang:l}:{}}const o=JSON.parse(localStorage.getItem(XB[b])||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
 // {done:{"3:words":1}, sum3:"..."} → {"done|3:words":1, "sum3":"..."} and back
@@ -150,7 +150,7 @@ function limitDialog(){
  document.body.appendChild(o);document.getElementById("limok").onclick=()=>o.remove();
 }
 function wipe(){
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
