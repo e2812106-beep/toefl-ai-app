@@ -52,6 +52,7 @@ async function planTopic(n,open){rs("planMenu");
  const tok=GEN;
  const d=await plGet();if(!d||tok!==GEN)return;
  const T=d.topics,t=T[n-1];if(!t){swap(planMenu);return}
+ lastNote(["pl",n,t.name||""]); // for "Continue where you left off" on Today
  scrollTo(0,0);
  const R=t.reading,Lc=t.lecture;
  // Which step to open: the one asked for, or the first step that isn't done yet

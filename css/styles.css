@@ -357,3 +357,8 @@ body.xo main{padding-bottom:110px}
 .hero .hk span{white-space:nowrap}
 .opt:has(>b:first-child){position:relative;padding-left:56px}.opt>b:first-child{position:absolute;left:14px;top:12px;margin:0}
 .opt.sel>b:first-child,.lr .ring.ok,.gl .ok .ck,.lr .ic.dk{color:var(--btn-ink)}
+/* Exam goal form (js/home.js, goalPage) */
+.fl{display:block;margin:0 0 6px;font-weight:600;font-size:14px}
+.fld{display:block;width:100%;height:48px;padding:0 14px;border:1px solid var(--line3);border-radius:12px;background:var(--surface);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.fld:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.chip{border:0;cursor:pointer}

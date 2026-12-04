@@ -8,15 +8,17 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-04, after the new design (PR #39) was merged, while building step 1 of the feature plan (Scores)._
+_Last updated: 2026-12-04, after step 1 (Scores, PR #40) was merged, while building step 2 (Goals and Continue)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#39) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#40) and live on GitHub Pages.
 
 **New design (PR #39, merged 2026-12-04):** 5 tabs (Today · TOEFL · Grammar · Words · Profile), new hub screens and in-test screen, from `design-redesign/DESIGN.md`. The feature plan for the design's new features is [this doc](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq): 5 steps, one PR each (1 Scores, 2 Goals and Continue, 3 Words spaced review, 4 Grammar, 5 Worker changes).
+
+**Score estimate (PR #40, merged 2026-12-04):** TOEFL estimate on Today and Profile, bands and *Recommended next* on the TOEFL hub, a band on each results screen (rules in the Decisions log).
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -59,7 +61,7 @@ Everything below is merged into `main` (PRs #11–#39) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Step 1: Scores** | TOEFL estimate (Today, Profile), a band next to each section and *Recommended next* on the TOEFL hub, "X of 49 tasks done" for Writing, "Week N of 8" on the 8-week plan tile, and an estimated band on the results screen. Not merged yet. | Eldar (review, merge) |
+| **Step 2: Goals and Continue** | Exam date and target score (Profile → *Set my goal* / *Edit goal*), days left, estimate vs target, a target chip on Today, *Continue where you left off* on Today (last 8-week plan topic, grammar lesson or writing draft; otherwise the next plan topic), and "since <month>" on Profile. Two new synced items: `toefl_goal` (box `go`) and `toefl_last` (box `la`). Not merged yet. | Eldar (review, merge) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
@@ -71,8 +73,7 @@ Everything below is merged into `main` (PRs #11–#39) and live on GitHub Pages.
 ### Placeholders from the new design (next step, Eldar's plan 2026-12-04)
 These show "Coming soon" now and need data or logic:
 1. ~~**TOEFL estimate**~~ and ~~**Recommended next**~~: built in step 1.
-2. **Target score and exam date** (Profile → My exam → Edit goal), with a days-left countdown.
-3. **Continue where you left off** (Today hero): remember the last unfinished plan step, lesson or test. Today it opens the 8-week plan.
+2. ~~**Target score and exam date**~~ and ~~**Continue where you left off**~~: built in step 2. Timed tests are not remembered by Continue, because they can't be paused.
 5. **Learned / Due today** words (Words tab) with a simple spaced-review rule.
 6. Grammar hub tiles: **Random practice**, **Check my sentence with AI**, **Grammar exam**; "More topics" chips.
 7. Design ideas not built: Final mini-exam "locked until Midterm 3" (today it is open, as before), a band score next to each section in the TOEFL hub, "from Reading Test 5" source on recently saved words.
