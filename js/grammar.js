@@ -213,12 +213,80 @@ function grAsStatus(a) {
   return { c: "", t: grS("Not taken yet", "Ещё не пройдено") };
 }
 
-// ----- Grammar tab: the four parts -----
-function grMenu() {
+// ----- Grammar tab hub (new design): Continue card with the lesson's 4 steps, course list, practise tiles -----
+function grLangSeg() {
+  return `<span class="seg" role="group" aria-label="${grS("Language", "Язык")}">${[["en", "EN"], ["ru", "RU"]].map(([k, l]) => `<button data-lg="${k}" aria-pressed="${GRLANG === k}" lang="${k}">${l}</button>`).join("")}</span>`;
+}
+async function grMenu() {
   rs("grammar");
-  app.innerHTML = `<h1>${grS("Grammar", "Грамматика")}</h1>${mcard('id="gl"', "list", grS("Grammar library", "Библиотека грамматики"), grS("Find a topic and study it", "Найдите тему и изучите её"))}${mcard('id="gk"', "grad", grS("Course", "Курс"), grS("A step-by-step grammar course", "Пошаговый курс грамматики"), " dim")}${mcard('id="gx"', "exam", grS("Exam", "Экзамен"), grS("Test your grammar", "Проверьте свою грамматику"), " dim")}${mcard('id="gp"', "shuffle", grS("Random practice", "Случайная практика"), grS("Mixed grammar exercises", "Смешанные упражнения по грамматике"), " dim")}`;
+  const tok = GEN;
+  const head = `<div class="ph"><div><p class="eyebrow">${grS("Grammar library", "Библиотека грамматики")}</p><h1>${grS("Grammar", "Грамматика")}</h1></div>${grLangSeg()}</div>`;
+  const wire = () => {
+    app.querySelectorAll("[data-lg]").forEach((b) => b.onclick = () => {
+      if (b.dataset.lg === GRLANG) return;
+      GRLANG = b.dataset.lg === "ru" ? "ru" : "en";
+      try { localStorage.setItem("toefl_grlang", GRLANG); } catch (e) {}
+      xNote("gl");
+      swap(grMenu);
+    });
+  };
+  app.innerHTML = `<div class="pg">${head}<div class="card"><span class="muted">${grS("Loading", "Загрузка")}…</span></div></div>`; wire();
+  let idx, d;
+  try { idx = await grIndex(); const t0 = idx.topics[0]; d = GRT[t0.id] || await grTopicData(t0.id); } catch (e) { if (tok === GEN) grFail(grS("Grammar", "Грамматика"), () => swap(grMenu)); return; }
+  if (tok !== GEN) return;
+  const id = d.id || idx.topics[0].id, ls = d.lessons, as = d.assessments || [];
+  const blocks = Array.isArray(d.blocks) && d.blocks.length ? d.blocks : [{ id: "all", title: grF(d, "title"), lessons: ls.map((l) => l.id), assess: "" }];
+  const done = ls.filter(grDone).length;
+  // the first ready mini-topic (or test) that isn't finished yet, the same rule as the topic page
+  let next = null, nb = 0;
+  for (let k = 0; k < blocks.length && !next; k++) {
+    const bl = blocks[k];
+    for (const lid of bl.lessons) { const l = ls.find((x) => x.id === lid); if (l && grReady(l) && !grDone(l)) { next = { l }; nb = k; break; } }
+    if (next) break;
+    const a = as.find((x) => x.id === bl.assess);
+    if (a && grAsHas(a) && !(grRec(a.id) && grRec(a.id).ok)) { next = { a }; nb = k; }
+  }
+  let hero;
+  if (next && next.l) {
+    const r = grRec(next.l.id) || {}, pr = r.pr || [], P2 = next.l.practice || [];
+    const st = [[!!r.o, grS("Learn", "Теория")], [!!P2[0] && pr.includes(P2[0].id), grS("Practice 1", "Практика 1")], [!!P2[1] && pr.includes(P2[1].id), grS("Practice 2", "Практика 2")], [!!r.ok, grS("Mini-test", "Мини-тест")]];
+    const cur = st.findIndex((x) => !x[0]);
+    hero = `<div class="hero"><p class="hs">${esc(grF(d, "title"))} · ${grS("Block", "Блок")} ${nb + 1}</p><h2>${esc(grF(next.l, "title"))}</h2><div class="steps">${st.map((x, i) => `<span class="${x[0] ? "on" : ""}${i === cur ? " cur" : ""}">${x[1]}</span>`).join("")}</div><button class="hbtn" id="grc">${r.o ? grS("Continue", "Продолжить") : grS("Start lesson", "Начать урок")}</button></div>`;
+  } else if (next && next.a) {
+    hero = `<div class="hero"><p class="hs">${esc(grF(d, "title"))} · ${grS("Block", "Блок")} ${nb + 1}</p><h2>${esc(grF(next.a, "title"))}</h2><p class="hx">${grS("You've finished this block. Time for the test.", "Блок пройден. Пора пройти тест.")}</p><button class="hbtn" id="grc">${grS("Start the test", "Начать тест")}</button></div>`;
+  } else {
+    hero = `<div class="hero"><p class="hs">${esc(grF(d, "title"))}</p><h2>${grS("Topic complete!", "Тема пройдена!")}</h2><p class="hx">${grS("Well done. Review any lesson below whenever you like.", "Отлично. Повторяйте любые уроки ниже, когда захотите.")}</p></div>`;
+  }
+  const blockRow = (bl, k) => {
+    const bls = bl.lessons.map((x) => ls.find((l) => l.id === x)).filter(Boolean), bd = bls.filter(grDone).length;
+    const sc = bls.map((l) => grRec(l.id)).filter((r) => r && r.sc != null).map((r) => r.sc);
+    const all = bls.length && bd === bls.length, some = bd > 0 || bls.some((l) => grRec(l.id) && grRec(l.id).o);
+    const ring = all ? `<span class="ring ok">${ico("check")}</span>` : some ? `<span class="ring half"></span>` : `<span class="ring"></span>`;
+    const sub = all ? grPl(bls.length, "lesson", "lessons", "урок", "урока", "уроков") + (sc.length ? grS(" · Mini-tests ", " · Мини-тесты ") + Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) + "%" : "") : some ? grS(`In progress · ${bd} of ${bls.length} done`, `В процессе · пройдено ${bd} из ${bls.length}`) : grPl(bls.length, "lesson", "lessons", "урок", "урока", "уроков");
+    return `<button class="lr" data-b="${k}">${ring}<span class="tx"><span class="tt">${esc(grF(bl, "title") || grF(d, "title"))}</span><span class="st${some && !all ? " g" : ""}">${sub}</span></span></button>`;
+  };
+  const asRow2 = (aid) => {
+    const a = as.find((x) => x.id === aid); if (!a) return "";
+    const s = grAsStatus(a), has = grAsHas(a), ok = grRec(a.id) && grRec(a.id).ok;
+    return `<button class="lr amb" data-a="${esc(a.id)}"${has ? "" : " disabled"}><span class="ring amb">${ico(ok ? "check" : "bookmark")}</span><span class="tx"><span class="tt">${esc(grF(a, "title"))}</span><span class="st">${s.t}</span></span></button>`;
+  };
+  app.innerHTML = `<div class="pg">${head}${hero}
+<div><div class="sh2"><h2>${esc(grF(d, "title"))}</h2><span>${grS(`${done} of ${ls.length} lessons`, `${done} из ${ls.length} уроков`)}</span></div><div class="lc">${blocks.map((bl, k) => blockRow(bl, k) + (bl.assess ? asRow2(bl.assess) : "")).join("")}</div></div>
+<div><div class="sh2"><h2>${grS("Practise", "Практика")}</h2></div><div class="tg">
+<button class="tl" id="gl">${ico("search")}<b>${grS("All topics", "Все темы")}</b><span>${grS("Search the grammar library", "Поиск по библиотеке грамматики")}</span></button>
+<button class="tl" id="gp">${ico("shuffle")}<b>${grS("Random practice", "Случайная практика")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
+<button class="tl" id="gk">${ico("ai")}<b>${grS("Check my sentence", "Проверить предложение")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
+<button class="tl" id="gx">${ico("exam")}<b>${grS("Grammar exam", "Экзамен")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
+</div></div>
+<div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2><span>${grS("soon", "скоро")}</span></div><div class="hchips gr-more"><span>Past tenses</span><span>Future forms</span><span>Articles</span><span>Conditionals</span></div></div>
+</div>`;
+  wire();
+  const c = document.getElementById("grc");
+  if (c) c.onclick = () => go(next.l ? () => grLesson(id, next.l.id, "learn") : () => grAssess(id, next.a.id));
+  app.querySelectorAll("[data-b]").forEach((b) => b.onclick = () => go(() => grTopic(id)));
+  app.querySelectorAll(".lr[data-a]").forEach((b) => b.onclick = () => go(() => grAssess(id, b.dataset.a)));
   document.getElementById("gl").onclick = () => go(grLib);
-  ["gk", "gx", "gp"].forEach((id) => { document.getElementById(id).onclick = (e) => comingSoon(e.currentTarget); });
+  ["gp", "gk", "gx"].forEach((k) => { document.getElementById(k).onclick = (e) => comingSoon(e.currentTarget.querySelector("span")); });
 }
 
 // ----- Library: search, level filter, topic cards -----

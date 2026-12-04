@@ -63,19 +63,20 @@ function lIntro(name){
 // One screen of a Listening module. Called by show() in js/exam.js.
 function lShow(){
  const it=S.items[S.i],t=it.t,last=S.i==S.items.length-1,sel=S.ans[S.i];
- const bar=`<div class="bar"><span>Listening · Module ${S.mod} · Question ${S.i+1} of ${S.items.length}</span><span class="timer" id="t">${fmt(Math.max(S.left,0))}</span></div>`;
+ const bar=xHead();
  if(!S.played[t.id]){
   // The recording for this task hasn't been played yet: show the Play button first.
   app.innerHTML=`${bar}<div class="card" style="margin-top:14px;text-align:center">${t.title!=LTYPES[t.type]?`<p class="muted" style="margin:0 0 4px">${esc(LTYPES[t.type])}</p>`:""}<h2 style="margin:0 0 14px">${esc(t.title)}</h2>
   <div id="lp"><button class="btn" id="pl"><svg class="mi" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;fill:currentColor"><use href="#i-play"/></svg> Play the recording</button>
   <p class="muted" style="margin:12px 0 0">It plays once. You can't pause or replay it.</p></div></div>`;
-  document.getElementById("pl").onclick=()=>lPlay(t);
+  document.getElementById("pl").onclick=()=>lPlay(t);document.getElementById("xc").onclick=goBack;
   return;
  }
  app.innerHTML=`${bar}<p class="muted" style="margin:14px 0 0">${esc(LTYPES[t.type])}</p><div class="q">${esc(it.q.q)}</div>
  ${it.q.opts.map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}
- <div class="row"><button class="btn" id="nx" ${sel==null?"disabled":""}>${last?"Finish module":"Next"}</button></div>
- ${sel==null?'<p class="muted">Choose an answer to continue.</p>':""}`;
+ ${sel==null?'<p class="muted">Choose an answer to continue.</p>':""}
+ <div class="xb" id="xb"><button class="btn" id="nx" ${sel==null?"disabled":""}>${last?"Finish module":"Next"}</button></div>`;
+ document.getElementById("xc").onclick=goBack;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;lShow()});
  document.getElementById("nx").onclick=()=>{if(last)endMod();else{S.i++;lShow()}};
 }

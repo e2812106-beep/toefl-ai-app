@@ -16,10 +16,34 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  if(it.k=="mc"){t++;if(it.q.kind=="sentence"?(a||"")==it.q.correct.trim():a!=null&&"ABCD"[a]==it.q.correct)r++}
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
+// TOEFL hub (new design): Recommended next (coming soon), mock exam by section, study tools.
+function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><span class="ic">${ico(ic)}</span><span class="tx"><span class="tr2"><span class="tt">${t}</span>${right||""}</span>${pct==null?"":`<span class="pb"><i style="width:${pct}%"></i></span>`}<span class="st" id="${id}s">${sub}</span></span></button>`}
 function examMenu(){rs("examMenu");
- app.innerHTML=`<h1>TOEFL</h1>${mcard('id="eg"',"book","Exam guide","How the exam works and how to prepare")}${mcard('id="pl"',"list","8-week plan","16 topics: words, reading, listening, speaking")}${mcard('id="mk"',"exam","Mock exam","Full timed tests: Reading, Listening and Writing")}${mcard('id="pr"',"ai","Exam practice","Train text and random exams")}`;
- document.getElementById("eg").onclick=()=>go(guide);document.getElementById("pl").onclick=()=>go(planMenu);
- document.getElementById("mk").onclick=()=>go(mockMenu);document.getElementById("pr").onclick=()=>go(practiceMenu);
+ const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n);
+ const rn=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))],rd=rn.filter(did).length;
+ const W=wDone(),wd=Object.values(W).reduce((n,o)=>n+(o&&typeof o=="object"?Object.keys(o).length:0),0);
+ app.innerHTML=`<div class="pg">
+ <div class="ph"><div><p class="eyebrow">Exam preparation</p><h1>TOEFL iBT</h1><p class="sub">2026 format · scored 1–6</p></div></div>
+ <div class="hero"><div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>A test picked for you</h2></div></div><p class="hx">Soon the app will suggest a test from your weakest section. For now, choose any section below.</p><span class="soon">Coming soon</span><button class="hbtn" id="hx">See all mock exams</button></div>
+ <div><div class="sh2"><h2>Mock exam by section</h2></div><div class="lc">
+ ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length))}
+ ${hubRow("ls","head","Listening","Timed listening tests with audio",0)}
+ ${hubRow("wr","pencil","Writing",wd?`${wd} ${wd==1?"task":"tasks"} done`:"Build a Sentence, E-mail, Discussion",null)}
+ <button class="lr dim" id="sp"><span class="ic gr">${ico("mic")}</span><span class="tx"><span class="tt">Speaking</span><span class="st">Coming soon</span></span></button>
+ </div></div>
+ <div><div class="sh2"><h2>Study tools</h2></div><div class="tg">
+ <button class="tl" id="pl">${ico("list")}<b>8-week plan</b><span>16 topics: words, reading, listening, speaking</span></button>
+ <button class="tl" id="tt">${ico("ai")}<b>Train text</b><span>A new AI reading task in the exam format</span></button>
+ <button class="tl" id="rx">${ico("shuffle")}<b>Random exam</b><span>Mixed tasks from the saved tests</span></button>
+ <button class="tl" id="eg">${ico("chat")}<b>Exam guide</b><span>How each section works</span></button>
+ </div></div></div>`;
+ document.getElementById("hx").onclick=()=>go(mockMenu);
+ document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
+ document.getElementById("sp").onclick=e=>comingSoon(e.currentTarget.querySelector(".st"));
+ document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
+ document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;
+ // Listening tests load from their own file, so the count is filled in when it arrives.
+ loadListening().then(L=>{if(tok!==GEN||!L)return;const ln=[...new Set(L.tasks.map(t=>t.test).filter(Boolean))],d=ln.filter(n=>did("Listening \u00B7 "+n)).length,e=document.getElementById("lss");if(!e||!ln.length)return;e.textContent=`${d} of ${ln.length} tests done`;const b=e.parentNode.querySelector(".pb i");if(b)b.style.width=pc(d,ln.length)+"%"}).catch(()=>{});
 }
 // TOEFL tab → Mock exam: the full timed tests
 function mockMenu(){rs("mockMenu");
@@ -78,6 +102,10 @@ function startMod(m){
  S.tick=setInterval(()=>{if(S.paused)return;S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
  show();
 }
+// The dark green bar at the top of a running test (also used by js/listening.js).
+// The close button goes Back, which asks "Leave this test?" first (see leaveDialog in js/navigation.js).
+function xHead(){const n=S.items.length,a=S.items.filter((_,i)=>S.sec=="listening"?S.ans[i]!=null:done(i)).length,sec=S.sec=="listening"?"Listening":"Reading";
+ return `<div class="xt"><div class="r1"><button class="x" id="xc" aria-label="Leave the test">${ico("x")}</button><div class="c"><b>${sec} \u00B7 Module ${S.mod}</b><span>${esc(String(S.name||"").replace(/^Listening \u00B7 /,""))}</span></div><span class="tm">${ico("clock")}<span id="t">${fmt(Math.max(S.left,0))}</span></span></div><div class="r2"><span>Question ${S.i+1} of ${n}</span><span>${a} answered</span></div><div class="hbar"><i style="width:${n?100*(S.i+1)/n:0}%"></i></div></div>`}
 function show(){if(S.sec=="listening"){lShow();return}
  const it=S.items[S.i],last=S.i==S.items.length-1;let body;
  if(S.rev){
@@ -89,12 +117,13 @@ function show(){if(S.sec=="listening"){lShow();return}
   body=`<p class="q">Type the missing letters to complete the words.</p><div class="passage">${html}</div>`;
  }else{
   const sel=S.ans[S.i];
-  body=`<div class="passage"><h2>${esc(it.t.title)}</h2>${pass(it,sel)}</div><div class="q">${esc(it.q.q)}</div>
+  body=`<div class="passage">${it.t.type=="academic"?'<p class="xk">Academic passage</p>':it.t.type=="daily"?'<p class="xk">Daily life</p>':""}<h2>${esc(it.t.title)}</h2>${pass(it,sel)}</div><div class="q">${esc(it.q.q)}</div>
   ${(it.q.kind=="sentence"?[]:it.q.opts).map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}`;
  }
- app.innerHTML=`<div class="bar"><span>Module ${S.mod} · Item ${S.i+1} of ${S.items.length}</span><span class="timer" id="t">${fmt(Math.max(S.left,0))}</span></div>${body}
- <div class="row"><button class="btn alt" id="bk" ${S.i==0&&!S.rev?"disabled":""}>Back</button><button class="btn alt" id="rv">${S.rev?"Close review":"Review"}</button>
+ app.innerHTML=`${xHead()}${body}
+ <div class="xb" id="xb"><button class="btn alt" id="bk" ${S.i==0&&!S.rev?"disabled":""}>Back</button><button class="btn alt sq" id="rv" aria-label="${S.rev?"Close the question overview":"Question overview"}" aria-pressed="${!!S.rev}">${ico(S.rev?"x":"grid")}</button>
  <button class="btn" id="nx">${last?"Finish module":"Next"}</button></div>`;
+ document.getElementById("xc").onclick=goBack;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;show()});
  app.querySelectorAll(".sn").forEach(s=>s.onclick=()=>{S.ans[S.i]=s.dataset.t;app.querySelectorAll(".sn").forEach(x=>x.classList.toggle("sel",x===s))});
  app.querySelectorAll(".blank").forEach(inp=>inp.oninput=()=>{(S.ans[S.i]=S.ans[S.i]||[])[+inp.dataset.b]=inp.value});
