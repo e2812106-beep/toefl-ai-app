@@ -91,7 +91,7 @@ function profile(){rs("profile");
  const tk=skKey(new Date()),tx=SK[tk]||{},left=SKT.filter(t=>!tx[t[0]]).length,cur=skCur(),best=skBest();
  const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
  const days=["M","T","W","T","F","S","S"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=skKey(d),x=SK[k],c=skDone(k)?"on":k===tk?"now":x&&(x.w||x.v||x.t)?"part":"";return `<div><b class="${k===tk?"now":""}">${l}</b><i class="${c}"></i></div>`}).join("");
- const lessons=Object.keys(GP).filter(k=>GP[k]&&GP[k].ok&&!/midterm|final/.test(k)).length;
+ const lessons=Object.keys(GP).filter(k=>GP[k]&&GP[k].ok&&!/midterm|final|-exam$/.test(k)).length;
  const lang=GRLANG==="ru"?"ru":"en",g=goalGet(),dl=g.date?daysLeft(g.date):0;
  app.innerHTML=`<div class="pg">
  <div class="pf"><span class="av" aria-hidden="true">${esc(firstName().charAt(0).toUpperCase())}</span><div><h1>${esc(ACC.label)}</h1><p>Student code ${esc(ACC.code)}${esc(sinceTxt())}</p></div></div>

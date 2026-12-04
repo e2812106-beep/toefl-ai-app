@@ -88,6 +88,7 @@ const GRV = "5"; // bump (and in index.html: js/grammar.js?v=) when a grammar fi
 .gr-mt .bx{flex:1;min-width:0}.gr-mt .bx b{display:block;font-size:16px;line-height:1.3}
 .gr-mt .s{display:block;font-size:13px;color:var(--muted)}.gr-mt .s.ok{color:var(--teal);font-weight:600}
 .gr-mt.off{cursor:default;opacity:.55}
+.gr-mt .num .mi{width:16px;height:16px}
 .gr-mt.as .num{border-radius:9px;background:#fde8d6;border-color:#e2a15f;color:#9a4a0c}
 .gr-mt.as.fin .num{background:#ece3f8;border-color:#b79be0;color:#5a35a0}
 .gr-mt.as.done .num{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -213,6 +214,16 @@ function grAsStatus(a) {
   return { c: "", t: grS("Not taken yet", "Ещё не пройдено") };
 }
 
+// A final mini-exam is locked until the last midterm before it is passed (Eldar's rule for every grammar topic).
+// Returns that midterm while it isn't passed yet, otherwise null.
+function grLockBy(d, a) {
+  if (!a || a.kind !== "final") return null;
+  const as = d.assessments || [], i = as.indexOf(a);
+  const mids = as.slice(0, i < 0 ? as.length : i).filter((x) => x.kind !== "final" && grAsHas(x)), m = mids[mids.length - 1];
+  return m && !(grRec(m.id) && grRec(m.id).ok) ? m : null;
+}
+const grLockText = (m) => grS("Locked · opens after ", "Закрыто · сначала сдайте: ") + grF(m, "title");
+
 // ----- Grammar tab hub (new design): Continue card with the lesson's 4 steps, course list, practise tiles -----
 function grLangSeg() {
   return `<span class="seg" role="group" aria-label="${grS("Language", "Язык")}">${[["en", "EN"], ["ru", "RU"]].map(([k, l]) => `<button data-lg="${k}" aria-pressed="${GRLANG === k}" lang="${k}">${l}</button>`).join("")}</span>`;
@@ -267,16 +278,16 @@ async function grMenu() {
   };
   const asRow2 = (aid) => {
     const a = as.find((x) => x.id === aid); if (!a) return "";
-    const s = grAsStatus(a), has = grAsHas(a), ok = grRec(a.id) && grRec(a.id).ok;
-    return `<button class="lr amb" data-a="${esc(a.id)}"${has ? "" : " disabled"}><span class="ring amb">${ico(ok ? "check" : "bookmark")}</span><span class="tx"><span class="tt">${esc(grF(a, "title"))}</span><span class="st">${s.t}</span></span></button>`;
+    const s = grAsStatus(a), has = grAsHas(a), ok = grRec(a.id) && grRec(a.id).ok, lk = has && grLockBy(d, a);
+    return `<button class="lr amb${lk ? " lk" : ""}" data-a="${esc(a.id)}"${has && !lk ? "" : " disabled"}><span class="ring amb">${ico(ok ? "check" : lk ? "lock" : "bookmark")}</span><span class="tx"><span class="tt">${esc(grF(a, "title"))}</span><span class="st">${lk ? esc(grLockText(lk)) : s.t}</span></span></button>`;
   };
   app.innerHTML = `<div class="pg">${head}${hero}
 <div><div class="sh2"><h2>${esc(grF(d, "title"))}</h2><span>${grS(`${done} of ${ls.length} lessons`, `${done} из ${ls.length} уроков`)}</span></div><div class="lc">${blocks.map((bl, k) => blockRow(bl, k) + (bl.assess ? asRow2(bl.assess) : "")).join("")}</div></div>
 <div><div class="sh2"><h2>${grS("Practise", "Практика")}</h2></div><div class="tg">
 <button class="tl" id="gl">${ico("search")}<b>${grS("All topics", "Все темы")}</b><span>${grS("Search the grammar library", "Поиск по библиотеке грамматики")}</span></button>
-<button class="tl" id="gp">${ico("shuffle")}<b>${grS("Random practice", "Случайная практика")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
-<button class="tl" id="gk">${ico("ai")}<b>${grS("Check my sentence", "Проверить предложение")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
-<button class="tl" id="gx">${ico("exam")}<b>${grS("Grammar exam", "Экзамен")}</b><span>${grS("Coming soon", "Скоро")}</span></button>
+<button class="tl" id="gp">${ico("shuffle")}<b>${grS("Random practice", "Случайная практика")}</b><span>${grS("10 questions from lessons you've opened", "10 вопросов из открытых уроков")}</span></button>
+<button class="tl" id="gk">${ico("ai")}<b>${grS("Check my sentence", "Проверить предложение")}</b><span>${grS("Write your own sentences, AI checks the grammar", "Напишите свои предложения, ИИ проверит грамматику")}</span></button>
+<button class="tl" id="gx">${ico("exam")}<b>${grS("Grammar exam", "Экзамен")}</b><span>${grExamSub(id)}</span></button>
 </div></div>
 <div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2><span>${grS("soon", "скоро")}</span></div><div class="hchips gr-more"><span>Past tenses</span><span>Future forms</span><span>Articles</span><span>Conditionals</span></div></div>
 </div>`;
@@ -286,7 +297,9 @@ async function grMenu() {
   app.querySelectorAll("[data-b]").forEach((b) => b.onclick = () => go(() => grTopic(id)));
   app.querySelectorAll(".lr[data-a]").forEach((b) => b.onclick = () => go(() => grAssess(id, b.dataset.a)));
   document.getElementById("gl").onclick = () => go(grLib);
-  ["gp", "gk", "gx"].forEach((k) => { document.getElementById(k).onclick = (e) => comingSoon(e.currentTarget.querySelector("span")); });
+  document.getElementById("gp").onclick = () => go(() => grRandom(id));
+  document.getElementById("gk").onclick = () => go(grCheckPage);
+  document.getElementById("gx").onclick = () => go(() => grExam(id));
 }
 
 // ----- Library: search, level filter, topic cards -----
@@ -385,9 +398,9 @@ async function grTopic(id) {
   };
   const asRow = (aid) => {
     const a = as.find((x) => x.id === aid); if (!a) return "";
-    const has = grAsHas(a), s = grAsStatus(a), ok = grRec(a.id) && grRec(a.id).ok, fin = a.kind === "final";
+    const has = grAsHas(a), s = grAsStatus(a), ok = grRec(a.id) && grRec(a.id).ok, fin = a.kind === "final", lk = has && grLockBy(d, a);
     const info = has ? grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов") + (a.minutes ? ` · ~${a.minutes} ${grS("min", "мин")}` : "") + " · " : "";
-    return `<button class="gr-mt as${fin ? " fin" : ""}${ok ? " done" : ""}${has ? "" : " off"}" data-a="${esc(a.id)}"${has ? "" : " disabled"}><span class="num" aria-hidden="true">${ok ? "✓" : fin ? "F" : "M"}</span><span class="bx"><b>${esc(grF(a, "title"))}</b><span class="s ${s.c}">${info}${s.t}</span></span></button>`;
+    return `<button class="gr-mt as${fin ? " fin" : ""}${ok ? " done" : ""}${has && !lk ? "" : " off"}" data-a="${esc(a.id)}"${has && !lk ? "" : " disabled"}><span class="num" aria-hidden="true">${ok ? "✓" : lk ? ico("lock") : fin ? "F" : "M"}</span><span class="bx"><b>${esc(grF(a, "title"))}</b><span class="s ${s.c}">${info}${lk ? esc(grLockText(lk)) : s.t}</span></span></button>`;
   };
   const blockCard = (bl, k) => {
     const bls = bl.lessons.map((x) => ls.find((l) => l.id === x)).filter(Boolean), bd = bls.filter(grDone).length;
@@ -479,6 +492,13 @@ async function grAssess(tid, aid) {
   const a = (d.assessments || []).find((x) => x.id === aid);
   if (!a || !grAsHas(a)) { swap(() => grTopic(tid)); return; }
   scrollTo(0, 0);
+  const lk = grLockBy(d, a);
+  if (lk) {
+    app.innerHTML = `<h1>${esc(grF(a, "title"))}</h1><div class="gr-warnbox"><b>${grS("Locked.", "Закрыто.")}</b> ${grS(`This final opens after you pass ${esc(grF(lk, "title"))}.`, `Итоговый тест откроется, когда вы сдадите: ${esc(grF(lk, "title"))}.`)}</div><div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="lk">${grS("Go to the midterm", "К промежуточному тесту")} \u203A</button></div>`;
+    document.getElementById("bk").onclick = goBack;
+    document.getElementById("lk").onclick = () => swap(() => grAssess(tid, lk.id));
+    return;
+  }
   const final = a.kind === "final", pass = a.pass || (final ? 80 : 70);
   const need = a.after === "all" || (final && !a.after) ? d.lessons.map((x) => x.id) : (a.after || []);
   const lack = need.filter((id) => { const l = d.lessons.find((x) => x.id === id); return !l || !grDone(l); });
@@ -490,6 +510,63 @@ ${lack.length ? `<div class="gr-warnbox"><b>${grS("Heads up.", "Обратите
 <div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="st">${r && r.sc != null ? grS("Retake", "Пройти ещё раз") : grS("Start", "Начать")}</button></div>`;
   document.getElementById("bk").onclick = goBack;
   document.getElementById("st").onclick = () => swap(() => grRunPage({ kind: final ? "final" : "midterm", title: grF(a, "title"), intro: qInfo, items: a.items, pass, minutes: a.minutes, onCheck: (ok, tot, pc, passed) => grSet(aid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) }));
+}
+
+// ----- Practise tiles: Random practice, Check my sentence, Grammar exam -----
+const grScored = (it) => it && it.t !== "write"; // write items have no right answer, so they are left out of mixed tests
+// Random practice: 10 mixed questions from the practice sets and mini-tests of lessons the student has opened.
+async function grRandom(tid) {
+  rs("gLib");
+  const tok = GEN;
+  let d = GRT[tid];
+  if (!d) { grLoading(grS("Random practice", "Случайная практика")); try { d = await grTopicData(tid); } catch (e) { if (tok === GEN) grFail(grS("Random practice", "Случайная практика"), () => swap(() => grRandom(tid))); return; } }
+  if (tok !== GEN) return;
+  const open = d.lessons.filter((l) => grReady(l) && grRec(l.id) && grRec(l.id).o);
+  const pool = open.flatMap((l) => [...(l.practice || []).flatMap((p) => p.items || []), ...((l.test && l.test.items) || [])]).filter(grScored);
+  if (!pool.length) {
+    const first = d.lessons.find(grReady);
+    app.innerHTML = `<h1>${grS("Random practice", "Случайная практика")}</h1><div class="card">${grS("Open a grammar lesson first. Random practice mixes questions from the lessons you have opened.", "Сначала откройте урок. Случайная практика смешивает вопросы из уроков, которые вы уже открывали.")}</div><div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button>${first ? `<button class="btn" id="fl">${grS("Start the first lesson", "Начать первый урок")}</button>` : ""}</div>`;
+    document.getElementById("bk").onclick = goBack;
+    const fl = document.getElementById("fl"); if (fl) fl.onclick = () => swap(() => grLesson(tid, first.id, "learn"));
+    return;
+  }
+  const items = grShuffle(pool).slice(0, 10);
+  grRunPage({ kind: "practice", title: grS("Random practice", "Случайная практика"), intro: grS(`${items.length} mixed questions from ${open.length} ${open.length == 1 ? "lesson" : "lessons"} you have opened. Press "Try again" for a new mix.`, `Вопросов: ${items.length}, из открытых уроков (${open.length}). Нажмите «Попробовать ещё раз», чтобы получить новый набор.`), items, again: () => swap(() => grRandom(tid)) });
+}
+// Check my sentence: the student writes their own sentences and the AI checks the grammar (Worker task "grammar", kind "write").
+function grCheckPage() {
+  rs("gLib");
+  app.innerHTML = `<h1>${grS("Check my sentence", "Проверить предложение")}</h1><p class="muted">${grS("Write one or more English sentences. The AI points out grammar mistakes and shows a corrected version. Each check uses 1 of today's AI requests.", "Напишите одно или несколько предложений на английском. ИИ укажет на грамматические ошибки и покажет исправленный вариант. Каждая проверка расходует 1 запрос ИИ на сегодня.")}</p>
+<textarea class="gr-ta" id="gkt" rows="5" maxlength="1200" placeholder="${grS("For example: She don't like coffee, but she is drinking tea every day.", "Например: She don't like coffee, but she is drinking tea every day.")}" autocapitalize="sentences" spellcheck="false" aria-label="${grS("Your sentences", "Ваши предложения")}"></textarea>
+<div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="gkc">${grS("Check with AI", "Проверить с ИИ")}</button></div><div class="card gr-air" id="gkr" hidden></div>`;
+  document.getElementById("bk").onclick = goBack;
+  const b = document.getElementById("gkc"), out = document.getElementById("gkr");
+  b.onclick = () => {
+    const txt = document.getElementById("gkt").value.trim();
+    if (txt.split(/\s+/).length < 3) { out.hidden = false; out.textContent = grS("Write a little more first (at least one full sentence).", "Сначала напишите чуть больше (хотя бы одно полное предложение)."); return; }
+    b.disabled = true;
+    grAskAI({ q: "The student wrote their own English sentences and wants a grammar check. Check all the grammar, not only one topic.", model: "" }, txt, out, "write").then(() => { b.disabled = false; b.textContent = grS("Check again", "Проверить ещё раз"); });
+  };
+}
+// Grammar exam: 20 mixed questions from the whole topic (mini-tests, midterms and the final), 15 minutes as a guide, 70% to pass.
+// The result is saved like a midterm, under "<topic id>-exam".
+const GREX = { n: 20, minutes: 15, pass: 70 };
+function grExamSub(tid) { const r = grRec(tid + "-exam"); return r && r.sc != null ? grS("Last score ", "Последний результат ") + Math.round(r.sc) + "%" : grS(`${GREX.n} mixed questions · ${GREX.minutes} min`, `${GREX.n} вопросов · ${GREX.minutes} мин`); }
+async function grExam(tid) {
+  rs("gLib");
+  const tok = GEN;
+  let d = GRT[tid];
+  if (!d) { grLoading(grS("Grammar exam", "Экзамен")); try { d = await grTopicData(tid); } catch (e) { if (tok === GEN) grFail(grS("Grammar exam", "Экзамен"), () => swap(() => grExam(tid))); return; } }
+  if (tok !== GEN) return;
+  const pool = [...d.lessons.flatMap((l) => (l.test && l.test.items) || []), ...(d.assessments || []).flatMap((a) => a.items || [])].filter(grScored);
+  const eid = tid + "-exam", r = grRec(eid);
+  const qInfo = grS(`${GREX.n} questions. Pass mark: ${GREX.pass}%.`, `Вопросов: ${GREX.n}. Проходной балл: ${GREX.pass}%.`);
+  app.innerHTML = `<h1>${grS("Grammar exam", "Экзамен")}: ${esc(grF(d, "title"))}</h1><p class="muted">${grS("A mixed test across the whole topic, with new questions every time. Best taken after you finish the course.", "Смешанный тест по всей теме, каждый раз с новыми вопросами. Лучше проходить после всего курса.")}</p>
+<div class="card"><b>${grPl(GREX.n, "question", "questions", "вопрос", "вопроса", "вопросов")}</b><p class="muted" style="margin:6px 0 0">${grS("Pass mark", "Проходной балл")}: ${GREX.pass}%.${grS(` Suggested time: about ${GREX.minutes} minutes (the clock is only a guide; you can take longer).`, ` Рекомендуемое время: около ${GREX.minutes} минут (таймер только для ориентира, можно дольше).`)}</p>${r && r.sc != null ? `<p style="margin:8px 0 0">${grS("Last score", "Последний результат")}: <b>${Math.round(r.sc)}%</b> · <span class="${r.ok ? "ok" : "warn"}">${r.ok ? grS("Passed", "Сдан") : grS("Not passed yet", "Пока не сдан")}</span></p>` : ""}</div>
+<div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button>${pool.length ? `<button class="btn" id="st">${r && r.sc != null ? grS("Retake", "Пройти ещё раз") : grS("Start", "Начать")}</button>` : ""}</div>`;
+  document.getElementById("bk").onclick = goBack;
+  const st = document.getElementById("st");
+  if (st) st.onclick = () => swap(() => grRunPage({ kind: "exam", title: grS("Grammar exam", "Экзамен") + ": " + grF(d, "title"), intro: qInfo, items: grShuffle(pool).slice(0, GREX.n), pass: GREX.pass, minutes: GREX.minutes, again: () => swap(() => grExam(tid)), onCheck: (ok, tot, pc, passed) => grSet(eid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) }));
 }
 
 // ----- Exercises: choice, typed, gaps, order, write -----
@@ -532,14 +609,14 @@ async function grAskAI(it, answer, out, kind) {
   out.innerHTML = `<span class="muted">${grS("Asking the AI", "Спрашиваем ИИ")}…</span>`;
   const plain = (x) => String(x || "").replace(/\*/g, "");
   try {
-    const r = await callAI({ task: "grammar", kind, question: plain(it.q).slice(0, 1500), answer: String(answer).slice(0, 1500), model: plain(it.model || grAcc(it.answers || it.answer)[0]).slice(0, 1500), options: it.t === "choice" ? it.options.map(plain) : undefined, lang: grRu() ? "ru" : "en" });
+    const r = await callAI({ task: "grammar", kind, question: plain(it.q).slice(0, 1500), answer: String(answer).slice(0, 1500), model: plain(it.model != null ? it.model : grAcc(it.answers || it.answer)[0]).slice(0, 1500), options: it.t === "choice" ? it.options.map(plain) : undefined, lang: grRu() ? "ru" : "en" });
     if (!out.isConnected) return;
     if (!r || !r.feedback) throw new Error("empty");
     const head = kind === "why" ? `<b>${grS("AI explanation", "Объяснение ИИ")}</b><br>` : kind === "check" ? `<b>${r.ok ? grS("AI: your answer is also correct ✓", "ИИ: ваш ответ тоже верный ✓") : grS("AI: this answer isn't quite right.", "ИИ: этот ответ не совсем верный.")}</b><br>` : `<b>${grS("AI feedback", "Отзыв ИИ")}</b><br>`;
     out.innerHTML = head + esc(r.feedback) + (r.corrected && grN(r.corrected) !== grN(answer) ? `<br><b>${grS("Corrected version", "Исправленный вариант")}:</b> ${esc(r.corrected)}` : "");
   } catch (e) {
     if (!out.isConnected) return;
-    out.innerHTML = e && e.message === "limit" ? grS("Today's AI allowance is used up. Compare your answer with the model answer instead.", "Лимит ИИ на сегодня исчерпан. Сравните свой ответ с примером ответа.") : grS("The AI check isn't available right now. Compare your answer with the model answer, or try again later.", "Проверка ИИ сейчас недоступна. Сравните свой ответ с примером ответа или попробуйте позже.");
+    out.innerHTML = e && e.message === "limit" ? grS("Today's AI allowance is used up. Compare your answer with the model answer instead.", "Лимит ИИ на сегодня исчерпан. Сравните свой ответ с примером ответа.") : it.model === "" ? grS("The AI check isn't available right now. Try again later.", "Проверка ИИ сейчас недоступна. Попробуйте позже.") : grS("The AI check isn't available right now. Compare your answer with the model answer, or try again later.", "Проверка ИИ сейчас недоступна. Сравните свой ответ с примером ответа или попробуйте позже.");
   }
 }
 function grRunPage(cfg) {
@@ -646,7 +723,7 @@ function grRunPage(cfg) {
     sc.innerHTML = test
       ? `<div class="big">${ok} / ${tot}</div><p class="muted" style="margin:6px 0 0">${Math.round(pc)}% · ${grS("pass mark", "проходной балл")} ${cfg.pass}%</p><p class="${passed ? "ok" : "warn"}" style="margin:8px 0 0"><b>${passed ? grS("Passed ✓", "Сдано ✓") : grS("Not passed yet", "Пока не сдано")}</b>${passed ? "" : grS(" Read the feedback below, then try again.", " Прочитайте пояснения ниже и попробуйте ещё раз.")}</p>${again}`
       : `<b>${grS("Score", "Результат")}: ${ok} / ${tot}</b>${again}`;
-    document.getElementById("gra").onclick = () => swap(() => grRunPage(cfg));
+    document.getElementById("gra").onclick = cfg.again || (() => swap(() => grRunPage(cfg)));
     if (typeof shell == "function") shell();
     if (sc.scrollIntoView) sc.scrollIntoView({ block: "center" });
   };
