@@ -18,7 +18,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 | Tab | What's in it |
 |---|---|
 | **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, tests 1–16, *TOEFL Write for an Academic Discussion* (questions still to come) and *Writing templates*, which links to *Speaking templates*), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
-| **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. Other parts (Course, Exam, Random practice) show "Coming soon". |
+| **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. The final is locked until the last midterm before it is passed (`grLockBy`). Practise tiles: *Random practice* (`grRandom`), *Check my sentence* (`grCheckPage`, AI) and *Grammar exam* (`grExam`, saved in `GP` as `<topic id>-exam`). |
 | **Vocabulary** | *Start review* (free flashcards of the words due today, spaced review: `wReview`, `srDue` in `js/vocabulary.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Account** | Welcome screen, *Daily streak* button (opens the streak page; a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise), "AI left today" bar, test count, word count, *Word of the day*, progress page, bug-report link, sign out, *Colours* switch (Auto / Light / Dark) |
 
@@ -81,7 +81,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 Every screen is a function that replaces the contents of `<main id="app">` (for example `home()`, `examMenu()`, `vocab()`).
 
 ### Grammar (js/grammar.js)
-The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess` and `grRunPage`. Exercise types: `choice` (A–D), `typed` (type the answer), `gaps` (several gaps in a text or dialogue), `order` (put words in order), `write` (free writing, shows a model answer and has AI feedback). Details below.
+The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam` and `grRunPage`. **Rule for every topic:** a final (`kind: "final"`) is locked until the last midterm before it in `assessments` is passed. Exercise types: `choice` (A–D), `typed` (type the answer), `gaps` (several gaps in a text or dialogue), `order` (put words in order), `write` (free writing, shows a model answer and has AI feedback). Details below.
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`.
 
