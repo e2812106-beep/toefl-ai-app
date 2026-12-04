@@ -102,7 +102,7 @@ function profile(){rs("profile");
  <div class="lc sl">
   <button class="lr" id="pp">${ico("chart")}<span class="lab">My progress</span>${ico("go","chev")}</button>
   <div class="lr">${ico("contrast")}<span class="lab">Appearance</span><span class="seg" role="group" aria-label="Appearance">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<button data-th="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</span></div>
-  <div class="lr">${ico("lang")}<span class="lab">Grammar explanations</span><span class="seg" role="group" aria-label="Grammar explanations language">${[["en","EN"],["ru","RU"]].map(([k,l])=>`<button data-lg="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</span></div>
+  <div class="lr">${ico("lang")}<span class="lab">Explanations<small class="lsub">Grammar, test mistakes, writing feedback</small></span><span class="seg" role="group" aria-label="Explanations language">${[["en","EN"],["ru","RU"]].map(([k,l])=>`<button data-lg="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</span></div>
   <button class="lr" id="bg">${ico("alert")}<span class="lab">Report a problem</span>${ico("go","chev")}</button>
   <button class="lr out" id="so">${ico("out")}<span class="lab">Sign out</span></button>
  </div>

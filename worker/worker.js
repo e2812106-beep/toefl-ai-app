@@ -232,11 +232,13 @@ export default {
         `{"base":"dictionary form of the word","pos":"part of speech in English",` +
         `"translation":"Russian translation that fits THIS context, 1 to 3 words",` +
         `"example":"one new simple English sentence using the word in the same meaning",` +
-        `"example_ru":"Russian translation of that example sentence"}`;
+        `"example_ru":"Russian translation of that example sentence",` +
+        `"meaning":"what the word means in THIS text, in simple English, 4 to 12 words, without repeating the word"}`;
       max = 1200; temp = 0.2;
       check = (j) => j.translation && j.example && {
         base: String(j.base || word), pos: String(j.pos || ""), translation: String(j.translation),
         example: String(j.example), example_ru: String(j.example_ru || ""),
+        meaning: String(j.meaning || "").replace(/\s+/g, " ").trim().slice(0, 160),
       };
     } else if (task === "ctw") {
       prompt =
@@ -345,6 +347,7 @@ export default {
       };
     } else if (task === "explain") {
       const { kind, passage, question, options, correct, chosen } = b;
+      const ru = b.lang === "ru"; // explanation in Russian (the "Explanations language" setting in the app)
       const str = (s, n) => typeof s === "string" && s.length <= n;
       if (!str(passage, 4000) || !str(question, 700) || !str(correct, 700) || !str(chosen, 700)) return reply({ error: "bad input" }, 400);
       if (!Array.isArray(options) || options.length > 4 || !options.every((o) => str(o, 400))) return reply({ error: "bad input" }, 400);
@@ -360,14 +363,14 @@ export default {
         (options.length ? `Options:\n${options.map((o, i) => `${"ABCD"[i]}. ${o.trim()}`).join("\n")}\n` : "") +
         `The correct answer is: ${correct.trim()}\n` +
         `The student's answer was: ${chosen.trim() || "(no answer)"}\n` +
-        `Explain in simple English (B1-B2 level), in 2 to 4 sentences: first why the correct answer is right, using evidence from the passage (paraphrase it, do not copy long parts); ` +
-        `then, if the student gave an answer, why that answer is wrong. Never change which answer is correct. Write only in English and do not use Markdown. ` +
+        `Explain ${ru ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (B1-B2 level)"}, in 2 to 4 sentences: first why the correct answer is right, using evidence from the passage (paraphrase it, do not copy long parts); ` +
+        `then, if the student gave an answer, why that answer is wrong. Never change which answer is correct. ${ru ? "Write the explanation in Russian" : "Write only in English"} and do not use Markdown. ` +
         `Also give "evidence": the one sentence of the passage, copied exactly word for word, that best supports the correct answer (use an empty string for an insert-sentence question). ` +
         `Reply with JSON only, no other text: {"explanation":"...","evidence":"..."}`;
       max = 800; temp = 0.3;
       check = (j) => {
         const t = String(j.explanation || "").replace(/\s+/g, " ").trim();
-        if (t.length < 30 || t.length > 1200 || /[Ѐ-ӿ]/.test(t)) return null;
+        if (t.length < 30 || t.length > 1200 || (!ru && /[Ѐ-ӿ]/.test(t)) || (ru && !/[Ѐ-ӿ]/.test(t))) return null;
         let ev = String(j.evidence || "").replace(/\s+/g, " ").trim();
         if (ev.length < 10 || ev.length > 500 || !passage.replace(/\s+/g, " ").includes(ev)) ev = "";
         return { explanation: t, evidence: ev };
@@ -400,6 +403,7 @@ export default {
     } else if (task === "email") {
       // TOEFL Writing, "Write an E-mail": feedback and an estimated score (0-5) on the student's e-mail
       const { question, answer, model } = b;
+      const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
       const str = (s, n) => typeof s === "string" && s.length <= n;
       if (!str(question, 2000) || !str(answer, 4000) || !str(model || "", 2000) || answer.trim().length < 20) return reply({ error: "bad input" }, 400);
       prompt = `/no_think\nYou are an experienced TOEFL iBT writing rater and a kind teacher for Russian-speaking learners (B1-C1).\n` +
@@ -409,8 +413,8 @@ export default {
         `Score it on the TOEFL 0-5 scale for this task: 5 = all three required points fully done, clear organisation, appropriate polite tone, varied and accurate grammar and vocabulary with only minor slips; ` +
         `4 = all points done, mostly clear and appropriate, a few errors; 3 = points mostly done but some unclear or underdeveloped, noticeable errors; 2 = one point missing or very unclear, frequent errors; ` +
         `1 = very little relevant content; 0 = blank, off-topic or not English. Do not punish a short answer if it is complete and accurate. ` +
-        `For each of the three required points, say if the e-mail does it (true or false). Then give feedback in simple English (A2-B1) in 3 to 6 short sentences: what is good, then the most important problems (missing points, tone, organisation, grammar, word choice) and how to fix them. ` +
-        `Also give "corrected": the student's e-mail with grammar, spelling and word-choice mistakes fixed, keeping their ideas and structure (use \\n for new lines). Do not use Markdown. ` +
+        `For each of the three required points, say if the e-mail does it (true or false). Then give feedback ${fbLang} in 3 to 6 short sentences: what is good, then the most important problems (missing points, tone, organisation, grammar, word choice) and how to fix them. ` +
+        `Also give "corrected": the student's e-mail with grammar, spelling and word-choice mistakes fixed, keeping their ideas and structure (use \\n for new lines); it stays in English. Do not use Markdown. ` +
         `Reply with JSON only, no other text: {"score":0-5,"points":[true,false,true],"feedback":"...","corrected":"..."}`;
       max = 2500; temp = 0.2;
       check = (j) => {
@@ -422,6 +426,7 @@ export default {
     } else if (task === "discussion") {
       // TOEFL Writing, "Write for an Academic Discussion": feedback and an estimated score (0-5) on the student's post
       const { question, answer, model } = b;
+      const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
       const str = (s, n) => typeof s === "string" && s.length <= n;
       if (!str(question, 3000) || !str(answer, 4000) || !str(model || "", 2000) || answer.trim().length < 20) return reply({ error: "bad input" }, 400);
       prompt = `/no_think\nYou are an experienced TOEFL iBT writing rater and a kind teacher for Russian-speaking learners (B1-C1).\n` +
@@ -431,8 +436,8 @@ export default {
         `Score it on the TOEFL 0-5 scale for this task: 5 = a relevant, clearly expressed contribution with a clear opinion, well-developed reasons and examples, and varied, accurate language with only minor slips; ` +
         `4 = relevant and well developed, a few errors; 3 = mostly relevant, some parts missing, unclear or not developed, noticeable errors; 2 = limited development or partly off-topic, frequent errors; ` +
         `1 = very little relevant content; 0 = blank, off-topic, copied or not English. A response that only repeats the other students' ideas without adding its own scores lower. ` +
-        `Give feedback in simple English (A2-B1) in 3 to 6 short sentences: what is good, then the most important problems (answering the question, a clear opinion, reasons and examples, adding a new idea, grammar, word choice) and how to fix them. ` +
-        `Also give "corrected": the student's response with grammar, spelling and word-choice mistakes fixed, keeping their ideas (use \\n for new lines). Do not use Markdown. ` +
+        `Give feedback ${fbLang} in 3 to 6 short sentences: what is good, then the most important problems (answering the question, a clear opinion, reasons and examples, adding a new idea, grammar, word choice) and how to fix them. ` +
+        `Also give "corrected": the student's response with grammar, spelling and word-choice mistakes fixed, keeping their ideas (use \\n for new lines); it stays in English. Do not use Markdown. ` +
         `Reply with JSON only, no other text: {"score":0-5,"feedback":"...","corrected":"..."}`;
       max = 2000; temp = 0.2;
       check = (j) => {

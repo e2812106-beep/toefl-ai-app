@@ -8,13 +8,13 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-04, after step 3 (Words spaced review, PR #42) was merged, while building step 4 (Grammar features)._
+_Last updated: 2026-12-04, after step 4 (Grammar features, PR #43) was merged, while building step 5 (AI upgrades in the Worker)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#42) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#43) and live on GitHub Pages.
 
 **New design (PR #39, merged 2026-12-04):** 5 tabs (Today · TOEFL · Grammar · Words · Profile), new hub screens and in-test screen, from `design-redesign/DESIGN.md`. The feature plan for the design's new features is [this doc](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq): 5 steps, one PR each (1 Scores, 2 Goals and Continue, 3 Words spaced review, 4 Grammar, 5 Worker changes).
 
@@ -39,7 +39,7 @@ Everything below is merged into `main` (PRs #11–#42) and live on GitHub Pages.
 ### Grammar tab
 - **Grammar library → Present Tenses**: the full course to Eldar's syllabus (PR #25): 5 blocks, 15 mini-topics, Midterms 1–3 and a Final mini-exam (80% to pass). Each mini-topic: Learn → Practice 1 → Practice 2 → Mini-test. AI buttons: *Check with AI* (writing), *Why is my answer wrong?*, *Is my translation also right?* (Worker task `grammar`).
 - **Russian mode** (globe button in Grammar library): explanations in Russian, example sentences in English with a small Russian translation (PR #22).
-- Grammar hub tiles *Random practice*, *Check my sentence* and *Grammar exam*: built in step 4 (not merged yet).
+- Grammar hub tiles *Random practice*, *Check my sentence* and *Grammar exam*: built in step 4 (PR #43, merged 2026-12-04). The Final mini-exam is locked until the last midterm is passed.
 - Present Tenses is the **only** grammar topic so far.
 
 ### Vocabulary tab
@@ -65,7 +65,7 @@ Everything below is merged into `main` (PRs #11–#42) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Step 4: Grammar features** | Grammar hub tiles now work: **Random practice** (10 mixed questions from the practice sets and mini-tests of lessons the student has opened; *Try again* gives a new mix), **Check my sentence** (the student writes their own sentences and the AI checks the grammar, using the existing Worker task `grammar`, kind `write`; 1 AI request per check), **Grammar exam** (20 mixed questions from all mini-tests, midterms and the final, 15-minute guide clock, 70% to pass, saved in grammar progress as `present-tenses-exam`). The **Final mini-exam is locked** (lock icon, "Locked · opens after Midterm 3") until the last midterm before it is passed. Not merged yet. | Eldar (review, merge) |
+| **Step 5: AI upgrades** | (1) The word popup shows the word's **meaning in this text** ("here: growing plants for food on land"), from a new `meaning` field of the Worker task `lookup`. (2) **Russian explanations outside Grammar**: the Profile setting is now *Explanations* (EN/RU) and controls Grammar, the AI explanations of test mistakes (task `explain`) and writing feedback (tasks `email`, `discussion`), which now get a `lang` field. The corrected text stays in English. **After merging, Eldar must paste `worker/worker.js` into Cloudflare** (Workers & Pages → toefl-ai → Edit code → Deploy). Until then the app works as before: no "here:" line and English explanations. Not merged yet. | Eldar (review, merge, paste the Worker) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
@@ -106,7 +106,7 @@ Roughly in the order they came up. Nothing here is started.
 - **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more Reading tests (10 once PR #38 is merged), more grammar topics.
 
 ### From Eldar's review (2026-12-02): what to upgrade or change
-- **Russian explanations everywhere.** Russian mode is Grammar only. Mistake explanations after TOEFL tests and writing feedback are English-only, which hurts weaker students most. (Earlier decision: Grammar only for now, see Decisions log.)
+- ~~**Russian explanations everywhere**~~: built in step 5 (one *Explanations* setting in Profile).
 - **Show Reading and Listening scores as one progress picture.** Right now the progress page counts tests, but a student can't see whether they're improving over time or by skill.
 - **Make the Worker easier to change.** Pasting `worker.js` into Cloudflare by hand has already caused a "buttons say not available" period. A simple deploy command from GitHub would remove that step. This is bigger and needs Eldar's approval.
 - **Keep answers off the public site.** Anyone can open `tests/*.json` and read the answers. The only way to truly hide them is to check answers in the Worker. That's a big redesign, and it matters only if cheating is a concern.
@@ -150,6 +150,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-04 | **One Explanations language setting** (Profile, EN/RU) controls Grammar, test mistake explanations and writing feedback (step 5). It is the same saved item as before (`toefl_grlang`, box `gl`). Corrected texts and the "here:" meaning stay in English. | Eldar's choice (one setting). English meaning keeps students reading English. |
 | 2026-12-04 | **Grammar exam and Random practice (step 4).** Exam: 20 random questions from all mini-tests, midterms and the final (writing tasks left out), 15-minute guide clock, 70% to pass, always open. Random practice: 10 questions from lessons the student has opened. | From the feature plan; numbers are in `GREX` and `grRandom` in `js/grammar.js`. |
 | 2026-12-04 | **Spaced review rule (step 3).** Each word has a box 0–5. *Knew it*: up one box, next review after 1, 2, 4, 8 or 16 days. *Didn't know*: back to box 0, due tomorrow, and shown once more at the end of the session. Box 5 = Learned. New words are due the day they are saved. | Simple Leitner-style rule from the feature plan; easy to change in `SRI` in `js/vocabulary.js`. |
 | 2026-12-04 | **Score estimate rules.** Reading and Listening use Eldar's rubric: correct answers scaled to a raw score out of 50, then 49–50 = 6.0, 46–48 = 5.5, 40–45 = 5.0, 38–39 = 4.5, 30–37 = 4.0, 20–29 = 3.5, 10–19 = 3.0, 6–9 = 2.5, 5 = 2.0, 3–4 = 1.5, 0–2 = 1.0. The easy Module 2 is capped at 4.0. Writing: E-mail and Discussion use the ETS 0–5 rubric score (from the AI) + 1; Build a Sentence uses the raw-50 table (10 questions × 5). A section = the average of its last 3 results; the overall = the average of the sections with results; all rounded to 0.5. Always shown as "unofficial". | Eldar gave the reading rubric and the official ETS writing and speaking rubrics (0–5 per task). Listening uses the reading rubric as a rough estimate. Speaking will use its rubric once the Speaking section exists. |

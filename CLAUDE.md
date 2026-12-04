@@ -121,7 +121,7 @@ Each block of mini-topics ends with a midterm where the syllabus asks for one, a
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, synced as box `pl`), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (Grammar language, `ru` or `en`, synced as box `gl`), `toefl_email` (Write an E-mail drafts, synced as box `em`), `toefl_discussion` (Academic Discussion drafts, synced as box `ds`), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, synced as box `w`), `toefl_goal` (exam date and target score, synced as box `go`), `toefl_last` (the last plan topic, grammar lesson or writing draft for *Continue where you left off*, synced as box `la`; set by `lastNote()` in `js/home.js`), `toefl_srs` (spaced review: `{"word":[box 0–5, "next review day"]}`, synced as box `sr`, one piece per word; box 5 = Learned), `toefl_theme` (the Colours choice on the Account screen, `light` or `dark`; missing means Auto; not synced, on purpose). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, synced as box `pl`), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (the *Explanations* language from Profile, `ru` or `en`, used by Grammar, test mistake explanations and writing feedback, synced as box `gl`; in code `GRLANG`), `toefl_email` (Write an E-mail drafts, synced as box `em`), `toefl_discussion` (Academic Discussion drafts, synced as box `ds`), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, synced as box `w`), `toefl_goal` (exam date and target score, synced as box `go`), `toefl_last` (the last plan topic, grammar lesson or writing draft for *Continue where you left off*, synced as box `la`; set by `lastNote()` in `js/home.js`), `toefl_srs` (spaced review: `{"word":[box 0–5, "next review day"]}`, synced as box `sr`, one piece per word; box 5 = Learned), `toefl_theme` (the Colours choice on the Account screen, `light` or `dark`; missing means Auto; not synced, on purpose). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### How cloud sync works (js/account.js)
 The whole saved progress is one object (the "doc") sent with the Worker tasks `load` / `save`: `v` words, `vd` removed words, `p` tests, `la` / `ad` academic words, `g` grammar, `k` streak, and `x` the **boxes**. `syncNow()` loads the cloud copy, merges it with this device (`mergeDoc`), trims it if it is too big (`slimDoc`), saves it on the device (`applyDoc`) and sends it back.
@@ -187,13 +187,13 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 |---|---|
 | `login` | Check a 5-character code → returns `label` (name) and `admin` |
 | `load` / `save` | Get / store the student's progress (`data`, `ver`) |
-| `lookup` | Translate a clicked word in its sentence |
+| `lookup` | Translate a clicked word in its sentence; also returns `meaning` (what it means in this text, shown as "here: …" in the popup) |
 | `define` | Dictionary search |
 | `vocab` | Vocabulary exercises (`type`: `fill`, `translate`, `match`) |
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
-| `explain` | Explain a mistake after a test |
-| `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback and a corrected version |
-| `discussion` | Academic Discussion: score (0–5), feedback and a corrected version |
+| `explain` | Explain a mistake after a test (in Russian when `lang` is `ru`) |
+| `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback (in Russian when `lang` is `ru`) and a corrected version |
+| `discussion` | Academic Discussion: score (0–5), feedback (in Russian when `lang` is `ru`) and a corrected version |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
