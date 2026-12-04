@@ -8,17 +8,21 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-04, after step 4 (Grammar features, PR #43) was merged, while building step 5 (AI upgrades in the Worker)._
+_Last updated: 2026-12-04, after all 5 steps of the new-design plan were merged (PRs #39–#44) and Eldar deployed the new Worker._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#43) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#44) and live on GitHub Pages.
 
 **New design (PR #39, merged 2026-12-04):** 5 tabs (Today · TOEFL · Grammar · Words · Profile), new hub screens and in-test screen, from `design-redesign/DESIGN.md`. The feature plan for the design's new features is [this doc](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq): 5 steps, one PR each (1 Scores, 2 Goals and Continue, 3 Words spaced review, 4 Grammar, 5 Worker changes).
 
 **Score estimate (PR #40, merged 2026-12-04):** TOEFL estimate on Today and Profile, bands and *Recommended next* on the TOEFL hub, a band on each results screen (rules in the Decisions log).
+
+**AI upgrades (PR #44, merged 2026-12-04, Worker deployed the same day):** the word popup shows the word's meaning in this text ("here: …", new `meaning` field of the Worker task `lookup`). One Profile setting, *Explanations* (EN/RU), controls Grammar, the AI explanations of test mistakes (`explain`) and writing feedback (`email`, `discussion`), which get a `lang` field. Corrected texts stay in English.
+
+**Grammar features (PR #43, merged 2026-12-04):** *Random practice* (10 questions from opened lessons), *Check my sentence* (AI grammar check), *Grammar exam* (20 mixed questions, 15-min guide clock, 70% to pass), and the Final mini-exam locked until the last midterm is passed.
 
 **Words spaced review (PR #42, merged 2026-12-04):** Free flashcards on the Words tab: *Start review* shows each due word, the student taps *Show answer*, then *Knew it* or *Didn't know*. Real **Learned** and **Due today** numbers. *Train vocabulary with AI* is the second button. Up to 20 words per session; with nothing due, *Practise early* (doesn't change the schedule). A finished review counts for the streak's word task. New saved words remember where they came from ("from Reading Test 5", "Word of the day"), shown under Recently saved and in My vocabulary with the next review day. New synced item `toefl_srs` (box `sr`).
 
@@ -30,7 +34,7 @@ Everything below is merged into `main` (PRs #11–#43) and live on GitHub Pages.
 | **Exam guide** | How the TOEFL works, section by section. The Writing part links to the writing practice pages. | `exam-guide.json`, `js/exam-guide.js` |
 | **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
 | **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
-| **Mock exam → Reading Section** | **4 Reading tests** (Tests 5–10 are in PR #38, not merged yet; then there will be 10), two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
+| **Mock exam → Reading Section** | **10 Reading tests** (Tests 5–10 added in PR #38; Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module), two modules each (Module 1 = 20 min decides easy or hard Module 2 = 10 min, 60% or more → hard). Results, mistakes review, AI explanations. | `tests/reading.json` |
 | **Mock exam → Listening Section** | **15 Listening tests.** Tests 1–3 have Module 1 and an **easy** Module 2 (23 clips, 34 questions each), so everyone gets the easy one. Tests 5–16 have Module 1 and a **hard** Module 2 (25 clips, 40 questions each), so everyone gets the hard one. The start screen and results say which. Each clip plays once, and the clock stops while audio plays. There is no Test 4 (and won't be). PR #13, #18, #19, #21 and #32. | `tests/listening.json`, `audio/test1–3/`, `audio/test5–16/` |
 | **Mock exam → Writing Section** | *Writing practice* with: **Build a Sentence** tests 1–8 (drag or tap words, 7-min clock, Check answers); **Write an E-mail** tests 1–16 (7-min clock, word count, drafts, Check with AI, hidden sample answer); **Academic Discussion** tests 1–25 (10-min clock, 120-word bar, Check with AI, 0–2 sample answers); **Writing templates** page and **Speaking templates** page. Done tests get a "✓ Done" mark with the last score. PR #26–#30. | `tests/build-sentence.json`, `tests/write-email.json`, `tests/academic-discussion.json`, `js/writing.js`, `js/templates.js` |
 | **Mock exam → Speaking Section** | "Coming soon" (only the Speaking templates page exists, reached from Writing templates) | |
@@ -38,26 +42,28 @@ Everything below is merged into `main` (PRs #11–#43) and live on GitHub Pages.
 
 ### Grammar tab
 - **Grammar library → Present Tenses**: the full course to Eldar's syllabus (PR #25): 5 blocks, 15 mini-topics, Midterms 1–3 and a Final mini-exam (80% to pass). Each mini-topic: Learn → Practice 1 → Practice 2 → Mini-test. AI buttons: *Check with AI* (writing), *Why is my answer wrong?*, *Is my translation also right?* (Worker task `grammar`).
-- **Russian mode** (globe button in Grammar library): explanations in Russian, example sentences in English with a small Russian translation (PR #22).
-- Grammar hub tiles *Random practice*, *Check my sentence* and *Grammar exam*: built in step 4 (PR #43, merged 2026-12-04). The Final mini-exam is locked until the last midterm is passed.
+- **Russian mode** (EN/RU switch on the Grammar tab, and *Explanations* in Profile): explanations in Russian, example sentences in English with a small Russian translation (PR #22).
+- **Practise tiles**: *Random practice*, *Check my sentence* (AI) and *Grammar exam* (PR #43). The Final mini-exam is locked until the last midterm is passed.
+- *More topics* chips (Past tenses, Future forms, …) are labels only ("soon").
 - Present Tenses is the **only** grammar topic so far.
 
-### Vocabulary tab
-- **Dictionary** (AI word lookup), **My vocabulary** (saved words), **Train vocabulary** (AI exercises from saved words: fill, translate, match).
+### Words tab
+- **Start review** (free flashcards with spaced review, PR #42), **Learned** and **Due today** numbers, **Dictionary** (AI word lookup), **My vocabulary** (saved words with the next review day and where each came from), **Train vocabulary with AI** (fill, translate, match).
 - **Academic list**: *Explore the word list* has sublists **1–3** (180 words) with "Mark as learned". Sublists 4+ and *Start practice* show "Coming soon".
-- Tap any word in reading passages, the 8-week plan and writing samples to translate it and save it.
+- Tap any word in reading passages, the 8-week plan and writing samples to translate it (with its meaning in this text) and save it.
 
-### Account tab
+### Today and Profile tabs
 - Sign in with a 5-character code from the teacher, sign out.
 - **Daily streak** (PR #23): a day counts when the student saves a word, finishes a Train vocabulary exercise (or, from step 3, a word review) and finishes a Train text exercise. Streak page with current and best streak, today's checklist and a calendar. Synced to the cloud.
-- "AI left today" bar, test count, word count, Word of the day, My progress page, bug-report link.
-- **Colours** switch (Auto / Light / Dark); the app follows the phone's dark mode by default (PR #35).
+- **Today:** greeting, streak pill, *Continue where you left off*, TOEFL estimate with target, Today's goals, Word of the day.
+- **Profile:** My exam (date, days left, estimate vs target, *Edit goal*), streak week, stats, "AI requests today" bar, My progress page, bug-report link.
+- **Appearance** switch (Auto / Light / Dark); the app follows the phone's dark mode by default (PR #35). **Explanations** switch (EN / RU).
 - A warning bar above the tabs when progress can't be saved to the cloud, with *Try again* (PR #35).
 
 ### Behind the scenes
-- **Cloudflare Worker** (`https://toefl-ai.e2812106.workers.dev/`) does AI, sign-in and cloud saving. Its tasks now include `grammar`, `email` and `discussion`. Eldar pasted the latest `worker/worker.js` into Cloudflare on 2026-12-02 and confirmed the AI buttons work.
+- **Cloudflare Worker** (`https://toefl-ai.e2812106.workers.dev/`) does AI, sign-in and cloud saving. Its tasks now include `grammar`, `email` and `discussion`, and `lookup` returns `meaning`. Eldar pasted the latest `worker/worker.js` (from PR #44) into Cloudflare on 2026-12-04.
 - All test content is in **JSON files in this repo** (moved from Google Sheets on 2026-12-01, PR #17).
-- Synced to the cloud: saved words, finished tests, learned academic words, grammar progress, streak, and (since PR #37) writing ✓ Done marks and scores, E-mail and Discussion drafts, all 8-week plan progress, and the Grammar language choice. Only the *Colours* choice stays on the device.
+- Synced to the cloud: saved words, finished tests, learned academic words, grammar progress, streak, and (since PR #37) writing ✓ Done marks and scores, E-mail and Discussion drafts, all 8-week plan progress, the Explanations language, and (since PRs #41–#42) the exam goal, the last activity for *Continue* and the word review schedule. Only the *Appearance* choice stays on the device.
 
 ---
 
@@ -65,22 +71,21 @@ Everything below is merged into `main` (PRs #11–#43) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Step 5: AI upgrades** | (1) The word popup shows the word's **meaning in this text** ("here: growing plants for food on land"), from a new `meaning` field of the Worker task `lookup`. (2) **Russian explanations outside Grammar**: the Profile setting is now *Explanations* (EN/RU) and controls Grammar, the AI explanations of test mistakes (task `explain`) and writing feedback (tasks `email`, `discussion`), which now get a `lang` field. The corrected text stays in English. **After merging, Eldar must paste `worker/worker.js` into Cloudflare** (Workers & Pages → toefl-ai → Edit code → Deploy). Until then the app works as before: no "here:" line and English explanations. Not merged yet. | Eldar (review, merge, paste the Worker) |
+| **New design for the inner screens** | The design only covered the tab hubs and the test screen. Inner screens (Mock exam list, writing tests, 8-week plan, Dictionary, grammar lessons, …) have the new colours but their older layout. Eldar will send a new design for them. | Eldar (design) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
-| **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
-| **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
+| **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Explanations to RU on one and check the other follows. | Eldar |
 
 ---
 
 ## 3. Next ideas
 
-### Placeholders from the new design (next step, Eldar's plan 2026-12-04)
-These show "Coming soon" now and need data or logic:
-1. ~~**TOEFL estimate**~~ and ~~**Recommended next**~~: built in step 1.
-2. ~~**Target score and exam date**~~ and ~~**Continue where you left off**~~: built in step 2. Timed tests are not remembered by Continue, because they can't be paused.
-5. ~~**Learned / Due today** words~~: built in step 3. Words saved before step 3 have no source.
-6. ~~Grammar hub tiles~~: built in step 4. Still to do: the "More topics" chips (they need new topics).
-7. Design ideas not built: a band score next to each section in the TOEFL hub. (The "from Reading Test 5" word source is built in step 3.)
+### After the new design (2026-12-04)
+All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq) are live. Still open:
+- **Inner screens in the new style**: waiting for Eldar's new design (see section 2).
+- **"About 12 min left" on the Continue card** (Today). The design shows a time estimate next to "Step 4 of 7"; today only the step shows. Eldar wants it later. It could use a rough minutes value per 8-week plan step and per grammar lesson step.
+- **Speaking Section** and the Speaking band in the TOEFL estimate ("Not yet" today). Use Eldar's official ETS speaking rubric PDF (0–5 per task) for scoring.
+- **More grammar topics** behind the *More topics* chips (Past tenses, Future forms, Articles, Conditionals).
+- Timed tests are not remembered by *Continue*, because they can't be paused. Words saved before PR #42 have no source.
 
 ### Older ideas
 
@@ -92,18 +97,17 @@ Roughly in the order they came up. Nothing here is started.
 - **Full Exam** in Mock exam (all four sections in one go, now "Coming soon").
 - **More grammar topics** after Present Tenses (Present Tenses was only the first). Follow the grammar rules in `CLAUDE.md`, with Russian for everything.
 - **Academic Word List sublists 4+**, and **Start practice** for the academic list.
-- **More Reading tests**: Tests 5–10 are in PR #38, which reaches Eldar's goal of 10. Test 8 could get 10 more Complete the Words blanks (two passages) if Eldar wants 35 questions in its Module 1.
-- Cloud sync for writing marks and drafts, 8-week plan progress and the Grammar language is live (PR #37). Russian explanations outside Grammar are in the "upgrade or change" list below.
+- **More Reading tests**: 10 are live (Eldar's goal). Test 8 could get 10 more Complete the Words blanks (two passages) if Eldar wants 35 questions in its Module 1.
 
 
 ### From Eldar's review (2026-12-02): what to add
 - **Content checker script.** It would read every test file and warn about: a test with an empty part, a missing audio file, a missing transcript, or a typo in a field name. With 48 reading tasks, 582 listening questions and about 385 audio clips, mistakes will happen. Today a mistake is found only when a student hits it.
 - **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck. Without it Eldar can't see how students are doing.
-- **Free flashcards with spaced repetition** for saved words. Train vocabulary uses AI, which costs the daily allowance. Flashcards run on the phone and use none.
+- ~~**Free flashcards with spaced repetition**~~: built in PR #42.
 - **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them later, and show weak areas such as "inference questions: 40%".
 - **Install on the home screen.** There's no web app manifest, no icon and no offline support. A small file plus an icon would let students install it like an app. Later, caching would let the 8-week plan and audio work offline.
 - **Speaking section** (also listed above). Students could record themselves, and Cloudflare's speech-to-text plus the AI feedback could comment on the answer. Check the free limits first.
-- **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more Reading tests (10 once PR #38 is merged), more grammar topics.
+- **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more grammar topics.
 
 ### From Eldar's review (2026-12-02): what to upgrade or change
 - ~~**Russian explanations everywhere**~~: built in step 5 (one *Explanations* setting in Profile).
@@ -135,7 +139,7 @@ Roughly in the order they came up. Nothing here is started.
 - **Streak uses the device's date.** A day is counted by the phone's or computer's local date.
 - **Listening:** no test has both an easy and a hard Module 2, so Listening never really routes.
 - **Answers are public.** The tests JSON files are part of the website, so anyone who knows where to look can read the answers.
-- **Russian mode is Grammar only.** TOEFL exam explanations, writing feedback and the rest of the app are in English.
+- **Russian explanations cover AI text only.** With *Explanations* = RU, Grammar, test mistake explanations and writing feedback are in Russian; the rest of the app's screens are in English.
 - **Academic Discussion tests 9 and 10 have no sample answer** (the button says "No sample answer for this one"). The 25 discussion texts were cleaned of extra spaces but not proofread word by word.
 - **Cloud space is 200,000 characters per student** (a Worker setting). About 700–900 saved words with examples fill it. Raising it means changing `worker/worker.js` and `SAVE_MAX` in `js/account.js` together, then pasting the Worker into Cloudflare.
 - **Dark mode and fixed colours.** New CSS that uses fixed colours (like `#fff`) instead of the variables (`var(--surface)`) can look wrong in dark mode. Check new screens in dark mode too.
