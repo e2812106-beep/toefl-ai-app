@@ -8,17 +8,19 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-04, after step 1 (Scores, PR #40) was merged, while building step 2 (Goals and Continue)._
+_Last updated: 2026-12-04, after step 2 (Goals and Continue, PR #41) was merged, while building step 3 (Words spaced review)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#40) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#41) and live on GitHub Pages.
 
 **New design (PR #39, merged 2026-12-04):** 5 tabs (Today · TOEFL · Grammar · Words · Profile), new hub screens and in-test screen, from `design-redesign/DESIGN.md`. The feature plan for the design's new features is [this doc](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq): 5 steps, one PR each (1 Scores, 2 Goals and Continue, 3 Words spaced review, 4 Grammar, 5 Worker changes).
 
 **Score estimate (PR #40, merged 2026-12-04):** TOEFL estimate on Today and Profile, bands and *Recommended next* on the TOEFL hub, a band on each results screen (rules in the Decisions log).
+
+**Goals and Continue (PR #41, merged 2026-12-04):** exam date and target score (Profile → *Set my goal*), days left, estimate vs target, *Continue where you left off* on Today. Synced as boxes `go` and `la`.
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -45,7 +47,7 @@ Everything below is merged into `main` (PRs #11–#40) and live on GitHub Pages.
 
 ### Account tab
 - Sign in with a 5-character code from the teacher, sign out.
-- **Daily streak** (PR #23): a day counts when the student saves a word, finishes a Train vocabulary exercise and finishes a Train text exercise. Streak page with current and best streak, today's checklist and a calendar. Synced to the cloud.
+- **Daily streak** (PR #23): a day counts when the student saves a word, finishes a Train vocabulary exercise (or, from step 3, a word review) and finishes a Train text exercise. Streak page with current and best streak, today's checklist and a calendar. Synced to the cloud.
 - "AI left today" bar, test count, word count, Word of the day, My progress page, bug-report link.
 - **Colours** switch (Auto / Light / Dark); the app follows the phone's dark mode by default (PR #35).
 - A warning bar above the tabs when progress can't be saved to the cloud, with *Try again* (PR #35).
@@ -61,7 +63,7 @@ Everything below is merged into `main` (PRs #11–#40) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Step 2: Goals and Continue** | Exam date and target score (Profile → *Set my goal* / *Edit goal*), days left, estimate vs target, a target chip on Today, *Continue where you left off* on Today (last 8-week plan topic, grammar lesson or writing draft; otherwise the next plan topic), and "since <month>" on Profile. Two new synced items: `toefl_goal` (box `go`) and `toefl_last` (box `la`). Not merged yet. | Eldar (review, merge) |
+| **Step 3: Words spaced review** | Free flashcards on the Words tab: *Start review* shows each due word, the student taps *Show answer*, then *Knew it* or *Didn't know*. Real **Learned** and **Due today** numbers. *Train vocabulary with AI* is the second button. Up to 20 words per session; with nothing due, *Practise early* (doesn't change the schedule). A finished review counts for the streak's word task. New saved words remember where they came from ("from Reading Test 5", "Word of the day"), shown under Recently saved and in My vocabulary with the next review day. New synced item `toefl_srs` (box `sr`). Not merged yet. | Eldar (review, merge) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
@@ -74,9 +76,9 @@ Everything below is merged into `main` (PRs #11–#40) and live on GitHub Pages.
 These show "Coming soon" now and need data or logic:
 1. ~~**TOEFL estimate**~~ and ~~**Recommended next**~~: built in step 1.
 2. ~~**Target score and exam date**~~ and ~~**Continue where you left off**~~: built in step 2. Timed tests are not remembered by Continue, because they can't be paused.
-5. **Learned / Due today** words (Words tab) with a simple spaced-review rule.
+5. ~~**Learned / Due today** words~~: built in step 3. Words saved before step 3 have no source.
 6. Grammar hub tiles: **Random practice**, **Check my sentence with AI**, **Grammar exam**; "More topics" chips.
-7. Design ideas not built: Final mini-exam "locked until Midterm 3" (today it is open, as before), a band score next to each section in the TOEFL hub, "from Reading Test 5" source on recently saved words.
+7. Design ideas not built: Final mini-exam "locked until Midterm 3" (today it is open, as before), a band score next to each section in the TOEFL hub. (The "from Reading Test 5" word source is built in step 3.)
 
 ### Older ideas
 
@@ -147,6 +149,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-04 | **Spaced review rule (step 3).** Each word has a box 0–5. *Knew it*: up one box, next review after 1, 2, 4, 8 or 16 days. *Didn't know*: back to box 0, due tomorrow, and shown once more at the end of the session. Box 5 = Learned. New words are due the day they are saved. | Simple Leitner-style rule from the feature plan; easy to change in `SRI` in `js/vocabulary.js`. |
 | 2026-12-04 | **Score estimate rules.** Reading and Listening use Eldar's rubric: correct answers scaled to a raw score out of 50, then 49–50 = 6.0, 46–48 = 5.5, 40–45 = 5.0, 38–39 = 4.5, 30–37 = 4.0, 20–29 = 3.5, 10–19 = 3.0, 6–9 = 2.5, 5 = 2.0, 3–4 = 1.5, 0–2 = 1.0. The easy Module 2 is capped at 4.0. Writing: E-mail and Discussion use the ETS 0–5 rubric score (from the AI) + 1; Build a Sentence uses the raw-50 table (10 questions × 5). A section = the average of its last 3 results; the overall = the average of the sections with results; all rounded to 0.5. Always shown as "unofficial". | Eldar gave the reading rubric and the official ETS writing and speaking rubrics (0–5 per task). Listening uses the reading rubric as a rough estimate. Speaking will use its rubric once the Speaking section exists. |
 | 2026-12-04 | **Grammar finals are locked until the last midterm is passed**, for every grammar topic (step 4). | Eldar's rule. |
 | 2026-12-04 | **Words review**: free flashcards are the main "Start review" button; AI Train vocabulary becomes the second button (step 3). | Eldar's choice. |
