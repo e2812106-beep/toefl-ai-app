@@ -138,11 +138,11 @@ function paintQuota(){
  const w=document.getElementById("qw");if(!w||!QT)return;
  const p=QT.limit>0?Math.max(0,Math.min(100,Math.round(100*(QT.limit-QT.used)/QT.limit))):0;
  w.hidden=false;
- document.getElementById("qt").textContent=p+"% left";
+ document.getElementById("qt").textContent=Math.max(0,QT.limit-QT.used)+" of "+QT.limit+" left";
  document.getElementById("qf").style.width=p?"max(6px,"+p+"%)":"0";
  document.getElementById("qb").setAttribute("aria-valuenow",p);
 }
-const quotaHTML=()=>`<div id="qw" hidden style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:14px">AI left today</b><span class="muted" id="qt" style="font-size:14px"></span></div><div role="progressbar" id="qb" aria-label="AI left today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden"><div id="qf" style="height:100%;background:var(--teal);width:0;transition:width .6s ease"></div></div></div>`;
+const quotaHTML=()=>`<div id="qw" class="wc qbar" hidden><div class="r"><b>AI requests today</b><span id="qt"></span></div><div class="pb" role="progressbar" id="qb" aria-label="AI left today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:6px"><i id="qf" style="width:0;transition:width .6s ease"></i></div></div>`;
 function limitDialog(){
  if(document.getElementById("lim"))return;
  const o=document.createElement("div");o.id="lim";o.className="ov";

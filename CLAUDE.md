@@ -13,7 +13,7 @@ Guide for Claude (and humans) working on **Your English Studio** (`toefl-ai-app`
 
 ## What the app does
 
-A mobile-friendly web app that helps Russian-speaking students prepare for the **TOEFL** exam (mostly the Reading section) and study English. Students sign in with a **5-character code** from their teacher. The app has four tabs:
+A mobile-friendly web app that helps Russian-speaking students prepare for the **TOEFL** exam (mostly the Reading section) and study English. Students sign in with a **5-character code** from their teacher. The look follows `design-redesign/DESIGN.md` (colour tokens at the top of `css/styles.css`; shared pieces: `.hero`, `.lc`/`.lr` list cards, `.tg`/`.tl` tiles, `.sg`/`.sc3` stat cards, `.pb` progress bars, `.seg` switches). The app has five tabs: **Today** (`home()` in `js/home.js`: greeting, streak pill, Continue card, TOEFL estimate, Today's goals, Word of the day), **TOEFL** (`examMenu`), **Grammar** (`grMenu`), **Words** (`vocab`) and **Profile** (`profile()` in `js/home.js`). Cards marked "Coming soon" are placeholders (see ROADMAP.md). Older description of the tabs:
 
 | Tab | What's in it |
 |---|---|

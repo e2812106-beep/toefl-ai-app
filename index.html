@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your English Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
 <script src="js/theme.js?v=1"></script>
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,31 +33,42 @@
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
 <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16h.01"/></symbol>
-<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol> <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol> <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol> <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol> <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-words" viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-4 3V5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 </svg>
 <header id="top" hidden><span class="lg"><svg class="mi" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Your English Studio</b></header>
 <main id="app" aria-live="polite"><p class="muted">Loading…</p></main>
-<nav id="tabs" hidden aria-label="Main menu"><button class="tab" data-tab="toefl"><svg class="mi" aria-hidden="true"><use href="#i-grad"/></svg>TOEFL</button><button class="tab" data-tab="grammar"><svg class="mi" aria-hidden="true"><use href="#i-pencil"/></svg>Grammar</button><button class="tab" data-tab="vocab"><svg class="mi" aria-hidden="true"><use href="#i-book"/></svg>Vocabulary</button><button class="tab" data-tab="account"><svg class="mi" aria-hidden="true"><use href="#i-user"/></svg>Account</button></nav>
+<nav id="tabs" hidden aria-label="Main menu"><button class="tab" data-tab="today"><span class="tp"><svg class="mi" aria-hidden="true"><use href="#i-home"/></svg></span>Today</button><button class="tab" data-tab="toefl"><span class="tp"><svg class="mi" aria-hidden="true"><use href="#i-grad"/></svg></span>TOEFL</button><button class="tab" data-tab="grammar"><span class="tp"><svg class="mi" aria-hidden="true"><use href="#i-pencil"/></svg></span>Grammar</button><button class="tab" data-tab="vocab"><span class="tp"><svg class="mi" aria-hidden="true"><use href="#i-words"/></svg></span>Words</button><button class="tab" data-tab="account"><span class="tp"><svg class="mi" aria-hidden="true"><use href="#i-user"/></svg></span>Profile</button></nav>
 <!-- The app's code. The order matters: js/main.js must stay last. -->
-<script src="js/grammar.js?v=6"></script>
+<script src="js/grammar.js?v=7"></script>
 <script src="js/settings.js?v=20"></script>
 <script src="js/sheet.js?v=4"></script>
 <script src="js/helpers.js?v=1"></script>
 <script src="js/navigation.js?v=1"></script>
-<script src="js/exam.js?v=11"></script>
-<script src="js/listening.js?v=3"></script>
+<script src="js/exam.js?v=12"></script>
+<script src="js/listening.js?v=4"></script>
 <script src="js/plan.js?v=3"></script>
 <script src="js/words.js?v=3"></script>
 <script src="js/ai.js?v=1"></script>
 <script src="js/ai-practice.js?v=2"></script>
-<script src="js/vocabulary.js?v=2"></script>
+<script src="js/vocabulary.js?v=3"></script>
 <script src="js/exam-guide.js?v=4"></script>
 <script src="js/writing.js?v=5"></script>
 <script src="js/templates.js?v=1"></script>
 <script src="js/academic.js?v=1"></script>
 <script src="js/streak.js?v=1"></script>
-<script src="js/home.js?v=3"></script>
-<script src="js/account.js?v=5"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/home.js?v=4"></script>
+<script src="js/account.js?v=6"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
