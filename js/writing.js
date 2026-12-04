@@ -206,6 +206,7 @@ async function emRun(ti){rs("emMenu");
  const tok=GEN;
  let d;try{d=await loadEM()}catch(e){if(tok===GEN)swap(emMenu);return}
  if(tok!==GEN)return;
+ if(d.tests[ti])lastNote(["em",ti,"Write an E-mail \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=d.tests[ti];if(!T){swap(emMenu);return}
  let left=EML.minutes*60,stop=false;scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
@@ -291,6 +292,7 @@ async function dsRun(ti){rs("dsMenu");
  const tok=GEN;
  let d;try{d=await loadDS()}catch(e){if(tok===GEN)swap(dsMenu);return}
  if(tok!==GEN)return;
+ if(d.tests[ti])lastNote(["ds",ti,"Academic Discussion \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=d.tests[ti];if(!T){swap(dsMenu);return}
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
  const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;

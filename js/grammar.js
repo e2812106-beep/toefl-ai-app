@@ -440,6 +440,7 @@ async function grLesson(tid, lid, stage) {
   const blk = (d.blocks || []).find((b) => (b.lessons || []).includes(lid));
   const nxt = d.lessons.slice(i + 1).find(grReady);
   grSet(lid, (r) => { if (!r.o) r.o = Date.now(); });
+  lastNote(["gr", lid, l.title || "", tid]); // for "Continue where you left off" on Today
   const r = grRec(lid) || {}, ps = l.practice || [], tst = l.test || { items: [] }, pass = tst.pass || 70;
   const go2 = (s) => swap(() => grLesson(tid, lid, s));
   const steps = [["learn", grS("1. Learn", "1. Теория")], ["practice", grS("2. Practice", "2. Практика")], ["test", grS("3. Test", "3. Тест")]];

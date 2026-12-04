@@ -24,6 +24,41 @@ function scores(){
  const sec={R:avg(R),L:avg(L),W:avg(W),S:null},have=["R","L","W"].filter(k=>sec[k]!=null);
  return {...sec,overall:have.length?half(have.reduce((s,k)=>s+sec[k],0)/have.length):null,n:have.length};
 }
+// ----- Exam goal (toefl_goal, synced as box "go") and "Continue where you left off" (toefl_last, synced as box "la") -----
+const lsObj=k=>{try{const o=JSON.parse(localStorage.getItem(k)||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const goalGet=()=>{const g=lsObj("toefl_goal");return {date:/^\d{4}-\d\d-\d\d$/.test(g.date||"")?g.date:"",target:typeof g.target=="number"?g.target:null}};
+function goalSet(g){const o={};if(g.date)o.date=g.date;if(g.target!=null)o.target=g.target;try{localStorage.setItem("toefl_goal",JSON.stringify(o))}catch(e){}xNote("go")}
+const daysLeft=d=>{const [y,m,dd]=d.split("-").map(Number),t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,dd)-t)/864e5)};
+const longDate=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
+// v = ["pl", topic number, topic name] | ["gr", lesson id, lesson title, topic id] | ["em" or "ds", test index, title]. Saved as one piece.
+function lastNote(v){try{localStorage.setItem("toefl_last",JSON.stringify({v}))}catch(e){}xNote("la")}
+// What the Continue card shows: the last activity if it isn't finished, otherwise the next 8-week plan topic.
+function contInfo(){
+ const v=lsObj("toefl_last").v,W=wDone();
+ if(Array.isArray(v)){
+  if(v[0]=="pl"&&plProg(v[1])<PLSEC.length){const n=v[1],d=plProg(n);return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:v[2]||`Topic ${n}`,p:d/PLSEC.length,st:`Step ${d+1} of ${PLSEC.length}`,go:()=>go(()=>planTopic(n))}}
+  if(v[0]=="gr"){const r=grRec(v[1])||{},pr=(r.pr||[]).length,d=(r.o?1:0)+Math.min(2,pr)+(r.ok?1:0);if(d<4){const stg=d<1?"learn":d<3?"practice":"test";return {src:"Grammar",sub:"Grammar lesson",t:v[2],p:d/4,st:`Step ${d+1} of 4 \u00B7 ${["Learn","Practice 1","Practice 2","Mini-test"][d]}`,go:()=>go(()=>grLesson(v[3],v[1],stg))}}}
+  if((v[0]=="em"||v[0]=="ds")&&(W[v[0]]||{})[v[1]]==null){const i=v[1],k=v[0];return {src:"Writing",sub:"Your draft is saved",t:v[2],p:null,st:"",go:()=>go(()=>(k=="em"?emRun:dsRun)(i))}}
+ }
+ let n=1;while(n<=16&&plProg(n)>=PLSEC.length)n++;
+ if(n>16)return {src:"",sub:"8-week plan complete",t:"Try a full mock test",p:null,st:"",go:()=>go(mockMenu),btn:"Open mock exams"};
+ const d=plProg(n);
+ return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:d?`Topic ${n}`:(n==1?"Start the 8-week plan":`Topic ${n}`),p:d/PLSEC.length,st:`Step ${d+1} of ${PLSEC.length}`,go:()=>go(()=>planTopic(n)),btn:d||n>1?"Resume":"Start"};
+}
+// Edit goal: exam date and target score
+function goalPage(){rs("goalPage");
+ const g=goalGet(),today=skKey(new Date()),opts=[];for(let b=1;b<=6;b+=.5)opts.push(b);
+ app.innerHTML=`<h1>My exam goal</h1><div class="card"><label class="fl" for="gd">Exam date</label><input class="fld" type="date" id="gd" min="${today}" value="${esc(g.date)}"><label class="fl" for="gt" style="margin-top:14px">Target score (1\u20136)</label><select class="fld" id="gt"><option value="">No target yet</option>${opts.map(b=>`<option value="${b}"${g.target===b?" selected":""}>${b.toFixed(1)}</option>`).join("")}</select><p class="muted" style="margin:12px 0 0;font-size:14px">Saved to your account, so it's the same on all your devices.</p></div><div class="row"><button class="btn alt" id="bk">Cancel</button><button class="btn" id="gs">Save</button></div>${g.date||g.target!=null?'<div class="row"><button class="lnk" id="gc" style="color:var(--bad)">Remove my goal</button></div>':""}`;
+ document.getElementById("bk").onclick=goBack;
+ document.getElementById("gs").onclick=()=>{const t=document.getElementById("gt").value;goalSet({date:document.getElementById("gd").value,target:t?+t:null});goBack()};
+ const c=document.getElementById("gc");if(c)c.onclick=()=>{goalSet({});goBack()};
+}
+// The month the student started: the earliest saved word, test, streak day or grammar lesson.
+function sinceTxt(){
+ const ts=[...V.map(x=>x.t).filter(t=>t>1e12),...P.map(x=>x.d),...Object.keys(SK).map(k=>{const [y,m,d]=k.split("-").map(Number);return +new Date(y,m-1,d)}),...Object.values(GP).map(x=>x&&x.o).filter(t=>t>1e12)];
+ if(!ts.length)return "";const d=new Date(Math.min(...ts)),n=new Date();
+ return " \u00B7 since "+d.toLocaleDateString("en-GB",d.getFullYear()==n.getFullYear()?{month:"long"}:{month:"long",year:"numeric"});
+}
 const soonBadge=()=>`<span class="soonb">Coming soon</span>`;
 // Reads a word aloud with the device's own voice (no AI, nothing sent anywhere).
 function sayWord(w){try{const u=new SpeechSynthesisUtterance(w);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -37,17 +72,17 @@ function home(){rs("home");
  if(!ACC){login();return}
  const now=new Date(),h=now.getHours(),hi=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
  const date=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),n=skCur();
- const sec=[["Reading","R"],["Listening","L"],["Writing","W"],["Speaking","S"]],sc=scores();
+ const sec=[["Reading","R"],["Listening","L"],["Writing","W"],["Speaking","S"]],sc=scores(),c=contInfo(),gl=goalGet();
  app.innerHTML=`<div class="pg">
  <div class="ph"><div><p class="date">${esc(date)}</p><h1>${hi}, ${esc(firstName())}</h1></div><button class="streak" id="sk" aria-label="Your streak: ${n} ${n==1?"day":"days"}">${ico("flame")}${n}</button></div>
- <div class="hero"><p class="hk">Continue where you left off <span>Coming soon</span></p><div class="ht"><h2>Your next step will appear here</h2><p class="hs">Soon this card will remember your last lesson, plan step or test, so you can carry on in one tap.</p></div><div class="hbar"><i style="width:0"></i></div><button class="hbtn" id="cn">Open the 8-week plan ${ico("go")}</button></div>
- <div class="wc est"><div class="top"><div><p class="lb">Your TOEFL estimate</p><p class="num">${bandTxt(sc.overall)} <span>/ 6</span></p></div><span class="chip">Target: soon</span></div><div class="e4">${sec.map(([s,k])=>`<div><div class="r"><span>${s}</span>${sc[k]==null?"<span>Not yet</span>":`<b>${bandTxt(sc[k])}</b>`}</div><div class="pb"><i style="width:${sc[k]==null?0:Math.round(100*sc[k]/6)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:0;font-size:13px">${sc.n?"An unofficial estimate from your last 3 results in each section.":"Finish a mock test to see your first estimate."}</p><button class="lnk" id="mk">Take a mock exam to update →</button></div>
+ <div class="hero"><p class="hk">${c.src?"Continue where you left off":"Up next"} <span>${esc(c.src)}</span></p><div class="ht"><p class="hs">${esc(c.sub)}</p><h2>${esc(c.t)}</h2></div>${c.p==null?"":`<div style="display:flex;flex-direction:column;gap:8px"><div class="hbar"><i style="width:${Math.round(100*c.p)}%"></i></div><p class="hs" style="font-size:13px">${esc(c.st)}</p></div>`}<button class="hbtn" id="cn">${c.btn||"Resume"} ${ico("go")}</button></div>
+ <div class="wc est"><div class="top"><div><p class="lb">Your TOEFL estimate</p><p class="num">${bandTxt(sc.overall)} <span>/ 6</span></p></div>${gl.target!=null?`<span class="chip">Target ${gl.target.toFixed(1)}</span>`:`<button class="chip lnk" id="gtc">Set a target</button>`}</div><div class="e4">${sec.map(([s,k])=>`<div><div class="r"><span>${s}</span>${sc[k]==null?"<span>Not yet</span>":`<b>${bandTxt(sc[k])}</b>`}</div><div class="pb"><i style="width:${sc[k]==null?0:Math.round(100*sc[k]/6)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:0;font-size:13px">${sc.n?"An unofficial estimate from your last 3 results in each section.":"Finish a mock test to see your first estimate."}</p><button class="lnk" id="mk">Take a mock exam to update →</button></div>
  <div><div class="sh2"><h2>Today's goals</h2><span id="gln"></span></div><div class="lc gl" id="gls"></div></div>
  <div class="wc wod"><div class="top"><span class="k">Word of the day</span><button class="ibtn" id="wsd" aria-label="Play pronunciation" hidden>${ico("sound")}</button></div><div id="wdb" class="wod"><p class="ru">Loading…</p></div></div>
  </div>`;
  goalsPaint();fillWord();
  document.getElementById("sk").onclick=()=>{SKM=0;go(streakPage)};
- document.getElementById("cn").onclick=()=>go(planMenu);
+ document.getElementById("cn").onclick=c.go;const gt=document.getElementById("gtc");if(gt)gt.onclick=()=>go(goalPage);
  document.getElementById("mk").onclick=()=>go(mockMenu);
 }
 // Profile tab: account, exam goal (coming soon), streak, stats, AI allowance, settings, sign out.
@@ -57,10 +92,10 @@ function profile(){rs("profile");
  const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
  const days=["M","T","W","T","F","S","S"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=skKey(d),x=SK[k],c=skDone(k)?"on":k===tk?"now":x&&(x.w||x.v||x.t)?"part":"";return `<div><b class="${k===tk?"now":""}">${l}</b><i class="${c}"></i></div>`}).join("");
  const lessons=Object.keys(GP).filter(k=>GP[k]&&GP[k].ok&&!/midterm|final/.test(k)).length;
- const lang=GRLANG==="ru"?"ru":"en";
+ const lang=GRLANG==="ru"?"ru":"en",g=goalGet(),dl=g.date?daysLeft(g.date):0;
  app.innerHTML=`<div class="pg">
- <div class="pf"><span class="av" aria-hidden="true">${esc(firstName().charAt(0).toUpperCase())}</span><div><h1>${esc(ACC.label)}</h1><p>Student code ${esc(ACC.code)}</p></div></div>
- <div class="hero"><p class="hk">My exam <span>Coming soon</span></p><div class="ht"><h2>Set your exam date</h2><p class="hs">Soon you can add your exam date and target score here, and see the days left.</p></div><div class="hb2"><div><span>Estimate now</span><b>${bandTxt(scores().overall)}</b></div><div><span>Target</span><b>–</b></div></div><button class="hbtn" id="eg">Edit goal ${ico("go")}</button></div>
+ <div class="pf"><span class="av" aria-hidden="true">${esc(firstName().charAt(0).toUpperCase())}</span><div><h1>${esc(ACC.label)}</h1><p>Student code ${esc(ACC.code)}${esc(sinceTxt())}</p></div></div>
+ <div class="hero">${g.date?`<div class="hk" style="align-items:flex-start"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;color:var(--on-g2)">My exam</span><span style="font:700 24px/1.2 var(--hf);color:#fff">${esc(longDate(g.date))}</span></span><span class="soon" style="flex:none">${dl<0?"Exam day passed":dl==0?"Today!":dl+(dl==1?" day left":" days left")}</span></div>`:`<p class="hk">My exam</p><div class="ht"><h2>Set your exam date</h2><p class="hs">Add your exam date and target score to see the days left.</p></div>`}<div class="hb2"><div><span>Estimate now</span><b>${bandTxt(scores().overall)}</b></div><div><span>Target</span><b>${g.target==null?"\u2013":g.target.toFixed(1)}</b></div></div><button class="hbtn" id="eg">${g.date||g.target!=null?"Edit goal":"Set my goal"} ${ico("go")}</button></div>
  <button class="wc" id="skc" style="display:flex;flex-direction:column;gap:14px;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer"><span class="skrow">${ico("flame")}<b>${cur}-day streak</b><span>Best ${best}</span></span><span class="wk" style="width:100%">${days}</span><span class="muted" style="font-size:14px">${left?`${left} ${left==1?"goal":"goals"} left today to ${cur?"keep":"start"} your streak.`:"All goals done today. See you tomorrow!"}</span></button>
  <div class="sg"><button class="sc3" id="tc"><b>${P.length}</b><span>Tests done</span></button><button class="sc3" id="wc"><b>${V.length}</b><span>Words saved</span></button><div class="sc3"><b>${lessons}</b><span>Lessons</span></div></div>
  ${quotaHTML()}
@@ -74,7 +109,7 @@ function profile(){rs("profile");
  <p class="foot">Unofficial practice, not an ETS test.</p>
  </div>`;
  paintQuota();
- document.getElementById("eg").onclick=e=>comingSoon(e.currentTarget);
+ document.getElementById("eg").onclick=()=>go(goalPage);
  document.getElementById("skc").onclick=()=>{SKM=0;go(streakPage)};
  document.getElementById("tc").onclick=()=>go(progress);document.getElementById("wc").onclick=()=>go(myVocab);document.getElementById("pp").onclick=()=>go(progress);
  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);app.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
