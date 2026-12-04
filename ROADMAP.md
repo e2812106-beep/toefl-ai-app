@@ -8,13 +8,15 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-04, while restyling the app to the new design (branch `claude/project-thread-tlrqu6`, not merged yet)._
+_Last updated: 2026-12-04, after the new design (PR #39) was merged, while building step 1 of the feature plan (Scores)._
 
 ---
 
 ## 1. Current state (live on the site)
 
-Everything below is merged into `main` (PRs #11–#37) and live on GitHub Pages.
+Everything below is merged into `main` (PRs #11–#39) and live on GitHub Pages.
+
+**New design (PR #39, merged 2026-12-04):** 5 tabs (Today · TOEFL · Grammar · Words · Profile), new hub screens and in-test screen, from `design-redesign/DESIGN.md`. The feature plan for the design's new features is [this doc](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq): 5 steps, one PR each (1 Scores, 2 Goals and Continue, 3 Words spaced review, 4 Grammar, 5 Worker changes).
 
 ### TOEFL tab
 | Part | What's live | Where the content is |
@@ -57,7 +59,7 @@ Everything below is merged into `main` (PRs #11–#37) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **New design ("Exam studio, with a daily coach")** | Built on branch `claude/project-thread-tlrqu6`, not pushed or merged yet. New colours and fonts (Manrope + Inter), 5 tabs (Today · TOEFL · Grammar · Words · Profile), new Today, TOEFL, Grammar, Words and Profile screens, and a new in-test screen (dark green top bar, bottom bar with Back · overview · Next). Inner screens keep working as before, in the new colours. The old top bar "Your English Studio" is gone. Design files: `design-redesign/`. | Eldar (review, then OK to push) |
+| **Step 1: Scores** | TOEFL estimate (Today, Profile), a band next to each section and *Recommended next* on the TOEFL hub, "X of 49 tasks done" for Writing, "Week N of 8" on the 8-week plan tile, and an estimated band on the results screen. Not merged yet. | Eldar (review, merge) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Reading Tests 5–10** | PR #38, waiting for Eldar to merge it. After merging: open Mock exam → Reading Section → Tests 5–10 and take each once (Test 8's Module 1 has 25 questions, so 15 right sends you to the hard module). | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Grammar to Русский on one and check the other follows. | Eldar |
@@ -68,10 +70,9 @@ Everything below is merged into `main` (PRs #11–#37) and live on GitHub Pages.
 
 ### Placeholders from the new design (next step, Eldar's plan 2026-12-04)
 These show "Coming soon" now and need data or logic:
-1. **TOEFL estimate** per section (1–6) on Today and Profile, from mock test results.
+1. ~~**TOEFL estimate**~~ and ~~**Recommended next**~~: built in step 1.
 2. **Target score and exam date** (Profile → My exam → Edit goal), with a days-left countdown.
 3. **Continue where you left off** (Today hero): remember the last unfinished plan step, lesson or test. Today it opens the 8-week plan.
-4. **Recommended next** (TOEFL hero): a test from the weakest section. Today it opens Mock exam.
 5. **Learned / Due today** words (Words tab) with a simple spaced-review rule.
 6. Grammar hub tiles: **Random practice**, **Check my sentence with AI**, **Grammar exam**; "More topics" chips.
 7. Design ideas not built: Final mini-exam "locked until Midterm 3" (today it is open, as before), a band score next to each section in the TOEFL hub, "from Reading Test 5" source on recently saved words.
@@ -145,6 +146,10 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-04 | **Score estimate rules.** Reading and Listening use Eldar's rubric: correct answers scaled to a raw score out of 50, then 49–50 = 6.0, 46–48 = 5.5, 40–45 = 5.0, 38–39 = 4.5, 30–37 = 4.0, 20–29 = 3.5, 10–19 = 3.0, 6–9 = 2.5, 5 = 2.0, 3–4 = 1.5, 0–2 = 1.0. The easy Module 2 is capped at 4.0. Writing: E-mail and Discussion use the ETS 0–5 rubric score (from the AI) + 1; Build a Sentence uses the raw-50 table (10 questions × 5). A section = the average of its last 3 results; the overall = the average of the sections with results; all rounded to 0.5. Always shown as "unofficial". | Eldar gave the reading rubric and the official ETS writing and speaking rubrics (0–5 per task). Listening uses the reading rubric as a rough estimate. Speaking will use its rubric once the Speaking section exists. |
+| 2026-12-04 | **Grammar finals are locked until the last midterm is passed**, for every grammar topic (step 4). | Eldar's rule. |
+| 2026-12-04 | **Words review**: free flashcards are the main "Start review" button; AI Train vocabulary becomes the second button (step 3). | Eldar's choice. |
+| 2026-12-04 | **One Explanations language setting** (Profile) controls Russian for both Grammar and the TOEFL explanations (step 5). | Eldar's choice. |
 | 2026-12-04 | **New design** from `design-redesign/DESIGN.md`: 5 tabs (Today · TOEFL · Grammar · Words · Profile); the Account tab is split into Today (home) and Profile; no top bar. New features from the design are placeholders ("Coming soon") with no made-up numbers. The Grammar hub shows real lesson steps (Learn, Practice 1, Practice 2, Mini-test) from saved grammar progress. Profile's "Grammar explanations" EN/RU is the same setting as the Grammar language. Word "play" buttons use the device's own voice (no AI). | Eldar asked to build the redesign first and fill in the new features in the next step. |
 | 2026-12-03 | **Reading tests: Eldar wants 10 in total** (6 more after Test 4), sent one at a time. Each new test is checked before it's added: every answer word in Complete the Words must really be blanked in the passage, the hidden letters must match the answer, and answers must match the passage. Module 2 hard needs 21 of 35 in Module 1 (60%, the app's `hardThreshold`). | Eldar's request with Test 5. Tests 5–10 share PR #38. Test 8's Module 1 has only 25 questions (not 35); the app's 60% rule makes that 15 of 25 for the hard module, so no code change was needed. |
 | 2026-12-03 | **Sync everything except Colours.** Writing marks and scores, E-mail and Discussion drafts, 8-week plan progress and the Grammar language are synced (replaces the 2026-12-02 "writing marks on the device only" decision). Colours stays per device, since a phone can be dark while a computer is light. Each piece remembers when it changed and the newest change wins; a real score beats a plain "done" mark. Signing out now also clears these from the device. The Worker was not changed. | Eldar picked this plan (PR #37). |

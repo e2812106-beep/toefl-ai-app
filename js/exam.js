@@ -18,32 +18,54 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
 // TOEFL hub (new design): Recommended next (coming soon), mock exam by section, study tools.
 function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><span class="ic">${ico(ic)}</span><span class="tx"><span class="tr2"><span class="tt">${t}</span>${right||""}</span>${pct==null?"":`<span class="pb"><i style="width:${pct}%"></i></span>`}<span class="st" id="${id}s">${sub}</span></span></button>`}
+// Recommended next: a section with no results yet comes first (Reading, Listening, Writing);
+// otherwise the section with the lowest band. Then the first test in it that isn't done yet.
+function recPick(sc,rn,ln){
+ const did=n=>P.some(x=>x.name===n),first=(ns,f)=>ns.find(n=>!did(f(n)))||ns[0];
+ let k=["R","L","W"].find(x=>sc[x]==null);
+ if(!k)k=["R","L","W"].reduce((a,x)=>sc[x]<sc[a]?x:a,"R");
+ const why=sc[k]==null?"You haven't tried this section yet.":"Your weakest section right now.";
+ if(k=="R"&&rn.length){const n=first(rn,x=>x);return {t:`Reading \u00B7 ${n}`,x:`${why} Two adaptive modules, about 30 minutes.`,go:()=>go(()=>intro(n))}}
+ if(k=="L"){if(!ln)return {t:"Listening",x:`${why} Pick a test with audio. Use headphones.`,go:()=>go(listenTests)};const n=first(ln,x=>"Listening \u00B7 "+x);return {t:`Listening \u00B7 ${n}`,x:`${why} Two modules with audio, about 25 minutes. Use headphones.`,go:()=>{go(()=>lIntro(n))}}}
+ const W=wDone(),em=(W.em||{}),ds=(W.ds||{});
+ const ei=[...Array(16).keys()].find(i=>em[i]==null),di=[...Array(25).keys()].find(i=>ds[i]==null);
+ if(ei!=null)return {t:`Write an E-mail \u00B7 Test ${ei+1}`,x:`${why} One e-mail, 7 minutes, with AI feedback.`,go:()=>go(()=>emRun(ei))};
+ if(di!=null)return {t:`Academic Discussion \u00B7 Test ${di+1}`,x:`${why} One post, 10 minutes, with AI feedback.`,go:()=>go(()=>dsRun(di))};
+ return {t:"Writing practice",x:why,go:()=>go(writingMenu)};
+}
+// TOEFL hub (new design): Recommended next, mock exam by section with bands, study tools.
+function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><span class="ic">${ico(ic)}</span><span class="tx"><span class="tr2"><span class="tt">${t}</span><span class="sc" id="${id}b">${right||""}</span></span>${pct==null?"":`<span class="pb"><i style="width:${pct}%"></i></span>`}<span class="st" id="${id}s">${sub}</span></span></button>`}
 function examMenu(){rs("examMenu");
- const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n);
+ const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n),sc=scores();
  const rn=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))],rd=rn.filter(did).length;
  const W=wDone(),wd=Object.values(W).reduce((n,o)=>n+(o&&typeof o=="object"?Object.keys(o).length:0),0);
+ let pt=1;while(pt<=16&&plProg(pt)>=PLSEC.length)pt++;
+ const week=Math.min(8,Math.ceil(pt/2)),pdone=[...Array(16).keys()].reduce((n,i)=>n+plProg(i+1),0);
+ const b=k=>sc[k]==null?"":bandTxt(sc[k]);
  app.innerHTML=`<div class="pg">
- <div class="ph"><div><p class="eyebrow">Exam preparation</p><h1>TOEFL iBT</h1><p class="sub">2026 format · scored 1–6</p></div></div>
- <div class="hero"><div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>A test picked for you</h2></div></div><p class="hx">Soon the app will suggest a test from your weakest section. For now, choose any section below.</p><span class="soon">Coming soon</span><button class="hbtn" id="hx">See all mock exams</button></div>
+ <div class="ph"><div><p class="eyebrow">Exam preparation</p><h1>TOEFL iBT</h1><p class="sub">2026 format \u00B7 scored 1\u20136</p></div></div>
+ <div class="hero" id="rec"></div>
  <div><div class="sh2"><h2>Mock exam by section</h2></div><div class="lc">
- ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length))}
- ${hubRow("ls","head","Listening","Timed listening tests with audio",0)}
- ${hubRow("wr","pencil","Writing",wd?`${wd} ${wd==1?"task":"tasks"} done`:"Build a Sentence, E-mail, Discussion",null)}
+ ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length),b("R"))}
+ ${hubRow("ls","head","Listening","Timed listening tests with audio",0,b("L"))}
+ ${hubRow("wr","pencil","Writing",`${wd} ${wd==1?"task":"tasks"} done`,0,b("W"))}
  <button class="lr dim" id="sp"><span class="ic gr">${ico("mic")}</span><span class="tx"><span class="tt">Speaking</span><span class="st">Coming soon</span></span></button>
  </div></div>
  <div><div class="sh2"><h2>Study tools</h2></div><div class="tg">
- <button class="tl" id="pl">${ico("list")}<b>8-week plan</b><span>16 topics: words, reading, listening, speaking</span></button>
+ <button class="tl" id="pl">${ico("list")}<b>8-week plan</b>${pdone?`<span class="pb"><i style="width:${pc(pdone,16*PLSEC.length)}%"></i></span><span>${pt>16?"All 16 topics done":`Week ${week} of 8`}</span>`:"<span>16 topics: words, reading, listening, speaking</span>"}</button>
  <button class="tl" id="tt">${ico("ai")}<b>Train text</b><span>A new AI reading task in the exam format</span></button>
  <button class="tl" id="rx">${ico("shuffle")}<b>Random exam</b><span>Mixed tasks from the saved tests</span></button>
  <button class="tl" id="eg">${ico("chat")}<b>Exam guide</b><span>How each section works</span></button>
  </div></div></div>`;
- document.getElementById("hx").onclick=()=>go(mockMenu);
+ const hero=ln=>{const r=recPick(sc,rn,ln),h=document.getElementById("rec");if(!h)return;h.innerHTML=`<div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>${esc(r.t)}</h2></div></div><p class="hx">${esc(r.x)}</p><button class="hbtn" id="hx">Start</button>`;document.getElementById("hx").onclick=r.go};
+ hero(null);
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
  document.getElementById("sp").onclick=e=>comingSoon(e.currentTarget.querySelector(".st"));
  document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
  document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;
- // Listening tests load from their own file, so the count is filled in when it arrives.
- loadListening().then(L=>{if(tok!==GEN||!L)return;const ln=[...new Set(L.tasks.map(t=>t.test).filter(Boolean))],d=ln.filter(n=>did("Listening \u00B7 "+n)).length,e=document.getElementById("lss");if(!e||!ln.length)return;e.textContent=`${d} of ${ln.length} tests done`;const b=e.parentNode.querySelector(".pb i");if(b)b.style.width=pc(d,ln.length)+"%"}).catch(()=>{});
+ // Listening tests and the writing files load separately, so their numbers are filled in when they arrive.
+ loadListening().then(L=>{if(tok!==GEN||!L)return;const ln=[...new Set(L.tasks.map(t=>t.test).filter(Boolean))],d=ln.filter(n=>did("Listening \u00B7 "+n)).length,e=document.getElementById("lss");hero(ln);if(!e||!ln.length)return;e.textContent=`${d} of ${ln.length} tests done`;const bb=e.parentNode.querySelector(".pb i");if(bb)bb.style.width=pc(d,ln.length)+"%"}).catch(()=>{});
+ Promise.all([loadBS(),loadEM(),loadDS()]).then(([x,y,z])=>{if(tok!==GEN)return;const tot=x.tests.length+y.tests.length+z.tests.length,e=document.getElementById("wrs");if(!e)return;e.textContent=`${wd} of ${tot} tasks done`;const bb=e.parentNode.querySelector(".pb i");if(bb)bb.style.width=pc(wd,tot)+"%"}).catch(()=>{});
 }
 // TOEFL tab → Mock exam: the full timed tests
 function mockMenu(){rs("mockMenu");
@@ -207,8 +229,8 @@ function results(){
  <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>
  <div class="card"><b>Module 1:</b> ${a.r} of ${a.t} correct (${Math.round(100*a.r/a.t)}%)</div>
  <div class="card"><b>Module 2, ${S.level} version:</b> ${b.r} of ${b.t} correct<br>
- <span class="muted">${S.noEasy?"This test has only the hard version of Module 2, so everyone gets it, whatever their Module 1 score.":S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score at about 3.0–3.5.`}</span></div>
- <p class="muted">The 0–6 scaled score isn't calculated: ETS publishes no official conversion chart.</p>
+ <span class="muted">${S.noEasy?"This test has only the hard version of Module 2, so everyone gets it, whatever their Module 1 score.":S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score (in this app's estimate, at 4.0).`}</span></div>
+ <div class="card"><div class="big" style="font-size:32px">${bandTxt(testBand({s:S.scores,level:S.level}))} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">/ 6</span></div><p class="muted" style="margin:6px 0 0">Estimated band for this test. Unofficial: it uses a teacher's rubric (raw score out of 50), because ETS publishes no official conversion chart.${S.level=="easy"?"":""}</p></div>
  <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
  ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}
  <button class="btn" id="again">Practice again</button>`;
