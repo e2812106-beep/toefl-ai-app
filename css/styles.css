@@ -463,3 +463,19 @@ button.chip{border:0;cursor:pointer}
 .in-ck>span{width:26px;height:26px;border-radius:50%;border:2px solid var(--line3);display:flex;align-items:center;justify-content:center}
 .in-ck.on>span{border-color:var(--okb);background:var(--okb);color:var(--okb-ink)}.in-ck .mi{width:16px;height:16px;stroke-width:3}
 .in-wb:focus-visible,.in-ck:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+/* My words: sort menu, review row, word rows with source and play button, saved-word page */
+.in-sort select{height:36px;padding:0 30px 0 12px;border-radius:10px;border:1px solid var(--line3);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356665E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
+.in-sort select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in-rev{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--hero);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.in-rev .in-tx b{font-size:16px;color:#fff}.in-rev .in-tx span{color:var(--on-g2)}
+.in-start{flex:none;display:flex;align-items:center;height:40px;padding:0 16px;border-radius:12px;background:var(--hero-btn);color:var(--hero-btn-ink);font:700 14px Inter,system-ui,sans-serif}
+.in-rev:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in-src{font-size:12px;color:var(--g700)}
+.in-lrn{flex:none;font-size:12px;font-weight:600;color:var(--g700);white-space:nowrap}
+.in-play{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--g700);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.in-play .mi{width:20px;height:20px}.in-play:focus-visible,.in-say:focus-visible,.in-rm:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in-wd{display:flex;flex-direction:column;gap:10px}
+.in-wh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.in-wh h1{margin:0;font-size:36px}.in-wh p{margin:2px 0 0}
+.in-say{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}.in-say .mi{width:22px;height:22px}
+.in-wru{margin:0;font:700 20px/1.3 var(--hf);color:var(--g700)}
+.in-rm{align-self:center;min-height:44px;color:var(--bad)}

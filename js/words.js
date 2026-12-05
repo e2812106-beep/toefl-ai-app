@@ -50,9 +50,65 @@ async function lookup(sp){
   p.innerHTML=`<b>${esc(word)}</b><p class="warn" style="margin:6px 0 0">${m}</p>`;place(p,sp);
  }
 }
-function myVocab(){
+// My words (design-inner-screens, screen 06). Each saved word has t = the time it was saved (set by saveV;
+// words saved before that have a small number instead, so they go under "Earlier"). Due words come from the
+// spaced review (srDue in js/vocabulary.js). A saved word counts as learned when its review gap is
+// LEARNED_DAYS days or more (the longest gap in the review, box 5 = 16 days, the same as "Learned" on the Words tab).
+const LEARNED_DAYS=16;
+const wLearned=w=>{const b=srOf(w)[0];return b>0&&SRI[Math.min(b,SRI.length)-1]>=LEARNED_DAYS};
+let mvSort="new",mvF="all"; // sort menu and filter chip (not saved)
+function myVocab(){rs("myVocab");
  closePop();
- app.innerHTML=`<h1>My vocabulary</h1>${V.length?V.map((x,i)=>`<div class="card"><b>${esc(x.word)}</b> <span class="muted">${esc(x.pos||"")}</span><div class="muted" style="font-size:13px">${esc(srNext(x.word))}${x.src?" \u00B7 "+esc(x.src):""}</div><div class="big" style="font-size:24px">${esc(x.translation)}</div><p style="margin:8px 0 10px">${wrap(x.example)}<br><span class="muted">${esc(x.example_ru||"")}</span></p><button class="btn alt" data-i="${i}">Remove</button></div>`).join(""):'<div class="card">No saved words yet. Look words up in the Dictionary, or click words in the AI text practice, and press "Save to vocabulary".</div>'}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=V.splice(+b.dataset.i,1)[0];if(x){SY.vd[x.word.toLowerCase()]=Date.now();srSet(x.word,null)}saveV();myVocab()});
- document.getElementById("hm").onclick=goBack;
+ const head=`<div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button></div><div class="in-top" style="align-items:flex-end"><div class="in-ht"><p class="eyebrow">Words</p><h1>My words</h1></div>${V.length?`<label class="in-sort"><span class="in-sr">Sort words</span><select id="mvs"><option value="new">Newest</option><option value="az">A–Z</option><option value="due">Due first</option></select></label>`:""}</div></div>`;
+ if(!V.length){app.innerHTML=`<div class="pg">${head}<div class="wc"><p style="margin:0 0 12px">No saved words yet. Tap any word in a reading text, or look one up in the Dictionary, and press “Save to vocabulary”.</p><button class="btn" id="mvd">Open the Dictionary</button></div></div>`;document.getElementById("mvd").onclick=()=>go(dict);return}
+ const due=srDue(),dn=due.length;
+ app.innerHTML=`<div class="pg">${head}
+ ${dn?`<button class="in-rev" id="mvr"><span class="in-tx"><b>Review ${dn} due word${dn==1?"":"s"}</b><span>Flashcards · about ${Math.max(1,Math.round(dn/4))} min</span></span><span class="in-start">Start</span></button>`:""}
+ ${searchBox("mvq",`Search ${V.length} saved word${V.length==1?"":"s"}`,"Search my words")}<div id="mvch"></div><div id="mvl" class="pg" style="gap:16px"></div></div>`;
+ const sel=document.getElementById("mvs");sel.value=mvSort;sel.onchange=()=>{mvSort=sel.value;draw()};
+ if(dn)document.getElementById("mvr").onclick=()=>go(()=>wReview(false));
+ const q=document.getElementById("mvq");
+ const draw=()=>{
+  const dset=new Set(srDue().map(x=>x.word.toLowerCase())),isD=x=>dset.has(x.word.toLowerCase()),lc=V.filter(x=>wLearned(x.word)).length;
+  document.getElementById("mvch").innerHTML=chips("mvfc",[["all","All",V.length],["due","Due",dset.size],["done","Learned",lc]],mvF,"Filter words");
+  onChips("mvfc",k=>{mvF=k;draw()});
+  const t=q.value.trim().toLowerCase();
+  let L=V.map((x,i)=>({x,i})).filter(({x})=>(mvF=="all"||(mvF=="due"?isD(x):wLearned(x.word)))&&(!t||x.word.toLowerCase().includes(t)||String(x.translation||"").toLowerCase().includes(t)));
+  if(mvSort=="az")L.sort((a,b)=>a.x.word.localeCompare(b.x.word));
+  else if(mvSort=="due")L.sort((a,b)=>(isD(b.x)-isD(a.x))||(b.x.t||0)-(a.x.t||0));
+  else L.sort((a,b)=>(b.x.t||0)-(a.x.t||0));
+  const row=({x,i})=>{const src=String(x.src||"").replace(/^from (the |a )?/i,"");
+   return `<div class="in-wr" style="padding-right:6px"><button class="in-wb" data-i="${i}"><span class="in-ww"><b>${esc(x.word)}</b><span>${esc(x.pos||"")}</span></span><span class="in-wt">${esc(x.translation||"")}</span>${src?`<span class="in-src">${esc(cap(src))}</span>`:""}</button>${isD(x)?'<span class="in-st amb">Due</span>':wLearned(x.word)?'<span class="in-lrn">✓ Learned</span>':""}<button class="in-play" data-say="${i}" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div>`};
+  let html="";
+  if(!L.length)html=`<div class="wc"><p class="muted">${t?"No words match your search.":mvF=="due"?"No words are due today. Come back tomorrow!":"No learned words yet. A word counts as learned after you remember it in several reviews."}</p></div>`;
+  else if(mvSort=="new"){
+   const day=new Date(new Date().toDateString()).getTime(),G=[["Today",x=>x.t>=day],["This week",x=>x.t>=day-6*864e5&&x.t<day],["Earlier",x=>!(x.t>=day-6*864e5)]];
+   html=G.map(([h,f])=>{const g=L.filter(({x})=>f(x));return g.length?`<div style="display:flex;flex-direction:column;gap:8px"><p class="in-grp">${h}</p><div class="lc">${g.map(row).join("")}</div></div>`:""}).join("");
+  }else html=`<div class="lc">${L.map(row).join("")}</div>`;
+  const box=document.getElementById("mvl");box.innerHTML=html;
+  box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=V[+b.dataset.i];if(x)go(()=>myWord(x.word))});
+  box.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{const x=V[+b.dataset.say];if(x)sayWord(x.word)});
+ };
+ q.oninput=draw;draw();
 }
+// One saved word: translation, example, source, review state and "Remove from my words" (with a confirm).
+// The word is found by its text, so the page still works if the list changes. Step 7 of the redesign polishes this page.
+function myWord(word){
+ const i=V.findIndex(x=>x.word.toLowerCase()==String(word).toLowerCase()),x=V[i];
+ if(!x){swap(myVocab);return}
+ scrollTo(0,0);
+ const src=String(x.src||"").replace(/^from (the |a )?/i,"");
+ app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button></div></div>
+ <div class="wc in-wd"><div class="in-wh"><div><h1>${esc(x.word)}</h1><p class="muted">${esc(x.pos||"")}</p></div><button class="in-say" id="mws" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(x.translation||"")}</p>
+ ${x.example?`<p style="margin:0">${wrap(x.example)}</p>${x.example_ru?`<p class="muted" style="margin:4px 0 0">${esc(x.example_ru)}</p>`:""}`:""}</div>
+ <div class="lc">${src?`<div class="in-row" style="cursor:default"><span class="in-tx"><b>Source</b></span><span class="in-rt">${esc(cap(src))}</span></div>`:""}<div class="in-row" style="cursor:default"><span class="in-tx"><b>Review</b></span><span class="in-rt">${esc(srNext(x.word))}</span></div></div>
+ <button class="lnk in-rm" id="mwr">Remove from my words</button></div>`;
+ document.getElementById("mws").onclick=()=>sayWord(x.word);
+ document.getElementById("mwr").onclick=()=>{
+  const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Remove word"><b>Remove “${esc(x.word)}”?</b><p class="muted" style="margin:6px 0 14px">It will also leave your reviews, on all your devices.</p><div class="row" style="margin:0;justify-content:flex-end"><button class="btn alt" id="mwn">Cancel</button><button class="btn" id="mwy">Remove</button></div></div>`;
+  document.body.appendChild(o);document.getElementById("mwn").focus();
+  document.getElementById("mwn").onclick=()=>o.remove();
+  document.getElementById("mwy").onclick=()=>{o.remove();const k=V.findIndex(y=>y.word.toLowerCase()==x.word.toLowerCase());if(k>=0){V.splice(k,1);SY.vd[x.word.toLowerCase()]=Date.now();srSet(x.word,null);saveV()}goBack()};
+ };
+}
+
