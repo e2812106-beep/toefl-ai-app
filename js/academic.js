@@ -18,19 +18,37 @@ function acad(){rs("acad");
  document.getElementById("ae").onclick=()=>go(acadLists);
  document.getElementById("bk").onclick=goBack;
 }
-function acadLists(){rs("acadLists");
- const tok=GEN;
- app.innerHTML=`<h1>Word list</h1><div class="card" style="font-size:15px">Below are the words in the Academic Word List. The list contains 570 word families which frequently appear in academic texts. The 570 word families of the AWL are divided into 10 lists (called sublists) according to how frequent they are. Sublist 1 has the most frequent word families, sublist 2 the next most frequent word families, up to sublist 10, which has the least frequent. Each sublist contains 60 word families, except for sublist 10, which only has 30.</div><div style="margin:0 0 16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>Your progress</b><span class="muted" id="apt">\u2026</span></div><div role="progressbar" aria-label="Academic vocabulary progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="apb" style="height:12px;margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden"><div id="apf" style="width:0;height:100%;background:var(--teal);transition:width .6s ease"></div></div></div>${[1,2,3,4,5,6,7,8,9,10].map(n=>mcard(`data-n="${n}"`,String(n),"Sublist "+n,"",n<=3?"":" dim")).join("")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>+b.dataset.n<=3?go(()=>acadList(+b.dataset.n)):comingSoon(b));
- document.getElementById("bk").onclick=goBack;
- loadAcad().then(()=>{
-  const t=document.getElementById("apt"),f=document.getElementById("apf");
-  if(tok!==GEN||!t||!f)return;
-  const tot=AW.length,c=AW.filter(w=>isL(w.id)).length,p=tot?100*c/tot:0;
-  t.textContent=c+" out of "+tot+" learned";
-  document.getElementById("apb").setAttribute("aria-valuenow",Math.round(p));
-  requestAnimationFrame(()=>{f.style.width=c?"max(6px,"+p+"%)":"0"});
- }).catch(()=>{const t=document.getElementById("apt");if(tok===GEN&&t)t.textContent="\u2014"});
+// Academic word list (design-inner-screens, screen 04): progress card with a 10-part bar (one part per sublist),
+// a Continue row for the first open sublist that isn't finished, and the list of sublists 1–10.
+// A sublist opens once its words are in academic-words.json; until then it shows "Coming soon".
+const AWL_TOTAL=570,AWL_SIZE=n=>n==10?30:60;
+const AWL_ABOUT="The Academic Word List (AWL) contains 570 word families which frequently appear in academic texts. The 570 word families of the AWL are divided into 10 lists (called sublists) according to how frequent they are. Sublist 1 has the most frequent word families, sublist 2 the next most frequent word families, up to sublist 10, which has the least frequent. Each sublist contains 60 word families, except for sublist 10, which only has 30.";
+async function acadLists(){rs("acadLists");
+ const tok=GEN,head=backHead("Words","Academic word list");
+ app.innerHTML=`<div class="pg">${head}<p class="muted">Loading…</p></div>`;
+ try{await loadAcad()}catch(e){
+  if(tok!==GEN)return;
+  app.innerHTML=`<div class="pg">${head}<div class="wc warn"><p>Couldn't load the word list. Check your connection and try again.</p><button class="btn" id="are" style="margin-top:10px">Try again</button></div></div>`;
+  document.getElementById("are").onclick=()=>swap(acadLists);return;
+ }
+ if(tok!==GEN)return;
+ const S=[1,2,3,4,5,6,7,8,9,10].map(n=>{const ws=AW.filter(w=>w.sublist==n),c=ws.filter(w=>isL(w.id)).length;return {n,open:ws.length>0,c,tot:ws.length||AWL_SIZE(n)}});
+ const all=S.reduce((a,x)=>a+x.c,0),pct=Math.round(100*all/AWL_TOTAL),pc=x=>x.tot?Math.round(100*x.c/x.tot):0;
+ const nxt=S.find(x=>x.open&&x.c<x.tot);
+ const bar=`<div class="in-seg" role="img" aria-label="Progress in each sublist: ${S.map(x=>pc(x)+"%").join(", ")}">${S.map(x=>`<i style="--p:${pc(x)}%"></i>`).join("")}</div>`;
+ const row=x=>{const st=x.c>=x.tot?" ok":x.c?" part":"";
+  return `<button class="in-row${x.open?"":" dim"}" data-n="${x.n}"${x.open?"":" disabled"}><span class="in-bdg${x.open?st:""}">${x.n}</span><span class="in-tx in-sb"><span class="in-sbt"><b>Sublist ${x.n}</b><span>${x.open?x.c+" / "+x.tot:"Coming soon"}</span></span>${x.open?`<span class="pb"><i style="width:${pc(x)}%"></i></span>`:""}</span></button>`};
+ app.innerHTML=`<div class="pg">${head}
+ <div class="wc in-prog"><div class="in-pt"><p><b>${all}</b> <span>of ${AWL_TOTAL} learned</span></p><span>${pct}%</span></div>${bar}<button class="lnk in-about" id="aab">${inIcon("info")}What is the Academic Word List?</button></div>
+ ${nxt?`<button class="in-cont" id="acn"><span class="in-ci" style="font:800 18px var(--hf)">${nxt.n}</span><span class="in-tx"><span>Continue · ${nxt.tot-nxt.c} words to learn</span><b>Sublist ${nxt.n}</b></span>${inIcon("go","in-chev")}</button>`:""}
+ <div style="display:flex;flex-direction:column;gap:10px">${secHead("Sublists","1 = most frequent")}<div class="lc">${S.map(row).join("")}</div></div></div>`;
+ document.getElementById("aab").onclick=()=>go(acadAbout);
+ if(nxt)document.getElementById("acn").onclick=()=>go(()=>acadList(nxt.n));
+ app.querySelectorAll(".in-row[data-n]:not([disabled])").forEach(b=>b.onclick=()=>go(()=>acadList(+b.dataset.n)));
+}
+// "What is the Academic Word List?" (the paragraph that used to sit above the sublists)
+function acadAbout(){rs("acadAbout");
+ app.innerHTML=`<div class="pg">${backHead("Academic word list","What is the Academic Word List?")}<div class="wc"><p>${esc(AWL_ABOUT)}</p></div></div>`;
 }
 async function acadList(n){
  const tok=GEN;
