@@ -78,11 +78,28 @@ function practiceMenu(){rs("practiceMenu");
  app.innerHTML=`<h1>Exam practice</h1>${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;document.getElementById("bk").onclick=goBack;
 }
+// Reading tests list (design-inner-screens, screen 01). Status and band of each test come from its latest run in P
+// (testBand in js/home.js); the grey line under each test lists its academic passages from tests/reading.json.
+let rtF="all"; // the chosen filter chip: all / todo / done (not saved)
+const rtTopics=n=>ALL.tasks.filter(t=>t.test==n&&t.type=="academic"&&t.title).map(t=>t.title.replace(/^The\s+/,"")).join(" \u00B7 ");
 function savedTests(){rs("savedTests");
  const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];
- app.innerHTML=`<h1>Reading Section</h1>${loadErr()}${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"folder",n,"")}).join(""):(D.error?"":'<div class="card">No tests yet.</div>')}<div class="row"><button class="btn alt" id="hm">Back</button></div>`;
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
- document.getElementById("hm").onclick=goBack;retryBtn();
+ const last={};for(const x of P)if(names.includes(x.name)&&(!last[x.name]||x.d>=last[x.name].d))last[x.name]=x;
+ const bands=Object.values(last).map(testBand),done=bands.length;
+ const avg=done?bandTxt(half(bands.reduce((a,b)=>a+b,0)/done)):"\u2013",best=done?bandTxt(Math.max(...bands)):"\u2013";
+ const mins=CFG.minutes[0]+CFG.minutes[1];
+ const stats=`<div class="in-stats"><div><b>${done} / ${names.length}</b><span>Tests done</span></div><div><b>${avg}</b><span>Average band</span></div><div><b>${best}</b><span>Best</span></div></div>`;
+ const head=backHead("TOEFL \u00B7 Mock exam","Reading",`2 modules \u00B7 about ${mins} min \u00B7 Module 2 adapts to your score`);
+ if(!names.length){app.innerHTML=`<div class="pg">${head}${loadErr()}${D.error?"":'<div class="wc"><p>No tests yet.</p></div>'}</div>`;retryBtn();return}
+ const draw=()=>{
+  const show=names.filter(n=>rtF=="all"||(rtF=="done")==!!last[n]);
+  document.getElementById("rtl").innerHTML=show.length?`<div class="lc">${show.map(n=>{const x=last[n],m=n.match(/\d+/);
+   return listRow({n:m&&m[0].length<3?m[0]:"\u2022",title:n,sub:rtTopics(n),status:x?"done":"new",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div>`
+   :`<div class="wc"><p class="muted">${rtF=="done"?"No tests done yet. Pick a test under \u201cTo do\u201d to start.":"You\u2019ve done every test. Well done!"}</p></div>`;
+  document.querySelectorAll("#rtl [data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
+ };
+ app.innerHTML=`<div class="pg">${head}${loadErr()}${stats}${chips("rtc",[["all","All",names.length],["todo","To do",names.length-done],["done","Done",done]],rtF,"Filter tests")}<div id="rtl"></div></div>`;
+ onChips("rtc",k=>{rtF=k;draw()});draw();retryBtn();
 }
 // The card shown when tests/reading.json could not be loaded, with a "Try again" button (reloads the page,
 // which reopens the same screen). retryBtn() makes the button work after the screen is drawn.
