@@ -50,20 +50,39 @@ async function acadLists(){rs("acadLists");
 function acadAbout(){rs("acadAbout");
  app.innerHTML=`<div class="pg">${backHead("Academic word list","What is the Academic Word List?")}<div class="wc"><p>${esc(AWL_ABOUT)}</p></div></div>`;
 }
+// One sublist's words (design-inner-screens, screen 05): progress bar, search, All / To learn / Learned chips,
+// and compact rows. The circle on the right marks a word as learned right in the list (same data as
+// "Mark as learned" on the word page); tapping the rest of the row opens the word page.
+let alF="all"; // the chosen filter chip (not saved)
+function alToggle(id){if(isL(id)){delete AL[id];SY.ad[id]=Date.now()}else AL[id]=Date.now();saveAL()}
 async function acadList(n){
- const tok=GEN;
- app.innerHTML=`<h1>Sublist ${n}</h1><div class="card"><span class="muted">Loading\u2026</span></div>`;
+ const tok=GEN,head=sub=>backHead("Academic word list","Sublist "+n)+(sub||"");
+ app.innerHTML=`<div class="pg">${head()}<p class="muted">Loading…</p></div>`;
  try{await loadAcad()}catch(e){
   if(tok!==GEN)return;
-  app.innerHTML=`<h1>Sublist ${n}</h1><div class="card warn">Couldn't load the word list. Check your connection and try again.</div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;
-  document.getElementById("bk").onclick=goBack;return;
+  app.innerHTML=`<div class="pg">${head()}<div class="wc warn"><p>Couldn't load the word list. Check your connection and try again.</p><button class="btn" id="are" style="margin-top:10px">Try again</button></div></div>`;
+  document.getElementById("are").onclick=()=>swap(()=>acadList(n));return;
  }
  if(tok!==GEN)return;
  const ws=AW.filter(w=>w.sublist==n);
- const rel=w=>{const r=w.forms.filter(f=>f.w.toLowerCase()!=w.word.toLowerCase()).map(f=>f.w);return r.length?`<span class="muted" style="display:block;font-size:14px">${esc(r.slice(0,4).join(", ")+(r.length>4?", \u2026":""))}</span>`:""};
- app.innerHTML=`<h1>Sublist ${n}</h1><p class="muted">${ws.length} word families. Tap a word to see the full entry.</p>${ws.map((w,k)=>`<button class="opt" data-k="${k}"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:block"><b style="font-size:18px">${esc(w.word)}</b>${isL(w.id)?' <span class="ok" role="img" aria-label="Learned">\u2713</span>':""} <span class="muted">${esc(w.pos)}</span><span style="display:block">${esc(w.ru)}</span>${rel(w)}</span><span style="color:var(--teal);font-size:26px" aria-hidden="true">\u203A</span></span></button>`).join("")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>go(()=>acadWord(n,+b.dataset.k)));
- document.getElementById("bk").onclick=goBack;
+ app.innerHTML=`<div class="pg"><div class="in-head" style="gap:12px">${head()}<div class="in-pbar"><span class="pb"><i id="alb"></i></span><span id="alc"></span></div></div>
+ ${searchBox("alq",`Search ${ws.length} words`,"Search this sublist")}<div id="alch"></div><div id="all"></div></div>`;
+ const q=document.getElementById("alq");
+ const draw=()=>{
+  const c=ws.filter(w=>isL(w.id)).length,t=q.value.trim().toLowerCase();
+  document.getElementById("alb").style.width=(ws.length?100*c/ws.length:0)+"%";
+  document.getElementById("alc").textContent=`${c} of ${ws.length} learned`;
+  document.getElementById("alch").innerHTML=chips("alfc",[["all","All",ws.length],["todo","To learn",ws.length-c],["done","Learned",c]],alF,"Filter words");
+  onChips("alfc",k=>{alF=k;draw()});
+  const show=ws.map((w,k)=>k).filter(k=>{const w=ws[k],L=isL(w.id);return (alF=="all"||(alF=="done")==L)&&(!t||w.word.toLowerCase().includes(t)||String(w.ru).toLowerCase().includes(t))});
+  const box=document.getElementById("all");
+  box.innerHTML=show.length?`<div class="lc">${show.map(k=>{const w=ws[k],L=isL(w.id);
+   return `<div class="in-wr"><button class="in-wb" data-k="${k}"><span class="in-ww"><b>${esc(w.word)}</b><span>${esc(w.pos)}</span></span><span class="in-wt">${esc(w.ru)}</span></button><button class="in-ck${L?" on":""}" data-id="${esc(w.id)}" aria-pressed="${L}" aria-label="Mark ${esc(w.word)} as learned"><span>${L?`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`:""}</span></button></div>`}).join("")}</div>`
+   :`<div class="wc"><p class="muted">${t?"No words match your search.":alF=="done"?"No learned words here yet. Tap the circle next to a word when you know it.":"You’ve learned every word in this sublist. Well done!"}</p></div>`;
+  box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>go(()=>acadWord(n,+b.dataset.k)));
+  box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{alToggle(b.dataset.id);draw()});
+ };
+ q.oninput=draw;draw();
 }
 function acadWord(n,k){
  const ws=(AW||[]).filter(w=>w.sublist==n),w=ws[k];
@@ -81,7 +100,7 @@ function acadWord(n,k){
  document.getElementById("bk").onclick=goBack;
  const st=document.getElementById("als"),ml=document.getElementById("ml");
  const paint=()=>{const L=isL(w.id);st.textContent=L?"Learned \u2713":"Not learned";st.className=L?"ok":"muted";ml.textContent=L?"Learned \u2713":"Mark as learned";ml.style.borderColor=L?"var(--teal)":"";ml.style.color=L?"var(--teal)":"";ml.setAttribute("aria-pressed",L)};
- ml.onclick=()=>{if(isL(w.id)){delete AL[w.id];SY.ad[w.id]=Date.now()}else AL[w.id]=Date.now();saveAL();paint()};
+ ml.onclick=()=>{alToggle(w.id);paint()};
  paint();
 }
 
