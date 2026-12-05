@@ -443,3 +443,13 @@ button.chip{border:0;cursor:pointer}
 .in-row.in-lk{gap:12px;min-height:48px}.in-lk .in-tx b{font-weight:500}
 .in-ic{flex:none;width:20px;height:20px;color:var(--g700)}
 .in-rt{flex:none;font-size:13px;color:var(--muted)}
+/* Academic word list: progress card with a 10-part bar, sublist rows with a thin bar */
+.in-prog{display:flex;flex-direction:column;gap:12px;padding:18px}
+.in-pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.in-pt p{margin:0;font:800 30px/1.1 var(--hf);color:var(--g900)}
+.in-pt p span{font-size:15px;font-weight:600;color:var(--muted)}.in-pt>span{font-size:13px;font-weight:600;color:var(--g700)}
+.in-seg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.in-seg i{height:8px;border-radius:2px;background:linear-gradient(90deg,var(--g700) var(--p),var(--line) var(--p))}
+.in-about{display:flex;align-items:center;gap:8px;align-self:flex-start;min-height:32px}.in-about .mi{width:18px;height:18px}
+.in-bdg.part{background:var(--g50);color:var(--g900)}
+.in-sb{gap:6px}.in-sbt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.in-tx .in-sbt span{font-size:13px;overflow:visible}
+.in-sb .pb{display:block;height:4px}
