@@ -29,18 +29,30 @@ async function loadListening(){
  finally{clearTimeout(timer)}
  return LALL;
 }
+// Listening tests grid (design-inner-screens, screen 02). Tests are split into two groups by their Module 2:
+// Standard = an easy Module 2, Advanced = a hard one (read from tests/listening.json, so new tests sort themselves).
+// A tile is green with the band of its latest run in P (name "Listening · Test 5"), or white when not done.
+const lsQn=(L,n)=>{const ids=L.tasks.filter(t=>t.test==n).map(t=>t.id);return L.q.filter(q=>ids.includes(q.task)).length};
 async function listenTests(){rs("listenTests");
  const tok=GEN;
- app.innerHTML=`<h1>Listening tests</h1><p class="muted">Loading…</p>`;
+ const head=sub=>backHead("TOEFL \u00B7 Mock exam","Listening",sub);
+ app.innerHTML=`<div class="pg">${head("Loading\u2026")}</div>`;
  const L=await loadListening();if(tok!==GEN)return;
  const names=L?[...new Set(L.tasks.map(t=>t.test).filter(Boolean))]:[];
- app.innerHTML=`<h1>Listening tests</h1>
- <div class="card"><svg class="mi" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px"><use href="#i-head"/></svg> Use headphones. Each recording plays <b>only once</b>, like in the real exam.</div>
- ${LERR?`<div class="card warn">${esc(LERR)}</div>`:""}
- ${names.length?names.map((n,i)=>{const m=n.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"head",n,"")}).join(""):L?'<div class="card">No listening tests yet.</div>':""}
- <div class="row"><button class="btn alt" id="hm">Back</button>${L?"":`<button class="btn" id="re">Try again</button>`}</div>`;
+ const last={};for(const x of P){const n=x.name.startsWith("Listening \u00B7 ")?x.name.slice(12):"";if(names.includes(n)&&(!last[n]||x.d>=last[n].d))last[n]=x}
+ const bands=Object.values(last).map(testBand),done=bands.length;
+ const sub=names.length?`${names.length} tests \u00B7 ${done?`${done} done \u00B7 average band ${bandTxt(half(bands.reduce((a,b)=>a+b,0)/done))}`:"none done yet"}`:"";
+ const hard=n=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level=="hard");
+ const group=(title,list,m2)=>{if(!list.length)return"";
+  const qs=[...new Set(list.map(n=>lsQn(L,n)))].sort((a,b)=>a-b),qt=qs.length>1?`${qs[0]}\u2013${qs[qs.length-1]}`:qs[0];
+  return `<div style="display:flex;flex-direction:column;gap:10px">${secHead(title,`${qt} questions \u00B7 ${m2} Module 2`)}<div class="in-tiles">${list.map(n=>{const m=n.match(/\d+/),x=last[n];
+   return testTile({n:m?m[0]:n,status:x?"done":"new",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div></div>`};
+ app.innerHTML=`<div class="pg">${head(sub)}
+ <div class="in-tip"><svg class="mi" aria-hidden="true"><use href="#i-head"/></svg><p>Use headphones. Each clip plays <b>once</b>, like the real exam.</p></div>
+ ${LERR?`<div class="wc warn"><p>${esc(LERR)}</p>${L?"":`<button class="btn" id="re" style="margin-top:10px">Try again</button>`}</div>`:""}
+ ${names.length?group("Standard",names.filter(n=>!hard(n)),"easier")+group("Advanced",names.filter(hard),"harder")
+  +`<div class="in-leg"><span><i class="ok"></i>Done, with band</span><span><i></i>New</span></div>`:L?'<div class="wc"><p>No listening tests yet.</p></div>':""}</div>`;
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>lIntro(nm))});
- document.getElementById("hm").onclick=goBack;
  if(!L)document.getElementById("re").onclick=()=>swap(listenTests);
 }
 function lIntro(name){
