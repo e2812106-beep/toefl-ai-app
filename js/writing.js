@@ -35,15 +35,54 @@ async function loadBS(){
  j.tests.forEach(t=>t.items.forEach(it=>{it.key=bsSolve(it)}));
  return BSD=j;
 }
-// The three writing tasks, plus the templates page
-function writingMenu(){rs("writingMenu");
- const dn=wDone(),k=p=>Object.keys(dn[p]||{}).length,pr=p=>k(p)?` \u00B7 ${k(p)} done \u2713`:"";
- app.innerHTML=`<h1>Writing practice</h1>${mcard('id="bs"',"pencil","TOEFL Build a Sentence Questions","Put the mixed-up words in the right order"+pr("bs"))}${mcard('id="em"',"mail","TOEFL Write an E-mail Questions","Write a short e-mail"+pr("em"))}${mcard('id="ds"',"chat","TOEFL Write for an Academic Discussion","Answer a professor's question in about 120 words"+pr("ds"))}${mcard('id="wt"',"list","Writing templates","Ready-made outlines for the e-mail and discussion tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("bs").onclick=()=>go(bsMenu);
- document.getElementById("em").onclick=()=>go(emMenu);
- document.getElementById("ds").onclick=()=>go(dsMenu);
- document.getElementById("wt").onclick=()=>go(wtPage);
- document.getElementById("bk").onclick=goBack;
+// Writing: ONE screen with three tabs, Sentences / E-mail / Discussion (design-inner-screens, screen 03).
+// wTab = the open tab ("bs", "em" or "ds"); it stays while the app is open, so going back to Writing reopens it.
+// wFil = the chosen filter chip of each tab. bsMenu / emMenu / dsMenu open this screen on their tab.
+let wTab="bs";const wFil={bs:"all",em:"all",ds:"all"};
+const WTABS=[["bs","Sentences"],["em","E-mail"],["ds","Discussion"]];
+const wKey=t=>({bs:"bsMenu",em:"emMenu",ds:"dsMenu"})[t];
+async function writingMenu(){rs(wKey(wTab));
+ const tok=GEN;
+ const head=backHead("TOEFL · Mock exam","Writing");
+ app.innerHTML=`<div class="pg">${head}<p class="muted">Loading…</p></div>`;
+ const D3={};await Promise.all([["bs",loadBS],["em",loadEM],["ds",loadDS]].map(async([k,f])=>{try{D3[k]=await f()}catch(e){D3[k]=null}}));
+ if(tok!==GEN)return;
+ const dn=wDone(),drafts={em:emDrafts(),ds:dsDrafts()};
+ const tests=k=>D3[k]?D3[k].tests:[],isDone=(k,i)=>(dn[k]||{})[i]!=null,isDraft=(k,i)=>!isDone(k,i)&&!!(drafts[k]||{})[i];
+ const nDone=k=>tests(k).filter((t,i)=>isDone(k,i)).length;
+ app.innerHTML=`<div class="pg">${head}<div class="in-tabs" role="tablist" aria-label="Writing tasks">${WTABS.map(([k,t])=>`<button role="tab" data-w="${k}" aria-selected="${k==wTab}">${t}<span>${D3[k]?nDone(k)+" / "+tests(k).length:"–"}</span></button>`).join("")}</div><div id="wbody" class="pg"></div></div>`;
+ const draw=()=>{
+  const k=wTab,T=tests(k),done=nDone(k),dr=T.filter((t,i)=>isDraft(k,i)).length;
+  if(!["all","todo","draft","done"].includes(wFil[k])||(wFil[k]=="draft"&&!dr))wFil[k]="all";
+  const how={bs:`${BAS.minutes} min · 10 sentences`,em:`${EML.minutes} min · 3 points`,ds:`${DSC.minutes} min · 120 words`}[k];
+  const links=`<div class="lc"><button class="in-row in-lk" id="whow">${inIcon("info","mi in-ic")}<span class="in-tx"><b>How this task works</b></span><span class="in-rt">${how}</span></button>${k=="bs"?"":`<button class="in-row in-lk" id="wtpl">${inIcon("list","mi in-ic")}<span class="in-tx"><b>Writing templates</b></span>${inIcon("go","in-chev")}</button>`}</div>`;
+  const ch=[["all","All",T.length],["todo","To do",T.length-done]];if(dr)ch.push(["draft","Drafts",dr]);ch.push(["done","Done",done]);
+  const show=T.map((t,i)=>i).filter(i=>{const f=wFil[k];return f=="all"||(f=="done"?isDone(k,i):f=="draft"?isDraft(k,i):!isDone(k,i))});
+  const row=i=>{const t=T[i],m=t.name.match(/\d+/),v=(dn[k]||{})[i],n=m&&m[0].length<3?m[0]:i+1;
+   let title=t.name,sub="";
+   if(k=="bs")sub=t.items.length+" sentences";
+   if(k=="em"){const to=(t.task.match(/^Write an e-?mail to (.+?)\. In your/i)||[])[1];title=to?"To "+to:t.name;sub=[t.summary,t.category].filter(Boolean).join(" · ")||t.name}
+   if(k=="ds"){title=t.topic||t.name;sub=(t.professor&&t.professor.text)||""}
+   const of=k=="bs"?t.items.length:5;
+   return listRow({n,title,sub,status:isDone(k,i)?"done":isDraft(k,i)?"draft":"new",band:typeof v=="number"?v+" / "+of:"Done",attrs:`data-i="${i}"`})};
+  const empty=wFil[k]=="done"?"Nothing done here yet. Pick a task under “To do” to start.":wFil[k]=="todo"?"You’ve done every task here. Well done!":"No tasks here yet.";
+  document.getElementById("wbody").innerHTML=!D3[k]?`<div class="wc warn"><p>Couldn't load the questions. Check your connection and try again.</p><button class="btn" id="wre" style="margin-top:10px">Try again</button></div>`
+   :`${links}${chips("wfc",ch,wFil[k],"Filter tasks")}${show.length?`<div class="lc">${show.map(row).join("")}</div>`:`<div class="wc"><p class="muted">${empty}</p></div>`}`;
+  const re=document.getElementById("wre");if(re){re.onclick=()=>swap(writingMenu);return}
+  document.getElementById("whow").onclick=()=>go(wHow);
+  const tp=document.getElementById("wtpl");if(tp)tp.onclick=()=>go(wtPage);
+  onChips("wfc",f=>{wFil[k]=f;draw()});
+  document.querySelectorAll("#wbody [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>({bs:bsRun,em:emRun,ds:dsRun})[k](i))});
+ };
+ app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{wTab=b.dataset.w;rs(wKey(wTab));app.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-selected",x===b));draw()});
+ draw();
+}
+// "How this task works": the intro text of the open tab (it used to sit above each list), with a link to the full guide.
+function wHow(){rs("wHow");
+ const k=wTab,T={bs:["Build a Sentence",[BSI]],em:["Write an E-mail",[EMI]],ds:["Academic Discussion",DSI]}[k];
+ app.innerHTML=`<div class="pg">${backHead("Writing · How this task works",T[0])}<div class="wc">${T[1].map(p=>`<p style="margin:0 0 10px">${esc(p)}</p>`).join("")}<p style="margin:0">You can read the detailed guide <a href="#" id="gl" class="bs-link">here</a>.</p></div>${k=="bs"?"":`<div class="lc"><button class="in-row in-lk" id="wtpl">${inIcon("list","mi in-ic")}<span class="in-tx"><b>Writing templates</b></span>${inIcon("go","in-chev")}</button></div>`}</div>`;
+ document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide(k=="em"?/write an e-?mail/i:k=="ds"?/academic discussion/i:undefined)};
+ const tp=document.getElementById("wtpl");if(tp)tp.onclick=()=>go(wtPage);
 }
 // Opens the Writing part of the Exam guide, with one task already open ("Task 1: Build a Sentence" unless rx says otherwise)
 async function bsGuide(rx){
@@ -51,18 +90,7 @@ async function bsGuide(rx){
  const i=g.sections.findIndex(s=>s.id=="writing"),p=i<0?-1:g.sections[i].parts.findIndex(x=>(rx||/build a sentence/i).test(x.h));
  go(i<0?guide:()=>guideSec(i,p));
 }
-async function bsMenu(){rs("bsMenu");
- const tok=GEN;
- app.innerHTML=`<h1>Build a Sentence</h1><p class="muted">Loading…</p>`;
- let d=null;try{d=await loadBS()}catch(e){BSE="Couldn't load the questions. Check your connection and try again."}
- if(tok!==GEN)return;
- app.innerHTML=`<h1>Build a Sentence</h1><div class="card"><p style="margin:0">${esc(BSI)} You can check the detailed guide <a href="#" id="gl" class="bs-link">here</a>.</p></div>
- ${d?(()=>{const dn=wDone().bs||{};return d.tests.map((t,i)=>{const m=t.name.match(/\d+/);return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"pencil",t.name,dn[i]!=null?wTick(dn[i],t.items.length):t.items.length+" questions",dn[i]!=null?" wdone":"")}).join("")})():`<div class="card warn">${esc(BSE)}</div>`}
- <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide()};
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>bsRun(i))});
- document.getElementById("bk").onclick=goBack;
-}
+function bsMenu(){wTab="bs";writingMenu()}
 // ----- One test -----
 // BS.fill[question][gap] = the number of the word put in that gap (or null if the gap is empty)
 let BS={t:0,fill:[],sel:null,checked:false,left:0};
@@ -189,19 +217,7 @@ async function loadEM(){
 const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
 function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_email",JSON.stringify(d))}catch(e){}xNote("em")}
 const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
-async function emMenu(){rs("emMenu");
- const tok=GEN;
- app.innerHTML=`<h1>Write an E-mail</h1><p class="muted">Loading…</p>`;
- let d=null;try{d=await loadEM()}catch(e){}
- if(tok!==GEN)return;
- const dr=emDrafts();
- app.innerHTML=`<h1>Write an E-mail</h1><div class="card"><p style="margin:0">${esc(EMI)} You can see the complete guide of the writing section <a href="#" id="gl" class="bs-link">here</a>.</p></div>
- ${d?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),to=(t.task.match(/^Write an e-?mail to (.+?)\. In your/i)||[])[1],dn=(wDone().em||{})[i];return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,dn!=null?wTick(dn,5)+(to?" \u00B7 to "+to:""):(to?"To "+to:"")+(dr[i]?" \u00B7 draft saved":""),dn!=null?" wdone":"")}).join(""):`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`}
- <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("gl").onclick=e=>{e.preventDefault();bsGuide(/write an e-?mail/i)};
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>emRun(i))});
- document.getElementById("bk").onclick=goBack;
-}
+function emMenu(){wTab="em";writingMenu()}
 async function emRun(ti){rs("emMenu");
  const tok=GEN;
  let d;try{d=await loadEM()}catch(e){if(tok===GEN)swap(emMenu);return}
@@ -275,19 +291,7 @@ async function loadDS(){
 }
 const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
 function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_discussion",JSON.stringify(d))}catch(e){}xNote("ds")}
-async function dsMenu(){rs("dsMenu");
- const tok=GEN;
- app.innerHTML=`<h1>Academic Discussion</h1><p class="muted">Loading…</p>`;
- let d=null;try{d=await loadDS()}catch(e){}
- if(tok!==GEN)return;
- const dr=dsDrafts();
- app.innerHTML=`<h1>Write for an Academic Discussion</h1><div class="card">${DSI.map(p=>`<p>${esc(p)}</p>`).join("")}<p style="margin:0">Each test below includes a complete sample question and two possible responses. There are also some <a href="#" id="tpl" class="bs-link">templates for this task</a>.</p></div>
- ${!d?`<div class="card warn">Couldn't load the questions. Check your connection and try again.</div>`:d.tests.length?d.tests.map((t,i)=>{const m=t.name.match(/\d+/),dn=(wDone().ds||{})[i],tp=[t.topic,t.professor&&t.professor.name].filter(Boolean).join(" \u00B7 ");return mcard(`data-i="${i}"`,m&&m[0].length<3?m[0]:"chat",t.name,dn!=null?wTick(dn,5)+(tp?" \u00B7 "+tp:""):tp+(dr[i]?" \u00B7 draft saved":""),dn!=null?" wdone":"")}).join(""):`<div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">The discussion questions are being added. In the meantime, have a look at the templates.</p></div>`}
- <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("tpl").onclick=e=>{e.preventDefault();go(wtPage)};
- app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>dsRun(i))});
- document.getElementById("bk").onclick=goBack;
-}
+function dsMenu(){wTab="ds";writingMenu()}
 async function dsRun(ti){rs("dsMenu");
  const tok=GEN;
  let d;try{d=await loadDS()}catch(e){if(tok===GEN)swap(dsMenu);return}

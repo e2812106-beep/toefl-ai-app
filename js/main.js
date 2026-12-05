@@ -1,7 +1,7 @@
 // Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
 function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
 let TAB="today";
-const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
+const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",wHow:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",acad:"vocab",acadLists:"vocab"};
 function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle("sh",on);document.getElementById("top").hidden=true; // the new design has no top bar
  document.body.classList.toggle("xo",!!document.getElementById("xb"));document.getElementById("tabs").hidden=!on;
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
@@ -13,7 +13,7 @@ const CH={
  savedTests:[home,examMenu,mockMenu,savedTests],listenTests:[home,examMenu,mockMenu,listenTests],mockMenu:[home,examMenu,mockMenu],practiceMenu:[home,examMenu,practiceMenu],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],
  
  textMenu:[home,examMenu,practiceMenu,textMenu],
- writingMenu:[home,examMenu,mockMenu,writingMenu],bsMenu:[home,examMenu,mockMenu,writingMenu,bsMenu],emMenu:[home,examMenu,mockMenu,writingMenu,emMenu],dsMenu:[home,examMenu,mockMenu,writingMenu,dsMenu],wtPage:[home,examMenu,mockMenu,writingMenu,wtPage],stPage:[home,examMenu,mockMenu,writingMenu,wtPage,stPage],
+ writingMenu:[home,examMenu,mockMenu,writingMenu],bsMenu:[home,examMenu,mockMenu,bsMenu],emMenu:[home,examMenu,mockMenu,emMenu],dsMenu:[home,examMenu,mockMenu,dsMenu],wHow:[home,examMenu,mockMenu,writingMenu,wHow],wtPage:[home,examMenu,mockMenu,writingMenu,wtPage],stPage:[home,examMenu,mockMenu,writingMenu,wtPage,stPage],
  vocabMenu:[home,vocab,vocabMenu],
  vocab:[home,vocab],
  acad:[home,vocab,acad],
