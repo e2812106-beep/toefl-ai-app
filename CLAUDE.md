@@ -21,7 +21,7 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. The final is locked until the last midterm before it is passed (`grLockBy`). Practise tiles: *Random practice* (`grRandom`), *Check my sentence* (`grCheckPage`, AI) and *Grammar exam* (`grExam`, saved in `GP` as `<topic id>-exam`). |
 | **Vocabulary** | *Start review* (free flashcards of the words due today, spaced review: `wReview`, `srDue` in `js/vocabulary.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
 | **Today** | Greeting, streak pill (opens the streak page; a day counts when the student saves a word, finishes a word review or Train vocabulary exercise, and finishes a Train text exercise), *Continue where you left off* (`contInfo`), TOEFL estimate (`scores`) with target, Today's goals, *Word of the day* |
-| **Profile** | Avatar and code, *My exam* (date, days left, estimate vs target, *Edit goal* → `goalPage`), streak week, stats, "AI requests today" bar, *My progress*, *Appearance* switch (Auto / Light / Dark), *Explanations* switch (EN / RU), bug-report link, sign out |
+| **Profile** | Avatar and code, *My exam* (date, days left, estimate vs target, *Edit goal* → `goalPage`), streak week, stats, "AI requests today" bar, *My progress*, *Appearance* switch (Auto / Light / Dark), *Explanations* switch (EN / RU), *Install the app* (`installPage`, hidden when already installed), bug-report link, sign out |
 
 Other features:
 - **Click any word** in a reading passage to get an AI translation into Russian, and save it to your vocabulary.
@@ -42,6 +42,7 @@ plan.json                Content of the 8-week plan (16 topics, final test). Tal
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
+manifest.webmanifest     Lets students install the site on the phone's home screen (name, colours, icons). Icons are in icons/
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
 worker/README.md         How the Worker is set up (bindings, database tables)
