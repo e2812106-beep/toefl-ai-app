@@ -62,14 +62,14 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/exam.js` | TOEFL tab: hub with bands and *Recommended next* (`examMenu`), mock exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
 | `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")` |
-| `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) and the saved-word page (`myWord`, with Remove). `LEARNED_DAYS` sets when a saved word counts as learned |
+| `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) and the saved-word page (`myWord`, with Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
 | `js/vocabulary.js` | Words tab hub (`vocab`), the Dictionary, and spaced review: free flashcards (`wReview`), due words (`srDue`), Learned count |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
 | `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
-| `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
+| `js/academic.js` | Shows `academic-words.json`: the list of sublists (`acadLists`), one sublist (`acadList`, with the learned circles, `alToggle`) and the word page (`acadWord`: examples with the word in bold, word family, Save and Mark as learned buttons fixed above the tab bar, `.in-acts`) |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Today (`home`) and Profile (`profile`) screens, score estimate (`scores`, `testBand`), exam goal (`goalPage`), *Continue* (`lastNote`, `contInfo`), word of the day, My progress |
 | `js/account.js` | Sign in, sign out, syncing progress with the cloud (`syncNow`), the warning bar when a cloud save fails (`syncBar`), keeping the saved data under the Worker's 200,000-character limit (`slimDoc`), syncing the "boxes" (`XB`, `xNote`, see below), the daily AI allowance bar |

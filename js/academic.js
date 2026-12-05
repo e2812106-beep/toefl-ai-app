@@ -84,23 +84,30 @@ async function acadList(n){
  };
  q.oninput=draw;draw();
 }
+// One academic word (design-inner-screens, screen 07): "Sublist N · k of 60" in the corner, a card with the word,
+// play button, translation and definition, the examples (the word in bold), the word family, and two buttons
+// fixed above the tab bar: Save (adds it to My words) and Mark as learned / Learned (same data as the list's circle).
+const AW_ICON={bm:`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>`,ck:`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`};
 function acadWord(n,k){
  const ws=(AW||[]).filter(w=>w.sublist==n),w=ws[k];
  if(!w){swap(()=>acadList(n));return}
  scrollTo(0,0);
- const fam=w.forms.map(f=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(f.w)}</b> <span class="muted">${esc(f.pos)}</span>${f.w.toLowerCase()==w.word.toLowerCase()?' <span class="ok">\u00B7 main word</span>':""}${f.ru?`<div>${esc(f.ru)}</div>`:""}</div>`).join("");
- app.innerHTML=`<h1 style="margin-bottom:4px">${esc(w.word)}</h1><p style="margin:0 0 12px"><span class="muted">Sublist ${n} \u00B7 ${esc(cap(w.pos))}</span><br><span id="als" class="muted">Not learned</span></p>
- <div class="card"><div class="muted">Meaning</div><div class="tr" style="font:700 20px Inter,system-ui,sans-serif;color:var(--teal)">${esc(w.ru)}</div></div>
- <div class="card"><div class="muted">Definition</div><p style="margin:4px 0 0">${esc(w.def)}</p></div>
- <div class="card"><div class="muted">${w.examples.length>1?"Examples":"Example"}</div>${w.examples.map(x=>`<p style="margin:8px 0 0">${wrap(x)}</p>`).join("")}</div>
- <div class="card"><div class="muted" style="margin-bottom:4px">Word family</div>${fam}</div>
- <div class="row"><button class="btn alt" id="ml">Mark as learned</button><button class="btn" id="nx" ${k>=ws.length-1?"disabled":""}>Next word \u203A</button></div>
- <div class="row"><button class="btn alt" id="bk">Back to the list</button></div>`;
- document.getElementById("nx").onclick=()=>swap(()=>acadWord(n,k+1));
- document.getElementById("bk").onclick=goBack;
- const st=document.getElementById("als"),ml=document.getElementById("ml");
- const paint=()=>{const L=isL(w.id);st.textContent=L?"Learned \u2713":"Not learned";st.className=L?"ok":"muted";ml.textContent=L?"Learned \u2713":"Mark as learned";ml.style.borderColor=L?"var(--teal)":"";ml.style.color=L?"var(--teal)":"";ml.setAttribute("aria-pressed",L)};
+ const fm=[w.word,...w.forms.map(f=>f.w)];
+ const fam=w.forms.map(f=>`<div class="in-fr"><b>${esc(f.w)}</b><span>${esc(f.pos)}</span>${f.ru?`<span class="in-fru">${esc(f.ru)}</span>`:""}</div>`).join("");
+ app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button><span>Sublist ${n} \u00B7 ${k+1} of ${ws.length}</span></div></div>
+ <div class="wc in-wd"><div class="in-wh"><div><h1>${esc(w.word)}</h1><p class="muted">${esc(w.pos)}</p></div><button class="in-say" id="aws" aria-label="Play ${esc(w.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(w.ru)}</p><p style="margin:0">${esc(w.def)}</p></div>
+ ${w.examples.length?`<div class="in-wsec"><h2 class="in-lab">${w.examples.length>1?"Examples":"Example"}</h2><div class="lc">${w.examples.map(x=>`<p class="in-ex">${wrapHi(x,fm)}</p>`).join("")}</div></div>`:""}
+ ${w.forms.length?`<div class="in-wsec"><h2 class="in-lab">Word family</h2><div class="lc">${fam}</div></div>`:""}
+ ${k<ws.length-1?`<button class="lnk in-nx" id="nx">Next word: ${esc(ws[k+1].word)} \u203A</button>`:""}
+ <div class="in-acts"><button class="btn alt" id="asv"></button><button class="btn" id="ml"></button></div></div>`;
+ document.getElementById("aws").onclick=()=>sayWord(w.word);
+ const nx=document.getElementById("nx");if(nx)nx.onclick=()=>swap(()=>acadWord(n,k+1));
+ const sv=document.getElementById("asv"),ml=document.getElementById("ml");
+ const paint=()=>{const L=isL(w.id),S=hasV(w.word);
+  ml.innerHTML=(L?AW_ICON.ck+"Learned":AW_ICON.ck+"Mark as learned");ml.classList.toggle("on",L);ml.setAttribute("aria-pressed",L);
+  sv.innerHTML=AW_ICON.bm+(S?"Saved":"Save");sv.disabled=S;sv.classList.toggle("on",S)};
  ml.onclick=()=>{alToggle(w.id);paint()};
+ sv.onclick=()=>{if(hasV(w.word))return;V.push({word:w.word,pos:w.pos,translation:w.ru.slice(0,60),example:w.examples[0]||"",example_ru:"",src:"Academic list \u00B7 Sublist "+n});saveV();skMark("w");paint()};
  paint();
 }
 
