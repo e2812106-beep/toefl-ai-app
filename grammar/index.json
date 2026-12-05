@@ -101,6 +101,65 @@
           "level": "B1–B2"
         }
       ]
+    },
+    {
+      "id": "past-tenses",
+      "title": "Past Tenses",
+      "title_ru": "Прошедшие времена",
+      "desc": "Past Simple, Past Continuous, Past Perfect, used to and would.",
+      "desc_ru": "Past Simple, Past Continuous, Past Perfect, used to и would.",
+      "icon": "clock",
+      "file": "grammar/past-tenses.json",
+      "lessons": [
+        {
+          "id": "past-simple",
+          "title": "Past Simple",
+          "title_ru": "Past Simple",
+          "level": "A1"
+        },
+        {
+          "id": "past-continuous",
+          "title": "Past Continuous",
+          "title_ru": "Past Continuous",
+          "level": "A2"
+        },
+        {
+          "id": "past-simple-vs-continuous",
+          "title": "Past Simple vs Past Continuous",
+          "title_ru": "Past Simple или Past Continuous",
+          "level": "A2"
+        },
+        {
+          "id": "past-perfect",
+          "title": "Past Perfect",
+          "title_ru": "Past Perfect",
+          "level": "B1"
+        },
+        {
+          "id": "past-perfect-vs-past-simple",
+          "title": "Past Perfect vs Past Simple",
+          "title_ru": "Past Perfect или Past Simple",
+          "level": "B1"
+        },
+        {
+          "id": "past-perfect-continuous",
+          "title": "Past Perfect Continuous",
+          "title_ru": "Past Perfect Continuous",
+          "level": "B2"
+        },
+        {
+          "id": "narrative-tenses",
+          "title": "Narrative Tenses",
+          "title_ru": "Повествовательные времена",
+          "level": "B1–B2"
+        },
+        {
+          "id": "used-to-would",
+          "title": "Used to and Would",
+          "title_ru": "Used to и would",
+          "level": "B1"
+        }
+      ]
     }
   ]
 }

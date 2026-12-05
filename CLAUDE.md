@@ -42,6 +42,7 @@ plan.json                Content of the 8-week plan (16 topics, final test). Tal
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
+grammar/past-tenses.json      The second grammar topic (Past Tenses: 3 blocks, 8 mini-topics, 2 midterms, final)
 manifest.webmanifest     Lets students install the site on the phone's home screen (name, colours, icons). Icons are in icons/
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
@@ -85,7 +86,7 @@ Every screen is a function that replaces the contents of `<main id="app">` (for 
 ### Grammar (js/grammar.js)
 The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam` and `grRunPage`. **Rule for every topic:** a final (`kind: "final"`) is locked until the last midterm before it in `assessments` is passed. Exercise types: `choice` (A–D), `typed` (type the answer), `gaps` (several gaps in a text or dialogue), `order` (put words in order), `write` (free writing, shows a model answer and has AI feedback). Details below.
 
-To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`.
+To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`. Lesson and practice ids must be unique across all topics (progress in `GP` is saved by id). The Grammar tab hub (`grMenu`) shows one topic at a time (`grCur`): the one opened last, else the topic of the last grammar lesson, else the first; the other topics are buttons under *More topics*.
 
 **Blocks:** a topic file can have `blocks` (for example Present Tenses has 5): each block is `{id, title, desc, lessons: [lesson ids], assess: "<assessment id>"}`, and the topic page shows the blocks in order with the assessment (midterm or final) right after its block. A lesson without `sections` shows as "Coming soon". Assessments can have `minutes` (a suggested time; the clock is only a guide).
 

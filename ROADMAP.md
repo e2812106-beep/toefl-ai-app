@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-05, after adding "install on the home screen" (app manifest, icons and the Install the app page in Profile; pull request open)._
+_Last updated: 2026-12-05, after adding the Past Tenses grammar topic (8 mini-topics, 2 midterms and a final; pull request waiting for Eldar)._
 
 ---
 
@@ -44,8 +44,8 @@ Everything below is merged into `main` (PRs #11–#44) and live on GitHub Pages.
 - **Grammar library → Present Tenses**: the full course to Eldar's syllabus (PR #25): 5 blocks, 15 mini-topics, Midterms 1–3 and a Final mini-exam (80% to pass). Each mini-topic: Learn → Practice 1 → Practice 2 → Mini-test. AI buttons: *Check with AI* (writing), *Why is my answer wrong?*, *Is my translation also right?* (Worker task `grammar`).
 - **Russian mode** (EN/RU switch on the Grammar tab, and *Explanations* in Profile): explanations in Russian, example sentences in English with a small Russian translation (PR #22).
 - **Practise tiles**: *Random practice*, *Check my sentence* (AI) and *Grammar exam* (PR #43). The Final mini-exam is locked until the last midterm is passed.
-- *More topics* chips (Past tenses, Future forms, …) are labels only ("soon").
-- Present Tenses is the **only** grammar topic so far.
+- *More topics* chips (Future forms, Articles, Conditionals) are labels only ("soon").
+- Present Tenses is the only grammar topic live so far; Past Tenses is waiting to be merged (see section 2).
 
 ### Words tab
 - **Start review** (free flashcards with spaced review, PR #42), **Learned** and **Due today** numbers, **Dictionary** (AI word lookup), **My vocabulary** (saved words with the next review day and where each came from), **Train vocabulary with AI** (fill, translate, match).
@@ -74,6 +74,7 @@ Everything below is merged into `main` (PRs #11–#44) and live on GitHub Pages.
 | **New design for the inner screens** | The design only covered the tab hubs and the test screen. Inner screens (Mock exam list, writing tests, 8-week plan, Dictionary, grammar lessons, …) have the new colours but their older layout. Eldar will send a new design for them. | Eldar (design) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Install on the home screen** | Built on branch `claude/project-thread-nxg15z`: `manifest.webmanifest`, icons in `icons/`, phone tags in `index.html`, top-bar colour in `js/theme.js`. Profile has an *Install the app* row (hidden when the app is already installed) that opens a page with the steps for iPhone and Android, in Russian when Explanations is RU, and an *Install now* button where Chrome offers one (`installPage` in `js/home.js`). Pull request open; waiting for Eldar to merge. After merging, check on a phone: Android Chrome → ⋮ → *Add to Home screen* / *Install app*; iPhone Safari → Share → *Add to Home Screen*. The app should open full screen with the green icon. | Eldar |
+| **Past Tenses grammar topic** | Built on branch `claude/project-thread-qq0mf1`: `grammar/past-tenses.json` with 3 blocks and 8 mini-topics (Past Simple, Past Continuous, Past Simple vs Past Continuous → Midterm 1; Past Perfect, Past Perfect vs Past Simple, Past Perfect Continuous → Midterm 2; Narrative Tenses, Used to and Would → Final mini-exam, 80% to pass, locked until Midterm 2 is passed). Everything has Russian. The Grammar tab now shows one topic at a time: tap a topic under *More topics* to switch (it opens on the topic of the last grammar lesson). Answers like "I'd left" now count as "I had left". Waiting for Eldar to merge, then check on a phone. | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Explanations to RU on one and check the other follows. | Eldar |
 
 ---
@@ -85,7 +86,7 @@ All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPF
 - **Inner screens in the new style**: waiting for Eldar's new design (see section 2).
 - **"About 12 min left" on the Continue card** (Today). The design shows a time estimate next to "Step 4 of 7"; today only the step shows. Eldar wants it later. It could use a rough minutes value per 8-week plan step and per grammar lesson step.
 - **Speaking Section** and the Speaking band in the TOEFL estimate ("Not yet" today). Use Eldar's official ETS speaking rubric PDF (0–5 per task) for scoring.
-- **More grammar topics** behind the *More topics* chips (Past tenses, Future forms, Articles, Conditionals).
+- **More grammar topics** behind the *More topics* chips (Future forms, Articles, Conditionals). Past Tenses is built (section 2).
 - Timed tests are not remembered by *Continue*, because they can't be paused. Words saved before PR #42 have no source.
 
 ### Older ideas
@@ -155,6 +156,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-05 | **Past Tenses topic: 3 blocks.** Block 1 = Past Simple, Past Continuous, the two compared (Midterm 1); Block 2 = Past Perfect, Past Perfect vs Past Simple, Past Perfect Continuous (Midterm 2); Block 3 = Narrative Tenses, Used to and Would (Final, 80%). The Grammar tab shows one topic; *More topics* switches it (no new saved setting). | Eldar gave the 8 mini-topics and levels; the block split was Claude's suggestion, easy to change in `blocks` of `grammar/past-tenses.json`. |
 | 2026-12-05 | **Installable app without a service worker.** The site has a web app manifest, icons (the white chat bubbles on dark green, like the logo) and phone tags, so students can add it to the home screen and it opens full screen. No offline caching yet. | Chrome no longer needs a service worker to install a site, and a caching one could keep students on old versions after updates. |
 | 2026-12-04 | **One Explanations language setting** (Profile, EN/RU) controls Grammar, test mistake explanations and writing feedback (step 5). It is the same saved item as before (`toefl_grlang`, box `gl`). Corrected texts and the "here:" meaning stay in English. | Eldar's choice (one setting). English meaning keeps students reading English. |
 | 2026-12-04 | **Grammar exam and Random practice (step 4).** Exam: 20 random questions from all mini-tests, midterms and the final (writing tasks left out), 15-minute guide clock, 70% to pass, always open. Random practice: 10 questions from lessons the student has opened. | From the feature plan; numbers are in `GREX` and `grRandom` in `js/grammar.js`. |
