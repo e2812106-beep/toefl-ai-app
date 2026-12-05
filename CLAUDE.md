@@ -67,7 +67,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
 | `js/vocabulary.js` | Words tab hub (`vocab`), the Dictionary, and spaced review: free flashcards (`wReview`), due words (`srDue`), Learned count |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
-| `js/writing.js` | Writing practice: `writingMenu`, Build a Sentence (`bsMenu`, `bsRun`, `bsCheck`), Write an E-mail (`emMenu`, `emRun`), Academic Discussion (`dsMenu`, `dsRun`) |
+| `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
 | `js/academic.js` | Shows `academic-words.json`, "Mark as learned" |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
@@ -172,7 +172,7 @@ The questions are in **`tests/build-sentence.json`** (path in `BAS.file` in `js/
 
 ## Write an E-mail (js/writing.js)
 
-The tasks are in **`tests/write-email.json`** (path in `EML.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). Each test has `name`, `situation`, `task` (the "Write an email to … do the following:" line), `points` (the three things to include) and `sample` (the sample answer; new lines are kept). The student types in a box with a word counter; the text is saved on the device as they type (`toefl_email`) and synced to the cloud. The sample answer stays hidden until *Check with AI* or *Reveal sample answer*; its words (and the task's) can be tapped to translate and save. *Check with AI* uses the Worker task `email` (sends `question`, `answer`, `model`; gets back `score` 0–5, `points` [true/false ×3], `feedback`, `corrected`).
+The tasks are in **`tests/write-email.json`** (path in `EML.file` in `js/settings.js`, with `minutes`, the clock shown at the top; it only turns red at 0:00). Each test has `name`, `summary` (3–5 words for the list) and `category` (University, Housing, Shopping, Travel or Work), `situation`, `task` (the "Write an email to … do the following:" line), `points` (the three things to include) and `sample` (the sample answer; new lines are kept). The student types in a box with a word counter; the text is saved on the device as they type (`toefl_email`) and synced to the cloud. The sample answer stays hidden until *Check with AI* or *Reveal sample answer*; its words (and the task's) can be tapped to translate and save. *Check with AI* uses the Worker task `email` (sends `question`, `answer`, `model`; gets back `score` 0–5, `points` [true/false ×3], `feedback`, `corrected`).
 
 ## Write for an Academic Discussion (js/writing.js)
 
