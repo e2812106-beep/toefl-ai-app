@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-05, after adding "install on the home screen" (app manifest and icons; waiting for Eldar's OK to push)._
+_Last updated: 2026-12-05, after adding "install on the home screen" (app manifest, icons and the Install the app page in Profile; pull request open)._
 
 ---
 
@@ -73,7 +73,7 @@ Everything below is merged into `main` (PRs #11–#44) and live on GitHub Pages.
 |---|---|---|
 | **New design for the inner screens** | The design only covered the tab hubs and the test screen. Inner screens (Mock exam list, writing tests, 8-week plan, Dictionary, grammar lessons, …) have the new colours but their older layout. Eldar will send a new design for them. | Eldar (design) |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
-| **Install on the home screen** | Built on branch `claude/project-thread-nxg15z`: `manifest.webmanifest`, icons in `icons/`, phone tags in `index.html`, top-bar colour in `js/theme.js`. Waiting for Eldar's OK to push and open the pull request. After merging, check on a phone: Android Chrome → ⋮ → *Add to Home screen* / *Install app*; iPhone Safari → Share → *Add to Home Screen*. The app should open full screen with the green icon. | Eldar |
+| **Install on the home screen** | Built on branch `claude/project-thread-nxg15z`: `manifest.webmanifest`, icons in `icons/`, phone tags in `index.html`, top-bar colour in `js/theme.js`. Profile has an *Install the app* row (hidden when the app is already installed) that opens a page with the steps for iPhone and Android, in Russian when Explanations is RU, and an *Install now* button where Chrome offers one (`installPage` in `js/home.js`). Pull request open; waiting for Eldar to merge. After merging, check on a phone: Android Chrome → ⋮ → *Add to Home screen* / *Install app*; iPhone Safari → Share → *Add to Home Screen*. The app should open full screen with the green icon. | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Explanations to RU on one and check the other follows. | Eldar |
 
 ---
@@ -106,7 +106,7 @@ Roughly in the order they came up. Nothing here is started.
 - **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck. Without it Eldar can't see how students are doing.
 - ~~**Free flashcards with spaced repetition**~~: built in PR #42.
 - **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them later, and show weak areas such as "inference questions: 40%".
-- **Install on the home screen**: manifest and icons built on 2026-12-05 (see section 2). Still open: an *Install the app* tip in Profile (iPhones never show an install button by themselves), and offline support (a service worker that caches the 8-week plan and audio). Offline caching must be careful not to keep old copies of the app after an update.
+- **Install on the home screen**: manifest and icons built on 2026-12-05 (see section 2). Still open: offline support (a service worker that caches the 8-week plan and audio). Offline caching must be careful not to keep old copies of the app after an update.
 - **Speaking section** (also listed above). Students could record themselves, and Cloudflare's speech-to-text plus the AI feedback could comment on the answer. Check the free limits first.
 - **Full Exam and more content** (also listed above): Academic Word List sublists 4–10 plus "Start practice", more grammar topics.
 

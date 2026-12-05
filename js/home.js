@@ -103,6 +103,7 @@ function profile(){rs("profile");
   <button class="lr" id="pp">${ico("chart")}<span class="lab">My progress</span>${ico("go","chev")}</button>
   <div class="lr">${ico("contrast")}<span class="lab">Appearance</span><span class="seg" role="group" aria-label="Appearance">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<button data-th="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</span></div>
   <div class="lr">${ico("lang")}<span class="lab">Explanations<small class="lsub">Grammar, test mistakes, writing feedback</small></span><span class="seg" role="group" aria-label="Explanations language">${[["en","EN"],["ru","RU"]].map(([k,l])=>`<button data-lg="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</span></div>
+  ${instApp()?"":`<button class="lr" id="ia">${ico("phone")}<span class="lab">Install the app<small class="lsub">Add it to your phone's home screen</small></span>${ico("go","chev")}</button>`}
   <button class="lr" id="bg">${ico("alert")}<span class="lab">Report a problem</span>${ico("go","chev")}</button>
   <button class="lr out" id="so">${ico("out")}<span class="lab">Sign out</span></button>
  </div>
@@ -114,7 +115,30 @@ function profile(){rs("profile");
  document.getElementById("tc").onclick=()=>go(progress);document.getElementById("wc").onclick=()=>go(myVocab);document.getElementById("pp").onclick=()=>go(progress);
  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);app.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{GRLANG=b.dataset.lg==="ru"?"ru":"en";try{localStorage.setItem("toefl_grlang",GRLANG)}catch(e){}xNote("gl");app.querySelectorAll("[data-lg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ const ia=document.getElementById("ia");if(ia)ia.onclick=()=>go(installPage);
  document.getElementById("so").onclick=signOut;document.getElementById("bg").onclick=()=>window.open("https://forms.yandex.ru/u/6ae48c1ac45c07ddb60f479b","_blank","noopener");
+}
+// "Install the app": how to add the site to the phone's home screen (the manifest is manifest.webmanifest).
+// Android Chrome offers its own install window (the "beforeinstallprompt" event); we keep it for the Install now button.
+// iPhones never offer one, so the page shows the Safari steps. Russian text when Explanations is RU.
+let INSTEV=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTEV=e});
+window.addEventListener("appinstalled",()=>{INSTEV=null});
+function instApp(){return !!((window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone)}
+function installPage(){rs("installPage");
+ const ru=GRLANG==="ru",T=(en,r)=>ru?r:en,ua=navigator.userAgent||"";
+ const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const iosC=`<div class="card"><b>${T("iPhone or iPad (Safari)","iPhone или iPad (Safari)")}</b><ol style="margin:8px 0 0;padding-left:22px"><li>${T("Open this site in <b>Safari</b>.","Откройте этот сайт в <b>Safari</b>.")}</li><li>${T("Tap the <b>Share</b> button (a square with an arrow up).","Нажмите кнопку <b>Поделиться</b> (квадрат со стрелкой вверх).")}</li><li>${T("Scroll down and tap <b>Add to Home Screen</b>.","Прокрутите вниз и выберите <b>На экран «Домой»</b>.")}</li><li>${T("Tap <b>Add</b>.","Нажмите <b>Добавить</b>.")}</li></ol></div>`;
+ const andC=`<div class="card"><b>${T("Android (Chrome)","Android (Chrome)")}</b><ol style="margin:8px 0 0;padding-left:22px"><li>${T("Open this site in <b>Chrome</b>.","Откройте этот сайт в <b>Chrome</b>.")}</li><li>${T("Tap the <b>⋮</b> menu (top right).","Нажмите меню <b>⋮</b> (справа вверху).")}</li><li>${T("Tap <b>Install app</b> or <b>Add to Home screen</b>.","Выберите <b>Установить приложение</b> или <b>Добавить на главный экран</b>.")}</li><li>${T("Tap <b>Install</b>.","Нажмите <b>Установить</b>.")}</li></ol></div>`;
+ app.innerHTML=`<h1>${T("Install the app","Установить приложение")}</h1>
+ ${instApp()?`<div class="card">${T("You are already using the installed app.","Вы уже пользуетесь установленным приложением.")}</div>`:`<p class="muted" style="margin:0 0 14px">${T("Put Your English Studio on your home screen. It opens full screen, like a normal app. You stay signed in and your progress is the same.","Добавьте Your English Studio на главный экран. Он откроется во весь экран, как обычное приложение. Вход и прогресс сохранятся.")}</p>
+ ${INSTEV?`<div class="row" style="margin:0 0 14px"><button class="btn" id="in">${T("Install now","Установить")}</button></div>`:""}
+ ${ios?iosC+andC:andC+iosC}
+ <p class="muted" style="font-size:14px">${T("The app needs the internet, like the website.","Приложению нужен интернет, как и сайту.")}</p>`}
+ <div class="row"><button class="btn alt" id="bk">${T("Back","Назад")}</button></div>`;
+ document.getElementById("bk").onclick=goBack;
+ // The install window can be shown only once, so the button goes away after it is used.
+ const b=document.getElementById("in");if(b)b.onclick=()=>{const e=INSTEV;INSTEV=null;b.remove();e.prompt();e.userChoice.then(r=>{if(r&&r.outcome==="accepted")goBack()}).catch(()=>{})};
 }
 function progress(){rs("progress");
  const tok=GEN,pc=(r,t)=>t?Math.round(100*r/t):0;
