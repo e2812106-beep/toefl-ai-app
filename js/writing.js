@@ -204,7 +204,7 @@ function bsCheck(){
 // three "points" the e-mail must cover, and a "sample" answer. The sample stays hidden until the student presses
 // "Check with AI" or "Reveal sample answer". What the student types is saved on the device (localStorage "toefl_email") and synced to the cloud.
 let EMD=null;
-const EMI="The second part of the 2026 TOEFL is the “Write an E-Mail” question. You must write an email about a specific situation. You will be given the topic and three details that you must include in your email. You should write as much as you can. Check out the sample questions and answers below.";
+const EMI="The second part of the 2026 TOEFL is the “Write an E-Mail” question. You must write an email about a specific situation. You will be given the topic and three details that you must include in your email. You should write as much as you can.";
 async function loadEM(){
  if(EMD)return EMD;
  const r=await fetch(EML.file);
