@@ -42,6 +42,7 @@ plan.json                Content of the 8-week plan (16 topics, final test). Tal
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
+manifest.webmanifest     Lets students install the site on the phone's home screen (name, colours, icons). Icons are in icons/
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
 worker/README.md         How the Worker is set up (bindings, database tables)
