@@ -57,7 +57,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
 | `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and minutes) and `AI_URL` (the Worker address) |
 | `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
-| `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()` |
+| `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `mcard()` / `acard()` (menu cards), `comingSoon()`, and the inner-screen list pieces (`listRow`, `chips`/`onChips`, `backHead`, `contRow`, `searchBox`, `secHead`, `testTile`; styles are the `.in-*` classes in `css/styles.css`, rules in `design-inner-screens/DESIGN.md`) |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident |
 | `js/exam.js` | TOEFL tab: hub with bands and *Recommended next* (`examMenu`), mock exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
