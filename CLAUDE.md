@@ -62,7 +62,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/exam.js` | TOEFL tab: hub with bands and *Recommended next* (`examMenu`), mock exam menu, saved tests, random exam, running a timed test (`startMod`, `show`, `endMod`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
 | `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")` |
-| `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My vocabulary list |
+| `js/words.js` | Clickable words: `wrap()` makes words clickable, `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) and the saved-word page (`myWord`, with Remove). `LEARNED_DAYS` sets when a saved word counts as learned |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
 | `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
 | `js/vocabulary.js` | Words tab hub (`vocab`), the Dictionary, and spaced review: free flashcards (`wReview`), due words (`srDue`), Learned count |
