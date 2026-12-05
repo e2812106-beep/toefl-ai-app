@@ -2,10 +2,11 @@
 // Loaded by index.html before the other js/ files. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
 // Content lives in JSON files: grammar/index.json (topics, lesson titles and levels, used by the library and the search)
 // and one file per big topic, for example grammar/present-tenses.json (lessons, practice, tests, midterms, final exam).
-const GRV = "5"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
+const GRV = "6"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
 
 (function () {
   const css = `
+.gr-more button{padding:6px 12px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;background:var(--surface);border:1.5px solid var(--teal);color:var(--ink);cursor:pointer}.gr-more button:hover{background:color-mix(in srgb,var(--teal) 10%,var(--surface))}
 .gr-search{width:100%;padding:13px 18px;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;margin:6px 0 14px}
 .gr-search:focus-visible,.gr-pill:focus-visible,.gr-t:focus-visible,.gr-row:focus-visible,.gr-hit:focus-visible,.gr-tok:focus-visible,.gr-in:focus-visible,.gr-ta:focus-visible,.gr-step:focus-visible,.gr-lb:focus-visible,.gr-lo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .gr-fl{margin:0 0 12px}.gr-fl b{display:block;margin:0 0 8px;font-size:15px}
@@ -114,14 +115,15 @@ const GRV = "5"; // bump (and in index.html: js/grammar.js?v=) when a grammar fi
 const GRLV = ["A1", "A2", "B1", "B2", "C1"];
 const grEm = (s) => esc(s).replace(/\*([^*]+)\*/g, "<b>$1</b>"); // *word* becomes bold
 const grN = (s) => String(s == null ? "" : s).toLowerCase().replace(/[\u2018\u2019`\u00b4]/g, "'").replace(/[\u201c\u201d"\u00ab\u00bb]/g, "").replace(/[,;]/g, " ").replace(/\s+([.!?:])/g, "$1").replace(/[.!?:]+$/g, "").replace(/\s+/g, " ").trim();
-// Short forms count the same as full forms: "doesn't" = "does not", "I'm" = "I am", "she's" = "she is" or "she has".
+// Short forms count the same as full forms: "doesn't" = "does not", "I'm" = "I am", "she's" = "she is" or "she has", "I'd" = "I would" or "I had".
 const GRSHORT = { "won't": "will not", "can't": "cannot", "can not": "cannot", "shan't": "shall not", "dont": "do not", "doesnt": "does not", "isnt": "is not", "arent": "are not", "havent": "have not", "hasnt": "has not", "didnt": "did not", "wasnt": "was not", "werent": "were not", "cant": "cannot", "wont": "will not", "im": "i am", "ive": "i have" };
 function grForms(s) { // all the full-form spellings of an answer
   let t = " " + grN(s) + " ";
   Object.keys(GRSHORT).forEach((k) => { t = t.split(" " + k + " ").join(" " + GRSHORT[k] + " "); });
-  t = t.replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/\s+/g, " ").trim();
-  const sx = /\b(he|she|it|that|what|who|where|there|here|everyone|someone|nobody|everybody|somebody|this)'s\b/g;
-  return sx.test(t) ? [t.replace(sx, "$1 is"), t.replace(sx, "$1 has")] : [t];
+  t = t.replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/\s+/g, " ").trim();
+  const ts = /'d\b/.test(t) ? [t.replace(/'d\b/g, " would"), t.replace(/'d\b/g, " had")] : [t]; // "I'd" = "I would" or "I had"
+  const sx = /\b(he|she|it|that|what|who|where|there|here|everyone|someone|nobody|everybody|somebody|this)'s\b/;
+  return ts.flatMap((x) => sx.test(x) ? [x.replace(new RegExp(sx.source, "g"), "$1 is"), x.replace(new RegExp(sx.source, "g"), "$1 has")] : [x]);
 }
 const grSame = (mine, acc) => { const m = grForms(mine); return acc.some((a) => grForms(a).some((f) => m.includes(f))); };
 const grLines = (s) => String(s || "").split("\n").map((x) => `<div class="gr-ln">${x}</div>`).join(""); // a text with line breaks (already made safe)
@@ -228,6 +230,7 @@ const grLockText = (m) => grS("Locked · opens after ", "Закрыто · сн�
 function grLangSeg() {
   return `<span class="seg" role="group" aria-label="${grS("Language", "Язык")}">${[["en", "EN"], ["ru", "RU"]].map(([k, l]) => `<button data-lg="${k}" aria-pressed="${GRLANG === k}" lang="${k}">${l}</button>`).join("")}</span>`;
 }
+let grCur = ""; // the topic shown on the Grammar tab: the one opened last in this visit, else the topic of the last grammar lesson (Continue), else the first
 async function grMenu() {
   rs("grammar");
   const tok = GEN;
@@ -243,7 +246,12 @@ async function grMenu() {
   };
   app.innerHTML = `<div class="pg">${head}<div class="card"><span class="muted">${grS("Loading", "Загрузка")}…</span></div></div>`; wire();
   let idx, d;
-  try { idx = await grIndex(); const t0 = idx.topics[0]; d = GRT[t0.id] || await grTopicData(t0.id); } catch (e) { if (tok === GEN) grFail(grS("Grammar", "Грамматика"), () => swap(grMenu)); return; }
+  try {
+    idx = await grIndex();
+    let t0 = idx.topics.find((x) => x.id === grCur);
+    if (!t0) { const lv = lsObj("toefl_last").v; t0 = (Array.isArray(lv) && lv[0] === "gr" && idx.topics.find((x) => x.id === lv[3])) || idx.topics[0]; }
+    d = GRT[t0.id] || await grTopicData(t0.id);
+  } catch (e) { if (tok === GEN) grFail(grS("Grammar", "Грамматика"), () => swap(grMenu)); return; }
   if (tok !== GEN) return;
   const id = d.id || idx.topics[0].id, ls = d.lessons, as = d.assessments || [];
   const blocks = Array.isArray(d.blocks) && d.blocks.length ? d.blocks : [{ id: "all", title: grF(d, "title"), lessons: ls.map((l) => l.id), assess: "" }];
@@ -289,7 +297,7 @@ async function grMenu() {
 <button class="tl" id="gk">${ico("ai")}<b>${grS("Check my sentence", "Проверить предложение")}</b><span>${grS("Write your own sentences, AI checks the grammar", "Напишите свои предложения, ИИ проверит грамматику")}</span></button>
 <button class="tl" id="gx">${ico("exam")}<b>${grS("Grammar exam", "Экзамен")}</b><span>${grExamSub(id)}</span></button>
 </div></div>
-<div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2><span>${grS("soon", "скоро")}</span></div><div class="hchips gr-more"><span>Past tenses</span><span>Future forms</span><span>Articles</span><span>Conditionals</span></div></div>
+<div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2></div><div class="hchips gr-more">${idx.topics.filter((x) => x.id !== id).map((x) => `<button data-tp="${esc(x.id)}">${esc(grF(x, "title"))}</button>`).join("")}${["Future forms", "Articles", "Conditionals"].map((x) => `<span>${x} · ${grS("soon", "скоро")}</span>`).join("")}</div></div>
 </div>`;
   wire();
   const c = document.getElementById("grc");
@@ -300,6 +308,7 @@ async function grMenu() {
   document.getElementById("gp").onclick = () => go(() => grRandom(id));
   document.getElementById("gk").onclick = () => go(grCheckPage);
   document.getElementById("gx").onclick = () => go(() => grExam(id));
+  app.querySelectorAll("[data-tp]").forEach((b) => b.onclick = () => { grCur = b.dataset.tp; swap(grMenu); });
 }
 
 // ----- Library: search, level filter, topic cards -----
@@ -369,6 +378,7 @@ async function grLib() {
 // A lesson with no "sections" yet is shown as "Coming soon". A topic without "blocks" shows one plain list.
 const grReady = (l) => (l.sections || []).length > 0;
 async function grTopic(id) {
+  grCur = id;
   rs("gLib");
   const tok = GEN;
   let d = GRT[id];
@@ -442,6 +452,7 @@ function grBlock(b) {
 
 // ----- Lesson page: Learn, Practice, Test -----
 async function grLesson(tid, lid, stage) {
+  grCur = tid;
   rs("gLib");
   const tok = GEN;
   let d = GRT[tid];
