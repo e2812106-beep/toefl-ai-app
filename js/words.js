@@ -7,6 +7,12 @@ let P=[];try{const p=JSON.parse(localStorage.getItem("toefl_progress")||"[]");if
 const saveP=()=>{try{localStorage.setItem("toefl_progress",JSON.stringify(P))}catch(e){}changed()};
 const hasV=w=>V.some(x=>x.word.toLowerCase()==w.toLowerCase());
 const CACHE={};
+// Like wrap(), but the given words (and their -s, -ed, -ing forms) are bold. Used for examples on the word pages.
+function wrapHi(s,forms){
+ const V2=new Set();(forms||[]).forEach(f=>{f=String(f||"").toLowerCase().trim();if(!f||f.includes(" "))return;const e=f.replace(/e$/,""),y=f.replace(/y$/,"i"),dd=/[^aeiou][aeiou][bdgmnprt]$/.test(f)?f+f.slice(-1):f;
+  [f,f+"s",f+"es",f+"d",f+"ed",f+"ing",e+"ing",e+"ed",y+"es",y+"ed",dd+"ed",dd+"ing"].forEach(x=>V2.add(x))});
+ return wrap(s).replace(/<span class="w">([^<]+)<\/span>/g,(m,w)=>V2.has(w.toLowerCase())?`<span class="w"><b>${w}</b></span>`:m);
+}
 const wrap=s=>{let o="",l=0;for(const m of s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){o+=esc(s.slice(l,m.index))+`<span class="w">${m[0]}</span>`;l=m.index+m[0].length}return o+esc(s.slice(l))};
 // Where a word was saved from, shown under it in the Words tab ("from Reading Test 5"). Uses the screen the student is on.
 function wSrc(){
@@ -92,18 +98,23 @@ function myVocab(){rs("myVocab");
  q.oninput=draw;draw();
 }
 // One saved word: translation, example, source, review state and "Remove from my words" (with a confirm).
-// The word is found by its text, so the page still works if the list changes. Step 7 of the redesign polishes this page.
+// The word is found by its text, so the page still works if the list changes. The word is bold in the example.
+// If the word is also in the Academic list, a row links to its full word page (definition, word family).
 function myWord(word){
  const i=V.findIndex(x=>x.word.toLowerCase()==String(word).toLowerCase()),x=V[i];
  if(!x){swap(myVocab);return}
  scrollTo(0,0);
  const src=String(x.src||"").replace(/^from (the |a )?/i,"");
- app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button></div></div>
+ app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button><span>My words</span></div></div>
  <div class="wc in-wd"><div class="in-wh"><div><h1>${esc(x.word)}</h1><p class="muted">${esc(x.pos||"")}</p></div><button class="in-say" id="mws" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(x.translation||"")}</p>
- ${x.example?`<p style="margin:0">${wrap(x.example)}</p>${x.example_ru?`<p class="muted" style="margin:4px 0 0">${esc(x.example_ru)}</p>`:""}`:""}</div>
- <div class="lc">${src?`<div class="in-row" style="cursor:default"><span class="in-tx"><b>Source</b></span><span class="in-rt">${esc(cap(src))}</span></div>`:""}<div class="in-row" style="cursor:default"><span class="in-tx"><b>Review</b></span><span class="in-rt">${esc(srNext(x.word))}</span></div></div>
+ ${x.example?`<p style="margin:0">${wrapHi(x.example,[x.word])}</p>${x.example_ru?`<p class="muted" style="margin:4px 0 0">${esc(x.example_ru)}</p>`:""}`:""}</div>
+ <div class="lc">${src?`<div class="in-row" style="cursor:default"><span class="in-tx"><b>Source</b></span><span class="in-rt">${esc(cap(src))}</span></div>`:""}<div class="in-row" style="cursor:default"><span class="in-tx"><b>Review</b></span><span class="in-rt">${esc(srNext(x.word))}</span></div><div id="mwa"></div></div>
  <button class="lnk in-rm" id="mwr">Remove from my words</button></div>`;
  document.getElementById("mws").onclick=()=>sayWord(x.word);
+ const tok=GEN;loadAcad().then(ws=>{if(tok!==GEN)return;const a=ws.find(y=>y.word.toLowerCase()==x.word.toLowerCase()),box=document.getElementById("mwa");if(!a||!box)return;
+  const k=ws.filter(y=>y.sublist==a.sublist).indexOf(a);
+  box.outerHTML=`<button class="in-row" id="mwl"><span class="in-tx"><b>Academic list</b><span>Definition and word family</span></span><span class="in-rt">Sublist ${a.sublist}</span>${inIcon("go","in-chev")}</button>`;
+  document.getElementById("mwl").onclick=()=>go(()=>acadWord(a.sublist,k))}).catch(()=>{});
  document.getElementById("mwr").onclick=()=>{
   const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Remove word"><b>Remove “${esc(x.word)}”?</b><p class="muted" style="margin:6px 0 14px">It will also leave your reviews, on all your devices.</p><div class="row" style="margin:0;justify-content:flex-end"><button class="btn alt" id="mwn">Cancel</button><button class="btn" id="mwy">Remove</button></div></div>`;
   document.body.appendChild(o);document.getElementById("mwn").focus();
