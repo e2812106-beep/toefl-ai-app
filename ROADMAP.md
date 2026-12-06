@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-05 (evening), after Step 7 of the inner screens redesign. Everything up to PR 55 is merged; next is Step 8, 9 or 10 when Eldar chooses._
+_Last updated: 2026-12-06, added Eldar's launch plan (section 3). Everything up to PR 56 is merged; next is Step 8, 9 or 10 when Eldar chooses._
 
 ---
 
@@ -86,6 +86,13 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 ---
 
 ## 3. Next ideas
+
+### Launch plan (Eldar, 2026-12-06)
+The big steps from now to selling the app, in this order. Nothing here is started yet.
+1. **Alpha test and feedback.** A small group of students uses the app; collect what they say and fix the important problems.
+2. **Move to a private repository and Cloudflare.** After the alpha feedback, move the code to a private GitHub repository and host the site on Cloudflare (instead of GitHub Pages). The Worker's `ALLOWED` address must change to the new site address at the same time, or sign-in and AI stop working.
+3. **Protect the content.** Today the tests, answers and lessons are public files (anyone can open `tests/reading.json`). Make them reachable only for signed-in students.
+4. **Prepare for sale.** Get the app ready to sell (details to plan later).
 
 ### After the new design (2026-12-04)
 All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq) are live. Still open:
@@ -166,6 +173,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-06 | **Launch plan:** alpha feedback first, then move to a private repository + Cloudflare hosting, then protect the content, then prepare for sale (section 3). | Eldar's plan. |
 | 2026-12-05 | **Inner screens are built one step at a time** (Steps 0–10 of `design-inner-screens/NEW-FEATURES.md`, one pull request each); Eldar checks each one before the next. The academic word page keeps a small **"Next word" link** that the design didn't have. The e-mail list uses new `summary` and `category` fields (the gym test is Shopping). | Eldar's choices on 2026-12-05. Steps 8–10 need his OK before starting. |
 | 2026-12-05 | **A saved word counts as "learned" at a 16-day review gap** (`LEARNED_DAYS` in `js/words.js`), not 21 as the design said. | The longest gap in the spaced review is 16 days (box 5), so 21 could never be reached. Same rule as the Learned count on the Words tab. Eldar agreed. |
 | 2026-12-05 | **Past Tenses topic: 3 blocks.** Block 1 = Past Simple, Past Continuous, the two compared (Midterm 1); Block 2 = Past Perfect, Past Perfect vs Past Simple, Past Perfect Continuous (Midterm 2); Block 3 = Narrative Tenses, Used to and Would (Final, 80%). The Grammar tab shows one topic; *More topics* switches it (no new saved setting). | Eldar gave the 8 mini-topics and levels; the block split was Claude's suggestion, easy to change in `blocks` of `grammar/past-tenses.json`. |
