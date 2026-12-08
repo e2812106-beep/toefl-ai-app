@@ -6,8 +6,8 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff}=c.T;
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
@@ -100,6 +100,20 @@ eq(dcDiff("recieve","receive").filter(x=>!x[1]).length,1); // i and e swapped: o
 eq(dcDiff("accommodate","accommodate").every(x=>x[1]),true);
 eq(dcDiff("","cat").map(x=>x[1]),[false,false,false]);
 eq(dcDiff("kat","Cat").map(x=>x[0]+(x[1]?"+":"-")).join(""),"C-a+t+");
+// ----- build a sentence -----
+eq(sbTokens("Children are often more resilient than adults expect."),{chips:["Children","are","often","more","resilient","than","adults","expect"],end:"."});
+eq(sbTokens("  Why did  they leave?! "),{chips:["Why","did","they","leave"],end:"?!"});
+eq(sbTokens("I can't figure out this problem"),{chips:["I","can't","figure","out","this","problem"],end:""});
+eq(sbTokens("Well, it works."),{chips:["Well,","it","works"],end:"."});
+const sbw=[{word:"resilient",example:"Children are often more resilient than adults expect."},{word:"derive",example:""},{word:"notion",example:"The notion of time is complex."},{word:"tiny",example:"Tiny."},{word:"long",example:"This is a very long example sentence that has far too many words in it to be built on a phone screen easily."}];
+const sbi=sbItems(sbw,[{word:"derive",examples:["Many English words derive from Latin."]}]);
+eq(sbi.map(o=>o.x.word),["resilient","derive","notion"]); // 4 to 14 words; Academic example when the word has none
+eq(sbi[1].text,"Many English words derive from Latin.");eq(sbi[1].own,false);eq(sbi[0].own,true);
+eq(sbCheck(["The","notion","of","time","is","complex"],["The","notion","of","time","is","complex"]),true);
+eq(sbCheck(["notion","The","of","time","is","complex"],["The","notion","of","time","is","complex"]),false);
+eq(sbCheck(["the","cat","saw","the","dog"],["the","cat","saw","the","dog"]),true); // the same word twice: either chip works
+const sbsh=sbShuffle(["a","b","c","d"],Math.random);eq([...sbsh].sort(),["a","b","c","d"]);assert(sbsh.join()!="a,b,c,d");
+eq(sbShuffle(["go","go"],Math.random),["go","go"]); // nothing to shuffle
 // ----- word merge (js/account.js) -----
 const store={},a=vm.createContext({localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},window:{addEventListener(){}},document:{addEventListener(){}},setTimeout,clearTimeout,JSON,Math,Date,Object,Array,Set,String,Number});
 vm.runInContext(fs.readFileSync(path.join(root,"js/account.js"),"utf8")+"\n;this.mergeDoc=mergeDoc;",a);

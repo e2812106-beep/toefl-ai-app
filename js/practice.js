@@ -461,3 +461,84 @@ function dictation(){rs("dictation");
  };
  draw();
 }
+
+// ===== EXERCISE LIBRARY: BUILD A SENTENCE =====
+// Put the shuffled words of a saved word's example back in order (tap a word to add it, tap it again to take it back).
+// The sentence is the word's own example, or an Academic list example for the same word. Up to 5 sentences of 4–14
+// words. Same level rule as the other exercises: a wrong order (or "I don't know") moves the word down one level,
+// due tomorrow; right answers don't raise levels. (The TOEFL Writing "Build a Sentence" test is a different thing: bsRun in js/writing.js.)
+const SBN=5;
+// The chips (words split on spaces; commas stay on their word) and the end mark (. ? ! …), which is shown, not moved.
+function sbTokens(text){
+ const t=String(text||"").replace(/\s+/g," ").trim(),m=/[.!?…]+$/.exec(t),end=m?m[0]:"";
+ return {chips:t.slice(0,t.length-end.length).trim().split(" ").filter(Boolean),end};
+}
+// The sentences a game can use: [{x, text, own}] (own = the word's own example), 4 to 14 words each.
+function sbItems(words,acad){
+ const A={};(acad||[]).forEach(a=>{const k=String(a.word||"").toLowerCase();if(k&&!A[k])A[k]=a});
+ const fits=e=>{const n=sbTokens(e).chips.length;return n>=4&&n<=14};
+ const out=[];
+ for(const x of words){
+  if(x.example&&prGap(x.example,x.word)&&fits(x.example)){out.push({x,text:x.example.trim(),own:true});continue}
+  const a=A[String(x.word||"").toLowerCase()];
+  const e=a&&(a.examples||[]).find(e=>prGap(e,x.word)&&fits(e));
+  if(e)out.push({x,text:e.trim(),own:false});
+ }
+ return out;
+}
+// Right when the words read the same as the sentence (so two copies of "the" can go either way round).
+const sbCheck=(order,chips)=>prNorm(order.join(" "))==prNorm(chips.join(" "));
+// The chips in a new order that differs from the sentence (when that is possible).
+function sbShuffle(chips,rnd){
+ const a=[...chips];
+ for(let k=0;k<10;k++){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(!sbCheck(a,chips))return a}
+ return a;
+}
+function buildSentence(){rs("buildSentence");
+ closePop();
+ const tok=GEN,miss=[];let i=0,list=[];
+ const shell3=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Build a sentence</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
+ const stop=()=>document.getElementById("prc").onclick=goBack;
+ const bold=(text,word)=>{const g=prGap(text,word);return g?`${esc(g.before)}<b>${esc(g.answer)}</b>${esc(g.after)}`:esc(text)};
+ const end=()=>{
+  app.innerHTML=shell3("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">built right</span></div>
+  ${miss.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${miss.map(o=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(o.x.word)}</b><span>${bold(o.text,o.x.word)}</span></span></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="sbb">Back to Words</button><button class="btn" id="sbg">Play again</button></div>`);
+  stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
+  document.getElementById("sbb").onclick=()=>{if(ok())goBack()};
+  document.getElementById("sbg").onclick=()=>{if(ok())swap(buildSentence)};
+ };
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(i>=list.length){end();return}
+  const it=list[i],x=it.x,{chips,end:mark}=sbTokens(it.text),bank=sbShuffle(chips,Math.random).map((t,k)=>({k,t})),line=[],t0=Date.now(),ok=()=>tok===GEN&&Date.now()-t0>350;
+  let done=false,right=false;scrollTo(0,0);
+  const paint=()=>{
+   const used=new Set(line);
+   app.innerHTML=shell3(`Sentence ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
+   <div class="wc pr-card" style="text-align:left"><p class="muted" style="margin:0">Make a sentence with</p><div class="pr-wt" style="justify-content:flex-start;gap:10px"><div class="pr-big" style="font-size:26px">${esc(x.word)}</div><span class="muted">${esc(x.translation||"")}</span></div>${it.own&&x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}</div>
+   <div class="sb-line${done?right?" ok":" no":""}" aria-label="Your sentence">${line.length?line.map((k,n)=>`<button class="fg-w sb-c" data-n="${n}"${done?" disabled":""}>${esc(bank[k].t)}</button>`).join(""):`<span class="muted">Tap the words below in the right order.</span>`}${line.length==bank.length&&mark?`<span class="sb-end">${esc(mark)}</span>`:""}</div>
+   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well built.":"The right order:<br><b style=\"color:var(--ink)\">"+bold(it.text,x.word)+"</b><br>The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`
+    :`<div class="fg-bank sb-bank">${bank.map(o=>`<button class="fg-w${used.has(o.k)?" ok":""}" data-k="${o.k}"${used.has(o.k)?" disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
+   <div class="pr-act">${done?`<button class="btn" id="sbn">${i+1<list.length?"Next sentence":"See results"}</button>`:`<button class="lnk" id="sbd">I don't know</button><button class="btn" id="sbk"${line.length<bank.length?" disabled":""}>Check</button>`}</div>`);
+   stop();
+   app.querySelectorAll(".sb-bank .fg-w").forEach(b=>b.onclick=()=>{if(done)return;line.push(+b.dataset.k);paint()});
+   app.querySelectorAll(".sb-c").forEach(b=>b.onclick=()=>{if(done)return;line.splice(+b.dataset.n,1);paint()});
+   const finish=r=>{done=true;right=r;if(r)sayWord(it.text);else{miss.push(it);const m=mpMiss(srOf(x.word)[0]);srSet(x.word,[m[0],srAdd(m[1])])}paint()};
+   const k=document.getElementById("sbk");if(k)k.onclick=()=>{if(!done&&ok()&&line.length==bank.length)finish(sbCheck(line.map(n=>bank[n].t),chips))};
+   const d=document.getElementById("sbd");if(d)d.onclick=()=>{if(!done&&ok())finish(false)};
+   const n=document.getElementById("sbn");if(n){const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){i++;draw()}};n.focus({preventScroll:true})}
+  };
+  paint();
+ };
+ const start=()=>{
+  list=sbItems(mpWords(),AW||[]).slice(0,SBN);
+  if(!list.length){
+   app.innerHTML=shell3("Build a sentence",`<div class="wc"><p style="margin:0 0 12px">This needs a saved word with an example sentence. Words saved from texts, the Dictionary or the Academic list come with one, or you can add an example on a word's page (Edit word).</p><button class="btn" id="sbm">Open My words</button></div>`);
+   stop();document.getElementById("sbm").onclick=()=>swap(myVocab);return;
+  }
+  draw();
+ };
+ if(AW)start();else{app.innerHTML=shell3("Build a sentence",`<p class="muted">Loading…</p>`);loadAcad().catch(()=>{}).then(()=>{if(tok===GEN)start()})}
+}
