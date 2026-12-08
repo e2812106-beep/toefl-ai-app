@@ -1,5 +1,5 @@
 // Vocabulary tab menu and the Dictionary.
-// Words hub (new design): Dictionary search, stats, Today's practice, Add my own words, Academic word list, recently saved words.
+// Words hub (new design): Dictionary search, stats, Today's practice, Add my own words, More practice (exercise library), Academic word list, recently saved words.
 function vocab(){rs("vocab");
  closePop();
  const tok=GEN,rec=[...V].reverse().slice(0,3),due=srDue(),dn=due.length,cw=(dn?due:[...V].reverse()).slice(0,3),chips=cw.map(x=>`<span>${esc(x.word)}</span>`).join("")+((dn||V.length)>3?`<span>+${(dn||V.length)-3}</span>`:"");
@@ -12,6 +12,7 @@ function vocab(){rs("vocab");
  <div class="sg"><button class="sc3" id="mv"><b>${V.length}</b><span>Saved</span></button><div class="sc3"><b>${srLearned()}</b><span>Learned</span></div><div class="sc3 hi"><b>${dn}</b><span>Due today</span></div></div>
  <div class="hero"><div class="ht"><p class="hs">Today's practice</p><h2>${ht}</h2><p class="hx">${hx}</p></div>${dn&&chips?`<div class="hchips">${chips}</div>`:""}<button class="hbtn" id="sr">${!V.length?"Add my own words":dn?"Start":"Practise early"}</button></div>
  ${V.length?`<button class="btn alt wadd" id="wad">${ico("plus")}Add my own words</button>`:""}
+ ${V.length?`<div><div class="sh2"><h2>More practice</h2></div><div class="lc"><button class="in-row" id="wmp"><span class="in-tx"><b>Match pairs</b><span>Tap a word, then its meaning · 3 rounds</span></span>${inIcon("go","in-chev")}</button></div></div>`:""}
  <div><div class="sh2"><h2>Academic word list</h2><button class="lnk" id="av">See all</button></div><div class="lc" id="awl">${[1,2,3].map(n=>`<button class="lr" data-n="${n}"><span class="ic n">${n}</span><span class="tx"><span class="tr2"><span class="tt" style="font-size:16px">Sublist ${n}</span><span class="rt" id="aw${n}">– / 60</span></span><span class="pb"><i id="ab${n}" style="width:0"></i></span></span></button>`).join("")}</div></div>
  <div><div class="sh2"><h2>Recently saved</h2>${V.length?'<button class="lnk" id="mv2">See all</button>':""}</div><div class="lc">${rec.length?rec.map((x,i)=>`<div class="lr"><span class="tx"><span class="tt" style="font-size:16px">${esc(x.word)}</span><span class="st">${esc(x.translation)}${x.src?` \u00B7 ${esc(x.src)}`:""}</span></span><button class="ibtn" data-say="${i}" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>`).join(""):'<div class="lr"><span class="st">No saved words yet. Tap any word in a reading text, or look one up above, then save it.</span></div>'}</div></div>
  </div>`;
@@ -20,6 +21,7 @@ function vocab(){rs("vocab");
  document.getElementById("av").onclick=()=>go(acad);
  document.getElementById("sr").onclick=()=>V.length?go(()=>wReview(!dn)):go(addWords); // wReview is in js/practice.js, addWords in js/words.js
  const wad=document.getElementById("wad");if(wad)wad.onclick=()=>go(addWords);
+ const wmp=document.getElementById("wmp");if(wmp)wmp.onclick=()=>go(matchPairs); // the exercise library is in js/practice.js
  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>sayWord(rec[+b.dataset.say].word));
  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>go(()=>acadList(+b.dataset.n)));
  loadAcad().then(ws=>{if(tok!==GEN)return;[1,2,3].forEach(n=>{const l=ws.filter(w=>w.sublist==n),c=l.filter(w=>isL(w.id)).length,t=document.getElementById("aw"+n),f=document.getElementById("ab"+n);if(t)t.textContent=c+" / "+l.length;if(f)f.style.width=(l.length?100*c/l.length:0)+"%"})}).catch(()=>{});

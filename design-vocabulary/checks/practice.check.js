@@ -6,8 +6,8 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse}=c.T;
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
@@ -58,6 +58,18 @@ const o2=prOptions(correct,pool.slice(0,2),"translation",rnd);eq(o2.length,2);
 // two pool words with the same translation never both appear
 const o3=prOptions({word:"a",pos:"",translation:"один"},[{word:"b",pos:"",translation:"два"},{word:"c",pos:"",translation:"два"},{word:"d",pos:"",translation:"три"}],"translation",Math.random);
 eq(o3.length,3);
+// ----- match pairs -----
+const mk=(w,t)=>({word:w,translation:t});
+const L12=Array.from({length:12},(_,i)=>mk("w"+i,"t"+i));
+eq(mpRounds(L12,5,3).map(r=>r.length),[5,5]); // last round of 2 is dropped
+eq(mpRounds(L12.slice(0,13),5,3).length,2);
+eq(mpRounds(Array.from({length:20},(_,i)=>mk("w"+i,"t"+i)),5,3).map(r=>r.length),[5,5,5]);
+eq(mpRounds(L12.slice(0,2),5,3).map(r=>r.length),[2]); // only round: kept (the screen asks for 3 words)
+// two words sharing a meaning never land in the same round
+const sh=mpRounds([mk("tough","стойкий"),mk("resilient","устойчивый, стойкий"),mk("a","x"),mk("b","y")],5,3);
+assert(!sh.some(r=>r.some(x=>x.word=="tough")&&r.some(x=>x.word=="resilient")));
+eq(mpRounds([mk("a","x"),mk("A","y"),mk("b","z")],5,3)[0].map(x=>x.word),["a","b"]);
+eq(mpMiss(3),[2,1]);eq(mpMiss(0),[0,1]);
 // ----- word merge (js/account.js) -----
 const store={},a=vm.createContext({localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},window:{addEventListener(){}},document:{addEventListener(){}},setTimeout,clearTimeout,JSON,Math,Date,Object,Array,Set,String,Number});
 vm.runInContext(fs.readFileSync(path.join(root,"js/account.js"),"utf8")+"\n;this.mergeDoc=mergeDoc;",a);
