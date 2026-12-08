@@ -68,7 +68,7 @@ function myVocab(){rs("myVocab");
  if(!V.length){app.innerHTML=`<div class="pg">${head}<div class="wc"><p style="margin:0 0 12px">No saved words yet. Tap any word in a reading text, or look one up in the Dictionary, and press “Save to vocabulary”.</p><button class="btn" id="mvd">Open the Dictionary</button></div></div>`;document.getElementById("mvd").onclick=()=>go(dict);return}
  const due=srDue(),dn=due.length;
  app.innerHTML=`<div class="pg">${head}
- ${dn?`<button class="in-rev" id="mvr"><span class="in-tx"><b>Review ${dn} due word${dn==1?"":"s"}</b><span>Flashcards · about ${Math.max(1,Math.round(dn/4))} min</span></span><span class="in-start">Start</span></button>`:""}
+ ${dn?`<button class="in-rev" id="mvr"><span class="in-tx"><b>Review ${dn} due word${dn==1?"":"s"}</b><span>Today's practice · about ${Math.max(1,Math.round(Math.min(dn,SRMAX)/4))} min</span></span><span class="in-start">Start</span></button>`:""}
  ${searchBox("mvq",`Search ${V.length} saved word${V.length==1?"":"s"}`,"Search my words")}<div id="mvch"></div><div id="mvl" class="pg" style="gap:16px"></div></div>`;
  const sel=document.getElementById("mvs");sel.value=mvSort;sel.onchange=()=>{mvSort=sel.value;draw()};
  if(dn)document.getElementById("mvr").onclick=()=>go(()=>wReview(false));

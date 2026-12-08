@@ -124,10 +124,12 @@ function wReview(early){
    }else msg=right?"Good. You'll see it again at its next review.":"No change this time. You'll see it again tomorrow.";
    return msg;
   };
-  const next=()=>{if(!ok()||!done)return;i++;const n=q[i];if(n&&prStep(srOf(n.x.word)[0])==3&&prCanSay())sayWord(n.x.word);draw()}; // speech must start inside the tap (iPhone)
+  const next=()=>{if(!ok()||!done)return;i++;draw()};
   const fb=(right,title,msg)=>`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ ":""}${esc(title)}</b><span>${esc(msg)}</span></div>`;
   const reveal=()=>`<div class="pr-rv"><p class="pr-ru">${esc(x.translation||"")}</p>${x.example?`<p style="margin:0">${wrapHi(x.example,[x.word])}</p>${x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}`:""}</div>`;
   if(!typing){
+   // Listening card: play the word now. draw() always runs inside a tap (Start or Next word), which iPhone needs to allow speech.
+   if(!showWord)sayWord(x.word);
    const prompt=step==2?`<div class="pr-big">${esc(x.translation||"")}</div><span class="muted">${esc(x.pos||"")}</span><p class="muted pr-ask">Choose the English word.</p>`
     :!showWord?`<div class="pr-ls"><button class="pr-play" id="prp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">Listen, then choose the meaning.</p><button class="lnk" id="prw">Can't listen now? Show the word</button></div>`
     :`<div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div><p class="muted pr-ask">Choose the meaning.</p>`;
@@ -170,6 +172,5 @@ function wReview(early){
   };
   paintT("");
  };
- if(prStep(srOf(q[0].x.word)[0])==3&&prCanSay())sayWord(q[0].x.word); // first card: still inside the Start tap
  draw();
 }
