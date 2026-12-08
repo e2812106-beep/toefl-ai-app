@@ -174,3 +174,76 @@ function wReview(early){
  };
  draw();
 }
+
+// ===== EXERCISE LIBRARY: MATCH PAIRS =====
+// design-vocabulary/DESIGN.md, "Later releases" 1. Extra practice with saved words: tap an English word, then its
+// meaning. Up to 3 rounds of 5 pairs. A wrong match moves that English word down one level, due tomorrow (once per word
+// in a game, Eldar's choice 2026-12-08); right matches don't move words up (only Today's practice does).
+// mpMiss is the rule: the new [box, day] for a word matched wrongly.
+const MPN=5,MPR=3;
+// Splits the words into rounds of up to n pairs. A word is left out if it shares a meaning with a word already in its
+// round (two Russian cards that could both be right). A last round with fewer than 3 pairs is dropped (unless it is the only one).
+function mpRounds(list,n,max){
+ const rounds=[];let r=[],used=new Set();
+ const flush=()=>{if(r.length)rounds.push(r);r=[];used=new Set()};
+ for(const x of list){
+  if(rounds.length>=max)break;
+  const ms=prMeans(x.translation),w=String(x.word||"").toLowerCase();
+  if(!w||!ms.length||r.some(y=>y.word.toLowerCase()==w)||ms.some(m=>used.has(m)))continue;
+  r.push(x);ms.forEach(m=>used.add(m));
+  if(r.length>=n)flush();
+ }
+ if(r.length&&rounds.length<max)flush();
+ if(rounds.length>1&&rounds[rounds.length-1].length<3)rounds.pop();
+ return rounds;
+}
+// Words for a game: due words first, then the lowest levels, then the rest (shuffled inside each group).
+const mpMiss=box=>{const r=prNext(box,false,false);return [r.box,r.days]};
+function mpWords(){
+ const s=srAll(),t=skKey(new Date()),g=x=>{const e=srOf(x.word,s);return (!e[1]||e[1]<=t?0:10)+e[0]};
+ return V.map(x=>({x,k:g(x),r:Math.random()})).sort((a,b)=>a.k-b.k||a.r-b.r).map(o=>o.x);
+}
+function matchPairs(){rs("matchPairs");
+ closePop();
+ const rounds=mpRounds(mpWords(),MPN,MPR),tok=GEN,miss=new Set();let ri=0,total=0;
+ const shell0=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Match pairs</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
+ if(!rounds.length||rounds[0].length<3){
+  app.innerHTML=shell0("Match pairs",`<div class="wc"><p style="margin:0 0 12px">Save at least 3 words with different meanings to play. Tap any word in a text, look one up, or add your own.</p><button class="btn" id="mpa">Add my own words</button></div>`);
+  document.getElementById("prc").onclick=goBack;document.getElementById("mpa").onclick=()=>swap(addWords);return;
+ }
+ const end=()=>{
+  const first=total-miss.size,L=V.filter(x=>miss.has(x.word.toLowerCase()));
+  app.innerHTML=shell0("Well done!",`<div class="wc pr-sc"><b>${first} / ${total}</b><span class="muted">matched the first time</span></div>
+  ${L.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${L.map(x=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${L.length?"Words you mixed up went down a level and come back in Today's practice tomorrow.":"Right matches don't move words up: Today's practice does that."}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="mpb">Back to Words</button><button class="btn" id="mpg">Play again</button></div>`);
+  const t1=Date.now(),ok=()=>Date.now()-t1>350;
+  document.getElementById("prc").onclick=goBack;
+  document.getElementById("mpb").onclick=()=>{if(ok())goBack()};
+  document.getElementById("mpg").onclick=()=>{if(ok())swap(matchPairs)};
+ };
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(ri>=rounds.length){end();return}
+  const R2=rounds[ri],L=R2.map((x,i)=>({i,t:x.word})),Rt=R2.map((x,i)=>({i,t:x.translation})).sort(()=>Math.random()-.5),done=new Set();
+  total+=R2.length;let sel=null,busy=false;
+  app.innerHTML=shell0(`Round ${ri+1} of ${rounds.length}`,`<div class="pb"><i style="width:${100*ri/rounds.length}%"></i></div>
+  <p class="muted" style="margin:0">Tap an English word, then its meaning.</p>
+  <div class="mp-g"><div class="mp-c">${L.map(o=>`<button class="mp-b en" data-s="l" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div><div class="mp-c">${Rt.map(o=>`<button class="mp-b" data-s="r" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div></div>
+  <div class="pr-act"><button class="btn" id="mpn" hidden>${ri+1<rounds.length?"Next round":"See results"}</button></div>`);
+  document.getElementById("prc").onclick=goBack;
+  const btn=(s,i)=>app.querySelector(`.mp-b[data-s="${s}"][data-i="${i}"]`);
+  app.querySelectorAll(".mp-b").forEach(b=>b.onclick=()=>{
+   if(busy||b.disabled)return;
+   const s=b.dataset.s,i=+b.dataset.i;
+   if(s=="l")sayWord(R2[i].word);
+   if(!sel||sel.s==s){if(sel)btn(sel.s,sel.i).classList.remove("on");if(sel&&sel.s==s&&sel.i==i){sel=null;return}sel={s,i};b.classList.add("on");return}
+   const a=btn(sel.s,sel.i),li=s=="l"?i:sel.i,rj=s=="r"?i:sel.i;sel=null;
+   if(li===rj){[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("ok");x.disabled=true});done.add(li);
+    if(done.size==R2.length){const n=document.getElementById("mpn");n.hidden=false;const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){ri++;draw()}};n.focus({preventScroll:true})}}
+   else{const w=R2[li].word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])])}busy=true;[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("no")});
+    setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("no"));busy=false},600)}
+  });
+ };
+ draw();
+}
