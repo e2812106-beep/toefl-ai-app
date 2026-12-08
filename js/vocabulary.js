@@ -1,23 +1,25 @@
 // Vocabulary tab menu and the Dictionary.
-// Words hub (new design): Dictionary search, stats, review session, Academic word list, recently saved words.
+// Words hub (new design): Dictionary search, stats, Today's practice, Add my own words, Academic word list, recently saved words.
 function vocab(){rs("vocab");
  closePop();
  const tok=GEN,rec=[...V].reverse().slice(0,3),due=srDue(),dn=due.length,cw=(dn?due:[...V].reverse()).slice(0,3),chips=cw.map(x=>`<span>${esc(x.word)}</span>`).join("")+((dn||V.length)>3?`<span>+${(dn||V.length)-3}</span>`:"");
- const ht=!V.length?"Save words to practise them":dn?`${dn} ${dn==1?"word":"words"} to practise`:"All caught up for today";
- const hx=!V.length?"Tap any word in a text, or look one up above, then save it. It will come back here to review.":dn?`Flashcards: see the word, remember the meaning, then check.${dn>SRMAX?` Up to ${SRMAX} words per session.`:""}`:"No words are due now. You can still practise early, or train with AI.";
+ const n=Math.min(dn,SRMAX);
+ const ht=!V.length?"Save your first word":dn?`${dn} ${dn==1?"word":"words"} to practise`:"All caught up for today";
+ const hx=!V.length?"Tap any word in a text, look one up, or add your own.":dn?`Each word gets a task that matches how well you know it. About ${Math.max(1,Math.round(n/4))} min.${dn>SRMAX?` Up to ${SRMAX} words per session.`:""}`:"You can practise early. Mistakes still count, but words don't move up.";
  app.innerHTML=`<div class="pg">
  <div class="ph"><div><p class="eyebrow">Vocabulary</p><h1>Words</h1></div></div>
  <form class="srch" id="wsf" role="search">${ico("search")}<input id="wsq" type="search" placeholder="Look up any English word" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Look up any English word"></form>
  <div class="sg"><button class="sc3" id="mv"><b>${V.length}</b><span>Saved</span></button><div class="sc3"><b>${srLearned()}</b><span>Learned</span></div><div class="sc3 hi"><b>${dn}</b><span>Due today</span></div></div>
- <div class="hero"><div class="ht"><p class="hs">Review session</p><h2>${ht}</h2></div><p class="hx">${hx}</p>${V.length&&chips?`<div class="hchips">${chips}</div>`:""}${V.length?`<button class="hbtn" id="sr">${dn?"Start review":"Practise early"}</button>`:""}<button class="hbtn alt" id="tv">Train vocabulary with AI</button></div>
+ <div class="hero"><div class="ht"><p class="hs">Today's practice</p><h2>${ht}</h2><p class="hx">${hx}</p></div>${dn&&chips?`<div class="hchips">${chips}</div>`:""}<button class="hbtn" id="sr">${!V.length?"Add my own words":dn?"Start":"Practise early"}</button></div>
+ ${V.length?`<button class="btn alt wadd" id="wad">${ico("plus")}Add my own words</button>`:""}
  <div><div class="sh2"><h2>Academic word list</h2><button class="lnk" id="av">See all</button></div><div class="lc" id="awl">${[1,2,3].map(n=>`<button class="lr" data-n="${n}"><span class="ic n">${n}</span><span class="tx"><span class="tr2"><span class="tt" style="font-size:16px">Sublist ${n}</span><span class="rt" id="aw${n}">– / 60</span></span><span class="pb"><i id="ab${n}" style="width:0"></i></span></span></button>`).join("")}</div></div>
  <div><div class="sh2"><h2>Recently saved</h2>${V.length?'<button class="lnk" id="mv2">See all</button>':""}</div><div class="lc">${rec.length?rec.map((x,i)=>`<div class="lr"><span class="tx"><span class="tt" style="font-size:16px">${esc(x.word)}</span><span class="st">${esc(x.translation)}${x.src?` \u00B7 ${esc(x.src)}`:""}</span></span><button class="ibtn" data-say="${i}" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>`).join(""):'<div class="lr"><span class="st">No saved words yet. Tap any word in a reading text, or look one up above, then save it.</span></div>'}</div></div>
  </div>`;
  document.getElementById("wsf").onsubmit=e=>{e.preventDefault();const q=document.getElementById("wsq").value.trim();go(dict);const i=document.getElementById("sq");if(i&&q){i.value=q;document.getElementById("sf").requestSubmit()}};
  document.getElementById("mv").onclick=()=>go(myVocab);const m2=document.getElementById("mv2");if(m2)m2.onclick=()=>go(myVocab);
  document.getElementById("av").onclick=()=>go(acad);
- const sr=document.getElementById("sr");if(sr)sr.onclick=()=>go(()=>wReview(!dn));
- document.getElementById("tv").onclick=()=>V.length<3?go(vocabMenu):go(()=>confirmScreen("Train vocabulary",()=>swap(vocabMenu)));
+ document.getElementById("sr").onclick=()=>V.length?go(()=>wReview(!dn)):go(addWords); // wReview is in js/practice.js, addWords in js/words.js
+ const wad=document.getElementById("wad");if(wad)wad.onclick=()=>go(addWords);
  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>sayWord(rec[+b.dataset.say].word));
  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>go(()=>acadList(+b.dataset.n)));
  loadAcad().then(ws=>{if(tok!==GEN)return;[1,2,3].forEach(n=>{const l=ws.filter(w=>w.sublist==n),c=l.filter(w=>isL(w.id)).length,t=document.getElementById("aw"+n),f=document.getElementById("ab"+n);if(t)t.textContent=c+" / "+l.length;if(f)f.style.width=(l.length?100*c/l.length:0)+"%"})}).catch(()=>{});

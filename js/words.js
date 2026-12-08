@@ -18,7 +18,7 @@ function wSrc(){
  let k="";try{k=sessionStorage.getItem("toefl_where")||""}catch(e){}
  const n=String(S&&S.name||"");
  if(k=="savedTests"||k=="listenTests"||(k=="practiceMenu"&&n))return n?"from "+(n.startsWith("Listening \u00B7 ")?"Listening "+n.slice(12):n=="Random exam"?"a Random exam":"Reading "+n):"from a TOEFL test";
- return {textMenu:"from Train text",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",vocabMenu:"from Train vocabulary",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen"}[k]||"";
+ return {textMenu:"from Train text",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen"}[k]||"";
 }
 function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
 function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px"}

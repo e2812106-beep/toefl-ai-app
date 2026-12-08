@@ -67,7 +67,7 @@ async function fillWord(){  const tok=GEN,box=document.getElementById("wdb");  t
 // Today's goals = the three daily streak tasks (SKT in js/streak.js).
 const GOALS={w:["Save a new word","1 min"],v:["Review your words","5 min"],t:["Read one AI text","8 min"]};
 function goalsHTML(){const tx=SK[skKey(new Date())]||{};return SKT.map(([f,,,s])=>`<button class="lr${tx[f]?" ok":""}" data-s="${s}"><span class="ck">${tx[f]?ico("check"):""}</span><span class="tt2">${GOALS[f][0]}<span class="sr">${tx[f]?" (done)":" (not done yet)"}</span></span>${tx[f]?"":`<span class="rt">${GOALS[f][1]}</span>`}</button>`).join("")}
-function goalsPaint(){const g=document.getElementById("gls"),n=document.getElementById("gln");if(!g)return;const tx=SK[skKey(new Date())]||{};g.innerHTML=goalsHTML();n.textContent=SKT.filter(t=>tx[t[0]]).length+" of 3 done";g.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go({vocab,vocabMenu,textMenu}[b.dataset.s]))}
+function goalsPaint(){const g=document.getElementById("gls"),n=document.getElementById("gln");if(!g)return;const tx=SK[skKey(new Date())]||{};g.innerHTML=goalsHTML();n.textContent=SKT.filter(t=>tx[t[0]]).length+" of 3 done";g.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go({vocab,textMenu}[b.dataset.s]))}
 const firstName=()=>String(ACC&&ACC.label||"Student").trim().split(/\s+/)[0];
 function home(){rs("home");
  if(!ACC){login();return}

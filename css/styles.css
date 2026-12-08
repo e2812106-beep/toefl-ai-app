@@ -535,3 +535,4 @@ body.syo .in-acts{bottom:calc(165px + env(safe-area-inset-bottom,0px))}body.syo 
 .pr-h2{font:700 18px/1.3 var(--hf);margin:0 0 10px}
 .pr-tm{flex:none;font-size:14px;font-weight:600;color:var(--bad)}
 body.syo .pr{padding-bottom:180px}
+.wadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px}.wadd .mi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
