@@ -6,8 +6,8 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds}=c.T;
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
@@ -79,6 +79,15 @@ const gi=(w,a)=>({x:{word:w},gap:{answer:a}});
 eq(fgRounds([gi("a","run"),gi("b","Run"),gi("c","go"),gi("d","see"),gi("e","eat"),gi("f","fly")],5,2).map(r=>r.map(o=>o.x.word)),[["a","c","d","e","f"]]);
 eq(fgRounds(Array.from({length:12},(_,i)=>gi("w"+i,"a"+i)),5,2).map(r=>r.length),[5,5]);
 eq(fgRounds(Array.from({length:7},(_,i)=>gi("w"+i,"a"+i)),5,2).map(r=>r.length),[5]);
+// ----- hear and choose -----
+const hp=[{word:"allocate"},{word:"Allocate"},{word:"allot"},{word:"locate"},{word:"elephant"},{word:"relocate"},{word:"zebra"}];
+const ho=hcOptions("allocate",hp,Math.random);
+eq(ho.length,4);eq(ho.filter(x=>x.toLowerCase()=="allocate").length,1);
+eq([...ho].sort(),["allocate","allot","locate","relocate"].sort()); // the most similar spellings
+eq(hcOptions("a",[{word:"A"}],Math.random),null);
+eq(hcOptions("cat",[{word:"dog"}],Math.random).length,2);
+eq(hcOptions("derive",[{word:"derived"},{word:"derives"}],Math.random),null); // forms of the word are never options
+eq(hcOptions("derived",[{word:"derive"}],Math.random),null);
 // ----- word merge (js/account.js) -----
 const store={},a=vm.createContext({localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},window:{addEventListener(){}},document:{addEventListener(){}},setTimeout,clearTimeout,JSON,Math,Date,Object,Array,Set,String,Number});
 vm.runInContext(fs.readFileSync(path.join(root,"js/account.js"),"utf8")+"\n;this.mergeDoc=mergeDoc;",a);
