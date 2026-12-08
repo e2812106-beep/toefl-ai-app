@@ -120,7 +120,8 @@ async function syncNow(){
    if(ACC!==acc){err="";return}
    const cloud=r&&r.data&&typeof r.data=="object"?r.data:EMPTYD;
    const merged=slimDoc(mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP,k:SK,x:xLocal()},cloud));
-   applyDoc(merged);SYSIZE=docSize(merged);
+   const pl0=st(PL);applyDoc(merged);SYSIZE=docSize(merged);
+   if(st(PL)!==pl0)plRefresh(); // new 8-week plan progress from another device: show it on the open screen
    if(st(merged)===st(mergeDoc(cloud,EMPTYD))){if(CHG===c0)SY.dirty=false;saveSY();err="";break}
    if(SYSIZE>SAVE_MAX){err="big";break}
    const s=await callAI({task:"save",data:merged,base:(r&&r.ver)||0});
