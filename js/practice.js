@@ -247,3 +247,89 @@ function matchPairs(){rs("matchPairs");
  };
  draw();
 }
+
+// ===== EXERCISE LIBRARY: FILL THE GAP =====
+// Sentences with a gap and a word bank: tap a sentence (or take the next one), then the word that fits.
+// The sentence is the saved word's example, or, if it has none, an example from the Academic list for the same word.
+// Up to 2 rounds of 5. Like Match pairs (Eldar's rule), a wrong word moves that sentence's word down one level,
+// due tomorrow, once per word per game; right answers don't raise levels.
+const FGN=5,FGR=2;
+// The sentences a game can use: [{x, gap}] for each word whose example contains it (prGap). acad = Academic list words.
+function fgItems(words,acad){
+ const A={};(acad||[]).forEach(a=>{const k=String(a.word||"").toLowerCase();if(k&&!A[k])A[k]=a});
+ const out=[];
+ for(const x of words){
+  let g=prGap(x.example,x.word);
+  if(!g){const a=A[String(x.word||"").toLowerCase()];if(a)for(const e of a.examples||[]){g=prGap(e,x.word);if(g)break}}
+  if(g)out.push({x,gap:g});
+ }
+ return out;
+}
+// Rounds of up to n sentences. Two sentences in a round never have the same answer (the bank would show the word twice).
+// A last round with fewer than 3 sentences is dropped (unless it is the only one).
+function fgRounds(items,n,max){
+ const rounds=[];let r=[];
+ for(const it of items){
+  if(rounds.length>=max)break;
+  if(r.some(o=>prNorm(o.gap.answer)==prNorm(it.gap.answer)||o.x.word.toLowerCase()==it.x.word.toLowerCase()))continue;
+  r.push(it);if(r.length>=n){rounds.push(r);r=[]}
+ }
+ if(r.length&&rounds.length<max)rounds.push(r);
+ if(rounds.length>1&&rounds[rounds.length-1].length<3)rounds.pop();
+ return rounds;
+}
+function fillGap(){rs("fillGap");
+ closePop();
+ const tok=GEN,miss=new Set();let ri=0,total=0,rounds=[];
+ const shell1=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Fill the gap</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
+ const end=()=>{
+  const L=V.filter(x=>miss.has(x.word.toLowerCase()));
+  app.innerHTML=shell1("Well done!",`<div class="wc pr-sc"><b>${total-miss.size} / ${total}</b><span class="muted">right the first time</span></div>
+  ${L.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${L.map(x=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${L.length?"Words you mixed up went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="fgb">Back to Words</button><button class="btn" id="fgg">Play again</button></div>`);
+  const t1=Date.now(),ok=()=>Date.now()-t1>350;
+  document.getElementById("prc").onclick=goBack;
+  document.getElementById("fgb").onclick=()=>{if(ok())goBack()};
+  document.getElementById("fgg").onclick=()=>{if(ok())swap(fillGap)};
+ };
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(ri>=rounds.length){end();return}
+  const R3=rounds[ri],bank=R3.map((o,i)=>({i,t:o.gap.answer})).sort(()=>Math.random()-.5),done=new Set();
+  total+=R3.length;let cur=0,busy=false;
+  app.innerHTML=shell1(`Round ${ri+1} of ${rounds.length}`,`<div class="pb"><i style="width:${100*ri/rounds.length}%"></i></div>
+  <p class="muted" style="margin:0">Choose the word that fits each gap.</p>
+  <div class="fg-l">${R3.map((o,i)=>`<button class="fg-s" data-i="${i}"><span class="fg-n">${i+1}</span><span>${esc(o.gap.before)}<span class="pr-gap" id="fgg${i}"></span>${esc(o.gap.after)}</span></button>`).join("")}</div>
+  <div class="fg-bank">${bank.map(o=>`<button class="fg-w" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>
+  <div class="pr-act"><button class="btn" id="fgn" hidden>${ri+1<rounds.length?"Next round":"See results"}</button></div>`);
+  document.getElementById("prc").onclick=goBack;
+  const mark=()=>app.querySelectorAll(".fg-s").forEach(b=>b.classList.toggle("on",+b.dataset.i===cur&&!done.has(cur)));
+  const nextOpen=()=>{for(let k=1;k<=R3.length;k++){const j=(cur+k)%R3.length;if(!done.has(j))return j}return -1};
+  mark();
+  app.querySelectorAll(".fg-s").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(busy||done.has(i))return;cur=i;mark()});
+  app.querySelectorAll(".fg-w").forEach(b=>b.onclick=()=>{
+   if(busy||b.disabled||cur<0)return;
+   const s=app.querySelector(`.fg-s[data-i="${cur}"]`);
+   if(+b.dataset.i===cur){
+    done.add(cur);b.disabled=true;b.classList.add("ok");s.classList.add("ok");s.disabled=true;const g=document.getElementById("fgg"+cur);g.textContent=R3[cur].gap.answer;g.classList.add("ok");
+    sayWord(R3[cur].x.word);
+    if(done.size==R3.length){cur=-1;mark();app.querySelector(".fg-bank").hidden=true;const n=document.getElementById("fgn");n.hidden=false;const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){ri++;draw()}};n.focus({preventScroll:true})}
+    else{cur=nextOpen();mark()}
+   }else{
+    const w=R3[cur].x.word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])])}
+    busy=true;b.classList.add("no");s.classList.add("no");setTimeout(()=>{b.classList.remove("no");s.classList.remove("no");busy=false},600);
+   }
+  });
+ };
+ const start=()=>{
+  rounds=fgRounds(fgItems(mpWords(),AW||[]),FGN,FGR);
+  if(!rounds.length||rounds[0].length<3){
+   app.innerHTML=shell1("Fill the gap",`<div class="wc"><p style="margin:0 0 12px">This needs at least 3 saved words with an example sentence. Words saved from texts, the Dictionary or the Academic list come with one, or you can add an example on a word's page (Edit word).</p><button class="btn" id="fgm">Open My words</button></div>`);
+   document.getElementById("prc").onclick=goBack;document.getElementById("fgm").onclick=()=>swap(myVocab);return;
+  }
+  draw();
+ };
+ // Academic examples help words added by hand; wait for the list only if it isn't loaded yet.
+ if(AW)start();else{app.innerHTML=shell1("Fill the gap",`<p class="muted">Loading…</p>`);loadAcad().catch(()=>{}).then(()=>{if(tok===GEN)start()})}
+}

@@ -6,8 +6,8 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss}=c.T;
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
@@ -70,6 +70,15 @@ const sh=mpRounds([mk("tough","стойкий"),mk("resilient","устойчив
 assert(!sh.some(r=>r.some(x=>x.word=="tough")&&r.some(x=>x.word=="resilient")));
 eq(mpRounds([mk("a","x"),mk("A","y"),mk("b","z")],5,3)[0].map(x=>x.word),["a","b"]);
 eq(mpMiss(3),[2,1]);eq(mpMiss(0),[0,1]);
+// ----- fill the gap -----
+const fw=[{word:"analyze",example:"The team analyzed the data."},{word:"allocate",example:""},{word:"notion",example:"No example with the word."},{word:"cat",example:"A catalyst."}];
+const fa=[{word:"Allocate",examples:["They allocated funds.","x"]},{word:"notion",examples:["The notion is old."]}];
+eq(fgItems(fw,fa).map(o=>[o.x.word,o.gap.answer]),[["analyze","analyzed"],["allocate","allocated"],["notion","notion"]]); // no usable own example → Academic example; "cat" never matches "catalyst"
+eq(fgItems(fw,[]).length,1);
+const gi=(w,a)=>({x:{word:w},gap:{answer:a}});
+eq(fgRounds([gi("a","run"),gi("b","Run"),gi("c","go"),gi("d","see"),gi("e","eat"),gi("f","fly")],5,2).map(r=>r.map(o=>o.x.word)),[["a","c","d","e","f"]]);
+eq(fgRounds(Array.from({length:12},(_,i)=>gi("w"+i,"a"+i)),5,2).map(r=>r.length),[5,5]);
+eq(fgRounds(Array.from({length:7},(_,i)=>gi("w"+i,"a"+i)),5,2).map(r=>r.length),[5]);
 // ----- word merge (js/account.js) -----
 const store={},a=vm.createContext({localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},window:{addEventListener(){}},document:{addEventListener(){}},setTimeout,clearTimeout,JSON,Math,Date,Object,Array,Set,String,Number});
 vm.runInContext(fs.readFileSync(path.join(root,"js/account.js"),"utf8")+"\n;this.mergeDoc=mergeDoc;",a);
