@@ -6,8 +6,8 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions}=c.T;
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
@@ -88,6 +88,18 @@ eq(hcOptions("a",[{word:"A"}],Math.random),null);
 eq(hcOptions("cat",[{word:"dog"}],Math.random).length,2);
 eq(hcOptions("derive",[{word:"derived"},{word:"derives"}],Math.random),null); // forms of the word are never options
 eq(hcOptions("derived",[{word:"derive"}],Math.random),null);
+// ----- dictation -----
+eq(dcCheck(" Accommodate ","accommodate"),"right");
+eq(dcCheck("look up","look  up"),"right");
+eq(dcCheck("analyzed","analyze"),"form");
+eq(dcCheck("acommodate","accommodate"),"wrong");
+eq(dcCheck("","accommodate"),"wrong");
+// letters of the word the student missed or changed are marked false
+eq(dcDiff("acommodate","accommodate").filter(x=>!x[1]).length,1); // one missing c
+eq(dcDiff("recieve","receive").filter(x=>!x[1]).length,1); // i and e swapped: one letter marked
+eq(dcDiff("accommodate","accommodate").every(x=>x[1]),true);
+eq(dcDiff("","cat").map(x=>x[1]),[false,false,false]);
+eq(dcDiff("kat","Cat").map(x=>x[0]+(x[1]?"+":"-")).join(""),"C-a+t+");
 // ----- word merge (js/account.js) -----
 const store={},a=vm.createContext({localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},window:{addEventListener(){}},document:{addEventListener(){}},setTimeout,clearTimeout,JSON,Math,Date,Object,Array,Set,String,Number});
 vm.runInContext(fs.readFileSync(path.join(root,"js/account.js"),"utf8")+"\n;this.mergeDoc=mergeDoc;",a);
