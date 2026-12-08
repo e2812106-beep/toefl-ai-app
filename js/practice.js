@@ -333,3 +333,61 @@ function fillGap(){rs("fillGap");
  // Academic examples help words added by hand; wait for the list only if it isn't loaded yet.
  if(AW)start();else{app.innerHTML=shell1("Fill the gap",`<p class="muted">Loading…</p>`);loadAcad().catch(()=>{}).then(()=>{if(tok===GEN)start()})}
 }
+
+// ===== EXERCISE LIBRARY: HEAR AND CHOOSE =====
+// Hear a saved word and tap the word you heard, among words that look and sound alike (so it trains listening, not
+// meaning: Today's practice already has "hear and choose the meaning"). Up to 10 words. Same level rule as Match pairs:
+// a wrong answer (or "I don't know") moves the word down one level, due tomorrow; right answers don't raise levels.
+const HCN=10;
+// Up to 3 wrong options, the most similar spellings first (prDist), never the same word twice or a form of the word. Returns the 4 shuffled words, or null.
+function hcOptions(word,pool,rnd){
+ rnd=rnd||Math.random;
+ // forms of the word are left out: analyze / analyzed sound too alike
+ const w=String(word||""),lw=w.toLowerCase(),seen=new Set([lw]),F=wForms(lw),c=[];
+ for(const e of pool||[]){const x=String(e&&e.word||"").trim(),k=x.toLowerCase();if(!x||seen.has(k)||F.has(k)||wForms(k).has(lw))continue;seen.add(k);c.push({x,d:prDist(k,lw),r:rnd()})}
+ c.sort((a,b)=>a.d-b.d||a.r-b.r);
+ const out=c.slice(0,3).map(o=>o.x);if(!out.length)return null;
+ const a=[w,...out];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function hearChoose(){rs("hearChoose");
+ closePop();
+ const tok=GEN,list=mpWords().slice(0,HCN),miss=[];let i=0;
+ const shell2=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Hear and choose</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
+ const stop=()=>document.getElementById("prc").onclick=goBack;
+ if(!prCanSay()){app.innerHTML=shell2("Hear and choose",`<div class="wc"><p style="margin:0">This device can't play English speech, so this exercise can't run here. Try it on another phone or browser.</p></div>`);stop();return}
+ if(list.length<3){app.innerHTML=shell2("Hear and choose",`<div class="wc"><p style="margin:0 0 12px">Save at least 3 words to play. Tap any word in a text, look one up, or add your own.</p><button class="btn" id="hca">Add my own words</button></div>`);stop();document.getElementById("hca").onclick=()=>swap(addWords);return}
+ const end=()=>{
+  app.innerHTML=shell2("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">heard right</span></div>
+  ${miss.length?`<div><h2 class="pr-h2">Listen to these again</h2><div class="lc">${miss.map((x,k)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span><button class="in-play" data-k="${k}" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="hcb">Back to Words</button><button class="btn" id="hcg">Play again</button></div>`);
+  stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>sayWord(miss[+b.dataset.k].word));
+  document.getElementById("hcb").onclick=()=>{if(ok())goBack()};
+  document.getElementById("hcg").onclick=()=>{if(ok())swap(hearChoose)};
+ };
+ // draw() always runs inside a tap (the Words tab row, Next word, Play again), which iPhone needs to allow speech.
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(i>=list.length){end();return}
+  const x=list[i],opts=hcOptions(x.word,prPool(),Math.random),t0=Date.now(),ok=()=>tok===GEN&&Date.now()-t0>350;
+  if(!opts){i++;draw();return}
+  let done=false;scrollTo(0,0);sayWord(x.word);
+  const paint=sel=>{
+   const right=done&&prNorm(sel)==prNorm(x.word);
+   app.innerHTML=shell2(`Word ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
+   <div class="wc pr-card"><div class="pr-ls"><button class="pr-play" id="hcp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">${done?"":"Tap to hear it again. Which word did you hear?"}</p></div>${done?`<div class="pr-rv" style="text-align:center"><p class="pr-ru">${esc(x.word)}</p><p class="muted" style="margin:0">${esc(x.translation||"")}</p></div>`:""}</div>
+   <div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(prNorm(o)==prNorm(x.word)?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?" disabled":""}><span>${esc(o)}</span>${done&&prNorm(o)==prNorm(x.word)?"<em>✓ You heard this</em>":done&&o===sel?"<em>✗ Your answer</em>":""}</button>`).join("")}</div>
+   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well heard.":"The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`:""}
+   <div class="pr-act">${done?`<button class="btn" id="hcn">Next word</button>`:`<button class="lnk" id="hcd">I don't know</button>`}</div>`);
+   stop();document.getElementById("hcp").onclick=()=>sayWord(x.word);
+   const pick=o=>{if(done||!ok())return;done=true;if(prNorm(o)!=prNorm(x.word)){miss.push(x);const r=mpMiss(srOf(x.word)[0]);srSet(x.word,[r[0],srAdd(r[1])])}paint(o)};
+   app.querySelectorAll(".pr-opt").forEach(b=>b.onclick=()=>pick(opts[+b.dataset.k]));
+   const d=document.getElementById("hcd");if(d)d.onclick=()=>pick(null);
+   const n=document.getElementById("hcn");if(n){n.onclick=()=>{if(ok()){i++;draw()}};n.focus({preventScroll:true})}
+  };
+  paint();
+ };
+ draw();
+}
