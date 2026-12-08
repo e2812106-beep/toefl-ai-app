@@ -101,6 +101,9 @@ The big steps from now to selling the app, in this order. Nothing here is starte
 3. **Protect the content.** Today the tests, answers and lessons are public files (anyone can open `tests/reading.json`). Make them reachable only for signed-in students.
 4. **Prepare for sale.** Get the app ready to sell (details to plan later).
 
+### AI Training for every part of the exam (Eldar, 2026-12-08, small feature)
+Remove the *Train text* tile from *Study tools* on the TOEFL tab (`examMenu` in `js/exam.js`) and turn it into **AI Training** (name to confirm), where a student practises any part of the exam on its own with AI-made tasks: Reading (today's Train text: `textMenu`, `js/ai-practice.js`), and later Listening, Writing and Speaking. The goal: the TOEFL tab has **two big parts**, the *Mock exam* (saved timed tests) and *AI Training* (practise any section separately). New AI task types would need Worker changes, deployed in Cloudflare by Eldar.
+
 ### After the new design (2026-12-04)
 All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq) are live. Still open:
 - **Inner screens in the new style**: Steps 0–7 are live (PRs 48–55); Steps 8–10 wait for Eldar (see section 2).
