@@ -91,6 +91,8 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 ## 3. Next ideas
 
 ### ⭐ Top priority: redesign vocabulary training (Eldar, 2026-12-08)
+**Designed and approved (2026-12-08), ready to build: follow `design-vocabulary/PLAN.md`** (design and mockups in the same folder). The notes below are the original request.
+
 **Do this next.** Eldar doesn't like the AI vocabulary exercises (*Train vocabulary* on the Words tab: `js/ai-practice.js`, Worker task `vocab` with `type` `fill`, `translate`, `match`) and wants them redesigned from scratch. Vocabulary training in the app in general needs work. Start by asking Eldar what he dislikes and what good practice should look like, then propose a plan before building. Things to look at together:
 - *Train vocabulary* (AI exercises from saved words): the exercise types, how they look, how the answers are checked.
 - *Start review* (free flashcards, spaced review in `js/vocabulary.js`) and how it fits with the AI exercises.
