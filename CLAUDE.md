@@ -19,8 +19,8 @@ A mobile-friendly web app that helps Russian-speaking students prepare for the *
 |---|---|
 | **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* and *Speaking Section* show "Coming soon"; *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, tests 1–8, and *TOEFL Write an E-mail Questions*, tests 1–16, *TOEFL Write for an Academic Discussion*, tests 1–25, and *Writing templates*, which links to *Speaking templates*), *Exam practice* (`practiceMenu`: *Train text*, AI writes a new reading task, and *Random exam*, a mix of saved tasks) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. The final is locked until the last midterm before it is passed (`grLockBy`). Practise tiles: *Random practice* (`grRandom`), *Check my sentence* (`grCheckPage`, AI) and *Grammar exam* (`grExam`, saved in `GP` as `<topic id>-exam`). |
-| **Vocabulary** | *Start review* (free flashcards of the words due today, spaced review: `wReview`, `srDue` in `js/vocabulary.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Academic list* (Academic Word List, sublists 1–3 done so far), *Train vocabulary* (AI exercises from saved words) |
-| **Today** | Greeting, streak pill (opens the streak page; a day counts when the student saves a word, finishes a word review or Train vocabulary exercise, and finishes a Train text exercise), *Continue where you left off* (`contInfo`), TOEFL estimate (`scores`) with target, Today's goals, *Word of the day* |
+| **Vocabulary** | *Today's practice* (app-checked practice of the words due today, harder as each word gets stronger: `wReview` in `js/practice.js`, `srDue` in `js/vocabulary.js`; see "Vocabulary practice" below), *Add my own words* (`addWords` in `js/words.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Academic list* (Academic Word List, sublists 1–3 done so far) |
+| **Today** | Greeting, streak pill (opens the streak page; a day counts when the student saves a word, finishes Today's practice, and finishes a Train text exercise), *Continue where you left off* (`contInfo`), TOEFL estimate (`scores`) with target, Today's goals, *Word of the day* |
 | **Profile** | Avatar and code, *My exam* (date, days left, estimate vs target, *Edit goal* → `goalPage`), streak week, stats, "AI requests today" bar, *My progress*, *Appearance* switch (Auto / Light / Dark), *Explanations* switch (EN / RU), *Install the app* (`installPage`, hidden when already installed), bug-report link, sign out |
 
 Other features:
@@ -63,10 +63,11 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/exam.js` | TOEFL tab: hub with bands and *Recommended next* (`examMenu`), mock exam menu, the Reading tests list (`savedTests`: stats strip, All / To do / Done chips, band chips), random exam, running a timed test (`startMod`, `show`, `endMod`, `modBreak`), pausing and continuing a test (`runSave`, `runResume`, box `toefl_run`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: the tests grid (`listenTests`: Standard / Advanced tiles worked out from the file), loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
 | `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")` |
-| `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) and the saved-word page (`myWord`, with Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
+| `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) *Add my words* (`addWords`), Edit word (`editWord`) and the saved-word page (`myWord`, with Edit, Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here |
-| `js/ai-practice.js` | Train text and Train vocabulary (AI exercises) |
-| `js/vocabulary.js` | Words tab hub (`vocab`), the Dictionary, and spaced review: free flashcards (`wReview`), due words (`srDue`), Learned count |
+| `js/ai-practice.js` | Train text (AI reading exercises) |
+| `js/vocabulary.js` | Words tab hub (`vocab`: Today's practice card, Add my own words), the Dictionary, and the review schedule: due words (`srDue`), `srSet`, Learned count |
+| `js/practice.js` | Today's practice: the rules (`prStep`, `prNext`, `prOptions`, `prGap`, `prCheck`, `prParse`, `wForms`; checked by `node design-vocabulary/checks/practice.check.js`) and the practice screens (`wReview`) |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
 | `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
@@ -125,7 +126,7 @@ Each block of mini-topics ends with a midterm where the syllabus asks for one, a
 `V` saved words · `P` finished tests · `AL` learned academic words · `GP` grammar progress · `ACC` signed-in account · `SY` sync info · `S` the running exam · `D` / `ALL` test data · `R` / `idx` screen history · `GEN` a counter that stops old screens from drawing after the student has moved on.
 
 ### Data saved in the browser (localStorage)
-`toefl_session` (sign-in code), `toefl_vocab`, `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, synced as box `pl`), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (the *Explanations* language from Profile, `ru` or `en`, used by Grammar, test mistake explanations and writing feedback, synced as box `gl`; in code `GRLANG`), `toefl_email` (Write an E-mail drafts, synced as box `em`), `toefl_discussion` (Academic Discussion drafts, synced as box `ds`), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, synced as box `w`), `toefl_goal` (exam date and target score, synced as box `go`), `toefl_last` (the last plan topic, grammar lesson or writing draft for *Continue where you left off*, synced as box `la`; set by `lastNote()` in `js/home.js`), `toefl_srs` (spaced review: `{"word":[box 0–5, "next review day"]}`, synced as box `sr`, one piece per word; box 5 = Learned), `toefl_run` (paused Reading / Listening tests: `{"reading": "<run as JSON text>", "listening": ...}`, synced as box `ru`, one piece per section; `runGet` / `runPut` in `js/exam.js`), `toefl_theme` (the *Appearance* choice in Profile, `light` or `dark`; missing means Auto; not synced, on purpose). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
+`toefl_session` (sign-in code), `toefl_vocab` (saved words: `word`, `pos`, `translation`, `example`, `example_ru`, `src`, `t` = time saved, `u` = time of the last edit), `toefl_progress`, `toefl_academic`, `toefl_grammar`, `toefl_sync`, `toefl_plan` (8-week plan, synced as box `pl`), `toefl_streak` (daily streak, synced as `k`), `toefl_grlang` (the *Explanations* language from Profile, `ru` or `en`, used by Grammar, test mistake explanations and writing feedback, synced as box `gl`; in code `GRLANG`), `toefl_email` (Write an E-mail drafts, synced as box `em`), `toefl_discussion` (Academic Discussion drafts, synced as box `ds`), `toefl_writing` (finished writing tests and last scores, for the ✓ marks in the lists, synced as box `w`), `toefl_goal` (exam date and target score, synced as box `go`), `toefl_last` (the last plan topic, grammar lesson or writing draft for *Continue where you left off*, synced as box `la`; set by `lastNote()` in `js/home.js`), `toefl_srs` (spaced review: `{"word":[box 0–5, "next review day"]}`, synced as box `sr`, one piece per word; box 5 = Learned), `toefl_run` (paused Reading / Listening tests: `{"reading": "<run as JSON text>", "listening": ...}`, synced as box `ru`, one piece per section; `runGet` / `runPut` in `js/exam.js`), `toefl_theme` (the *Appearance* choice in Profile, `light` or `dark`; missing means Auto; not synced, on purpose). `sessionStorage` key `toefl_where` remembers the current screen after a page reload.
 
 ### How cloud sync works (js/account.js)
 The whole saved progress is one object (the "doc") sent with the Worker tasks `load` / `save`: `v` words, `vd` removed words, `p` tests, `la` / `ad` academic words, `g` grammar, `k` streak, and `x` the **boxes**. `syncNow()` loads the cloud copy, merges it with this device (`mergeDoc`), trims it if it is too big (`slimDoc`), saves it on the device (`applyDoc`) and sends it back.
@@ -133,6 +134,7 @@ The whole saved progress is one object (the "doc") sent with the Worker tasks `l
 - **After saving a box on the device, call `xNote("<box>")`.** It notes which pieces changed (times in `SY.xt`) and plans a cloud save: after 2 seconds, or 10 seconds for boxes the student types into (`XSLOW`). Changing a box without `xNote` means the change never reaches other devices.
 - **To sync a new localStorage item:** add it to `XB` (and to `XSLOW` if students type into it), call `xNote` where it is saved, add it to the list in `wipe()`, and if a variable holds it in memory, update that variable in `xApply`.
 - Near the 200,000-character limit `slimDoc` drops: removal notes older than 90 days, then E-mail/Discussion drafts of tests marked done, then the oldest drafts, then old test results.
+- Saved words (`v`): when two devices have the same word, the copy with the newer `u` (edit time, else `t`) wins. A removal (`vd`) still beats a copy saved (`t`) before it.
 - Signing out (`wipe()`) clears all synced items from the device.
 
 ### Cache-busting numbers (`?v=`)
@@ -142,6 +144,23 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
 - `plan.json` → `plan.json?v=1` in `js/plan.js`
+
+## Vocabulary practice (js/practice.js)
+
+*Today's practice* on the Words tab (design in `design-vocabulary/DESIGN.md`) replaces the old flashcards and the AI *Train vocabulary*. No AI, no Worker. Each saved word's level is its review box in `toefl_srs` (0–5):
+
+| Box | Task (level bar step) |
+|---|---|
+| 0 | English word → choose the Russian from 4 (Recognise) |
+| 1 | Russian → choose the English word from 4 (Recall) |
+| 2 | hear the word → choose the Russian from 4 (Listen; shows the word if the device can't speak, or with "Can't listen now?") |
+| 3, 4, 5 | type the word into its example sentence, Russian as a hint (Type); no example with the word → type the English for the Russian |
+
+- The app checks every answer and saves it at once (`srSet`). Right: up one box, next review in 1, 2, 4, 8 or 16 days. Wrong (or *I don't know*): down one box, due tomorrow. Box 5 = Learned.
+- Wrong options come from the other saved words, then the Academic list; same part of speech first; never two options that share a meaning. If there is no wrong option, the word is typed instead.
+- Typing ignores capitals, extra spaces and the kind of apostrophe. Typing the right word in another form gets one free retry.
+- A missed word comes back once at the end (no change). Up to 20 words (`SRMAX`); with nothing due, *Practise early* (10 words; mistakes drop a level, right answers don't raise it). Finishing counts for the streak (`skMark("v")`). The tabs are hidden while `#prx` is on screen.
+- Speech on iPhone must start inside a tap, so `sayWord` for a listening card is called in the tap that opens it.
 
 ## The test library (tests/reading.json)
 
@@ -193,7 +212,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `load` / `save` | Get / store the student's progress (`data`, `ver`) |
 | `lookup` | Translate a clicked word in its sentence; also returns `meaning` (what it means in this text, shown as "here: …" in the popup) |
 | `define` | Dictionary search |
-| `vocab` | Vocabulary exercises (`type`: `fill`, `translate`, `match`) |
+| `vocab` | Old AI vocabulary exercises. **No longer used by the app** (replaced by Today's practice on 2026-12-08); the Worker still has it |
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (Train text) |
 | `explain` | Explain a mistake after a test (in Russian when `lang` is `ru`) |
 | `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback (in Russian when `lang` is `ru`) and a corrected version |

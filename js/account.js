@@ -47,7 +47,7 @@ function mergeDoc(a,b){
  const obj=o=>o&&typeof o=="object"&&!Array.isArray(o)?o:{},arr=o=>Array.isArray(o)?o:[];
  const mx=(x,y)=>{const o={...obj(x)};for(const k in obj(y))o[k]=Math.max(o[k]||0,y[k]||0);return o};
  const vd=mx(a.vd,b.vd),ad=mx(a.ad,b.ad),m={};
- [...arr(a.v),...arr(b.v)].forEach(x=>{if(!x||typeof x.word!="string"||typeof x.translation!="string")return;const k=x.word.toLowerCase();if(!m[k]||(x.t||0)>(m[k].t||0))m[k]=x});
+ [...arr(a.v),...arr(b.v)].forEach(x=>{if(!x||typeof x.word!="string"||typeof x.translation!="string")return;const k=x.word.toLowerCase();if(!m[k]||(x.u||x.t||0)>(m[k].u||m[k].t||0))m[k]=x}); // the newer copy wins: u = last edit (Edit on the word page), else t = when it was saved
  const v=Object.keys(m).filter(k=>vd[k]===undefined||(m[k].t||0)>vd[k]).map(k=>m[k]).sort((x,y)=>(x.t||0)-(y.t||0)||x.word.localeCompare(y.word));
  const l0=mx(a.la,b.la),la={};
  for(const k in l0)if(ad[k]===undefined||l0[k]>ad[k])la[k]=l0[k];

@@ -497,3 +497,49 @@ button.chip{border:0;cursor:pointer}
 .in-acts #ml.on{background:var(--g50);color:var(--g900);box-shadow:inset 0 0 0 1px var(--g700)}
 .pg:has(.in-acts){padding-bottom:84px}
 body.syo .in-acts{bottom:calc(165px + env(safe-area-inset-bottom,0px))}body.syo .pg:has(.in-acts){padding-bottom:170px}
+/* ===== Today's practice (js/practice.js, design-vocabulary/DESIGN.md). The bottom tabs are hidden on these screens. ===== */
+.pr{padding-bottom:96px}
+.pr .ph h1{margin:4px 0 0}
+.pr-lv{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}.pr-lv b{color:var(--g900)}
+.pr-seg{display:flex;gap:4px}.pr-seg i{width:25px;height:5px;border-radius:3px;background:var(--line3)}.pr-seg i.on{background:var(--g700)}
+.pr-again{margin:0;font-size:14px}
+.pr-card{display:flex;flex-direction:column;gap:6px;padding:22px}
+.pr-wt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pr-big{font:800 30px/1.2 var(--hf);letter-spacing:-.02em;color:var(--ink);word-break:break-word}
+.pr-ask{margin:12px 0 0}
+.pr-rv{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.pr-ru{margin:0;font:800 22px/1.25 var(--hf);color:var(--ink)}
+.pr-ls{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0;text-align:center}
+.pr-play{width:88px;height:88px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pr-play .mi{width:34px;height:34px}
+.pr-opts{display:flex;flex-direction:column;gap:10px}
+.pr-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line3);border-radius:16px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
+.pr-opt em{flex:none;font:600 13px Inter,system-ui,sans-serif;font-style:normal}
+.pr-opt:disabled{cursor:default;opacity:1}.pr-opt.off{color:var(--muted)}
+.pr-opt.good{border-color:var(--ok);background:var(--g50);color:var(--g900)}
+.pr-opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--bad)}
+.pr-fb{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--g50);color:var(--g900);font-size:14px;line-height:1.45}
+.pr-fb b{font-size:16px}
+.pr-fb.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--bad)}
+.pr-fb.amb{background:var(--amber-50);color:var(--amber-ink)}
+.pr-sent{margin:0;font-size:19px;line-height:1.9}
+.pr-gap{display:inline-block;min-width:110px;padding:0 10px;border-bottom:2px solid var(--g700);text-align:center;font-weight:700;line-height:1.5}
+.pr-gap.ok{color:var(--g700)}.pr-gap.no{color:var(--g700)}
+.pr-tf{display:flex;flex-direction:column;gap:6px}.pr-tf label{font-size:14px}
+.pr-in{width:100%;min-height:52px;padding:12px 16px;font:600 17px Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line3);border-radius:16px}
+.pr-in.amb{border-color:var(--amber)}.pr-in.no{border-color:var(--bad)}.pr-in.ok{border-color:var(--ok)}
+.pr-in:focus-visible,.pr-opt:focus-visible,.pr-play:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pr-act{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;max-width:720px;margin:0 auto;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.pr-act .btn{flex:1;min-height:52px}.pr-act .lnk{padding:12px 20px;font-size:16px}
+.pr-sc{display:flex;flex-direction:column;gap:6px;padding:24px}.pr-sc b{font:800 44px/1 var(--hf);color:var(--g900)}
+.pr-h2{font:700 18px/1.3 var(--hf);margin:0 0 10px}
+.pr-tm{flex:none;font-size:14px;font-weight:600;color:var(--bad)}
+body.syo .pr{padding-bottom:180px}
+.wadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px}.wadd .mi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* Add my words and Edit word (js/words.js) */
+.aw-l{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.aw-t{width:100%;min-height:120px;padding:14px 16px;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line3);border-radius:16px;resize:vertical}
+.aw-t:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.aw-s{flex:none;font-size:14px;font-weight:600}.aw-s.ready{color:var(--ok)}.aw-s.saved{color:var(--muted)}.aw-s.fix{color:var(--amber-ink)}
+.aw-n{margin:10px 0 0;font-size:14px}
+#mwe{width:100%}
