@@ -566,3 +566,4 @@ body.syo .pr{padding-bottom:180px}
 .fg-w.no{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
 .fg-s:focus-visible,.fg-w:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pr-act:has(>[hidden]:only-child){display:none}
+.dc-w{letter-spacing:.02em}.dc-w mark{background:none;color:var(--bad);text-decoration:underline;text-underline-offset:4px}

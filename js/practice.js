@@ -391,3 +391,73 @@ function hearChoose(){rs("hearChoose");
  };
  draw();
 }
+
+// ===== EXERCISE LIBRARY: DICTATION =====
+// Hear a saved word and type it. Up to 10 words. The Russian meaning is behind "Show the meaning" (no penalty; it helps
+// with words that sound alike). The word typed in another form gets one free retry. A wrong answer moves the word down
+// one level, due tomorrow (same rule as the other exercises); right answers don't move words up.
+const DCN=10;
+// "right", "form" (another form of the word) or "wrong". Capitals, extra spaces and the kind of apostrophe don't matter.
+const dcCheck=(typed,word)=>prCheck(typed,word,word);
+// The word's letters, each with true if the student typed it (in order) or false if it was missed or changed.
+function dcDiff(typed,word){
+ const a=prNorm(typed),w=String(word||""),b=w.toLowerCase(),n=a.length,m=b.length;
+ const L=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const out=[...w].map(ch=>[ch,false]);
+ for(let i=0,j=0;i<n&&j<m;){if(a[i]==b[j]){out[j][1]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return out;
+}
+function dictation(){rs("dictation");
+ closePop();
+ const tok=GEN,list=mpWords().slice(0,DCN),miss=[];let i=0;
+ const shell2=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Dictation</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
+ const stop=()=>document.getElementById("prc").onclick=goBack;
+ if(!prCanSay()){app.innerHTML=shell2("Dictation",`<div class="wc"><p style="margin:0">This device can't play English speech, so this exercise can't run here. Try it on another phone or browser.</p></div>`);stop();return}
+ if(!list.length){app.innerHTML=shell2("Dictation",`<div class="wc"><p style="margin:0 0 12px">Save a word first. Tap any word in a text, look one up, or add your own.</p><button class="btn" id="dca">Add my own words</button></div>`);stop();document.getElementById("dca").onclick=()=>swap(addWords);return}
+ const end=()=>{
+  app.innerHTML=shell2("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">spelled right</span></div>
+  ${miss.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${miss.map((x,k)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span><button class="in-play" data-k="${k}" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="dcb">Back to Words</button><button class="btn" id="dcg">Play again</button></div>`);
+  stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>sayWord(miss[+b.dataset.k].word));
+  document.getElementById("dcb").onclick=()=>{if(ok())goBack()};
+  document.getElementById("dcg").onclick=()=>{if(ok())swap(dictation)};
+ };
+ // draw() always runs inside a tap (the Words tab row, Next word, Play again), which iPhone needs to allow speech.
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(i>=list.length){end();return}
+  const x=list[i],t0=Date.now(),ok=()=>tok===GEN&&Date.now()-t0>350;
+  let done=false,formTried=false,hint=false;scrollTo(0,0);sayWord(x.word);
+  const paint=(state,typed)=>{
+   const right=state=="right";
+   app.innerHTML=shell2(`Word ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
+   <div class="wc pr-card"><div class="pr-ls"><button class="pr-play" id="dcp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">${done?"":"Tap to hear it again. Type the word you hear."}</p>
+   ${done||hint?`<p class="pr-ru" style="margin:0">${esc(x.translation||"")}</p>`:`<button class="lnk" id="dch">Show the meaning</button>`}</div>
+   ${done&&!right?`<div class="pr-rv" style="text-align:center"><p class="pr-ru dc-w">${dcDiff(typed,x.word).map(([ch,k])=>k?esc(ch):`<mark>${esc(ch)}</mark>`).join("")}</p></div>`:""}</div>
+   <form id="dcf" class="pr-tf"><label for="dci" class="muted">Your answer</label><input id="dci" class="pr-in${state=="form"?" amb":done?right?" ok":" no":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type the word"${done?" readonly":""}></form>
+   ${state=="form"?`<div class="pr-fb amb" role="status"><b>Right word, different form</b><span>Type the word the way it was saved. Try once more. No penalty.</span></div>`
+    :done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite: "+esc(x.word)}</b><span>${right?"Well spelled.":(typed?"The letters you missed are marked. ":"")+"The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`:""}
+   <div class="pr-act">${done?`<button class="btn" id="dcn">Next word</button>`:`<button class="lnk" id="dcd">I don't know</button><button class="btn" id="dck">Check</button>`}</div>`);
+   stop();
+   const inp=document.getElementById("dci");inp.value=typed||"";
+   document.getElementById("dcp").onclick=()=>sayWord(x.word);
+   const h=document.getElementById("dch");if(h)h.onclick=()=>{hint=true;paint(state,inp.value)};
+   const finish=v=>{done=true;const r=dcCheck(v,x.word)=="right";if(!r){miss.push(x);const m=mpMiss(srOf(x.word)[0]);srSet(x.word,[m[0],srAdd(m[1])])}paint(r?"right":"wrong",v)};
+   const check=()=>{
+    if(done||!ok())return;const v=inp.value;if(!prNorm(v)){inp.focus();return}
+    if(dcCheck(v,x.word)=="form"&&!formTried){formTried=true;paint("form",v);return}
+    finish(v);
+   };
+   const next=()=>{if(done&&ok()){i++;draw()}};
+   document.getElementById("dcf").onsubmit=e=>{e.preventDefault();done?next():check()};
+   const k=document.getElementById("dck");if(k)k.onclick=check;
+   const d=document.getElementById("dcd");if(d)d.onclick=()=>{if(!done&&ok())finish("")};
+   const n=document.getElementById("dcn");if(n){n.onclick=next;n.focus({preventScroll:true})}else inp.focus({preventScroll:true});
+  };
+  paint("");
+ };
+ draw();
+}
