@@ -91,6 +91,11 @@ body.sh main{padding-bottom:110px}
 .grid .pl-good{background:color-mix(in srgb,var(--ok) 24%,var(--surface));border-color:var(--ok)}.grid .pl-bad{background:color-mix(in srgb,var(--bad) 20%,var(--surface));border-color:var(--bad)}
 .opt:disabled{cursor:default;opacity:1}
 .pl-why{background:var(--g50);border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin:4px 0 0;font-size:15px}.pl-why p{margin:6px 0 0}
+/* 8-week plan questions: a chosen answer is grey (not green) until "Check answers", so it never looks "correct" too early. A wrong answer's explanation is red. */
+.pl-quiz .opt.sel{border-color:var(--ink);background:var(--line2);color:var(--ink)}.pl-quiz .opt.sel>b:first-child{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.pl-quiz .grid .done{background:var(--line2);border-color:var(--muted)}.pl-sq.sel{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.pl-why.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border-left-color:var(--bad)}
+.pl-fix{margin:0 4px 0 6px;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--ok) 20%,var(--surface));color:var(--ink);font-weight:600;white-space:nowrap}
 .pl-ta{display:block;width:100%;min-height:120px;resize:vertical;padding:10px 12px;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px}
 .pl-ta:focus-visible,.pl-mrow select:focus-visible,.pl-gap input:focus-visible,.pl-slot:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .pl-model{background:var(--g50);border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px}

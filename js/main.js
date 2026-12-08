@@ -38,6 +38,9 @@ function resume(){
 }
 window.addEventListener("beforeunload",e=>{if(guard){e.preventDefault();e.returnValue=""}});
 function start(){if(ACC){LS=Date.now();resume();syncNow()}else login()}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ACC&&Date.now()-LS>30000){LS=Date.now();syncNow()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ACC&&Date.now()-LS>30000){LS=Date.now();syncNow()}
+ // The student switches app, locks the phone or closes the tab: save unsaved progress to the cloud now,
+ // instead of waiting for the usual 2–10 seconds (the phone may stop the page before then)
+ if(document.hidden&&ACC&&SY.dirty){clearTimeout(ST);syncNow()}});
 history.replaceState({i:0},"");R[0]=home;
 load().then(start);

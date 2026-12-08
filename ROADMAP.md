@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-06, added Eldar's launch plan (section 3). Everything up to PR 56 is merged; next is Step 8, 9 or 10 when Eldar chooses._
+_Last updated: 2026-12-08, fixed three 8-week plan bugs (missing letters answers, reading colours, saving) and added the **vocabulary training redesign as the top priority** (section 3). Everything up to PR 57 is merged; **next: the vocabulary training redesign**._
 
 ---
 
@@ -87,6 +87,13 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 
 ## 3. Next ideas
 
+### ⭐ Top priority: redesign vocabulary training (Eldar, 2026-12-08)
+**Do this next.** Eldar doesn't like the AI vocabulary exercises (*Train vocabulary* on the Words tab: `js/ai-practice.js`, Worker task `vocab` with `type` `fill`, `translate`, `match`) and wants them redesigned from scratch. Vocabulary training in the app in general needs work. Start by asking Eldar what he dislikes and what good practice should look like, then propose a plan before building. Things to look at together:
+- *Train vocabulary* (AI exercises from saved words): the exercise types, how they look, how the answers are checked.
+- *Start review* (free flashcards, spaced review in `js/vocabulary.js`) and how it fits with the AI exercises.
+- Step 9 (Practise for Academic sublists, see section 2), which could use the same new exercises.
+- Any Worker change must also be deployed in Cloudflare by Eldar.
+
 ### Launch plan (Eldar, 2026-12-06)
 The big steps from now to selling the app, in this order. Nothing here is started yet.
 1. **Alpha test and feedback.** A small group of students uses the app; collect what they say and fix the important problems.
@@ -143,6 +150,10 @@ Roughly in the order they came up. Nothing here is started.
 - **The exam timer is still the "tick counter".** Eldar decided to leave it; listed only so the list is complete.
 - ~~**Old code that's no longer needed.**~~ Removed in PR #36 (merged 2026-12-03): `parseCSV()` (the old Google Sheets reader) and the built-in backup tests (`js/builtin-tests.js`) are gone.
 
+- ~~**8-week plan: "Show answers" in Missing letters replaced the student's letters.**~~ Fixed (2026-12-08): the student's letters stay (red when wrong) and the correct word appears in green next to each wrong word; the button becomes *Hide answers*.
+- ~~**8-week plan: Reading (and Listening) questions looked green all the time.**~~ Fixed (2026-12-08): a chosen answer and the answered question numbers are grey until *Check answers*; after it, right is green and wrong is red (the explanation box too).
+- ~~**8-week plan progress seemed not to be saved.**~~ Fixed (2026-12-08), two causes: (1) plan answers wait 10 seconds before the cloud save, so closing the app or locking the phone right after an exercise kept them only on that device; now the app saves to the cloud straight away when it goes to the background or is closed. (2) A plan screen that was already open didn't redraw when the cloud brought progress from another device, so it showed old ticks; now it redraws (keeping the open steps and scroll). Note: a step only gets its ✓ after *Check* / *Check answers* / the step's Done button, not after just answering.
+
 ### Other known limitations
 - **Two icons share the name `i-check`.** `js/grammar.js` adds its own `i-check` (a tick inside a circle) next to the plain tick in `index.html`, and the browser uses the Grammar one everywhere. New screens that need a plain tick draw it themselves (the Sublist circle does). Renaming one of them would fix it, but check every place that uses `#i-check` first.
 
@@ -173,6 +184,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-08 | **Vocabulary training redesign is the top priority** for the next piece of work (section 3). | Eldar doesn't like the AI vocabulary exercises. |
 | 2026-12-06 | **Launch plan:** alpha feedback first, then move to a private repository + Cloudflare hosting, then protect the content, then prepare for sale (section 3). | Eldar's plan. |
 | 2026-12-05 | **Inner screens are built one step at a time** (Steps 0–10 of `design-inner-screens/NEW-FEATURES.md`, one pull request each); Eldar checks each one before the next. The academic word page keeps a small **"Next word" link** that the design didn't have. The e-mail list uses new `summary` and `category` fields (the gym test is Shopping). | Eldar's choices on 2026-12-05. Steps 8–10 need his OK before starting. |
 | 2026-12-05 | **A saved word counts as "learned" at a 16-day review gap** (`LEARNED_DAYS` in `js/words.js`), not 21 as the design said. | The longest gap in the spaced review is 16 days (box 5), so 21 could never be reached. Same rule as the Learned count on the Words tab. Eldar agreed. |

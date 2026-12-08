@@ -65,7 +65,7 @@ async function planTopic(n,open){rs("planMenu");
   <div class="pl-row"><button class="btn alt" id="hideDef">Hide definitions</button><button class="btn" data-done="words">I know these words ✓</button></div>
   <div class="pl-words" id="wgrid">${t.words.map(w=>`<div class="pl-wc"><b class="pl-w" data-ctx="${esc(w.ex)}">${plW(w.w)}</b> <i class="muted">${esc(w.pos)}</i><div class="pl-d">${plW(w.d)}</div><div class="pl-ex">${plW(w.ex)}</div></div>`).join("")}</div>`);
  // 2. Reading (texts may contain simple formatting like <mark> and <em>, so they are not escaped)
- h+=sec("reading",2,"",`<h3>${plW(R.title)}</h3><p class="muted">Tap any word to translate it. In the answers, this works after you check them.</p><div class="passage pl-passage" id="rPassage"></div><div id="rQuiz"></div>`);
+ h+=sec("reading",2,"",`<h3>${plW(R.title)}</h3><p class="muted">Tap any word to translate it. In the answers, this works after you check them.</p><div class="passage pl-passage" id="rPassage"></div><div id="rQuiz" class="pl-quiz"></div>`);
  // 3. Summary
  h+=sec("summary",3,"3–4 sentences",`<p class="muted">Without looking at the passage, write a summary of <b>${esc(R.title)}</b> in 3–4 sentences (50–80 words). Use at least <b>three</b> key words from this topic. Then compare with the model.</p>
   <textarea class="pl-ta" id="sumTa" data-k="sum${n}" aria-label="Your summary">${esc(PL["sum"+n]||"")}</textarea>
@@ -77,7 +77,7 @@ async function planTopic(n,open){rs("planMenu");
   if(typeof p==="string")return plW(p);
   const k=`f${n}-${fi++}`,saved=String(PL[k]||"");
   const slots=Array.from(p.miss,(_,i)=>{const c=saved[i]||"";return `<input class="pl-slot" type="text" maxlength="1" value="${/^[a-z]$/i.test(c)?c:""}" aria-label="Word ${fi}, letter ${i+1} of ${p.miss.length}" autocomplete="off" autocapitalize="off" spellcheck="false">`}).join("");
-  return `<span class="pl-lw" data-fill-key="${k}" data-miss="${esc(p.miss)}">${esc(p.shown)}${slots}</span>`}).join("");
+  return `<span class="pl-lw" data-fill-key="${k}" data-miss="${esc(p.miss)}" data-word="${esc(p.shown+p.miss)}">${esc(p.shown)}${slots}</span>`}).join("");
  h+=sec("letters",4,t.fill.title,`<p class="muted">Type one letter in each box to complete the words in the paragraph.</p><div class="pl-fill" id="fillp">${fp}</div>
   <div class="pl-row"><button class="btn" id="fCheck">Check</button><button class="btn alt" id="fShow">Show answers</button><b id="fScore" role="status"></b></div>`);
  // 5. Listening
@@ -88,7 +88,7 @@ async function planTopic(n,open){rs("planMenu");
   <textarea class="pl-ta" id="lectureNotes" data-k="notes${n}" rows="4">${esc(PL["notes"+n]||"")}</textarea>
   <details class="ga" id="lectureScript"><summary>Lecture script</summary>${Lc.tr.split(/\n+| {3,}/).map(x=>`<p>${plW(x)}</p>`).join("")}</details>
   <div id="lLocked" class="pl-row"><button class="btn alt" id="lOpen">Go to questions</button></div>
-  <div id="lQuiz" hidden></div>
+  <div id="lQuiz" class="pl-quiz" hidden></div>
   <div class="pl-box" id="retell" hidden><h3>Retell the talk</h3>
    <p class="muted">Use your notes and the key words to retell the talk in 60–90 seconds.</p>
    <div class="pl-row"><button class="btn" data-timer="90">Start 90-second retell</button><b class="timer pl-t"></b></div>
@@ -168,11 +168,11 @@ function plQuiz(n,kind,qs,passage,onCheck){
     return ` <button class="pl-sq${picked===i?" sel":""}" type="button" data-sq="${i}" aria-label="${l?"Location "+l:"Square "+num}" ${ck?"disabled":""}>${l||num}</button> `})}</p>`}).join("");
    $p("rPassage").querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>pick(+b.dataset.sq));
   }
-  host.innerHTML=`<div class="pl-qh"><b>Question ${pos+1} of ${qs.length}</b><span class="muted" role="status">${ck?`<b class="ok">${score}/${qs.length} correct</b>`:`${count}/${qs.length} answered`}</span></div>
+  host.innerHTML=`<div class="pl-qh"><b>Question ${pos+1} of ${qs.length}</b><span class="muted" role="status">${ck?`<b>${score}/${qs.length} correct</b>`:`${count}/${qs.length} answered`}</span></div>
    <div class="grid">${qs.map((_,i)=>{const a=ans(i),cls=ck?(a===AB.indexOf(qs[i].answer)?"pl-good":"pl-bad"):(a!==null?"done":"");return `<button class="${cls}${i===pos?" cur":""}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`}).join("")}</div>
    <div class="q">${plWrap(q.stem)}</div>
    ${q.options.map((o,i)=>`<button class="opt${ck?" locked":""}${ck&&i===right?" good":ck&&i===picked?" bad":!ck&&i===picked?" sel":""}" data-o="${i}"><b>${AB[i]}.</b> ${plWrap(o)}</button>`).join("")}
-   ${ck?`<div class="pl-why"><b>${picked===right?"Correct":"Correct answer: "+q.answer}</b>${q.why?`<p>${plWrap(q.why)}</p>`:""}${q.others&&q.others.length?`<details class="ga"><summary>Other choices</summary>${q.others.map(o=>`<p>${plWrap(o)}</p>`).join("")}</details>`:""}</div>`:""}
+   ${ck?`<div class="pl-why${picked===right?"":" bad"}"><b>${picked===right?"Correct":"Correct answer: "+q.answer}</b>${q.why?`<p>${plWrap(q.why)}</p>`:""}${q.others&&q.others.length?`<details class="ga"><summary>Other choices</summary>${q.others.map(o=>`<p>${plWrap(o)}</p>`).join("")}</details>`:""}</div>`:""}
    <div class="pl-row"><button class="btn alt" data-s="-1" ${pos===0?"disabled":""}>‹ Back</button><button class="btn alt" data-s="1" ${pos===qs.length-1?"disabled":""}>Next ›</button>
    ${ck?`<button class="btn alt pl-end" id="${key}rt">Try again</button>`:`<button class="btn pl-end" id="${key}ck" ${count===qs.length?"":"disabled"}>Check answers</button>`}</div>`;
   host.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{pos=+b.dataset.q;draw()});
@@ -191,7 +191,9 @@ function plLetters(n){
  const panel=$p("fillp"),groups=[...panel.querySelectorAll(".pl-lw")],slots=[...panel.querySelectorAll(".pl-slot")],score=$p("fScore");
  const read=g=>[...g.querySelectorAll(".pl-slot")].map(s=>s.value||" ").join("");
  const isRight=g=>read(g).toLowerCase()===g.dataset.miss.toLowerCase();
- const store=s=>{const g=s.closest(".pl-lw");PL[g.dataset.fillKey]=read(g).trimEnd();savePL();g.classList.remove("good","bad");score.textContent=""};
+ // The green correct word shown after a wrong word by "Show answers"
+ const fix=g=>{const f=g.nextElementSibling;return f&&f.classList.contains("pl-fix")?f:null};
+ const store=s=>{const g=s.closest(".pl-lw");PL[g.dataset.fillKey]=read(g).trimEnd();savePL();g.classList.remove("good","bad");const f=fix(g);if(f)f.remove();if(!panel.querySelector(".pl-fix"))$p("fShow").textContent="Show answers";score.textContent=""};
  slots.forEach((s,i)=>{
   s.addEventListener("focus",()=>s.select());
   s.addEventListener("input",()=>{s.value=s.value.replace(/[^a-z]/gi,"").slice(0,1);store(s);if(s.value&&slots[i+1])slots[i+1].focus()});
@@ -200,8 +202,28 @@ function plLetters(n){
    else if(e.key==="ArrowLeft"&&p){e.preventDefault();p.focus()}
    else if(e.key==="ArrowRight"&&x){e.preventDefault();x.focus()}});
  });
- $p("fCheck").onclick=()=>{let ok=0;groups.forEach(g=>{const r=isRight(g);g.classList.toggle("good",r);g.classList.toggle("bad",!r);if(r)ok++});score.textContent=`${ok}/${groups.length}`;plMark(n,"letters")};
- $p("fShow").onclick=()=>groups.forEach(g=>{if(isRight(g))return;g.querySelectorAll(".pl-slot").forEach((s,i)=>s.value=g.dataset.miss[i]);g.classList.remove("good");g.classList.add("bad")});
+ const check=()=>{let ok=0;groups.forEach(g=>{const r=isRight(g);g.classList.toggle("good",r);g.classList.toggle("bad",!r);if(r)ok++});score.textContent=`${ok}/${groups.length}`;plMark(n,"letters")};
+ $p("fCheck").onclick=check;
+ // "Show answers" keeps the student's own letters (red when wrong) and puts the correct word next to each wrong one. Press again to hide.
+ const sb=$p("fShow");
+ sb.onclick=()=>{
+  if(panel.querySelector(".pl-fix")){panel.querySelectorAll(".pl-fix").forEach(f=>f.remove());sb.textContent="Show answers";return}
+  check();groups.forEach(g=>{if(!isRight(g))g.insertAdjacentHTML("afterend",`<span class="pl-fix" title="Correct word">${esc(g.dataset.word)}</span>`)});
+  if(panel.querySelector(".pl-fix"))sb.textContent="Hide answers"};
+}
+
+// Called by syncNow() (js/account.js) when the cloud brought plan progress from another device.
+// If an 8-week plan screen is open, it is drawn again so it shows that progress. The open steps and
+// the scroll position are kept. It waits if the student is typing, a timer is running or the talk is playing.
+function plRefresh(){
+ let w="";try{w=sessionStorage.getItem("toefl_where")||""}catch(e){}
+ if(w!=="planMenu"||guard||!R[idx])return;
+ const a=document.activeElement;if(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+ if([...app.querySelectorAll(".pl-t")].some(t=>t.textContent&&t.textContent!=="Time!"))return;
+ const au=$p("lectureAudio");if(au&&!au.paused)return;
+ const open=[...app.querySelectorAll(".pl-sec[open]")].map(d=>d.dataset.sec),y=scrollY;
+ GEN++;closePop();const g=GEN;
+ Promise.resolve(R[idx]()).then(()=>{if(GEN!==g)return;app.querySelectorAll(".pl-sec").forEach(d=>d.open=open.includes(d.dataset.sec));scrollTo(0,y)});
 }
 
 // Count-down timer next to a button (stops when the student leaves the screen)
