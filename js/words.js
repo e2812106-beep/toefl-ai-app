@@ -7,10 +7,9 @@ let P=[];try{const p=JSON.parse(localStorage.getItem("toefl_progress")||"[]");if
 const saveP=()=>{try{localStorage.setItem("toefl_progress",JSON.stringify(P))}catch(e){}changed()};
 const hasV=w=>V.some(x=>x.word.toLowerCase()==w.toLowerCase());
 const CACHE={};
-// Like wrap(), but the given words (and their -s, -ed, -ing forms) are bold. Used for examples on the word pages.
+// Like wrap(), but the given words (and their -s, -ed, -ing forms, from wForms) are bold. Used for examples on the word pages.
 function wrapHi(s,forms){
- const V2=new Set();(forms||[]).forEach(f=>{f=String(f||"").toLowerCase().trim();if(!f||f.includes(" "))return;const e=f.replace(/e$/,""),y=f.replace(/y$/,"i"),dd=/[^aeiou][aeiou][bdgmnprt]$/.test(f)?f+f.slice(-1):f;
-  [f,f+"s",f+"es",f+"d",f+"ed",f+"ing",e+"ing",e+"ed",y+"es",y+"ed",dd+"ed",dd+"ing"].forEach(x=>V2.add(x))});
+ const V2=new Set();(forms||[]).forEach(f=>wForms(f).forEach(x=>V2.add(x))); // wForms is in js/practice.js
  return wrap(s).replace(/<span class="w">([^<]+)<\/span>/g,(m,w)=>V2.has(w.toLowerCase())?`<span class="w"><b>${w}</b></span>`:m);
 }
 const wrap=s=>{let o="",l=0;for(const m of s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){o+=esc(s.slice(l,m.index))+`<span class="w">${m[0]}</span>`;l=m.index+m[0].length}return o+esc(s.slice(l))};
