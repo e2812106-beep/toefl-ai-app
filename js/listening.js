@@ -31,7 +31,8 @@ async function loadListening(){
 }
 // Listening tests grid (design-inner-screens, screen 02). Tests are split into two groups by their Module 2:
 // Standard = an easy Module 2, Advanced = a hard one (read from tests/listening.json, so new tests sort themselves).
-// A tile is green with the band of its latest run in P (name "Listening · Test 5"), or white when not done.
+// A tile is green with the band of its latest run in P (name "Listening · Test 5"), amber with "M1"/"M2" when the test
+// is paused in that module (toefl_run, js/exam.js), or white when not done.
 const lsQn=(L,n)=>{const ids=L.tasks.filter(t=>t.test==n).map(t=>t.id);return L.q.filter(q=>ids.includes(q.task)).length};
 async function listenTests(){rs("listenTests");
  const tok=GEN;
@@ -42,22 +43,23 @@ async function listenTests(){rs("listenTests");
  const last={};for(const x of P){const n=x.name.startsWith("Listening \u00B7 ")?x.name.slice(12):"";if(names.includes(n)&&(!last[n]||x.d>=last[n].d))last[n]=x}
  const bands=Object.values(last).map(testBand),done=bands.length;
  const sub=names.length?`${names.length} tests \u00B7 ${done?`${done} done \u00B7 average band ${bandTxt(half(bands.reduce((a,b)=>a+b,0)/done))}`:"none done yet"}`:"";
- const hard=n=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level=="hard");
+ const hard=n=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level=="hard"),pr=runGet("listening"); // pr: the paused Listening test, if any
  const group=(title,list,m2)=>{if(!list.length)return"";
   const qs=[...new Set(list.map(n=>lsQn(L,n)))].sort((a,b)=>a-b),qt=qs.length>1?`${qs[0]}\u2013${qs[qs.length-1]}`:qs[0];
-  return `<div style="display:flex;flex-direction:column;gap:10px">${secHead(title,`${qt} questions \u00B7 ${m2} Module 2`)}<div class="in-tiles">${list.map(n=>{const m=n.match(/\d+/),x=last[n];
-   return testTile({n:m?m[0]:n,status:x?"done":"new",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div></div>`};
+  return `<div style="display:flex;flex-direction:column;gap:10px">${secHead(title,`${qt} questions \u00B7 ${m2} Module 2`)}<div class="in-tiles">${list.map(n=>{const m=n.match(/\d+/),x=last[n],pz=pr&&pr.test===n;
+   return testTile({n:m?m[0]:n,status:pz?"paused":x?"done":"new",chip:pz?"M"+pr.mod:"",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div></div>`};
  app.innerHTML=`<div class="pg">${head(sub)}
  <div class="in-tip"><svg class="mi" aria-hidden="true"><use href="#i-head"/></svg><p>Use headphones. Each clip plays <b>once</b>, like the real exam.</p></div>
  ${LERR?`<div class="wc warn"><p>${esc(LERR)}</p>${L?"":`<button class="btn" id="re" style="margin-top:10px">Try again</button>`}</div>`:""}
  ${names.length?group("Standard",names.filter(n=>!hard(n)),"easier")+group("Advanced",names.filter(hard),"harder")
-  +`<div class="in-leg"><span><i class="ok"></i>Done, with band</span><span><i></i>New</span></div>`:L?'<div class="wc"><p>No listening tests yet.</p></div>':""}</div>`;
+  +`<div class="in-leg"><span><i class="ok"></i>Done, with band</span><span><i class="amb"></i>Paused (M1 / M2)</span><span><i></i>New</span></div>`:L?'<div class="wc"><p>No listening tests yet.</p></div>':""}</div>`;
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>lIntro(nm))});
  if(!L)document.getElementById("re").onclick=()=>swap(listenTests);
 }
 function lIntro(name){
  if(!LALL){swap(listenTests);return}
  D.tasks=LALL.tasks.filter(t=>t.test==name);D.q=LALL.q;S.sec="listening";
+ const pr=runOf("listening",name); // a paused run of this test (js/exam.js)
  // Module 1 and an easy Module 2 are needed. The hard Module 2 is optional: without it, everyone gets the easy one.
  // Module 1 and at least one version of Module 2 (easy or hard) are needed. With only one version, everyone gets that one.
  const noHard=!build(2,"hard").length,noEasy=!build(2,"easy").length;
@@ -68,9 +70,11 @@ function lIntro(name){
  <span class="muted">The clock stops while a recording plays, so this is your time for answering. Use headphones.</span></div>
  ${(noHard||noEasy)&&!empty.length?`<div class="card"><span class="muted">This test has only the ${noHard?"easy":"hard"} version of Module 2, so everyone gets that one.</span></div>`:""}
  ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/listening.json.</p></div>`:""}
- <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
+ ${pr&&!empty.length?runCard(pr):""}
+ <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":pr?`<span style="display:flex;gap:8px"><button class="btn alt" id="go">Start again</button><button class="btn" id="rc">Continue</button></span>`:`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;
- if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="listening";S.name="Listening · "+name;S.scores=[];S.hist=[];S.level=null;S.noHard=false;S.noEasy=false;S.played={};S.items=build(1);go(()=>startMod(1))};
+ if(pr&&!empty.length)document.getElementById("rc").onclick=()=>runResume("listening");
+ if(!empty.length)document.getElementById("go").onclick=()=>{if(pr)runPut("listening",null);S.sec="listening";S.name="Listening · "+name;S.scores=[];S.hist=[];S.level=null;S.noHard=false;S.noEasy=false;S.played={};S.items=build(1);go(()=>startMod(1))};
 }
 // One screen of a Listening module. Called by show() in js/exam.js.
 function lShow(){

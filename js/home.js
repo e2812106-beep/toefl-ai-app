@@ -38,6 +38,7 @@ function contInfo(){
  if(Array.isArray(v)){
   if(v[0]=="pl"&&plProg(v[1])<PLSEC.length){const n=v[1],d=plProg(n);return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:v[2]||`Topic ${n}`,p:d/PLSEC.length,st:`Step ${d+1} of ${PLSEC.length}`,go:()=>go(()=>planTopic(n))}}
   if(v[0]=="gr"){const r=grRec(v[1])||{},pr=(r.pr||[]).length,d=(r.o?1:0)+Math.min(2,pr)+(r.ok?1:0);if(d<4){const stg=d<1?"learn":d<3?"practice":"test";return {src:"Grammar",sub:"Grammar lesson",t:v[2],p:d/4,st:`Step ${d+1} of 4 \u00B7 ${["Learn","Practice 1","Practice 2","Mini-test"][d]}`,go:()=>go(()=>grLesson(v[3],v[1],stg))}}}
+  if(v[0]=="run"){const r=runOf(v[1],v[2]);if(r)return {src:v[1]=="listening"?"Listening":"Reading",sub:"Paused test",t:r.test,p:(r.mod-1)/2+(r.n?(r.i||0)/r.n/2:0),st:runLine(r),go:()=>runResume(v[1]),btn:"Continue"}}
   if((v[0]=="em"||v[0]=="ds")&&(W[v[0]]||{})[v[1]]==null){const i=v[1],k=v[0];return {src:"Writing",sub:"Your draft is saved",t:v[2],p:null,st:"",go:()=>go(()=>(k=="em"?emRun:dsRun)(i))}}
  }
  let n=1;while(n<=16&&plProg(n)>=PLSEC.length)n++;

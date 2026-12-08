@@ -5,14 +5,22 @@ const goBack=()=>history.back();
 function go(fn){R.length=idx+1;R.push(fn);idx++;history.pushState({i:idx},"");guard=false;GEN++;closePop();fn()}
 function swap(fn){R[idx]=fn;guard=false;GEN++;closePop();fn()}
  function toExams(){let k=-1;for(let i=idx-1;i>=0;i--)if(R[i]===examMenu){k=i;break}k>=0?history.go(k-idx):go(examMenu)}
+// "Leave this test?" A Reading or Listening test can also be saved to continue later (runSave in js/exam.js):
+// "Save and leave" keeps it, "Leave without saving" also removes an older saved copy of the same test.
 function leaveDialog(target){
  const old=document.getElementById("ov");if(old)old.remove();
  const label=guard||"exercise",o=document.createElement("div");o.id="ov";o.className="ov";
- o.innerHTML=`<div class="card"><b>Leave this ${label}?</b><p style="margin:6px 0 12px">Your progress will be lost.</p><div class="row" style="margin:0"><button class="btn alt" id="stay">Stay</button><button class="btn" id="leave">Leave</button></div></div>`;
+ const can=typeof runCan=="function"&&runCan(),other=can&&runGet(S.sec),rep=other&&other.name!==S.name?other.test:"";
+ o.innerHTML=can?`<div class="card" role="dialog" aria-modal="true" aria-label="Leave this test"><b>Leave this test?</b><p style="margin:6px 0 12px">Save it to continue later from this question, with the time you have left.${rep?` This replaces your paused ${esc(rep)}.`:""}</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="save">Save and leave</button><button class="btn alt" id="leave">Leave without saving</button><button class="btn alt" id="stay">Stay</button></div></div>`
+  :`<div class="card"><b>Leave this ${label}?</b><p style="margin:6px 0 12px">Your progress will be lost.</p><div class="row" style="margin:0"><button class="btn alt" id="stay">Stay</button><button class="btn" id="leave">Leave</button></div></div>`;
  document.body.appendChild(o);
+ const out=()=>{o.remove();clearInterval(S.tick);if(S.live&&S.sec=="listening"&&typeof lStop=="function")lStop();S.live=false;guard=false;GEN++;R[idx]=null;history.go(target-idx)};
  document.getElementById("stay").onclick=()=>o.remove();
- document.getElementById("leave").onclick=()=>{o.remove();clearInterval(S.tick);guard=false;GEN++;R[idx]=null;history.go(target-idx)};
+ document.getElementById("leave").onclick=()=>{if(can&&other&&other.name===S.name)runPut(S.sec,null);out()};
+ if(can)document.getElementById("save").onclick=()=>{runSave();out()};
 }
+// If the page is closed or reloaded during a Reading or Listening test, it is saved as paused, so nothing is lost.
+window.addEventListener("pagehide",()=>{if(typeof runCan=="function"&&runCan())runSave()});
 window.addEventListener("popstate",e=>{
  if(ign){ign--;return}
  if(!ACC){login();return}

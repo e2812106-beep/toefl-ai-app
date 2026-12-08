@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-08, built the **Word Order** grammar topic from Eldar's material (`grammar/word-order.json`, 15 mini-topics, waiting for Eldar's review and merge, see section 2). Everything up to PR 58 is merged; **next: the vocabulary training redesign**._
+_Last updated: 2026-12-08, built the **Word Order** grammar topic from Eldar's material (`grammar/word-order.json`, 15 mini-topics, waiting for Eldar's review and merge, see section 2). Everything up to PR 58 is merged; **next: the vocabulary training redesign**. Also built inner screens **Step 8** (pause and continue a test, waiting for Eldar, see section 2)._
 
 ---
 
@@ -56,7 +56,7 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 
 ### Words tab
 - **Start review** (free flashcards with spaced review, PR #42), **Learned** and **Due today** numbers, **Dictionary** (AI word lookup), **My vocabulary** (saved words with the next review day and where each came from), **Train vocabulary with AI** (fill, translate, match).
-- **Academic list** (new look, PRs 52–55): sublists **1–3** (180 words) with a progress card, tap-to-learn circles, search and filters, and a word page with Save and Mark as learned. Sublists 4–10 show "Coming soon"; the Practise button is hidden until Step 9.
+- **Academic list** (new look, PRs 52–55): sublists **1–3** (180 words) with a progress card, tap-to-learn circles, search and filters, and a word page with Save and Mark as learned. Sublists 4–10 show "Coming soon"; the Practise button is hidden (no academic word practice yet).
 - **My vocabulary** (new look, PR 54): sort, search, Due / Learned filters, groups by the day saved, and a page for each word with Remove.
 - Tap any word in reading passages, the 8-week plan and writing samples to translate it (with its meaning in this text) and save it.
 
@@ -79,7 +79,8 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 
 | Item | What's needed | From whom |
 |---|---|---|
-| **Inner screens: Steps 8–10 (not started)** | The last three steps of `design-inner-screens/NEW-FEATURES.md` are bigger features, and each needs Eldar's OK before it starts. **Step 8, pause and continue a test:** a *Save and leave* choice in the "Leave this test?" confirm, a new synced box `toefl_run` (one paused run per section: test, module, answers, time left, Module 2 level), "Continue where you stopped?" when reopening, no replaying a Listening clip that already played, and the paused test on Today's *Continue* card. It also brings the "Paused" chip on the Reading list, the amber "Started" tile and legend entry on the Listening grid, and the Continue card on Reading. **Step 9, practise a sublist:** a short exercise on the sublist's words not yet learned (match the translation, fill the gap), offering "Mark as learned?" after two right answers in a row. Until then the **Practise button on the sublist page stays hidden** (`acadList` in `js/academic.js`), and the *Start practice* card on the old `acad` page says "Coming soon". **Step 10, sublists 4–10:** content only: add the words to `academic-words.json` (`id, sublist, word, pos, ru, def, examples, forms`); the screens open a sublist by themselves once its words are there. Claude can draft entries for Eldar to check. | Eldar (choose the next step) |
+| **Inner screens: Step 8, pause and continue a test** | Built on branch `claude/project-thread-n0c2qa`, waiting for Eldar to check and merge. The "Leave this test?" box of a Reading or Listening test now offers **Save and leave**, **Leave without saving** and **Stay**. Save and leave keeps the test in a new synced box `toefl_run` (box `ru`; one paused test per section; each run is one piece of text: module, question, answers, time left, Module 1 result, Module 2 level, Listening clips already heard). A test is also saved by itself if the page is closed or reloaded in the middle (`pagehide`). Reopening a paused test shows "You paused this test" with **Continue** / **Start again**. The Reading list shows a **Paused** chip and a dark **Continue** card; the Listening grid shows an amber tile with **M1** / **M2** and a legend entry; Today's *Continue* card shows the paused test (via `toefl_last`). A Listening clip that started playing counts as heard, so it doesn't play again. Finishing the test removes the paused copy; *Leave without saving* removes it too. A *Random exam* can't be paused (it's a new mix each time). Code: `runSave`, `runResume`, `runGet`, `runPut` in `js/exam.js`, the dialog in `js/navigation.js`. | Eldar (check and merge) |
+| **Inner screens: Step 10, sublists 4–10** | Content only: Eldar will send the other sublists later. Add the words to `academic-words.json` (`id, sublist, word, pos, ru, def, examples, forms`); the screens open a sublist by themselves once its words are there. | Eldar (send the sublists) |
 | **Word Order grammar topic (review)** | Built from Eldar's Russian material (2026-12-08): `grammar/word-order.json`, 5 blocks, 15 mini-topics (one per section of the material, same order), Midterms 1–3 after mini-topics 3, 9 and 12, and the *Final Challenge* (Eldar's final exercises + 2 So/Neither items, 45 min, 80%). Eldar's Russian text is the RU version; the English version is a translation. All his exercises are used, plus new ones so every step has 5–9 questions. Eldar should read the lessons, especially the fixes listed in the Decisions log, then merge. | Eldar |
 | **Listening module times** | `LISTEN.minutes` stays `[10, 8]` (answering time for Module 1 and 2) for now, also for the hard tests. Eldar will finalize timing and routing once more module material arrives. | Eldar (more material) |
 | **Check on a phone** | Things merged on 2026-12-05 that only a real phone can fully check: **installing** (Android Chrome → ⋮ → *Install app*; iPhone Safari → Share → *Add to Home Screen*; it should open full screen with the green icon), **Past Tenses** lessons and tests, and the new inner screens (Reading list, Listening grid, Writing tabs, Academic list, sublist circles, My words, word page with Save and Mark as learned), in light and dark mode. Sign-in and AI only work on the live site. | Eldar |
@@ -93,7 +94,7 @@ Everything below is merged into `main` (PRs #11–#55) and live on GitHub Pages.
 **Do this next.** Eldar doesn't like the AI vocabulary exercises (*Train vocabulary* on the Words tab: `js/ai-practice.js`, Worker task `vocab` with `type` `fill`, `translate`, `match`) and wants them redesigned from scratch. Vocabulary training in the app in general needs work. Start by asking Eldar what he dislikes and what good practice should look like, then propose a plan before building. Things to look at together:
 - *Train vocabulary* (AI exercises from saved words): the exercise types, how they look, how the answers are checked.
 - *Start review* (free flashcards, spaced review in `js/vocabulary.js`) and how it fits with the AI exercises.
-- Step 9 (Practise for Academic sublists, see section 2), which could use the same new exercises.
+- Practice for the Academic sublists (the old Step 9 was dropped on 2026-12-08: Eldar will do it differently), which could use the same new exercises.
 - Any Worker change must also be deployed in Cloudflare by Eldar.
 
 ### Launch plan (Eldar, 2026-12-06)
@@ -108,11 +109,11 @@ Remove the *Train text* tile from *Study tools* on the TOEFL tab (`examMenu` in 
 
 ### After the new design (2026-12-04)
 All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPFagq) are live. Still open:
-- **Inner screens in the new style**: Steps 0–7 are live (PRs 48–55); Steps 8–10 wait for Eldar (see section 2).
+- **Inner screens in the new style**: Steps 0–7 are live (PRs 48–55); Step 8 is built (see section 2); Step 9 was dropped; Step 10 waits for Eldar's sublists.
 - **"About 12 min left" on the Continue card** (Today). The design shows a time estimate next to "Step 4 of 7"; today only the step shows. Eldar wants it later. It could use a rough minutes value per 8-week plan step and per grammar lesson step.
 - **Speaking Section** and the Speaking band in the TOEFL estimate ("Not yet" today). Use Eldar's official ETS speaking rubric PDF (0–5 per task) for scoring.
 - **More grammar topics** behind the *More topics* chips (Future forms, Articles, Conditionals). Past Tenses is live (PR 47); Word Order is built (waiting for review).
-- Timed tests are not remembered by *Continue*, because they can't be paused (Step 8 of the inner screens would fix this). Words saved before PR #42 have no source.
+- Words saved before PR #42 have no source.
 
 ### Older ideas
 
@@ -162,7 +163,7 @@ Roughly in the order they came up. Nothing here is started.
 ### Other known limitations
 - **Two icons share the name `i-check`.** `js/grammar.js` adds its own `i-check` (a tick inside a circle) next to the plain tick in `index.html`, and the browser uses the Grammar one everywhere. New screens that need a plain tick draw it themselves (the Sublist circle does). Renaming one of them would fix it, but check every place that uses `#i-check` first.
 
-- **Academic words have no practice yet.** The Practise button on the sublist page is hidden and the old *Start practice* card says "Coming soon" until Step 9.
+- **Academic words have no practice yet.** The Practise button on the sublist page is hidden and the old *Start practice* card says "Coming soon". The planned Step 9 was dropped (2026-12-08); Eldar will plan academic word practice differently.
 - **Words saved from the Academic list have no Russian example**, because `academic-words.json` has no `ex_ru` field (the Word of the day uses it if present).
 
 - **Worker changes are manual.** Editing `worker/worker.js` doesn't change the live Worker. After a PR that changes it, Eldar must paste the whole file into Cloudflare (Workers & Pages → toefl-ai → Edit code → Deploy). Until then, the new AI buttons say "isn't available right now".
@@ -191,6 +192,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 |---|---|---|
 | 2026-12-08 | **Vocabulary training redesign is the top priority** for the next piece of work (section 3). | Eldar doesn't like the AI vocabulary exercises. |
 | 2026-12-06 | **Launch plan:** alpha feedback first, then move to a private repository + Cloudflare hosting, then protect the content, then prepare for sale (section 3). | Eldar's plan. |
+| 2026-12-08 | **Inner screens: Step 9 (practise a sublist) is dropped**: Eldar will do academic word practice differently. **Step 10** (sublists 4–10) waits for the sublists Eldar will send. **Step 8**: a paused test is saved per section (only one), *Leave without saving* removes the saved copy, a page closed mid-test saves it automatically, and a Listening clip that started counts as heard. | Eldar's answer on 2026-12-08; the details of Step 8 are Claude's choices, easy to change. |
 | 2026-12-05 | **Inner screens are built one step at a time** (Steps 0–10 of `design-inner-screens/NEW-FEATURES.md`, one pull request each); Eldar checks each one before the next. The academic word page keeps a small **"Next word" link** that the design didn't have. The e-mail list uses new `summary` and `category` fields (the gym test is Shopping). | Eldar's choices on 2026-12-05. Steps 8–10 need his OK before starting. |
 | 2026-12-05 | **A saved word counts as "learned" at a 16-day review gap** (`LEARNED_DAYS` in `js/words.js`), not 21 as the design said. | The longest gap in the spaced review is 16 days (box 5), so 21 could never be reached. Same rule as the Learned count on the Words tab. Eldar agreed. |
 | 2026-12-05 | **Past Tenses topic: 3 blocks.** Block 1 = Past Simple, Past Continuous, the two compared (Midterm 1); Block 2 = Past Perfect, Past Perfect vs Past Simple, Past Perfect Continuous (Midterm 2); Block 3 = Narrative Tenses, Used to and Would (Final, 80%). The Grammar tab shows one topic; *More topics* switches it (no new saved setting). | Eldar gave the 8 mini-topics and levels; the block split was Claude's suggestion, easy to change in `blocks` of `grammar/past-tenses.json`. |
