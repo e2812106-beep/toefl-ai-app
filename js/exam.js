@@ -87,19 +87,20 @@ function savedTests(){rs("savedTests");
  const last={};for(const x of P)if(names.includes(x.name)&&(!last[x.name]||x.d>=last[x.name].d))last[x.name]=x;
  const bands=Object.values(last).map(testBand),done=bands.length;
  const avg=done?bandTxt(half(bands.reduce((a,b)=>a+b,0)/done)):"\u2013",best=done?bandTxt(Math.max(...bands)):"\u2013";
- const mins=CFG.minutes[0]+CFG.minutes[1];
+ const mins=CFG.minutes[0]+CFG.minutes[1],pr=runGet("reading"); // pr: the paused Reading test, if any
  const stats=`<div class="in-stats"><div><b>${done} / ${names.length}</b><span>Tests done</span></div><div><b>${avg}</b><span>Average band</span></div><div><b>${best}</b><span>Best</span></div></div>`;
  const head=backHead("TOEFL \u00B7 Mock exam","Reading",`2 modules \u00B7 about ${mins} min \u00B7 Module 2 adapts to your score`);
  if(!names.length){app.innerHTML=`<div class="pg">${head}${loadErr()}${D.error?"":'<div class="wc"><p>No tests yet.</p></div>'}</div>`;retryBtn();return}
  const draw=()=>{
   const show=names.filter(n=>rtF=="all"||(rtF=="done")==!!last[n]);
   document.getElementById("rtl").innerHTML=show.length?`<div class="lc">${show.map(n=>{const x=last[n],m=n.match(/\d+/);
-   return listRow({n:m&&m[0].length<3?m[0]:"\u2022",title:n,sub:rtTopics(n),status:x?"done":"new",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div>`
+   return listRow({n:m&&m[0].length<3?m[0]:"\u2022",title:n,sub:rtTopics(n),status:pr&&pr.test===n?"paused":x?"done":"new",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div>`
    :`<div class="wc"><p class="muted">${rtF=="done"?"No tests done yet. Pick a test under \u201cTo do\u201d to start.":"You\u2019ve done every test. Well done!"}</p></div>`;
   document.querySelectorAll("#rtl [data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>intro(nm))});
  };
- app.innerHTML=`<div class="pg">${head}${loadErr()}${stats}${chips("rtc",[["all","All",names.length],["todo","To do",names.length-done],["done","Done",done]],rtF,"Filter tests")}<div id="rtl"></div></div>`;
+ app.innerHTML=`<div class="pg">${head}${loadErr()}${stats}${pr&&names.includes(pr.test)?contRow("Continue \u00B7 "+runLine(pr),pr.test,'id="rtgo"'):""}${chips("rtc",[["all","All",names.length],["todo","To do",names.length-done],["done","Done",done]],rtF,"Filter tests")}<div id="rtl"></div></div>`;
  onChips("rtc",k=>{rtF=k;draw()});draw();retryBtn();
+ const cg=document.getElementById("rtgo");if(cg)cg.onclick=()=>runResume("reading");
 }
 // The card shown when tests/reading.json could not be loaded, with a "Try again" button (reloads the page,
 // which reopens the same screen). retryBtn() makes the button work after the screen is drawn.
@@ -124,6 +125,7 @@ function randomSet(){
 function randomExam(){const fixed=randomSet();go(()=>{D.tasks=fixed;intro("Random exam",true)})}
 function intro(name,rnd){
  if(!rnd)D.tasks=ALL.tasks.filter(t=>t.test==name);
+ const pr=rnd?null:runOf("reading",name);
  D.q=ALL.q;const n=D.tasks.length;
  // A test can only start if every part has questions (otherwise the test screen would break).
  const empty=[[1,"","Module 1"],[2,"easy","Module 2 (easy version)"],[2,"hard","Module 2 (hard version)"]].filter(x=>!build(x[0],x[1]).length).map(x=>x[2]);
@@ -131,15 +133,20 @@ function intro(name,rnd){
  <p>Module 1 (routing) is the same for everyone. Your result decides whether Module 2 is easier or harder. Each module has one timer, and you can move back and forth inside it. Once you finish Module 1, you can't return to it.</p>
  <div class="card"><b>${CFG.minutes[0]} min</b> for Module 1 · <b>${CFG.minutes[1]} min</b> for Module 2 · ${n} tasks in this exam</div>
  ${!ALL.tasks.length&&D.error?loadErr():empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/reading.json.</p></div>`:""}
- <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":`<button class="btn" id="go">Start Module 1</button>`}</div>`;
+ ${pr&&!empty.length?runCard(pr):""}
+ <div class="row"><button class="btn alt" id="hm">Back</button>${empty.length?"":pr?`<span style="display:flex;gap:8px"><button class="btn alt" id="go">Start again</button><button class="btn" id="rc">Continue</button></span>`:`<button class="btn" id="go">Start Module 1</button>`}</div>`;
  document.getElementById("hm").onclick=goBack;retryBtn();
- if(!empty.length)document.getElementById("go").onclick=()=>{S.sec="reading";S.noHard=false;S.noEasy=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
+ if(pr&&!empty.length)document.getElementById("rc").onclick=()=>runResume("reading");
+ if(!empty.length)document.getElementById("go").onclick=()=>{if(pr)runPut("reading",null);S.sec="reading";S.noHard=false;S.noEasy=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
- S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=mins()[m-1]*60;guard="test";
+ S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=mins()[m-1]*60;S.mid=false;S.live=true;guard="test";
+ startTick();show();
+}
+// The module clock: one tick a second, paused while a Listening recording plays (S.paused).
+function startTick(){
  clearInterval(S.tick);
  S.tick=setInterval(()=>{if(S.paused)return;S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
- show();
 }
 // The dark green bar at the top of a running test (also used by js/listening.js).
 // The close button goes Back, which asks "Leave this test?" first (see leaveDialog in js/navigation.js).
@@ -172,6 +179,7 @@ function show(){if(S.sec=="listening"){lShow();return}
  document.getElementById("nx").onclick=()=>{if(last)endMod();else{S.rev=false;S.i++;show()}};
 }
 function saveRun(){
+ const pr=runGet(S.sec);if(pr&&pr.name===S.name)runPut(S.sec,null); // the test is finished, so it is no longer paused
  P.push({d:Date.now(),name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level});
  P=P.slice(-200);saveP();
 }
@@ -182,10 +190,59 @@ function endMod(){
   S.level=r/t>=CFG.hardThreshold?"hard":"easy";S.items=build(2,S.level);
   if(!S.items.length&&S.level=="hard"){S.level="easy";S.noHard=true;S.items=build(2,"easy")} // a Listening test may have no hard version yet
   else if(!S.items.length&&S.level=="easy"){S.level="hard";S.noEasy=true;S.items=build(2,"hard")} // ...or no easy version
-  app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
-  document.getElementById("m2").onclick=()=>startMod(2);
+  modBreak();
  }else{saveRun();results()}
 }
+// The screen between the two modules. S.mid = true while it shows, so "Save and leave" knows Module 2 hasn't started.
+function modBreak(){
+ S.mid=true;S.live=true;guard="test";
+ app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
+ document.getElementById("m2").onclick=()=>startMod(2);
+}
+// ===== PAUSE AND CONTINUE A TEST (design-inner-screens, Step 8) =====
+// "Save and leave" (in the "Leave this test?" box, js/navigation.js) keeps a running Reading or Listening test in
+// localStorage "toefl_run" (synced as box "ru"): {reading: "<run as JSON text>", listening: "..."}, at most one paused
+// test per section. Each run is kept as one piece of text, so two devices never mix the parts of two runs.
+// A run: test (the test's name), name (S.name), mod, i (question), ans (answers), left (seconds), n (questions in the
+// module, to notice a changed test), level/noHard/noEasy (Module 2), scores and h1 (Module 1 result and answers),
+// mid (Module 1 finished, Module 2 not started), played (Listening clips already heard), d (when it was saved).
+const runAll=()=>{try{const o=JSON.parse(localStorage.getItem("toefl_run")||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+function runGet(sec){try{const r=JSON.parse(runAll()[sec]||"null");return r&&typeof r=="object"&&r.test?r:null}catch(e){return null}}
+function runPut(sec,r){const o=runAll();if(r)o[sec]=JSON.stringify(r);else delete o[sec];try{localStorage.setItem("toefl_run",JSON.stringify(o))}catch(e){}xNote("ru")}
+const runOf=(sec,test)=>{const r=runGet(sec);return r&&r.test===test?r:null};
+const runTest=()=>S.sec=="listening"?String(S.name||"").replace(/^Listening \u00B7 /,""):S.name;
+// Only a running Reading or Listening test (S.live; Build a Sentence also uses guard "test") can be paused,
+// and only a real test (a Random exam is a new mix every time, so it can't be rebuilt).
+const runCan=()=>guard==="test"&&S.live&&!!S.name&&S.name!=="Random exam"&&(S.mod==1||S.hist&&S.hist.length);
+function runSave(){
+ if(!runCan())return false;
+ if(S.sec=="listening"&&S.audio){const it=S.items[S.i];if(it)S.played[it.t.id]=1;lStop()} // a clip that started counts as heard
+ const h1=S.hist&&S.hist[0];
+ runPut(S.sec,{test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?mins()[1]*60:Math.max(S.left,0),n:S.mid?0:S.items.length,
+  level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,scores:S.mod==2||S.mid?S.scores:[],h1:h1?h1.ans:null,mid:!!S.mid,played:S.sec=="listening"?Object.keys(S.played||{}):[],d:Date.now()});
+ lastNote(["run",S.sec,runTest()]);
+ return true;
+}
+// "Module 2 · 6 min left" for the Continue cards and rows
+const runLine=r=>`Module ${r.mod} \u00B7 ${r.mid?"not started":Math.max(1,Math.round(r.left/60))+" min left"}`;
+// Opens a paused test where the student stopped. Reading tests are already loaded; Listening loads its file first.
+async function runResume(sec){
+ const r=runGet(sec);if(!r)return;
+ let src=ALL;
+ if(sec=="listening"){src=await loadListening();if(!src){go(listenTests);return}}
+ D.tasks=src.tasks.filter(t=>t.test==r.test);D.q=src.q;
+ S.sec=sec;S.name=r.name;S.level=r.level;S.noHard=r.noHard;S.noEasy=r.noEasy;S.scores=r.scores||[];S.played={};(r.played||[]).forEach(k=>S.played[k]=1);
+ S.hist=r.mod==2?[{mod:1,items:build(1),ans:r.h1||[]}]:[];
+ const items=r.mod==2?build(2,r.level):build(1);
+ if(!items.length||(!r.mid&&items.length!==r.n)){runPut(sec,null);go(()=>runGone(r));return}
+ S.items=items;
+ go(()=>{if(r.mid){S.mod=1;modBreak();return}
+  S.mod=r.mod;S.i=Math.min(r.i||0,items.length-1);S.ans=Array.isArray(r.ans)?r.ans:[];S.left=r.left;S.rev=false;S.mid=false;S.live=true;guard="test";startTick();show()});
+}
+// When a paused test can't be continued because the test itself has changed since.
+function runGone(r){app.innerHTML=`<h1>${esc(r.test)}</h1><div class="card warn"><b>This paused test can't be continued.</b><p style="margin:6px 0 0">The test has changed since you paused it. Please start it again.</p></div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;document.getElementById("bk").onclick=goBack}
+// The card on a test's start screen when it is paused: Continue / Start again.
+function runCard(r){return `<div class="card" style="border-color:var(--amber-line);background:var(--amber-50)"><b>You paused this test</b><p style="margin:6px 0 0">${r.mid?"You finished Module 1. Module 2 hasn't started yet.":`Module ${r.mod}, question ${(r.i||0)+1} of ${r.n}, ${fmt(r.left)} left.`}</p><p class="muted" style="margin:4px 0 0">Continue where you stopped, or start again from Module 1.</p></div>`}
 let EX=[];const EXC={};
 function mistakes(){const out=[];EX=[];for(const k in EXC)delete EXC[k];
  S.hist.forEach(h=>h.items.forEach((it,i)=>{const a=h.ans[i];
@@ -240,7 +297,7 @@ async function explain(i,b){
  }
 }
 function results(){
- guard=false;R[idx]=results;
+ guard=false;S.live=false;R[idx]=results;
  const [a,b]=S.scores,hard=S.level=="hard",mk=mistakes(),sec=S.sec=="listening"?"Listening":"Reading",sl=sec.toLowerCase();
  app.innerHTML=`<h1>${sec} complete</h1>
  <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>

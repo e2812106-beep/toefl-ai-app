@@ -92,10 +92,10 @@ Needed for the "Paused" chip, the amber Listening tile and the Continue card on 
 - Listening: a clip that already played must not play again after continuing (exam rule).
 - The Today screen's "Continue where you left off" (`toefl_last`) can point to a paused test too.
 
-### Step 9. Practise a sublist
-A short exercise on one sublist's not-yet-learned words (for example 10 words: match the translation, fill the gap with the example sentence). Words answered right twice in a row can be offered as "Mark as learned?". This can reuse parts of Train vocabulary in js/vocabulary.js.
+### Step 9. Practise a sublist (dropped)
+Dropped on 2026-12-08: Eldar will plan academic word practice differently. The Practise button on the sublist page stays hidden.
 
-### Step 10. Sublists 4–10
+### Step 10. Sublists 4–10 (waiting for Eldar's word lists)
 Content work: add the words to `academic-words.json` in the same format (`id, sublist, word, pos, ru, def, examples, forms`). The screens need no code change. Claude can draft entries for Eldar to check.
 
 ---
