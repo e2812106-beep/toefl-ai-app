@@ -96,7 +96,7 @@ function myVocab(){rs("myVocab");
  };
  q.oninput=draw;draw();
 }
-// One saved word: translation, example, source, review state and "Remove from my words" (with a confirm).
+// One saved word: translation, example, source, review state, "Edit word" (editWord) and "Remove from my words" (with a confirm).
 // The word is found by its text, so the page still works if the list changes. The word is bold in the example.
 // If the word is also in the Academic list, a row links to its full word page (definition, word family).
 function myWord(word){
@@ -108,8 +108,9 @@ function myWord(word){
  <div class="wc in-wd"><div class="in-wh"><div><h1>${esc(x.word)}</h1><p class="muted">${esc(x.pos||"")}</p></div><button class="in-say" id="mws" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(x.translation||"")}</p>
  ${x.example?`<p style="margin:0">${wrapHi(x.example,[x.word])}</p>${x.example_ru?`<p class="muted" style="margin:4px 0 0">${esc(x.example_ru)}</p>`:""}`:""}</div>
  <div class="lc">${src?`<div class="in-row" style="cursor:default"><span class="in-tx"><b>Source</b></span><span class="in-rt">${esc(cap(src))}</span></div>`:""}<div class="in-row" style="cursor:default"><span class="in-tx"><b>Review</b></span><span class="in-rt">${esc(srNext(x.word))}</span></div><div id="mwa"></div></div>
- <button class="lnk in-rm" id="mwr">Remove from my words</button></div>`;
+ <button class="btn alt" id="mwe">Edit word</button><button class="lnk in-rm" id="mwr">Remove from my words</button></div>`;
  document.getElementById("mws").onclick=()=>sayWord(x.word);
+ document.getElementById("mwe").onclick=()=>go(()=>editWord(x.word));
  const tok=GEN;loadAcad().then(ws=>{if(tok!==GEN)return;const a=ws.find(y=>y.word.toLowerCase()==x.word.toLowerCase()),box=document.getElementById("mwa");if(!a||!box)return;
   const k=ws.filter(y=>y.sublist==a.sublist).indexOf(a);
   box.outerHTML=`<button class="in-row" id="mwl"><span class="in-tx"><b>Academic list</b><span>Definition and word family</span></span><span class="in-rt">Sublist ${a.sublist}</span>${inIcon("go","in-chev")}</button>`;
@@ -122,3 +123,59 @@ function myWord(word){
  };
 }
 
+// "Add my own words" (design-vocabulary, mockup 03): one word per line, "word - перевод". The rules are prParse in
+// js/practice.js. Words already saved are skipped; lines that need fixing are listed. At most 50 lines at a time
+// (PRMAX), because the cloud save has a size limit. New words get the source "Added by me".
+let awDraft=""; // the text typed so far, kept while the app is open (for example after opening the Dictionary)
+function addWords(){rs("addWords");
+ closePop();
+ app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button><span>Words</span></div><div class="in-ht"><h1>Add my words</h1></div></div>
+ <label class="aw-l"><span class="muted">One per line: word - перевод</span><textarea id="awt" class="aw-t" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deadline - крайний срок&#10;figure out - разобраться"></textarea></label>
+ <div id="awm" role="status"></div><div id="awp"></div>
+ <div class="in-acts"><button class="btn" id="aws" disabled>Save words</button></div></div>`;
+ const t=document.getElementById("awt"),btn=document.getElementById("aws");t.value=awDraft;
+ const why=x=>!x.translation?"add a translation":!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(x.word)?"English letters only, up to 40":"translation: up to 60 letters";
+ let L=[];
+ const draw=()=>{
+  awDraft=t.value;L=prParse(t.value,hasV);
+  const n=L.filter(x=>x.status=="ready").length,many=t.value.split(/\r?\n/).filter(l=>l.trim()).length>PRMAX;
+  btn.disabled=!n;btn.textContent=n?`Save ${n} word${n==1?"":"s"}`:"Save words";
+  document.getElementById("awp").innerHTML=(L.length?`<div class="lc">${L.map((x,i)=>`<${x.status=="fix"?`button class="in-row" data-f="${i}"`:'div class="in-row" style="cursor:default"'}><span class="in-tx"><b>${esc(x.word||"–")}</b><span>${esc(x.status=="ready"?x.translation:x.status=="saved"?"already in your words":why(x))}</span></span><span class="aw-s ${x.status}">${x.status=="ready"?"Ready":x.status=="saved"?"Skipped":"Fix"}</span></${x.status=="fix"?"button":"div"}>`).join("")}</div>`:"")
+   +(L.some(x=>x.status=="fix")?`<p class="muted aw-n">Don't know a translation? Tap the word to look it up in the Dictionary.</p>`:"")
+   +(many?`<p class="aw-n warn">Only the first ${PRMAX} lines are used. Add the rest next time.</p>`:"");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const w=L[+b.dataset.f].word;go(dict);const i=document.getElementById("sq");if(i&&/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(w)){i.value=w;document.getElementById("sf").requestSubmit()}});
+ };
+ t.oninput=()=>{document.getElementById("awm").innerHTML="";draw()};
+ btn.onclick=()=>{
+  const add=L.filter(x=>x.status=="ready"&&!hasV(x.word));if(!add.length)return;
+  add.forEach(x=>V.push({word:x.word,pos:"",translation:x.translation,example:"",example_ru:"",src:"Added by me"}));
+  saveV();skMark("w");
+  // keep only the lines that still need fixing
+  t.value=t.value.split(/\r?\n/).filter(l=>{const r=prParse(l,()=>false)[0];return r&&r.status=="fix"}).join("\n");
+  draw();
+  document.getElementById("awm").innerHTML=`<div class="pr-fb"><b>✓ Saved ${add.length} word${add.length==1?"":"s"}</b><span>They're in Today's practice now.</span></div>`;
+ };
+ draw();
+}
+// Edit a saved word (mockup 04): the translation and the example sentence. The English word itself can't be changed.
+// u = the time of the edit, so the edited copy wins when two devices are merged (mergeDoc in js/account.js).
+function editWord(word){
+ const x=V.find(y=>y.word.toLowerCase()==String(word).toLowerCase());
+ if(!x){goBack();return}
+ scrollTo(0,0);
+ app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button><span>My words</span></div><div class="in-ht"><p class="eyebrow">Edit word</p><h1>${esc(x.word)}</h1>${x.pos?`<p>${esc(x.pos)}</p>`:""}</div></div>
+ <label class="aw-l"><span class="muted">Translation</span><input id="ewt" class="pr-in" maxlength="60" autocomplete="off"></label>
+ <label class="aw-l"><span class="muted">Example sentence</span><textarea id="ewx" class="aw-t" rows="3" maxlength="300" spellcheck="false" placeholder="A sentence with the word in it"></textarea></label>
+ <div id="ewm" role="status"></div>
+ <p class="muted" style="margin:0;font-size:13px">To change the English word itself, remove it and add it again.</p>
+ <div class="in-acts"><button class="btn alt" id="ewc">Cancel</button><button class="btn" id="ews">Save changes</button></div></div>`;
+ const tr=document.getElementById("ewt"),ex=document.getElementById("ewx");tr.value=x.translation||"";ex.value=x.example||"";
+ document.getElementById("ewc").onclick=goBack;
+ document.getElementById("ews").onclick=()=>{
+  const a=tr.value.replace(/\s+/g," ").trim(),b=ex.value.replace(/\s+/g," ").trim();
+  if(!a||a.length>60){document.getElementById("ewm").innerHTML=`<div class="pr-fb bad"><b>Add a translation</b><span>Up to 60 letters.</span></div>`;tr.focus();return}
+  const y=V.find(z=>z.word.toLowerCase()==x.word.toLowerCase());if(!y){goBack();return}
+  if(a!==y.translation||b!==(y.example||"")){y.translation=a;if(b!==(y.example||"")){y.example=b.slice(0,300);y.example_ru=""}y.u=Date.now();saveV()}
+  goBack();
+ };
+}

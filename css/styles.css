@@ -536,3 +536,10 @@ body.syo .in-acts{bottom:calc(165px + env(safe-area-inset-bottom,0px))}body.syo 
 .pr-tm{flex:none;font-size:14px;font-weight:600;color:var(--bad)}
 body.syo .pr{padding-bottom:180px}
 .wadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px}.wadd .mi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* Add my words and Edit word (js/words.js) */
+.aw-l{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.aw-t{width:100%;min-height:120px;padding:14px 16px;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line3);border-radius:16px;resize:vertical}
+.aw-t:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.aw-s{flex:none;font-size:14px;font-weight:600}.aw-s.ready{color:var(--ok)}.aw-s.saved{color:var(--muted)}.aw-s.fix{color:var(--amber-ink)}
+.aw-n{margin:10px 0 0;font-size:14px}
+#mwe{width:100%}
