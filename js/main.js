@@ -1,7 +1,7 @@
 // Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
 function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
 let TAB="today";
-const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",wHow:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",addWords:"vocab",matchPairs:"vocab",fillGap:"vocab",hearChoose:"vocab",dictation:"vocab",myVocab:"vocab",acad:"vocab",acadLists:"vocab",acadAbout:"vocab"};
+const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",wHow:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",addWords:"vocab",matchPairs:"vocab",fillGap:"vocab",hearChoose:"vocab",dictation:"vocab",buildSentence:"vocab",myVocab:"vocab",acad:"vocab",acadLists:"vocab",acadAbout:"vocab"};
 function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle("sh",on);document.getElementById("top").hidden=true; // the new design has no top bar
  document.body.classList.toggle("xo",!!document.getElementById("xb"));document.getElementById("tabs").hidden=!on||!!document.getElementById("prx"); // no tabs during Today's practice
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
@@ -21,6 +21,7 @@ const CH={
  fillGap:[home,vocab,fillGap],
  hearChoose:[home,vocab,hearChoose],
  dictation:[home,vocab,dictation],
+ buildSentence:[home,vocab,buildSentence],
  acad:[home,vocab,acad],
  acadLists:[home,vocab,acad,acadLists],
  acadAbout:[home,vocab,acad,acadLists,acadAbout],
