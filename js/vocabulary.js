@@ -42,9 +42,9 @@ function dict(){
 // ===== SPACED REVIEW (free flashcards, no AI) =====
 // toefl_srs holds one entry per saved word: {"resilient":[box, "next review day"]}, for example [2,"2026-12-08"].
 // It is synced to the cloud as box "sr" (see XB in js/account.js), one piece per word.
-// A word with no entry is new: box 0, due today. "Knew it" moves the word up one box and waits
-// 1, 2, 4, 8 or 16 days (box 1 to 5). "Didn't know" puts it back to box 0, due tomorrow.
-// Box 5 counts as Learned.
+// A word with no entry is new: box 0, due today. The box is the word's level in Today's practice (js/practice.js):
+// a right answer moves it up one box and waits 1, 2, 4, 8 or 16 days (box 1 to 5); a wrong answer moves it
+// down one box, due tomorrow. Box 5 counts as Learned.
 const SRI=[1,2,4,8,16],SRMAX=20;
 const srAll=()=>lsObj("toefl_srs");
 const srKey=w=>String(w||"").toLowerCase();
@@ -56,25 +56,4 @@ const srLearned=()=>{const s=srAll();return V.filter(x=>srOf(x.word,s)[0]>=5).le
 function srSet(w,e){const s=srAll();if(e)s[srKey(w)]=e;else delete s[srKey(w)];try{localStorage.setItem("toefl_srs",JSON.stringify(s))}catch(err){}xNote("sr")}
 // "Next review: in 3 days" for the My vocabulary list
 function srNext(w){const e=srOf(w);if(e[0]>=5&&e[1]>skKey(new Date()))return "Learned ✓";if(!e[1]||e[1]<=skKey(new Date()))return "Review today";const [y,m,d]=e[1].split("-").map(Number),n=Math.round((new Date(y,m-1,d)-new Date(new Date().toDateString()))/864e5);return "Next review "+(n==1?"tomorrow":"in "+n+" days")}
-// The review screen. early = no words are due, so this is extra practice that doesn't change the schedule.
-function wReview(early){
- const base=(early?[...V].sort((a,b)=>(srOf(a.word)[1]||"").localeCompare(srOf(b.word)[1]||"")).slice(0,10):srDue().slice(0,SRMAX)).map(x=>({x,again:false}));
- if(!base.length){goBack();return}
- const q=[...base];let i=0,shown=false,knew=0;
- const draw=()=>{
-  if(i>=q.length){
-   skMark("v");
-   app.innerHTML=`<div class="pg"><div class="ph"><div><p class="eyebrow">Review session</p><h1>Review done</h1></div></div><div class="card"><div class="big">${knew} / ${base.length}</div><p class="muted" style="margin:6px 0 0">words you knew the first time</p></div><p class="muted" style="margin:0">${early?"This was extra practice, so your review days didn't change.":"Words you knew come back later. Words you didn't know come back tomorrow."}</p><div class="row"><button class="btn" id="bk">Back to Words</button></div></div>`;
-   document.getElementById("bk").onclick=goBack;return}
-  const it=q[i],x=it.x,n=Math.min(i+1,q.length);
-  app.innerHTML=`<div class="pg"><div class="ph"><div><p class="eyebrow">Review session${early?" · extra practice":""}</p><h1>Word ${n} of ${q.length}</h1></div><button class="ibtn" id="xc" aria-label="Stop the review">${ico("x")}</button></div><div class="pb"><i style="width:${100*i/q.length}%"></i></div>
-  <div class="card fc"><div class="fct"><div><b class="fcw">${esc(x.word)}</b><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="say" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>${it.again?'<p class="muted" style="margin:8px 0 0;font-size:13px">One more time</p>':""}
-  ${shown?`<div class="fca"><div class="big" style="font-size:24px">${esc(x.translation)}</div>${x.example?`<p style="margin:8px 0 0">${wrap(x.example)}${x.example_ru?`<br><span class="muted">${esc(x.example_ru)}</span>`:""}</p>`:""}</div>`:'<p class="muted" style="margin:14px 0 0">Do you remember what it means? Say it to yourself, then check.</p>'}</div>
-  <div class="row fcb">${shown?`<button class="btn alt" id="no">Didn't know</button><button class="btn" id="ok">Knew it</button>`:`<button class="btn" id="sh">Show answer</button>`}</div></div>`;
-  document.getElementById("xc").onclick=goBack;document.getElementById("say").onclick=()=>sayWord(x.word);
-  const sh=document.getElementById("sh");if(sh){sh.onclick=()=>{shown=true;draw()};return}
-  document.getElementById("ok").onclick=()=>{if(!it.again){knew++;if(!early){const b=Math.min(srOf(x.word)[0]+1,5);srSet(x.word,[b,srAdd(SRI[b-1])])}}i++;shown=false;draw()};
-  document.getElementById("no").onclick=()=>{if(!it.again){if(!early)srSet(x.word,[0,srAdd(1)]);q.push({x,again:true})}i++;shown=false;draw()};
- };
- draw();
-}
+// The practice session itself (wReview) is in js/practice.js.

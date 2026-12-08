@@ -76,3 +76,100 @@ function prParse(text,isSaved){
   return {word,translation,status};
  });
 }
+
+// ===== SCREENS =====
+// How many letters differ between two words (to say "Check the spelling" only for near misses)
+function prDist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
+const PRL=["Recognise","Recall","Listen","Type"];
+const prDays=n=>n==1?"tomorrow":"in "+n+" days";
+// Words for wrong options: the student's other saved words, then the Academic list (if it has loaded; vocab() loads it).
+const prPool=()=>[...V,...(AW||[]).map(w=>({word:w.word,pos:w.pos,translation:w.ru}))];
+const prCanSay=()=>typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtterance!="undefined";
+// The practice session. early = nothing is due, so this is extra practice: mistakes still drop a level, right answers don't raise it.
+// Every answer is saved at once (srSet), so closing the session keeps what was done. The bottom tabs are hidden
+// while #prx is on screen (shell() in js/main.js).
+function wReview(early){
+ loadAcad().catch(()=>{});
+ const base=(early?[...V].sort((a,b)=>(srOf(a.word)[1]||"").localeCompare(srOf(b.word)[1]||"")).slice(0,10):srDue().slice(0,SRMAX)).map(x=>({x,again:false}));
+ if(!base.length){goBack();return}
+ const q=[...base],missed=[],tok=GEN;let i=0,first=0;
+ const end=()=>{
+  skMark("v");
+  const up=base.length-missed.length;
+  app.innerHTML=`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">${early?"Practise early":"Today's practice"}</p><h1>Done for today</h1></div></div>
+  <div class="wc pr-sc"><b>${first} / ${base.length}</b><span class="muted">right the first time</span></div>
+  ${missed.length?`<div><h2 class="pr-h2">Come back to these</h2><div class="lc">${missed.map(x=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span><span class="pr-tm">Tomorrow</span></div>`).join("")}</div></div>`:""}
+  <p class="muted" style="margin:0">${early?"This was extra practice, so the words you knew didn't move up. Mistakes still count.":missed.length?(up?`The other ${up} word${up==1?"":"s"} moved up a level.`:""):"Every word moved up a level. Well done!"}</p>
+  <div class="pr-act"><button class="btn" id="prb">Back to Words</button></div></div>`;
+  const t1=Date.now();document.getElementById("prb").onclick=()=>{if(Date.now()-t1>350)goBack()};
+ };
+ const draw=()=>{
+  if(tok!==GEN)return;
+  if(i>=q.length){end();return}
+  const it=q[i],x=it.x,box=srOf(x.word)[0],step=prStep(box),t0=Date.now(),ok=()=>tok===GEN&&Date.now()-t0>350; // ok(): ignores a quick second tap that lands on the next card
+  // Choice tasks need at least one wrong option; otherwise the word is typed.
+  const side=step==2?"word":"translation",opts=step<4?prOptions(x,prPool(),side):null,typing=!opts,key=side=="word"?x.word:x.translation;
+  const gap=typing?prGap(x.example,x.word):null,answer=gap?gap.answer:x.word;
+  let done=false,formTried=false,showWord=step!=3||!prCanSay();
+  const head=`<div class="ph"><div><p class="eyebrow">${early?"Practise early":"Today's practice"}</p><h1>Word ${i+1} of ${q.length}</h1></div><button class="ibtn" id="prc" aria-label="Stop practice">${ico("x")}</button></div>
+  <div class="pb"><i style="width:${100*i/q.length}%"></i></div>
+  <div class="pr-lv"><span class="pr-seg" aria-hidden="true">${PRL.map((_,k)=>`<i${k<step?' class="on"':""}></i>`).join("")}</span><span>Word level: <b>${PRL[step-1]}</b></span></div>${it.again?'<p class="muted pr-again">One more try. This one doesn\'t change the word\'s level.</p>':""}`;
+  // What happens after an answer: saved at once (first try only), missed words come back once at the end.
+  const record=right=>{
+   done=true;let msg;
+   if(!it.again){
+    const r=prNext(box,right,early);if(r)srSet(x.word,[r.box,srAdd(r.days)]);
+    if(right){first++;msg=early?"Practice only, so the word stays at its level.":r.box>=5?`Learned! You'll see it again ${prDays(r.days)}.`:`This word moves up a level. You'll see it again ${prDays(r.days)}.`}
+    else{missed.push(x);q.push({x,again:true});msg=box>0?"The word goes down a level and comes back at the end.":"The word comes back at the end, and again tomorrow."}
+   }else msg=right?"Good. You'll see it again at its next review.":"No change this time. You'll see it again tomorrow.";
+   return msg;
+  };
+  const next=()=>{if(!ok()||!done)return;i++;const n=q[i];if(n&&prStep(srOf(n.x.word)[0])==3&&prCanSay())sayWord(n.x.word);draw()}; // speech must start inside the tap (iPhone)
+  const fb=(right,title,msg)=>`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ ":""}${esc(title)}</b><span>${esc(msg)}</span></div>`;
+  const reveal=()=>`<div class="pr-rv"><p class="pr-ru">${esc(x.translation||"")}</p>${x.example?`<p style="margin:0">${wrapHi(x.example,[x.word])}</p>${x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}`:""}</div>`;
+  if(!typing){
+   const prompt=step==2?`<div class="pr-big">${esc(x.translation||"")}</div><span class="muted">${esc(x.pos||"")}</span><p class="muted pr-ask">Choose the English word.</p>`
+    :!showWord?`<div class="pr-ls"><button class="pr-play" id="prp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">Listen, then choose the meaning.</p><button class="lnk" id="prw">Can't listen now? Show the word</button></div>`
+    :`<div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div><p class="muted pr-ask">Choose the meaning.</p>`;
+   const paint=(sel)=>{
+    const right=done&&sel===key;
+    app.innerHTML=`<div class="pg pr" id="prx">${head}<div class="wc pr-card">${done?`<div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>`+reveal():prompt}</div>
+    ${done&&right?"":`<div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(o===key?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?" disabled":""}><span>${esc(o)}</span>${done&&o===key?'<em>✓ Correct</em>':done&&o===sel?'<em>✗ Your answer</em>':""}</button>`).join("")}</div>`}
+    ${done?fb(right,right?"Correct":sel==null?"The answer: "+key:"Not quite",paint.msg):""}
+    <div class="pr-act">${done?`<button class="btn" id="prn">Next word</button>`:`<button class="lnk" id="prd">I don't know</button>`}</div></div>`;
+    document.getElementById("prc").onclick=goBack;
+    const s=document.getElementById("prs");if(s)s.onclick=()=>sayWord(x.word);
+    const p=document.getElementById("prp");if(p)p.onclick=()=>sayWord(x.word);
+    const w=document.getElementById("prw");if(w)w.onclick=()=>{showWord=true;paint()};
+    app.querySelectorAll(".pr-opt").forEach(b=>b.onclick=()=>{if(done||!ok())return;const o=opts[+b.dataset.k];paint.msg=record(o===key);paint(o)});
+    const d=document.getElementById("prd");if(d)d.onclick=()=>{if(done||!ok())return;paint.msg=record(false);paint(null)};
+    const n=document.getElementById("prn");if(n){n.onclick=next;n.focus({preventScroll:true})}
+   };
+   paint();return;
+  }
+  // Typing: the example sentence with a gap (or the Russian, when there is no example with the word in it)
+  const paintT=(state,typed,msg)=>{
+   const right=state=="right",gapHTML=done?`<span class="pr-gap ${right?"ok":"no"}">${esc(answer)}</span>`:'<span class="pr-gap"></span>';
+   app.innerHTML=`<div class="pg pr" id="prx">${head}<div class="wc pr-card">${gap?`<p class="pr-sent">${esc(gap.before)}${gapHTML}${esc(gap.after)}</p><p class="muted" style="margin:0">Hint: ${esc(x.translation||"")}</p>`
+    :`<div class="pr-big">${esc(x.translation||"")}</div><span class="muted">${esc(x.pos||"")}</span><p class="muted pr-ask">Type the English word.</p>${done?`<p class="pr-sent" style="margin:8px 0 0"><span class="pr-gap ${right?"ok":"no"}">${esc(answer)}</span></p>`:""}`}
+    ${done&&gap&&x.example_ru?`<p class="muted" style="margin:6px 0 0;font-size:15px">${esc(x.example_ru)}</p>`:""}</div>
+    <form id="prf" class="pr-tf"><label for="pri" class="muted">Your answer</label><input id="pri" class="pr-in${state=="form"?" amb":done?right?" ok":" no":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type the word"${done?" readonly":""}></form>
+    ${state=="form"?`<div class="pr-fb amb" role="status"><b>Right word, different form</b><span>${gap?"This sentence needs another form. Try once more. No penalty.":"Type the word the way it was saved. Try once more. No penalty."}</span></div>`:done?fb(right,right?"Correct":"Not quite: "+answer,msg):""}
+    <div class="pr-act">${done?`<button class="btn" id="prn">Next word</button>`:`<button class="btn" id="prk">Check</button>`}</div></div>`;
+   const inp=document.getElementById("pri");inp.value=typed||"";
+   document.getElementById("prc").onclick=goBack;
+   const check=()=>{
+    if(done||!ok())return;const v=inp.value;if(!prNorm(v)){inp.focus();return}
+    const r=prCheck(v,answer,x.word);
+    if(r=="form"&&!formTried){formTried=true;paintT("form",v);return}
+    const right=r=="right",m=record(right);paintT(right?"right":"wrong",v,right||prDist(prNorm(v),prNorm(answer))>2?m:"Check the spelling. "+m);
+   };
+   document.getElementById("prf").onsubmit=e=>{e.preventDefault();done?next():check()};
+   const k=document.getElementById("prk");if(k)k.onclick=check;
+   const n=document.getElementById("prn");if(n){n.onclick=next;n.focus({preventScroll:true})}else inp.focus({preventScroll:true});
+  };
+  paintT("");
+ };
+ if(prStep(srOf(q[0].x.word)[0])==3&&prCanSay())sayWord(q[0].x.word); // first card: still inside the Start tap
+ draw();
+}

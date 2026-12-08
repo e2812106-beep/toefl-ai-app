@@ -3,7 +3,7 @@ function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.
 let TAB="today";
 const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",planMenu:"toefl",mockMenu:"toefl",practiceMenu:"toefl",writingMenu:"toefl",wHow:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",vocabMenu:"vocab",myVocab:"vocab",acad:"vocab",acadLists:"vocab",acadAbout:"vocab"};
 function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle("sh",on);document.getElementById("top").hidden=true; // the new design has no top bar
- document.body.classList.toggle("xo",!!document.getElementById("xb"));document.getElementById("tabs").hidden=!on;
+ document.body.classList.toggle("xo",!!document.getElementById("xb"));document.getElementById("tabs").hidden=!on||!!document.getElementById("prx"); // no tabs during Today's practice
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
 new MutationObserver(shell).observe(app,{childList:true});
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;const f={today:home,toefl:examMenu,grammar:grammar,vocab:vocab,account:profile}[b.dataset.tab];if(R[idx]!==f)go(f)});
