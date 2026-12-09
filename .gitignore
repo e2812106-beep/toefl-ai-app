@@ -1,0 +1,3 @@
+# Local audit scanner and its report (do not publish)
+.audit/
+audit_scan.py
