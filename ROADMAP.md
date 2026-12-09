@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-08 (end of day), docs check: everything merged today (PRs 58–67) is listed as live; section 2 lists only real open items (mostly phone checks); section 3 starts with what to build next._
+_Last updated: 2026-12-09, added `.gitignore` so the audit scanner and its report (`.audit/`) are not published. Before that: 2026-12-08 (end of day), docs check: everything merged that day (PRs 58–67) is listed as live._
 
 ---
 
@@ -43,6 +43,7 @@ Everything below is merged into `main` (PRs #11–#67) and live on GitHub Pages.
 ### TOEFL tab
 | Part | What's live | Where the content is |
 |---|---|---|
+| 2026-12-09 | **Audit scanner stays private.** `.gitignore` lists `.audit/` (the report) and `audit_scan.py`. A file that is already in git is not removed by `.gitignore`; it must be untracked (`git rm --cached`) to leave the public repo. | Eldar's request: the repo is public. |
 | **Exam guide** | How the TOEFL works, section by section. The Writing part links to the writing practice pages. | `exam-guide.json`, `js/exam-guide.js` |
 | **8-week plan** | 16 topics (2 per week), each with 7 steps (key words, reading, summary, missing letters, listening with audio, speak & write, revision), a 32-question final vocabulary test and self-check questions. Any word can be tapped to translate and save (PR #14, #15). | `plan.json`, `audio/plan/topic01–16.mp3`, `js/plan.js` |
 | **Mock exam → Full Exam** | "Coming soon" | `js/exam.js` |
