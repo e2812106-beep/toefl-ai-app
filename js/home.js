@@ -107,6 +107,7 @@ function profile(){rs("profile");
   ${instApp()?"":`<button class="lr" id="ia">${ico("phone")}<span class="lab">Install the app<small class="lsub">Add it to your phone's home screen</small></span>${ico("go","chev")}</button>`}
   <button class="lr" id="bg">${ico("alert")}<span class="lab">Report a problem</span>${ico("go","chev")}</button>
   <button class="lr out" id="so">${ico("out")}<span class="lab">Sign out</span></button>
+  <a class="lr" href="privacy.html" style="text-decoration:none">${ico("doc")}<span class="lab">Privacy policy</span>${ico("go","chev")}</a>
  </div>
  <p class="foot">Unofficial practice, not an ETS test.</p>
  </div>`;
