@@ -44,6 +44,7 @@ grammar/index.json       List of grammar topics and lesson titles (used by the l
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
 grammar/past-tenses.json      The second grammar topic (Past Tenses: 3 blocks, 8 mini-topics, 2 midterms, final)
 grammar/word-order.json       The third grammar topic (Word Order: 5 blocks, 15 mini-topics, 3 midterms, final "Final Challenge")
+privacy.html             The public Privacy Policy page (plain HTML, opens without signing in; linked from Profile and the sign-in screen)
 manifest.webmanifest     Lets students install the site on the phone's home screen (name, colours, icons). Icons are in icons/
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
