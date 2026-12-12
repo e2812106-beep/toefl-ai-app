@@ -4,6 +4,44 @@
 // The small rule functions here (mpRounds, mpMiss, fgItems, fgRounds, hcOptions, dcCheck, dcDiff, sbTokens, sbItems, sbCheck,
 // sbShuffle) are checked by design-vocabulary/checks/practice.check.js too.
 
+// ===== WHERE THE WORDS COME FROM (saved words, or one Academic list sublist) =====
+// The five exercises normally use the student's saved words (My words). Academic word practice (Sublist page → Practise,
+// acadPractice in js/academic.js) sets PGS to a sublist number first, so the same exercises run on that sublist's words.
+// vocab() (the Words tab) sets it back to null. Rules for a sublist (decided 2026-12-12):
+// - words not learned yet come first; the "learned" circles never change by themselves (the student ticks them);
+// - a mistake drops the word's level only if it is also saved in My words; the results page offers to save missed words.
+let PGS=null,PGM=[];
+const pgSrc=n=>{PGS=n||null};
+function pgWords(){
+ PGM=[];
+ if(!PGS)return mpWords();
+ const ws=(AW||[]).filter(w=>w.sublist==PGS).map(w=>({x:{word:w.word,pos:w.pos,translation:w.ru,example:(w.examples||[])[0]||"",example_ru:""},k:isL(w.id)?1:0,r:Math.random()}));
+ return ws.sort((a,b)=>a.k-b.k||a.r-b.r).map(o=>o.x);
+}
+// A wrong answer: saved words drop a level (due tomorrow); with a sublist, the word is also remembered for "Save missed words".
+function pgMiss(w){
+ if(PGS&&!PGM.some(x=>x.toLowerCase()==String(w).toLowerCase()))PGM.push(w);
+ if(PGS&&!hasV(w))return;
+ const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])]);
+}
+const pgDown=()=>PGS?"Practise it again soon.":"The word goes down a level and comes back in Today's practice tomorrow.";
+const pgBack=()=>PGS?"Back to Sublist "+PGS:"Back to Words";
+function pgNote(n,verb,what){
+ if(!PGS)return n?`Words you ${verb} went down a level and come back in Today's practice tomorrow.`:`Right ${what} don't move words up: Today's practice does that.`;
+ const un=PGM.filter(w=>!hasV(w)).length;
+ return n?`Save the words you ${verb} to My words, and Today's practice will bring them back.${un?` <button class="lnk" data-pgsv>Save ${un} ${un==1?"word":"words"} to My words</button>`:" They are all in My words already."}`
+  :"Tick a word's circle on the sublist page when you know it well.";
+}
+// "Save N words to My words" on a results page (sublist practice only).
+if(typeof document!="undefined")document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-pgsv]");if(!b||!PGS)return;
+ let k=0;
+ PGM.forEach(w=>{if(hasV(w))return;const a=(AW||[]).find(x=>x.word.toLowerCase()==w.toLowerCase());if(!a)return;
+  V.push({word:a.word,pos:a.pos,translation:a.ru.slice(0,60),example:a.examples[0]||"",example_ru:"",src:"Academic list \u00B7 Sublist "+a.sublist});k++});
+ if(k){saveV();skMark("w")}
+ b.outerHTML=`<b>Saved ${k} ${k==1?"word":"words"}.</b>`;
+});
+
 // ===== EXERCISE LIBRARY: MATCH PAIRS =====
 // design-vocabulary/DESIGN.md, "Later releases" 1. Extra practice with saved words: tap an English word, then its
 // meaning. Up to 3 rounds of 5 pairs. A wrong match moves that English word down one level, due tomorrow (once per word
@@ -34,18 +72,18 @@ function mpWords(){
 }
 function matchPairs(){rs("matchPairs");
  closePop();
- const rounds=mpRounds(mpWords(),MPN,MPR),tok=GEN,miss=new Set();let ri=0,total=0;
+ const rounds=mpRounds(pgWords(),MPN,MPR),tok=GEN,miss=new Set();let ri=0,total=0;
  const shell0=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Match pairs</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
  if(!rounds.length||rounds[0].length<3){
   app.innerHTML=shell0("Match pairs",`<div class="wc"><p style="margin:0 0 12px">Save at least 3 words with different meanings to play. Tap any word in a text, look one up, or add your own.</p><button class="btn" id="mpa">Add my own words</button></div>`);
   document.getElementById("prc").onclick=goBack;document.getElementById("mpa").onclick=()=>swap(addWords);return;
  }
  const end=()=>{
-  const first=total-miss.size,L=V.filter(x=>miss.has(x.word.toLowerCase()));
+  const first=total-miss.size,L=rounds.flat().filter(x=>miss.has(x.word.toLowerCase()));
   app.innerHTML=shell0("Well done!",`<div class="wc pr-sc"><b>${first} / ${total}</b><span class="muted">matched the first time</span></div>
   ${L.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${L.map(x=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span></div>`).join("")}</div></div>`:""}
-  <p class="muted" style="margin:0">${L.length?"Words you mixed up went down a level and come back in Today's practice tomorrow.":"Right matches don't move words up: Today's practice does that."}</p>
-  <div class="pr-act" style="gap:10px"><button class="btn alt" id="mpb">Back to Words</button><button class="btn" id="mpg">Play again</button></div>`);
+  <p class="muted" style="margin:0">${pgNote(L.length,"mixed up","matches")}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="mpb">${pgBack()}</button><button class="btn" id="mpg">Play again</button></div>`);
   const t1=Date.now(),ok=()=>Date.now()-t1>350;
   document.getElementById("prc").onclick=goBack;
   document.getElementById("mpb").onclick=()=>{if(ok())goBack()};
@@ -70,7 +108,7 @@ function matchPairs(){rs("matchPairs");
    const a=btn(sel.s,sel.i),li=s=="l"?i:sel.i,rj=s=="r"?i:sel.i;sel=null;
    if(li===rj){[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("ok");x.disabled=true});done.add(li);
     if(done.size==R2.length){const n=document.getElementById("mpn");n.hidden=false;const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){ri++;draw()}};n.focus({preventScroll:true})}}
-   else{const w=R2[li].word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])])}busy=true;[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("no")});
+   else{const w=R2[li].word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());pgMiss(w)}busy=true;[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("no")});
     setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("no"));busy=false},600)}
   });
  };
@@ -112,11 +150,11 @@ function fillGap(){rs("fillGap");
  const tok=GEN,miss=new Set();let ri=0,total=0,rounds=[];
  const shell1=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Fill the gap</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
  const end=()=>{
-  const L=V.filter(x=>miss.has(x.word.toLowerCase()));
+  const L=rounds.flat().map(o=>o.x).filter(x=>miss.has(x.word.toLowerCase()));
   app.innerHTML=shell1("Well done!",`<div class="wc pr-sc"><b>${total-miss.size} / ${total}</b><span class="muted">right the first time</span></div>
   ${L.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${L.map(x=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span></div>`).join("")}</div></div>`:""}
-  <p class="muted" style="margin:0">${L.length?"Words you mixed up went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
-  <div class="pr-act" style="gap:10px"><button class="btn alt" id="fgb">Back to Words</button><button class="btn" id="fgg">Play again</button></div>`);
+  <p class="muted" style="margin:0">${pgNote(L.length,"mixed up","answers")}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="fgb">${pgBack()}</button><button class="btn" id="fgg">Play again</button></div>`);
   const t1=Date.now(),ok=()=>Date.now()-t1>350;
   document.getElementById("prc").onclick=goBack;
   document.getElementById("fgb").onclick=()=>{if(ok())goBack()};
@@ -146,13 +184,13 @@ function fillGap(){rs("fillGap");
     if(done.size==R3.length){cur=-1;mark();app.querySelector(".fg-bank").hidden=true;const n=document.getElementById("fgn");n.hidden=false;const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){ri++;draw()}};n.focus({preventScroll:true})}
     else{cur=nextOpen();mark()}
    }else{
-    const w=R3[cur].x.word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])])}
+    const w=R3[cur].x.word;if(!miss.has(w.toLowerCase())){miss.add(w.toLowerCase());pgMiss(w)}
     busy=true;b.classList.add("no");s.classList.add("no");setTimeout(()=>{b.classList.remove("no");s.classList.remove("no");busy=false},600);
    }
   });
  };
  const start=()=>{
-  rounds=fgRounds(fgItems(mpWords(),AW||[]),FGN,FGR);
+  rounds=fgRounds(fgItems(pgWords(),AW||[]),FGN,FGR);
   if(!rounds.length||rounds[0].length<3){
    app.innerHTML=shell1("Fill the gap",`<div class="wc"><p style="margin:0 0 12px">This needs at least 3 saved words with an example sentence. Words saved from texts, the Dictionary or the Academic list come with one, or you can add an example on a word's page (Edit word).</p><button class="btn" id="fgm">Open My words</button></div>`);
    document.getElementById("prc").onclick=goBack;document.getElementById("fgm").onclick=()=>swap(myVocab);return;
@@ -181,7 +219,7 @@ function hcOptions(word,pool,rnd){
 }
 function hearChoose(){rs("hearChoose");
  closePop();
- const tok=GEN,list=mpWords().slice(0,HCN),miss=[];let i=0;
+ const tok=GEN,list=pgWords().slice(0,HCN),miss=[];let i=0;
  const shell2=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Hear and choose</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
  const stop=()=>document.getElementById("prc").onclick=goBack;
  if(!prCanSay()){app.innerHTML=shell2("Hear and choose",`<div class="wc"><p style="margin:0">This device can't play English speech, so this exercise can't run here. Try it on another phone or browser.</p></div>`);stop();return}
@@ -189,8 +227,8 @@ function hearChoose(){rs("hearChoose");
  const end=()=>{
   app.innerHTML=shell2("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">heard right</span></div>
   ${miss.length?`<div><h2 class="pr-h2">Listen to these again</h2><div class="lc">${miss.map((x,k)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span><button class="in-play" data-k="${k}" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div>`).join("")}</div></div>`:""}
-  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
-  <div class="pr-act" style="gap:10px"><button class="btn alt" id="hcb">Back to Words</button><button class="btn" id="hcg">Play again</button></div>`);
+  <p class="muted" style="margin:0">${pgNote(miss.length,"missed","answers")}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="hcb">${pgBack()}</button><button class="btn" id="hcg">Play again</button></div>`);
   stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>sayWord(miss[+b.dataset.k].word));
   document.getElementById("hcb").onclick=()=>{if(ok())goBack()};
@@ -208,10 +246,10 @@ function hearChoose(){rs("hearChoose");
    app.innerHTML=shell2(`Word ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
    <div class="wc pr-card"><div class="pr-ls"><button class="pr-play" id="hcp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">${done?"":"Tap to hear it again. Which word did you hear?"}</p></div>${done?`<div class="pr-rv" style="text-align:center"><p class="pr-ru">${esc(x.word)}</p><p class="muted" style="margin:0">${esc(x.translation||"")}</p></div>`:""}</div>
    <div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(prNorm(o)==prNorm(x.word)?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?" disabled":""}><span>${esc(o)}</span>${done&&prNorm(o)==prNorm(x.word)?"<em>✓ You heard this</em>":done&&o===sel?"<em>✗ Your answer</em>":""}</button>`).join("")}</div>
-   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well heard.":"The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`:""}
+   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well heard.":pgDown()}</span></div>`:""}
    <div class="pr-act">${done?`<button class="btn" id="hcn">Next word</button>`:`<button class="lnk" id="hcd">I don't know</button>`}</div>`);
    stop();document.getElementById("hcp").onclick=()=>sayWord(x.word);
-   const pick=o=>{if(done||!ok())return;done=true;if(prNorm(o)!=prNorm(x.word)){miss.push(x);const r=mpMiss(srOf(x.word)[0]);srSet(x.word,[r[0],srAdd(r[1])])}paint(o)};
+   const pick=o=>{if(done||!ok())return;done=true;if(prNorm(o)!=prNorm(x.word)){miss.push(x);pgMiss(x.word)}paint(o)};
    app.querySelectorAll(".pr-opt").forEach(b=>b.onclick=()=>pick(opts[+b.dataset.k]));
    const d=document.getElementById("hcd");if(d)d.onclick=()=>pick(null);
    const n=document.getElementById("hcn");if(n){n.onclick=()=>{if(ok()){i++;draw()}};n.focus({preventScroll:true})}
@@ -239,7 +277,7 @@ function dcDiff(typed,word){
 }
 function dictation(){rs("dictation");
  closePop();
- const tok=GEN,list=mpWords().slice(0,DCN),miss=[];let i=0;
+ const tok=GEN,list=pgWords().slice(0,DCN),miss=[];let i=0;
  const shell2=(title,body)=>`<div class="pg pr" id="prx"><div class="ph"><div><p class="eyebrow">Dictation</p><h1>${title}</h1></div><button class="ibtn" id="prc" aria-label="Stop">${ico("x")}</button></div>${body}</div>`;
  const stop=()=>document.getElementById("prc").onclick=goBack;
  if(!prCanSay()){app.innerHTML=shell2("Dictation",`<div class="wc"><p style="margin:0">This device can't play English speech, so this exercise can't run here. Try it on another phone or browser.</p></div>`);stop();return}
@@ -247,8 +285,8 @@ function dictation(){rs("dictation");
  const end=()=>{
   app.innerHTML=shell2("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">spelled right</span></div>
   ${miss.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${miss.map((x,k)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(x.word)}</b><span>${esc(x.translation||"")}</span></span><button class="in-play" data-k="${k}" aria-label="Play ${esc(x.word)}">${inIcon("sound")}</button></div>`).join("")}</div></div>`:""}
-  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
-  <div class="pr-act" style="gap:10px"><button class="btn alt" id="dcb">Back to Words</button><button class="btn" id="dcg">Play again</button></div>`);
+  <p class="muted" style="margin:0">${pgNote(miss.length,"missed","answers")}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="dcb">${pgBack()}</button><button class="btn" id="dcg">Play again</button></div>`);
   stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>sayWord(miss[+b.dataset.k].word));
   document.getElementById("dcb").onclick=()=>{if(ok())goBack()};
@@ -268,13 +306,13 @@ function dictation(){rs("dictation");
    ${done&&!right?`<div class="pr-rv" style="text-align:center"><p class="pr-ru dc-w">${dcDiff(typed,x.word).map(([ch,k])=>k?esc(ch):`<mark>${esc(ch)}</mark>`).join("")}</p></div>`:""}</div>
    <form id="dcf" class="pr-tf"><label for="dci" class="muted">Your answer</label><input id="dci" class="pr-in${state=="form"?" amb":done?right?" ok":" no":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type the word"${done?" readonly":""}></form>
    ${state=="form"?`<div class="pr-fb amb" role="status"><b>Right word, different form</b><span>Type the word the way it was saved. Try once more. No penalty.</span></div>`
-    :done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite: "+esc(x.word)}</b><span>${right?"Well spelled.":(typed?"The letters you missed are marked. ":"")+"The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`:""}
+    :done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite: "+esc(x.word)}</b><span>${right?"Well spelled.":(typed?"The letters you missed are marked. ":"")+pgDown()}</span></div>`:""}
    <div class="pr-act">${done?`<button class="btn" id="dcn">Next word</button>`:`<button class="lnk" id="dcd">I don't know</button><button class="btn" id="dck">Check</button>`}</div>`);
    stop();
    const inp=document.getElementById("dci");inp.value=typed||"";
    document.getElementById("dcp").onclick=()=>sayWord(x.word);
    const h=document.getElementById("dch");if(h)h.onclick=()=>{hint=true;paint(state,inp.value)};
-   const finish=v=>{done=true;const r=dcCheck(v,x.word)=="right";if(!r){miss.push(x);const m=mpMiss(srOf(x.word)[0]);srSet(x.word,[m[0],srAdd(m[1])])}paint(r?"right":"wrong",v)};
+   const finish=v=>{done=true;const r=dcCheck(v,x.word)=="right";if(!r){miss.push(x);pgMiss(x.word)}paint(r?"right":"wrong",v)};
    const check=()=>{
     if(done||!ok())return;const v=inp.value;if(!prNorm(v)){inp.focus();return}
     if(dcCheck(v,x.word)=="form"&&!formTried){formTried=true;paint("form",v);return}
@@ -332,8 +370,8 @@ function buildSentence(){rs("buildSentence");
  const end=()=>{
   app.innerHTML=shell3("Well done!",`<div class="wc pr-sc"><b>${list.length-miss.length} / ${list.length}</b><span class="muted">built right</span></div>
   ${miss.length?`<div><h2 class="pr-h2">Practise these again</h2><div class="lc">${miss.map(o=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(o.x.word)}</b><span>${bold(o.text,o.x.word)}</span></span></div>`).join("")}</div></div>`:""}
-  <p class="muted" style="margin:0">${miss.length?"Words you missed went down a level and come back in Today's practice tomorrow.":"Right answers don't move words up: Today's practice does that."}</p>
-  <div class="pr-act" style="gap:10px"><button class="btn alt" id="sbb">Back to Words</button><button class="btn" id="sbg">Play again</button></div>`);
+  <p class="muted" style="margin:0">${pgNote(miss.length,"missed","answers")}</p>
+  <div class="pr-act" style="gap:10px"><button class="btn alt" id="sbb">${pgBack()}</button><button class="btn" id="sbg">Play again</button></div>`);
   stop();const t1=Date.now(),ok=()=>Date.now()-t1>350;
   document.getElementById("sbb").onclick=()=>{if(ok())goBack()};
   document.getElementById("sbg").onclick=()=>{if(ok())swap(buildSentence)};
@@ -348,13 +386,13 @@ function buildSentence(){rs("buildSentence");
    app.innerHTML=shell3(`Sentence ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
    <div class="wc pr-card" style="text-align:left"><p class="muted" style="margin:0">Make a sentence with</p><div class="pr-wt" style="justify-content:flex-start;gap:10px"><div class="pr-big" style="font-size:26px">${esc(x.word)}</div><span class="muted">${esc(x.translation||"")}</span></div>${it.own&&x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}</div>
    <div class="sb-line${done?right?" ok":" no":""}" aria-label="Your sentence">${line.length?line.map((k,n)=>`<button class="fg-w sb-c" data-n="${n}"${done?" disabled":""}>${esc(bank[k].t)}</button>`).join(""):`<span class="muted">Tap the words below in the right order.</span>`}${line.length==bank.length&&mark?`<span class="sb-end">${esc(mark)}</span>`:""}</div>
-   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well built.":"The right order:<br><b style=\"color:var(--ink)\">"+bold(it.text,x.word)+"</b><br>The word goes down a level and comes back in Today's practice tomorrow."}</span></div>`
+   ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well built.":"The right order:<br><b style=\"color:var(--ink)\">"+bold(it.text,x.word)+"</b><br>"+pgDown()}</span></div>`
     :`<div class="fg-bank sb-bank">${bank.map(o=>`<button class="fg-w${used.has(o.k)?" ok":""}" data-k="${o.k}"${used.has(o.k)?" disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
    <div class="pr-act">${done?`<button class="btn" id="sbn">${i+1<list.length?"Next sentence":"See results"}</button>`:`<button class="lnk" id="sbd">I don't know</button><button class="btn" id="sbk"${line.length<bank.length?" disabled":""}>Check</button>`}</div>`);
    stop();
    app.querySelectorAll(".sb-bank .fg-w").forEach(b=>b.onclick=()=>{if(done)return;line.push(+b.dataset.k);paint()});
    app.querySelectorAll(".sb-c").forEach(b=>b.onclick=()=>{if(done)return;line.splice(+b.dataset.n,1);paint()});
-   const finish=r=>{done=true;right=r;if(r)sayWord(it.text);else{miss.push(it);const m=mpMiss(srOf(x.word)[0]);srSet(x.word,[m[0],srAdd(m[1])])}paint()};
+   const finish=r=>{done=true;right=r;if(r)sayWord(it.text);else{miss.push(it);pgMiss(x.word)}paint()};
    const k=document.getElementById("sbk");if(k)k.onclick=()=>{if(!done&&ok()&&line.length==bank.length)finish(sbCheck(line.map(n=>bank[n].t),chips))};
    const d=document.getElementById("sbd");if(d)d.onclick=()=>{if(!done&&ok())finish(false)};
    const n=document.getElementById("sbn");if(n){const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){i++;draw()}};n.focus({preventScroll:true})}
@@ -362,7 +400,7 @@ function buildSentence(){rs("buildSentence");
   paint();
  };
  const start=()=>{
-  list=sbItems(mpWords(),AW||[]).slice(0,SBN);
+  list=sbItems(pgWords(),AW||[]).slice(0,SBN);
   if(!list.length){
    app.innerHTML=shell3("Build a sentence",`<div class="wc"><p style="margin:0 0 12px">This needs a saved word with an example sentence. Words saved from texts, the Dictionary or the Academic list come with one, or you can add an example on a word's page (Edit word).</p><button class="btn" id="sbm">Open My words</button></div>`);
    stop();document.getElementById("sbm").onclick=()=>swap(myVocab);return;
