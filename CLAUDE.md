@@ -40,6 +40,7 @@ js/                      All the JavaScript (see the table below)
 exam-guide.json          Text of the TOEFL Exam guide
 plan.json                Content of the 8-week plan (16 topics, final test). Talks are in audio/plan/
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
+topic-packs.json         Topic packs: 10 themed TOEFL word lists of 12 words (id, title, desc, words: word, pos, ru, example, example_ru)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
 grammar/past-tenses.json      The second grammar topic (Past Tenses: 3 blocks, 8 mini-topics, 2 midterms, final)
@@ -69,9 +70,9 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) *Add my words* (`addWords`), Edit word (`editWord`) and the saved-word page (`myWord`, with Edit, Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here. It gives up after a time limit (`AI_WAIT`: 20 s for load/save/login, 90–120 s for AI Training reading tasks and writing checks, 45 s for the rest) with the error `timeout` (`network` when there is no connection) |
 | `js/ai-practice.js` | AI Training → Reading (AI reading exercises, once called *Train text*): `aiReading` (warning, then `textMenu`), `readRun`, `ctwQuiz`, `readQuiz`; AI Training → Writing: `aiWriting`, `aiWriteMenu`, `aiWriteRun` |
-| `js/vocabulary.js` | Words tab hub (`vocab`: Today's practice card, Add my own words), the Dictionary, and the review schedule: due words (`srDue`), `srSet`, Learned count |
+| `js/vocabulary.js` | Words tab hub (`vocab`: Today's practice card, Add my own words), the Dictionary, the review schedule: due words (`srDue`), `srSet`, Learned count, and the topic packs (`tpList`, `tpPage`: save one word or all to My words with source "Topic pack · <title>", `tpPractice`: the 5 exercises on a pack's words via `pgSrc`) |
 | `js/practice.js` | Today's practice: the rules (`prStep`, `prNext`, `prOptions`, `prGap`, `prCheck`, `prParse`, `wForms`; checked by `node design-vocabulary/checks/practice.check.js`) and the practice screens (`wReview`) |
-| `js/practice-games.js` | The exercise library (More practice). Words come from `pgWords()`: the saved words, or one Academic sublist after `pgSrc(n)` (`PGS`; `vocab()` sets it back to null; with a sublist, a mistake only drops the level of a word that is also in My words, and the results page offers *Save N words to My words*): *Match pairs* (`matchPairs`, rules `mpRounds`, `mpMiss`) *Fill the gap* (`fillGap`, rules `fgItems`, `fgRounds`), *Hear and choose* (`hearChoose`, rule `hcOptions`), *Dictation* (`dictation`, rules `dcCheck`, `dcDiff`) and *Build a sentence* (`buildSentence`, rules `sbTokens`, `sbItems`, `sbCheck`, `sbShuffle`; not the same as the TOEFL Writing Build a Sentence in `js/writing.js`) |
+| `js/practice-games.js` | The exercise library (More practice). Words come from `pgWords()`: the saved words, or one Academic sublist after `pgSrc(n)`, or a topic pack after `pgSrc({back,src,tip,list})` (`PGS`; `vocab()` sets it back to null; with a sublist, a mistake only drops the level of a word that is also in My words, and the results page offers *Save N words to My words*): *Match pairs* (`matchPairs`, rules `mpRounds`, `mpMiss`) *Fill the gap* (`fillGap`, rules `fgItems`, `fgRounds`), *Hear and choose* (`hearChoose`, rule `hcOptions`), *Dictation* (`dictation`, rules `dcCheck`, `dcDiff`) and *Build a sentence* (`buildSentence`, rules `sbTokens`, `sbItems`, `sbCheck`, `sbShuffle`; not the same as the TOEFL Writing Build a Sentence in `js/writing.js`) |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
 | `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
@@ -148,6 +149,7 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
 - `plan.json` → `plan.json?v=1` in `js/plan.js`
+- `topic-packs.json` → `topic-packs.json?v=1` in `js/vocabulary.js`
 
 ## Vocabulary practice (js/practice.js and js/practice-games.js)
 

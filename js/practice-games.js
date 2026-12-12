@@ -4,40 +4,50 @@
 // The small rule functions here (mpRounds, mpMiss, fgItems, fgRounds, hcOptions, dcCheck, dcDiff, sbTokens, sbItems, sbCheck,
 // sbShuffle) are checked by design-vocabulary/checks/practice.check.js too.
 
-// ===== WHERE THE WORDS COME FROM (saved words, or one Academic list sublist) =====
+// ===== WHERE THE WORDS COME FROM (saved words, an Academic list sublist, or a topic pack) =====
 // The five exercises normally use the student's saved words (My words). Academic word practice (Sublist page → Practise,
-// acadPractice in js/academic.js) sets PGS to a sublist number first, so the same exercises run on that sublist's words.
-// vocab() (the Words tab) sets it back to null. Rules for a sublist (decided 2026-12-12):
-// - words not learned yet come first; the "learned" circles never change by themselves (the student ticks them);
-// - a mistake drops the word's level only if it is also saved in My words; the results page offers to save missed words.
+// acadPractice in js/academic.js) and topic packs (tpPage in js/vocabulary.js) set PGS first, so the same exercises run on
+// those words. vocab() (the Words tab) sets it back to null. PGS = {back: "Sublist 1", src: source for saved words,
+// tip: line for a results page with no mistakes, list: [{word,pos,translation,example,example_ru,known}]}.
+// Rules (decided 2026-12-12): words not known yet come first (known = ticked as learned, or already in My words for a pack);
+// a mistake drops the word's level only if it is also in My words; the results page offers to save missed words.
 let PGS=null,PGM=[];
-const pgSrc=n=>{PGS=n||null};
+// n = a sublist number, or a ready PGS object (topic packs), or null (saved words)
+function pgSrc(n){
+ if(!n){PGS=null;return}
+ if(typeof n=="object"){PGS=n;return}
+ PGS={back:"Sublist "+n,src:"Academic list \u00B7 Sublist "+n,tip:"Tick a word's circle on the sublist page when you know it well.",
+  list:(AW||[]).filter(w=>w.sublist==n).map(w=>({word:w.word,pos:w.pos,translation:w.ru,example:(w.examples||[])[0]||"",example_ru:"",known:isL(w.id)}))};
+}
 function pgWords(){
  PGM=[];
  if(!PGS)return mpWords();
- const ws=(AW||[]).filter(w=>w.sublist==PGS).map(w=>({x:{word:w.word,pos:w.pos,translation:w.ru,example:(w.examples||[])[0]||"",example_ru:""},k:isL(w.id)?1:0,r:Math.random()}));
- return ws.sort((a,b)=>a.k-b.k||a.r-b.r).map(o=>o.x);
+ return PGS.list.map(x=>({x,k:x.known?1:0,r:Math.random()})).sort((a,b)=>a.k-b.k||a.r-b.r).map(o=>o.x);
 }
-// A wrong answer: saved words drop a level (due tomorrow); with a sublist, the word is also remembered for "Save missed words".
+// A wrong answer: saved words drop a level (due tomorrow); with a word list, the word is also remembered for "Save missed words".
 function pgMiss(w){
  if(PGS&&!PGM.some(x=>x.toLowerCase()==String(w).toLowerCase()))PGM.push(w);
  if(PGS&&!hasV(w))return;
  const r=mpMiss(srOf(w)[0]);srSet(w,[r[0],srAdd(r[1])]);
 }
 const pgDown=()=>PGS?"Practise it again soon.":"The word goes down a level and comes back in Today's practice tomorrow.";
-const pgBack=()=>PGS?"Back to Sublist "+PGS:"Back to Words";
+const pgBack=()=>PGS?"Back to "+PGS.back:"Back to Words";
 function pgNote(n,verb,what){
  if(!PGS)return n?`Words you ${verb} went down a level and come back in Today's practice tomorrow.`:`Right ${what} don't move words up: Today's practice does that.`;
  const un=PGM.filter(w=>!hasV(w)).length;
  return n?`Save the words you ${verb} to My words, and Today's practice will bring them back.${un?` <button class="lnk" data-pgsv>Save ${un} ${un==1?"word":"words"} to My words</button>`:" They are all in My words already."}`
-  :"Tick a word's circle on the sublist page when you know it well.";
+  :PGS.tip;
 }
-// "Save N words to My words" on a results page (sublist practice only).
+// Saves one word of the PGS list to My words (with its source). Returns true if it was added.
+function pgSave(w){
+ if(!PGS||hasV(w))return false;
+ const a=PGS.list.find(x=>x.word.toLowerCase()==String(w).toLowerCase());if(!a)return false;
+ V.push({word:a.word,pos:a.pos,translation:String(a.translation).slice(0,60),example:a.example||"",example_ru:a.example_ru||"",src:PGS.src});return true;
+}
+// "Save N words to My words" on a results page (sublist or pack practice only).
 if(typeof document!="undefined")document.addEventListener("click",e=>{
  const b=e.target.closest("[data-pgsv]");if(!b||!PGS)return;
- let k=0;
- PGM.forEach(w=>{if(hasV(w))return;const a=(AW||[]).find(x=>x.word.toLowerCase()==w.toLowerCase());if(!a)return;
-  V.push({word:a.word,pos:a.pos,translation:a.ru.slice(0,60),example:a.examples[0]||"",example_ru:"",src:"Academic list \u00B7 Sublist "+a.sublist});k++});
+ let k=0;PGM.forEach(w=>{if(pgSave(w))k++});
  if(k){saveV();skMark("w")}
  b.outerHTML=`<b>Saved ${k} ${k==1?"word":"words"}.</b>`;
 });
