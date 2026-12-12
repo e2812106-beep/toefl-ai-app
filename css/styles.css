@@ -413,6 +413,7 @@ button.chip{border:0;cursor:pointer}
 .in-srch:focus-within{border-color:var(--g700)}
 /* Search + a button side by side (Sublist: search + Practise) */
 .in-bar{display:flex;gap:10px}.in-bar .in-srch{flex:1;width:auto}
+.in-prb{flex:none;width:auto;min-height:44px;height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;margin:0}.in-prb svg{width:16px;height:16px;fill:currentColor}
 .in-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Section heading with a note on the right */
 .in-sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px}

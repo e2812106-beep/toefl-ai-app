@@ -14,7 +14,7 @@ async function loadAcad(){
 }
 function acad(){rs("acad");
  app.innerHTML=`<h1>Academic list</h1><p class="muted">Study the academic word list for the TOEFL.</p>${mcard('id="ap"',"play","Start practice","Test yourself on the words")}${mcard('id="ae"',"list","Explore the word list","Browse word families by sublist")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("ap").onclick=e=>comingSoon(e.currentTarget);
+ document.getElementById("ap").onclick=()=>go(async()=>{let n=1;try{await loadAcad();const o=[1,2,3,4,5,6,7,8,9,10].filter(k=>AW.some(w=>w.sublist==k));n=o.find(k=>AW.some(w=>w.sublist==k&&!isL(w.id)))||o[0]||1}catch(e){}acadPractice(n)});
  document.getElementById("ae").onclick=()=>go(acadLists);
  document.getElementById("bk").onclick=goBack;
 }
@@ -66,7 +66,8 @@ async function acadList(n){
  if(tok!==GEN)return;
  const ws=AW.filter(w=>w.sublist==n);
  app.innerHTML=`<div class="pg"><div class="in-head" style="gap:12px">${head()}<div class="in-pbar"><span class="pb"><i id="alb"></i></span><span id="alc"></span></div></div>
- ${searchBox("alq",`Search ${ws.length} words`,"Search this sublist")}<div id="alch"></div><div id="all"></div></div>`;
+ <div class="in-bar">${searchBox("alq",`Search ${ws.length} words`,"Search this sublist")}<button class="btn in-prb" id="alp">${inIcon("play")}Practise</button></div><div id="alch"></div><div id="all"></div></div>`;
+ document.getElementById("alp").onclick=()=>go(()=>acadPractice(n));
  const q=document.getElementById("alq");
  const draw=()=>{
   const c=ws.filter(w=>isL(w.id)).length,t=q.value.trim().toLowerCase();
@@ -111,3 +112,24 @@ function acadWord(n,k){
  paint();
 }
 
+// Academic word practice (2026-12-12): practise one sublist with the five exercises of the Words tab's More practice
+// (js/practice-games.js). pgSrc(n) tells the exercises to use this sublist's words instead of the saved words.
+// Words not learned yet come first. A mistake drops a word's level only if it is in My words; the results page offers
+// to save the missed words. The learned circles don't change by themselves.
+const AP_GAMES=[["Match pairs","Tap a word, then its meaning",()=>matchPairs],["Fill the gap","Choose the word for each sentence",()=>fillGap],["Hear and choose","Tap the word you hear",()=>hearChoose],["Dictation","Hear a word and type it",()=>dictation],["Build a sentence","Put an example in the right order",()=>buildSentence]];
+async function acadPractice(n){
+ const tok=GEN,head=backHead("Sublist "+n,"Practise Sublist "+n);
+ app.innerHTML=`<div class="pg">${head}<p class="muted">Loading…</p></div>`;
+ try{await loadAcad()}catch(e){
+  if(tok!==GEN)return;
+  app.innerHTML=`<div class="pg">${head}<div class="wc warn"><p>Couldn't load the word list. Check your connection and try again.</p><button class="btn" id="are" style="margin-top:10px">Try again</button></div></div>`;
+  document.getElementById("are").onclick=()=>swap(()=>acadPractice(n));return;
+ }
+ if(tok!==GEN)return;
+ pgSrc(n);
+ const ws=AW.filter(w=>w.sublist==n),c=ws.filter(w=>isL(w.id)).length;
+ app.innerHTML=`<div class="pg">${backHead("Sublist "+n,"Practise Sublist "+n,`${ws.length-c} of ${ws.length} words still to learn. They come first.`)}
+ <div class="lc">${AP_GAMES.map((g,k)=>`<button class="in-row" data-g="${k}"><span class="in-tx"><b>${g[0]}</b><span>${g[1]}</span></span>${inIcon("go","in-chev")}</button>`).join("")}</div>
+ <p class="muted" style="margin:0">Mistakes don't change your learned circles. If a word is also in My words, a mistake moves it down a level, like in the Words tab.</p></div>`;
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{pgSrc(n);go(AP_GAMES[+b.dataset.g][2]())});
+}

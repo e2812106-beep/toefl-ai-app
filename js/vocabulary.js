@@ -1,7 +1,7 @@
 // Vocabulary tab menu and the Dictionary.
 // Words hub (new design): Dictionary search, stats, Today's practice, Add my own words, More practice (exercise library), Academic word list, recently saved words.
 function vocab(){rs("vocab");
- closePop();
+ closePop();pgSrc(null); // pgSrc: js/practice-games.js (back to saved words after Academic practice)
  const tok=GEN,rec=[...V].reverse().slice(0,3),due=srDue(),dn=due.length,cw=(dn?due:[...V].reverse()).slice(0,3),chips=cw.map(x=>`<span>${esc(x.word)}</span>`).join("")+((dn||V.length)>3?`<span>+${(dn||V.length)-3}</span>`:"");
  const n=Math.min(dn,SRMAX);
  const ht=!V.length?"Save your first word":dn?`${dn} ${dn==1?"word":"words"} to practise`:"All caught up for today";
