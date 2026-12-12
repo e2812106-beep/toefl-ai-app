@@ -3,14 +3,16 @@
 //   0 → see the English word, choose the Russian      (step 1, "Recognise")
 //   1 → see the Russian, choose the English word      (step 2, "Recall")
 //   2 → hear the word, choose the Russian             (step 3, "Listen")
-//   3, 4, 5 → type the word into its example sentence (step 4, "Type")
+//   3 → type the word into its example sentence      (step 4, "Type")
+//   4, 5 → write your own sentence with the word; the AI checks it (step 5, "Use it", Worker task "sentence").
+//          If the AI can't answer (no connection, daily limit), or the student taps "Type the word instead", the word is typed.
 // Right: up one level (wait 1, 2, 4, 8 or 16 days). Wrong: down one level, due tomorrow. Level 5 = Learned.
 // The first part of this file is the rules (small functions with no screen code, checked by
 // design-vocabulary/checks/practice.check.js). The screens are below them.
 
 // ===== RULES =====
 // Which task a stored level gets: 1, 2, 3 or 4
-const prStep=box=>box<=0?1:box==1?2:box==2?3:4;
+const prStep=box=>box<=0?1:box==1?2:box==2?3:box==3?4:5;
 // The new level and how many days until the word comes back. early = "Practise early": a right answer changes nothing (null).
 function prNext(box,right,early){
  if(right){if(early)return null;const b=Math.min(box+1,5);return {box:b,days:SRI[b-1]}}
@@ -80,7 +82,9 @@ function prParse(text,isSaved){
 // ===== SCREENS =====
 // How many letters differ between two words (to say "Check the spelling" only for near misses)
 function prDist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
-const PRL=["Recognise","Recall","Listen","Type"];
+const PRL=["Recognise","Recall","Listen","Type","Use it"];
+// "Use it": the sentence must have the word (or a form of it) and at least 4 words before it is sent to the AI.
+const prSentOk=(text,word)=>!!prGap(text,word)&&String(text||"").trim().split(/\s+/).length>=4;
 const prDays=n=>n==1?"tomorrow":"in "+n+" days";
 // Words for wrong options: the student's other saved words, then the Academic list (if it has loaded; vocab() loads it).
 const prPool=()=>[...V,...(AW||[]).map(w=>({word:w.word,pos:w.pos,translation:w.ru}))];
@@ -126,6 +130,8 @@ function wReview(early){
   };
   const next=()=>{if(!ok()||!done)return;i++;draw()};
   const fb=(right,title,msg)=>`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ ":""}${esc(title)}</b><span>${esc(msg)}</span></div>`;
+  // "Use it" (step 5): write a sentence, checked by the AI. The second try of a missed word, and "Type the word instead", are typed.
+  if(step==5&&!it.again&&!it.type){prUse({x,head,record,next,ok,typeIt:()=>{it.type=true;draw()}});return}
   const reveal=()=>`<div class="pr-rv"><p class="pr-ru">${esc(x.translation||"")}</p>${x.example?`<p style="margin:0">${wrapHi(x.example,[x.word])}</p>${x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}`:""}</div>`;
   if(!typing){
    // Listening card: play the word now. draw() always runs inside a tap (Start or Next word), which iPhone needs to allow speech.
@@ -173,4 +179,48 @@ function wReview(early){
   paintT("");
  };
  draw();
+}
+
+// Today's practice, top level ("Use it", design-vocabulary/DESIGN.md "Later releases" 2, built 2026-12-12):
+// the student writes their own sentence with the word and the AI (Worker task "sentence") says if the word is used well.
+// Right: up a level (Learned at level 5). Wrong: down one level, like every other task. Before anything is sent, the app
+// checks that the sentence has the word (or a form of it) and at least 4 words; that check costs nothing.
+// o = {x, head, record, next, ok, typeIt} from wReview.
+function prUse(o){
+ const x=o.x,tok=GEN;let busy=false,text="";
+ const shell=(body,act)=>{app.innerHTML=`<div class="pg pr" id="prx">${o.head}<div class="wc pr-card"><div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div><p class="pr-ru" style="margin:4px 0 0">${esc(x.translation||"")}</p></div>${body}<div class="pr-act">${act}</div></div>`;
+  document.getElementById("prc").onclick=goBack;document.getElementById("prs").onclick=()=>sayWord(x.word)};
+ const ask=(note)=>{
+  shell(`<form id="prf" class="pr-tf"><label for="pri" class="muted">Write your own sentence with this word</label><textarea id="pri" class="pr-in pr-ta" maxlength="300" rows="3" autocapitalize="sentences" spellcheck="false" placeholder="For example, about your day, your studies or your town"></textarea></form>
+   ${note?`<div class="pr-fb amb" role="status"><span>${note}</span></div>`:""}
+   <button class="lnk" id="prt" style="align-self:center">Can't write now? Type the word instead</button>`,`<button class="btn" id="prk">Check with AI</button>`);
+  const inp=document.getElementById("pri");inp.value=text;inp.focus({preventScroll:true});
+  document.getElementById("prt").onclick=()=>{if(!busy)o.typeIt()};
+  const go2=()=>{if(busy||!o.ok())return;text=inp.value.replace(/\s+/g," ").trim();
+   if(!prSentOk(text,x.word)){ask(`Write a full sentence (4 words or more) with <b>${esc(x.word)}</b> or a form of it. No penalty.`);return}
+   check()};
+  document.getElementById("prk").onclick=go2;
+  document.getElementById("prf").onsubmit=e=>{e.preventDefault();go2()};
+  inp.onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();go2()}};
+ };
+ const check=async()=>{
+  busy=true;
+  shell(`<div class="wc"><p style="margin:0">${esc(text)}</p></div><p class="muted" role="status" style="margin:0">The AI is checking your sentence…</p>`,`<button class="btn" disabled>Checking…</button>`);
+  let r;
+  try{r=await callAI({task:"sentence",word:x.word,meaning:String(x.translation||"").slice(0,80),sentence:text,lang:typeof grRu=="function"&&grRu()?"ru":"en"});if(!r||!r.feedback)throw new Error("empty")}
+  catch(e){
+   if(tok!==GEN)return;busy=false;
+   const why=e&&e.message=="limit"?"Today's AI allowance is used up.":e&&(e.message=="timeout"||e.message=="network")?"The AI didn't answer. Check your connection.":"The AI check isn't available right now.";
+   shell(`<div class="wc"><p style="margin:0">${esc(text)}</p></div><div class="pr-fb amb" role="status"><b>${why}</b><span>Your word's level doesn't change. Try again, or type the word instead.</span></div>`,`<button class="lnk" id="prt">Type the word instead</button>${e&&e.message=="limit"?"":`<button class="btn" id="prr">Try again</button>`}`);
+   document.getElementById("prt").onclick=o.typeIt;const rr=document.getElementById("prr");if(rr)rr.onclick=()=>check();
+   return;
+  }
+  if(tok!==GEN)return;
+  const msg=o.record(!!r.ok),fix=r.corrected&&prNorm(r.corrected).replace(/[.!?]$/,"")!=prNorm(text).replace(/[.!?]$/,"")?r.corrected:"";
+  shell(`<div class="wc"><p style="margin:0">${esc(text)}</p></div>
+   <div class="pr-fb${r.ok?"":" bad"}" role="status"><b>${r.ok?"✓ Good sentence":"Not quite"}</b><span>${esc(r.feedback)}</span>${fix?`<span><b style="color:var(--ink)">Better:</b> ${esc(fix)}</span>`:""}<span>${esc(msg)}</span></div>`,
+   `<button class="btn" id="prn">Next word</button>`);
+  const n=document.getElementById("prn");n.onclick=o.next;n.focus({preventScroll:true});
+ };
+ ask("");
 }

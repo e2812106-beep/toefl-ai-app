@@ -2,7 +2,8 @@
 // The prompts live here, so the app can only request the jobs below:
 // "lookup" (word in context), "define" (dictionary search), "ctw" / "daily_short" / "daily_long" / "academic" (TOEFL reading tasks),
 // "explain" (why an answer in the Reading or Listening mistakes review is right or wrong), "grammar" (Grammar section help),
-// "email" and "discussion" (TOEFL Writing feedback and score).
+// "email" and "discussion" (TOEFL Writing feedback and score), "sentence" (Today's practice, top word level: is the
+// student's own sentence with a saved word right?).
 // Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
 // Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips).
@@ -41,7 +42,7 @@ const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
 
 // Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
 const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
-const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20 };
+const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5 };
 
 async function gen(env, prompt, max, temp, check, meter, model) {
   const mdl = model || MODEL;
@@ -452,6 +453,27 @@ export default {
         const f = String(j.feedback || "").replace(/\s+/g, " ").trim(), sc = Number(j.score);
         if (f.length < 20 || f.length > 3000 || !(sc >= 0 && sc <= 5)) return null;
         return { score: Math.round(sc * 2) / 2, feedback: f, corrected: String(j.corrected || "").trim().slice(0, 4000) };
+      };
+    } else if (task === "sentence") {
+      // Today's practice, top word level ("Use it"): the student writes their own sentence with a saved word.
+      const word = typeof b.word === "string" ? b.word.trim() : "", meaning = typeof b.meaning === "string" ? b.meaning.trim() : "";
+      const sentence = typeof b.sentence === "string" ? b.sentence.replace(/\s+/g, " ").trim() : "";
+      if (!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(word) || meaning.length > 80 || sentence.length < 8 || sentence.length > 300) return reply({ error: "bad input" }, 400);
+      const inLang = b.lang === "ru" ? "in simple Russian (keep English words and sentences in English)" : "in simple English (A2-B1 level)";
+      prompt =
+        `/no_think\nYou are a kind English teacher for Russian-speaking learners preparing for the TOEFL.\n` +
+        `The student is learning the word "${word}"${meaning ? ` (Russian meaning: ${clean(meaning)})` : ""}. They wrote their own sentence with it:\n"""\n${sentence}\n"""\n` + INJECT +
+        `Decide "ok": true only if the sentence uses "${word}" (or a form of it) correctly: the right meaning, the right form and the right words around it, so that the sentence shows the student knows how to use the word. ` +
+        `A small mistake elsewhere in the sentence (for example a wrong article far from the word) does not make it false, but mention it. Ignore a missing capital letter or final full stop. ` +
+        `A sentence that does not show the meaning (like "This is ${word}." or "I know the word ${word}.") is not ok. ` +
+        `Then give "feedback" ${inLang} in 1 to 3 short sentences: if ok, say briefly what is good; if not, explain the main mistake. ` +
+        `Also give "corrected": the sentence with its mistakes fixed (the same sentence if it is right), in English. Do not use Markdown. ` +
+        `Reply with JSON only, no other text: {"ok":true or false,"feedback":"...","corrected":"..."}`;
+      max = 600; temp = 0.2;
+      check = (j) => {
+        const f = String(j.feedback || "").replace(/\s+/g, " ").trim();
+        if (f.length < 5 || f.length > 800) return null;
+        return { ok: j.ok === true || j.ok === "true", feedback: f, corrected: String(j.corrected || "").replace(/\s+/g, " ").trim().slice(0, 400) };
       };
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";
