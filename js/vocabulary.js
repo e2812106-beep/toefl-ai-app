@@ -14,11 +14,13 @@ function vocab(){rs("vocab");
  ${V.length?`<button class="btn alt wadd" id="wad">${ico("plus")}Add my own words</button>`:""}
  ${V.length?`<div><div class="sh2"><h2>More practice</h2></div><div class="lc"><button class="in-row" id="wmp"><span class="in-tx"><b>Match pairs</b><span>Tap a word, then its meaning · 3 rounds</span></span>${inIcon("go","in-chev")}</button><button class="in-row" id="wfg"><span class="in-tx"><b>Fill the gap</b><span>Choose the word for each sentence · 2 rounds</span></span>${inIcon("go","in-chev")}</button><button class="in-row" id="whc"><span class="in-tx"><b>Hear and choose</b><span>Hear a word, tap the word you heard · 10 words</span></span>${inIcon("go","in-chev")}</button><button class="in-row" id="wdc"><span class="in-tx"><b>Dictation</b><span>Hear a word, type it · 10 words</span></span>${inIcon("go","in-chev")}</button><button class="in-row" id="wsb"><span class="in-tx"><b>Build a sentence</b><span>Put the words of an example in order · 5 sentences</span></span>${inIcon("go","in-chev")}</button></div></div>`:""}
  <div><div class="sh2"><h2>Academic word list</h2><button class="lnk" id="av">See all</button></div><div class="lc" id="awl">${[1,2,3].map(n=>`<button class="lr" data-n="${n}"><span class="ic n">${n}</span><span class="tx"><span class="tr2"><span class="tt" style="font-size:16px">Sublist ${n}</span><span class="rt" id="aw${n}">– / 60</span></span><span class="pb"><i id="ab${n}" style="width:0"></i></span></span></button>`).join("")}</div></div>
+ <div><div class="sh2"><h2>Topic packs</h2></div><div class="lc"><button class="in-row" id="wtp"><span class="in-tx"><b>Words by topic</b><span>Biology, climate, history, campus life and more</span></span>${inIcon("go","in-chev")}</button></div></div>
  <div><div class="sh2"><h2>Recently saved</h2>${V.length?'<button class="lnk" id="mv2">See all</button>':""}</div><div class="lc">${rec.length?rec.map((x,i)=>`<div class="lr"><span class="tx"><span class="tt" style="font-size:16px">${esc(x.word)}</span><span class="st">${esc(x.translation)}${x.src?` \u00B7 ${esc(x.src)}`:""}</span></span><button class="ibtn" data-say="${i}" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>`).join(""):'<div class="lr"><span class="st">No saved words yet. Tap any word in a reading text, or look one up above, then save it.</span></div>'}</div></div>
  </div>`;
  document.getElementById("wsf").onsubmit=e=>{e.preventDefault();const q=document.getElementById("wsq").value.trim();go(dict);const i=document.getElementById("sq");if(i&&q){i.value=q;document.getElementById("sf").requestSubmit()}};
  document.getElementById("mv").onclick=()=>go(myVocab);const m2=document.getElementById("mv2");if(m2)m2.onclick=()=>go(myVocab);
  document.getElementById("av").onclick=()=>go(acad);
+ document.getElementById("wtp").onclick=()=>go(tpList);
  document.getElementById("sr").onclick=()=>V.length?go(()=>wReview(!dn)):go(addWords); // wReview is in js/practice.js, addWords in js/words.js
  const wad=document.getElementById("wad");if(wad)wad.onclick=()=>go(addWords);
  const wmp=document.getElementById("wmp");if(wmp)wmp.onclick=()=>go(matchPairs);
@@ -65,3 +67,64 @@ function srSet(w,e){const s=srAll();if(e)s[srKey(w)]=e;else delete s[srKey(w)];l
 // "Next review: in 3 days" for the My vocabulary list
 function srNext(w){const e=srOf(w);if(e[0]>=5&&e[1]>skKey(new Date()))return "Learned ✓";if(!e[1]||e[1]<=skKey(new Date()))return "Review today";const [y,m,d]=e[1].split("-").map(Number),n=Math.round((new Date(y,m-1,d)-new Date(new Date().toDateString()))/864e5);return "Next review "+(n==1?"tomorrow":"in "+n+" days")}
 // The practice session itself (wReview) is in js/practice.js.
+
+// ===== TOPIC PACKS (2026-12-12) =====
+// Themed word lists for TOEFL topics (topic-packs.json: {"packs":[{id, title, desc, words:[{word, pos, ru, example, example_ru}]}]}).
+// The student saves words from a pack to My words (source "Topic pack · <title>"), so Today's practice brings them back,
+// or practises a pack with the 5 More practice exercises (pgSrc in js/practice-games.js, like the Academic sublists).
+let TPK=null;
+async function loadTP(){
+ if(TPK)return TPK;
+ const r=await fetch("topic-packs.json?v=1");
+ if(!r.ok)throw new Error("http "+r.status);
+ const j=await r.json();
+ if(!j||!Array.isArray(j.packs))throw new Error("bad data");
+ return TPK=j.packs;
+}
+const tpSaved=p=>p.words.filter(w=>hasV(w.word)).length;
+async function tpLoad(head,again){
+ const tok=GEN;app.innerHTML=`<div class="pg">${head}<p class="muted">Loading…</p></div>`;
+ try{await loadTP();return tok===GEN}catch(e){
+  if(tok!==GEN)return false;
+  app.innerHTML=`<div class="pg">${head}<div class="wc warn"><p>Couldn't load the topic packs. Check your connection and try again.</p><button class="btn" id="tpe" style="margin-top:10px">Try again</button></div></div>`;
+  document.getElementById("tpe").onclick=()=>swap(again);return false;
+ }
+}
+async function tpList(){rs("tpList");
+ const head=backHead("Words","Topic packs","Words that often come up in TOEFL texts and lectures, grouped by topic. Save the ones you want to learn.");
+ if(!await tpLoad(head,tpList))return;
+ app.innerHTML=`<div class="pg">${head}<div class="lc">${TPK.map((p,k)=>{const c=tpSaved(p);return listRow({n:k+1,title:p.title,sub:p.desc,status:c>=p.words.length?"done":"new",chip:"All saved",attrs:`data-p="${esc(p.id)}"`,right:c&&c<p.words.length?`<span class="in-st amb">${c} / ${p.words.length}</span>`:null})}).join("")}</div></div>`;
+ app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(()=>tpPage(b.dataset.p)));
+}
+async function tpPage(id){
+ const head0=backHead("Topic packs","Topic pack");
+ if(!await tpLoad(head0,()=>tpPage(id)))return;
+ const p=TPK.find(x=>x.id==id);if(!p){swap(tpList);return}
+ const src="Topic pack \u00B7 "+p.title;
+ const save=w=>{if(hasV(w.word))return false;V.push({word:w.word,pos:w.pos,translation:w.ru.slice(0,60),example:w.example||"",example_ru:w.example_ru||"",src});return true};
+ const draw=()=>{
+  const c=tpSaved(p),n=p.words.length;
+  app.innerHTML=`<div class="pg"><div class="in-head" style="gap:12px">${backHead("Topic packs",p.title,p.desc)}<div class="in-pbar"><span class="pb"><i style="width:${100*c/n}%"></i></span><span>${c} of ${n} in My words</span></div></div>
+  <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="tps"${c>=n?" disabled":""}>${c>=n?"All saved":"Save all "+(n-c)}</button><button class="btn" id="tpp">${inIcon("play")}Practise</button></div>
+  <div class="lc">${p.words.map((w,k)=>{const S=hasV(w.word);return `<div class="in-wr"><button class="in-wb" data-k="${k}" aria-label="Play ${esc(w.word)}"><span class="in-ww"><b>${esc(w.word)}</b><span>${esc(w.pos)}</span></span><span class="in-wt">${esc(w.ru)}</span><span class="tp-ex">${esc(w.example)}</span></button><button class="in-ck${S?" on":""}" data-s="${k}" aria-pressed="${S}" aria-label="${S?esc(w.word)+" is in My words":"Save "+esc(w.word)+" to My words"}"${S?" disabled":""}><span>${S?`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`:inIcon("plus")}</span></button></div>`}).join("")}</div>
+  <p class="muted" style="margin:0">Saved words go to My words and come back in Today's practice. Tap a word to hear it.</p></div>`;
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>sayWord(p.words[+b.dataset.k].word));
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(save(p.words[+b.dataset.s])){saveV();skMark("w")}draw()});
+  document.getElementById("tps").onclick=()=>{let k=0;p.words.forEach(w=>{if(save(w))k++});if(k){saveV();skMark("w");srSay(`Saved ${k} words to My words`)}draw()};
+  document.getElementById("tpp").onclick=()=>go(()=>tpPractice(id));
+ };
+ draw();
+}
+// Practise a pack: the same 5 exercises as Academic word practice (AP_GAMES in js/academic.js). Words not in My words come first.
+async function tpPractice(id){
+ const head0=backHead("Topic pack","Practise");
+ if(!await tpLoad(head0,()=>tpPractice(id)))return;
+ const p=TPK.find(x=>x.id==id);if(!p){swap(tpList);return}
+ const set=()=>pgSrc({back:p.title,src:"Topic pack \u00B7 "+p.title,tip:"Save the words you want to keep on the pack page, and Today's practice will bring them back.",
+  list:p.words.map(w=>({word:w.word,pos:w.pos,translation:w.ru,example:w.example,example_ru:w.example_ru,known:hasV(w.word)}))});
+ set();
+ app.innerHTML=`<div class="pg">${backHead(p.title,"Practise "+p.title,`${p.words.length} words. Words that aren't in My words yet come first.`)}
+ <div class="lc">${AP_GAMES.map((g,k)=>`<button class="in-row" data-g="${k}"><span class="in-tx"><b>${g[0]}</b><span>${g[1]}</span></span>${inIcon("go","in-chev")}</button>`).join("")}</div>
+ <p class="muted" style="margin:0">If a word is also in My words, a mistake moves it down a level, like in the Words tab.</p></div>`;
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{set();go(AP_GAMES[+b.dataset.g][2]())});
+}
