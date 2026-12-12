@@ -56,7 +56,9 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | File | What's in it |
 |---|---|
 | `js/theme.js` | Light and dark colours. Loaded in `<head>` (before the rest) so the page never flashes the wrong colours. `setTheme("auto"/"light"/"dark")`; "auto" follows the device's dark mode setting |
-| `js/grammar.js` | The whole Grammar tab (adds its own CSS and two icons) |
+| `js/grammar.js` | Grammar, part 1: the Grammar CSS and two icons, small helpers, the EN/RU language (`GRLANG`, `grS`, `grF`), loading the JSON files (`grIndex`, `grTopicData`) and progress (`grSet`, `grRec`, `grLockBy`) |
+| `js/grammar-screens.js` | Grammar, part 2: the screens (`grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam`) |
+| `js/grammar-exercises.js` | Grammar, part 3: the exercise types (`grItem`, `grAskAI`) and the runner for practice sets, tests, midterms and finals (`grRunPage`) |
 | `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and the seconds per question: 30 after an academic talk, 20 for the rest) and `AI_URL` (the Worker address) |
 | `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `fmt()` (m:ss), `shuffle()` (fair random order), `sentencesOf()` (splits a passage into sentences, used by "click the sentence"), `lsSet()` (saves to localStorage; shows a bar if the device storage is full), `srSay()` (a short message for screen readers, in the hidden `#srl` live region), `mcard()` (menu cards), `comingSoon()`, and the inner-screen list pieces (`listRow`, `chips`/`onChips`, `backHead`, `contRow`, `searchBox`, `secHead`, `testTile`; styles are the `.in-*` classes in `css/styles.css`, rules in `design-inner-screens/DESIGN.md`) |
@@ -68,7 +70,8 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here. It gives up after a time limit (`AI_WAIT`: 20 s for load/save/login, 90–120 s for Train text and writing checks, 45 s for the rest) with the error `timeout` (`network` when there is no connection) |
 | `js/ai-practice.js` | Train text (AI reading exercises) |
 | `js/vocabulary.js` | Words tab hub (`vocab`: Today's practice card, Add my own words), the Dictionary, and the review schedule: due words (`srDue`), `srSet`, Learned count |
-| `js/practice.js` | Today's practice: the rules (`prStep`, `prNext`, `prOptions`, `prGap`, `prCheck`, `prParse`, `wForms`; checked by `node design-vocabulary/checks/practice.check.js`) the practice screens (`wReview`), and the exercise library: *Match pairs* (`matchPairs`, rules `mpRounds`, `mpMiss`) *Fill the gap* (`fillGap`, rules `fgItems`, `fgRounds`), *Hear and choose* (`hearChoose`, rule `hcOptions`), *Dictation* (`dictation`, rules `dcCheck`, `dcDiff`) and *Build a sentence* (`buildSentence`, rules `sbTokens`, `sbItems`, `sbCheck`, `sbShuffle`; not the same as the TOEFL Writing Build a Sentence in `js/writing.js`) |
+| `js/practice.js` | Today's practice: the rules (`prStep`, `prNext`, `prOptions`, `prGap`, `prCheck`, `prParse`, `wForms`; checked by `node design-vocabulary/checks/practice.check.js`) and the practice screens (`wReview`) |
+| `js/practice-games.js` | The exercise library (More practice): *Match pairs* (`matchPairs`, rules `mpRounds`, `mpMiss`) *Fill the gap* (`fillGap`, rules `fgItems`, `fgRounds`), *Hear and choose* (`hearChoose`, rule `hcOptions`), *Dictation* (`dictation`, rules `dcCheck`, `dcDiff`) and *Build a sentence* (`buildSentence`, rules `sbTokens`, `sbItems`, `sbCheck`, `sbShuffle`; not the same as the TOEFL Writing Build a Sentence in `js/writing.js`) |
 | `js/exam-guide.js` | Shows `exam-guide.json` |
 | `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
@@ -86,7 +89,7 @@ worker/README.md         How the Worker is set up (bindings, database tables)
 
 Every screen is a function that replaces the contents of `<main id="app">` (for example `home()`, `examMenu()`, `vocab()`).
 
-### Grammar (js/grammar.js)
+### Grammar (js/grammar.js, js/grammar-screens.js, js/grammar-exercises.js)
 The Grammar screens are `grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam` and `grRunPage`. **Rule for every topic:** a final (`kind: "final"`) is locked until the last midterm before it in `assessments` is passed. Exercise types: `choice` (A–D), `typed` (type the answer), `gaps` (several gaps in a text or dialogue), `order` (put words in order), `write` (free writing, shows a model answer and has AI feedback). Details below.
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`. Lesson and practice ids must be unique across all topics (progress in `GP` is saved by id). The Grammar tab hub (`grMenu`) shows one topic at a time (`grCur`): the one opened last, else the topic of the last grammar lesson, else the first; the other topics are buttons under *More topics*.
@@ -146,7 +149,7 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
 - `plan.json` → `plan.json?v=1` in `js/plan.js`
 
-## Vocabulary practice (js/practice.js)
+## Vocabulary practice (js/practice.js and js/practice-games.js)
 
 *Today's practice* on the Words tab (design in `design-vocabulary/DESIGN.md`) replaces the old flashcards and the AI *Train vocabulary*. No AI, no Worker. Each saved word's level is its review box in `toefl_srs` (0–5):
 

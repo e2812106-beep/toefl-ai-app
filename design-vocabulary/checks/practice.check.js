@@ -1,4 +1,4 @@
-// Checks for the vocabulary practice rules (js/practice.js) and the word merge (js/account.js).
+// Checks for the vocabulary practice rules (js/practice.js and js/practice-games.js) and the word merge (js/account.js).
 // Run from the project folder: node design-vocabulary/checks/practice.check.js
 // Prints "All checks passed" or stops at the first failed check.
 const fs=require("fs"),vm=require("vm"),path=require("path"),assert=require("assert");
@@ -6,7 +6,7 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle};",c);
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n"+fs.readFileSync(path.join(root,"js/practice-games.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle};",c);
 const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle}=c.T;
 eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
 eq(prNext(0,true,false),{box:1,days:1});
