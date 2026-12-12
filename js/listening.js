@@ -1,7 +1,8 @@
 // TOEFL tab: Listening tests. They use the same exam engine as Reading (js/exam.js):
-// two modules, Module 1 decides easy or hard Module 2, one timer per module, results and AI explanations.
-// What is different here: each task has an audio file that plays ONCE, the clock stops while it plays,
-// and students can't go back to an earlier question (like the real exam).
+// two modules, Module 1 decides easy or hard Module 2, results and AI explanations.
+// What is different here (like the real exam): each task has an audio file that plays ONCE, there is no module clock
+// but each question has its own countdown (20 or 30 seconds, LISTEN.seconds in js/settings.js) that starts after the
+// recording, and students can't go back to an earlier question. When a question's time runs out, the next one opens.
 // ===== LISTENING =====
 const LTYPES={response:"Listen and choose a response",conversation:"Listen to a conversation",announcement:"Listen to an announcement",talk:"Listen to an academic talk"};
 let LALL=null,LERR="";
@@ -60,14 +61,13 @@ function lIntro(name){
  if(!LALL){swap(listenTests);return}
  D.tasks=LALL.tasks.filter(t=>t.test==name);D.q=LALL.q;S.sec="listening";
  const pr=runOf("listening",name); // a paused run of this test (js/exam.js)
- // Module 1 and an easy Module 2 are needed. The hard Module 2 is optional: without it, everyone gets the easy one.
  // Module 1 and at least one version of Module 2 (easy or hard) are needed. With only one version, everyone gets that one.
  const noHard=!build(2,"hard").length,noEasy=!build(2,"easy").length;
  const empty=[!build(1).length&&"Module 1",noHard&&noEasy&&"Module 2"].filter(Boolean);
  app.innerHTML=`<h1>${esc(name)} · Listening</h1>
  <p>Module 1 is the same for everyone. Your result decides whether Module 2 is easier or harder. Each recording plays once, then you answer its questions. You can't go back to an earlier question.</p>
- <div class="card"><b>${LISTEN.minutes[0]} min</b> for Module 1 · <b>${LISTEN.minutes[1]} min</b> for Module 2<br>
- <span class="muted">The clock stops while a recording plays, so this is your time for answering. Use headphones.</span></div>
+ <div class="card"><b>${LISTEN.seconds.other} seconds</b> for each question · <b>${LISTEN.seconds.talk} seconds</b> for questions about an academic talk<br>
+ <span class="muted">Like the real exam, there is no module clock. Each question has its own countdown, which starts after its recording has played. When the time runs out, the next question opens. Use headphones.</span></div>
  ${(noHard||noEasy)&&!empty.length?`<div class="card"><span class="muted">This test has only the ${noHard?"easy":"hard"} version of Module 2, so everyone gets that one.</span></div>`:""}
  ${empty.length?`<div class="card warn"><b>This test isn't ready yet.</b><p style="margin:6px 0 0">These parts have no questions: ${empty.join(", ")}.</p><p class="muted" style="margin:6px 0 0">For the teacher: check the module (1 or 2) and level (all, easy or hard) fields for this test in tests/listening.json.</p></div>`:""}
  ${pr&&!empty.length?runCard(pr):""}
@@ -79,6 +79,8 @@ function lIntro(name){
 // One screen of a Listening module. Called by show() in js/exam.js.
 function lShow(){
  const it=S.items[S.i],t=it.t,last=S.i==S.items.length-1,sel=S.ans[S.i];
+ if(!S.played[t.id]){S.paused=true;S.qAt=-1;S.left=lSec(it)} // recording not heard yet: the countdown waits (S.paused)
+ else{if(S.qAt!==S.i){S.qAt=S.i;S.left=lSec(it);S.end=Date.now()+S.left*1000}S.paused=false} // a new question: its own countdown starts now
  const bar=xHead();
  if(!S.played[t.id]){
   // The recording for this task hasn't been played yet: show the Play button first.
@@ -88,7 +90,7 @@ function lShow(){
   document.getElementById("pl").onclick=()=>lPlay(t);document.getElementById("xc").onclick=goBack;
   return;
  }
- app.innerHTML=`${bar}<p class="muted" style="margin:14px 0 0">${esc(LTYPES[t.type])}</p><div class="q">${esc(it.q.q)}</div>
+ app.innerHTML=`${bar}<p class="muted" style="margin:14px 0 0">${esc(LTYPES[t.type])} \u00B7 ${lSec(it)} seconds for this question</p><div class="q">${esc(it.q.q)}</div>
  ${it.q.opts.map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}
  ${sel==null?'<p class="muted">Choose an answer to continue.</p>':""}
  <div class="xb" id="xb"><button class="btn" id="nx" ${sel==null?"disabled":""}>${last?"Finish module":"Next"}</button></div>`;
@@ -96,19 +98,30 @@ function lShow(){
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;lShow()});
  document.getElementById("nx").onclick=()=>{if(last)endMod();else{S.i++;lShow()}};
 }
-// Plays a task's recording once. The module clock is paused while it plays.
+// Plays a task's recording once. The question countdown waits while it plays (S.paused).
+// A watchdog checks every 2 seconds that the recording is really moving: if the network drops and it stays stuck for
+// about 10 seconds, the student sees "couldn't play" with Try again (plays it from the start) or Skip (go to the questions).
 function lPlay(t){
  const box=document.getElementById("lp"),tok=GEN,a=new Audio(audioSrc(t.audio));
- box.innerHTML=`<p style="margin:0"><b>Playing…</b> Listen carefully.</p><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px"><div id="lb" style="width:0;height:100%;background:var(--teal)"></div></div>`;
- S.paused=true;S.audio=a;
+ box.innerHTML=`<p style="margin:0"><b>Playing\u2026</b> Listen carefully.</p><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px"><div id="lb" style="width:0;height:100%;background:var(--teal)"></div></div>`;
+ S.paused=true;S.audio=a;srSay("Playing the recording.");
+ let lastT=-1,still=0;
  const stillHere=()=>tok===GEN&&S.audio===a&&document.getElementById("lp");
- a.ontimeupdate=()=>{if(!stillHere()){a.pause();if(S.audio===a){S.audio=null;S.paused=false}return}const b=document.getElementById("lb");if(b&&a.duration)b.style.width=(100*a.currentTime/a.duration)+"%"};
- a.onended=()=>{if(!stillHere())return;S.paused=false;S.audio=null;S.played[t.id]=1;lShow()};
- const fail=()=>{if(!stillHere())return;a.pause();S.paused=false;S.audio=null;
-  box.innerHTML=`<p class="warn" style="margin:0 0 12px">The recording couldn't play. Check your connection.</p><button class="btn" id="pl">Try again</button>`;
-  document.getElementById("pl").onclick=()=>lPlay(t)};
+ const wd=setInterval(()=>{if(!stillHere()){clearInterval(wd);return}if(a.currentTime!==lastT){lastT=a.currentTime;still=0;return}if((still+=2)>=10)fail()},2000);
+ a.ontimeupdate=()=>{if(!stillHere()){a.pause();clearInterval(wd);if(S.audio===a)S.audio=null;return}const b=document.getElementById("lb");if(b&&a.duration)b.style.width=(100*a.currentTime/a.duration)+"%"};
+ a.onended=()=>{clearInterval(wd);if(!stillHere())return;S.audio=null;S.played[t.id]=1;lShow()};
+ const fail=()=>{clearInterval(wd);if(!stillHere())return;a.pause();S.audio=null; // S.paused stays true: the countdown hasn't started
+  box.innerHTML=`<p class="warn" style="margin:0 0 12px">The recording couldn't play. Check your connection.</p><div class="row" style="justify-content:center;margin:0"><button class="btn alt" id="sk">Skip to the questions</button><button class="btn" id="pl">Try again</button></div>`;
+  srSay("The recording couldn't play.");
+  document.getElementById("pl").onclick=()=>lPlay(t);
+  document.getElementById("sk").onclick=()=>{S.played[t.id]=1;lShow()}};
  a.onerror=fail;
  a.play().catch(e=>{if(e&&e.name!="AbortError")fail()});
 }
+// The countdown for one question: 30 seconds after an academic talk, 20 seconds for the others (LISTEN.seconds).
+const lSec=it=>it&&it.t&&it.t.type=="talk"?LISTEN.seconds.talk:LISTEN.seconds.other;
+// A question's time ran out (clockTick in js/exam.js): go to the next question, or finish the module after the last one.
+// Whatever answer was chosen stays; no answer counts as wrong.
+function lTimeUp(){if(S.i>=S.items.length-1)endMod();else{S.i++;srSay("Time is up. Next question.");lShow()}}
 // Stops a recording that is still playing (for example when time runs out).
 function lStop(){if(S.audio){S.audio.pause();S.audio=null}S.paused=false}

@@ -4,7 +4,7 @@
 // The content is in plan.json; the talks are in audio/plan/. Progress is saved on the device (toefl_plan) and synced to the cloud (box "pl" in js/account.js).
 
 let PL={};try{const x=JSON.parse(localStorage.getItem("toefl_plan")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))PL=x}catch(e){}
-const savePL=()=>{try{localStorage.setItem("toefl_plan",JSON.stringify(PL))}catch(e){}xNote("pl")};
+const savePL=()=>{lsSet("toefl_plan",JSON.stringify(PL));xNote("pl")};
 let PLD=null;
 function loadPlan(){if(!PLD)PLD=fetch("plan.json?v=1").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).catch(e=>{PLD=null;throw e});return PLD}
 
@@ -17,7 +17,7 @@ const plNorm=t=>String(t||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-
 const $p=id=>document.getElementById(id);
 // Makes every word in a piece of HTML tappable (like wrap() in words.js), so students can translate it
 // and save it to My vocabulary. Tags like <mark> and entities like &amp; are left alone.
-const plWrap=h=>String(h).split(/(<[^>]*>)/).map(x=>x[0]==="<"?x:x.replace(/&[#a-z0-9]+;|[A-Za-z]+(?:['’][A-Za-z]+)*/gi,m=>m[0]==="&"?m:`<span class="w">${m}</span>`)).join("");
+const plWrap=h=>String(h).split(/(<[^>]*>)/).map(x=>x[0]==="<"?x:x.replace(/&[#a-z0-9]+;|[A-Za-z]+(?:['’][A-Za-z]+)*/gi,m=>m[0]==="&"?m:`<span class="w" tabindex="0">${m}</span>`)).join("");
 const plW=t=>plWrap(esc(t));
 
 // Shown when plan.json can't be downloaded

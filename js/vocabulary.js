@@ -61,7 +61,7 @@ const srAdd=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return skKey(d)};
 // Words due today or earlier, oldest first (lower boxes first on the same day)
 function srDue(){const s=srAll(),t=skKey(new Date());return V.filter(x=>{const e=srOf(x.word,s);return !e[1]||e[1]<=t}).sort((a,b)=>{const p=srOf(a.word,s),q=srOf(b.word,s);return (p[1]||"").localeCompare(q[1]||"")||p[0]-q[0]})}
 const srLearned=()=>{const s=srAll();return V.filter(x=>srOf(x.word,s)[0]>=5).length};
-function srSet(w,e){const s=srAll();if(e)s[srKey(w)]=e;else delete s[srKey(w)];try{localStorage.setItem("toefl_srs",JSON.stringify(s))}catch(err){}xNote("sr")}
+function srSet(w,e){const s=srAll();if(e)s[srKey(w)]=e;else delete s[srKey(w)];lsSet("toefl_srs",JSON.stringify(s));xNote("sr")}
 // "Next review: in 3 days" for the My vocabulary list
 function srNext(w){const e=srOf(w);if(e[0]>=5&&e[1]>skKey(new Date()))return "Learned ✓";if(!e[1]||e[1]<=skKey(new Date()))return "Review today";const [y,m,d]=e[1].split("-").map(Number),n=Math.round((new Date(y,m-1,d)-new Date(new Date().toDateString()))/864e5);return "Next review "+(n==1?"tomorrow":"in "+n+" days")}
 // The practice session itself (wReview) is in js/practice.js.

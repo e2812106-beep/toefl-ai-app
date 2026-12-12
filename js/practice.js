@@ -225,7 +225,7 @@ function matchPairs(){rs("matchPairs");
  const draw=()=>{
   if(tok!==GEN)return;
   if(ri>=rounds.length){end();return}
-  const R2=rounds[ri],L=R2.map((x,i)=>({i,t:x.word})),Rt=R2.map((x,i)=>({i,t:x.translation})).sort(()=>Math.random()-.5),done=new Set();
+  const R2=rounds[ri],L=R2.map((x,i)=>({i,t:x.word})),Rt=shuffle(R2.map((x,i)=>({i,t:x.translation}))),done=new Set();
   total+=R2.length;let sel=null,busy=false;
   app.innerHTML=shell0(`Round ${ri+1} of ${rounds.length}`,`<div class="pb"><i style="width:${100*ri/rounds.length}%"></i></div>
   <p class="muted" style="margin:0">Tap an English word, then its meaning.</p>
@@ -296,7 +296,7 @@ function fillGap(){rs("fillGap");
  const draw=()=>{
   if(tok!==GEN)return;
   if(ri>=rounds.length){end();return}
-  const R3=rounds[ri],bank=R3.map((o,i)=>({i,t:o.gap.answer})).sort(()=>Math.random()-.5),done=new Set();
+  const R3=rounds[ri],bank=shuffle(R3.map((o,i)=>({i,t:o.gap.answer}))),done=new Set();
   total+=R3.length;let cur=0,busy=false;
   app.innerHTML=shell1(`Round ${ri+1} of ${rounds.length}`,`<div class="pb"><i style="width:${100*ri/rounds.length}%"></i></div>
   <p class="muted" style="margin:0">Choose the word that fits each gap.</p>

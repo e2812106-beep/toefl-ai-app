@@ -8,7 +8,7 @@ let BSD=null,BSE="";
 // Finished writing tests, saved on the device (localStorage "toefl_writing") and synced to the cloud (box "w" in js/account.js):
 // {bs: {test number: sentences right}, em: {test number: AI score or true}, ds: {...}}. Shown as a ✓ in the test lists.
 const wDone=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;try{localStorage.setItem("toefl_writing",JSON.stringify(d))}catch(e){}xNote("w")}
+function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;lsSet("toefl_writing",JSON.stringify(d));xNote("w")}
 // "✓ Done" text for a test card (with the last score if there is one)
 const wTick=(v,of)=>v==null?"":"\u2713 Done"+(typeof v=="number"?" \u00B7 "+v+" / "+of:"");
 const wCount=(part,n)=>{const d=wDone()[part]||{};return Object.keys(d).filter(k=>+k<n).length};
@@ -25,6 +25,17 @@ function bsSolve(it){
   for(let j=0;j<W.length;j++)if(!used.includes(j)&&W[j].length&&same(p,W[j])){const r=f(k+1,p+W[j].length,[...used,j]);if(r)return [j,...r]}
   return null};
  return f(0,0,[]);
+}
+// The clocks of the three writing tasks are only there to watch: at 0:00 they turn red and stop. Nothing else happens.
+// They work from the real time (like the exam clock), so locking the phone or switching apps doesn't stop them.
+// sec = seconds at the start, tok = GEN when the screen opened, stopped() = true once the student is done, onTick(left).
+function wClock(sec,tok,stopped,onTick){
+ const end=Date.now()+sec*1000;
+ const iv=setInterval(()=>{
+  if(tok!==GEN||stopped()){clearInterval(iv);return}
+  const left=Math.max(0,Math.ceil((end-Date.now())/1000));onTick(left);const t=document.getElementById("t");
+  if(t){t.textContent=fmt(left);if(!left)t.classList.add("late")}
+  if(!left)clearInterval(iv)},500);
 }
 async function loadBS(){
  if(BSD)return BSD;
@@ -107,12 +118,7 @@ async function bsRun(ti){rs("bsMenu");
  T.items.forEach((_,i)=>bsItem(i));
  document.getElementById("bk").onclick=goBack;
  document.getElementById("ck").onclick=bsCheck;
- // The clock is only there to watch: at 0:00 it turns red and stops. Nothing else happens.
- const iv=setInterval(()=>{
-  if(tok!==GEN||BS.checked){clearInterval(iv);return}
-  BS.left=Math.max(BS.left-1,0);const t=document.getElementById("t");
-  if(t){t.textContent=fmt(BS.left);if(!BS.left)t.classList.add("late")}
-  if(!BS.left)clearInterval(iv)},1000);
+ wClock(BS.left,tok,()=>BS.checked,l=>{BS.left=l});
  bsDrag();
 }
 // Draws one question: the prompt, the reply with gaps, and the word bank (words not used yet)
@@ -215,7 +221,7 @@ async function loadEM(){
 }
 // Drafts: {test number: text}
 const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_email",JSON.stringify(d))}catch(e){}xNote("em")}
+function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_email",JSON.stringify(d));xNote("em")}
 const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
 function emMenu(){wTab="em";writingMenu()}
 async function emRun(ti){rs("emMenu");
@@ -238,12 +244,7 @@ async function emRun(ti){rs("emMenu");
  const count=()=>{const n=emCount(ta.value);wc.textContent=n+(n==1?" word":" words")};count();
  if(ta.value)sv.textContent="Your saved draft";
  let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w&&!w.closest("[data-ai]"))w.remove();clearTimeout(st);st=setTimeout(()=>{emSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
- // The clock is only there to watch: at 0:00 it turns red and stops. Nothing else happens.
- const iv=setInterval(()=>{
-  if(tok!==GEN||stop){clearInterval(iv);return}
-  left=Math.max(left-1,0);const t=document.getElementById("t");
-  if(t){t.textContent=fmt(left);if(!left)t.classList.add("late")}
-  if(!left)clearInterval(iv)},1000);
+ wClock(left,tok,()=>stop,l=>{left=l});
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(EML.minutes*60-left)};
  const reveal=()=>{
   const b=document.getElementById("emsm");if(b.innerHTML)return;
@@ -252,7 +253,7 @@ async function emRun(ti){rs("emMenu");
  document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("em",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
-  if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your e-mail first, then press Check with AI.</div>`;return}
+  if(emCount(text)<5||text.length<20){out.innerHTML=`<div class="card warn">${text?"Write a bit more first (at least a full sentence), then press Check with AI.":"Write your e-mail first, then press Check with AI."}</div>`;return}
   endClock();emSave(ti,ta.value);reveal();wMark("em",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your e-mail… This can take up to a minute.</span></div>`;
   const q=T.situation+"\n"+T.task+"\n"+T.points.map(p=>"- "+p).join("\n");
@@ -290,7 +291,7 @@ async function loadDS(){
  return DSD=j;
 }
 const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];try{localStorage.setItem("toefl_discussion",JSON.stringify(d))}catch(e){}xNote("ds")}
+function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_discussion",JSON.stringify(d));xNote("ds")}
 function dsMenu(){wTab="ds";writingMenu()}
 async function dsRun(ti){rs("dsMenu");
  const tok=GEN;
@@ -316,12 +317,7 @@ async function dsRun(ti){rs("dsMenu");
  const count=()=>{const n=emCount(ta.value);wc.textContent=n+" / 120 words";bar.style.width=Math.min(100,n/1.2)+"%";bar.classList.toggle("ok",n>=120)};count();
  if(ta.value)sv.textContent="Your saved draft";
  let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w)w.remove();clearTimeout(st);st=setTimeout(()=>{dsSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
- // The clock is only there to watch: at 0:00 it turns red and stops. Nothing else happens.
- const iv=setInterval(()=>{
-  if(tok!==GEN||stop){clearInterval(iv);return}
-  left=Math.max(left-1,0);const t=document.getElementById("t");
-  if(t){t.textContent=fmt(left);if(!left)t.classList.add("late")}
-  if(!left)clearInterval(iv)},1000);
+ wClock(left,tok,()=>stop,l=>{left=l});
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(DSC.minutes*60-left)};
  const reveal=()=>{
   const b=document.getElementById("emsm");if(b.innerHTML||!SM.length)return;
@@ -331,7 +327,7 @@ async function dsRun(ti){rs("dsMenu");
  document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("ds",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
-  if(emCount(text)<5){out.innerHTML=`<div class="card warn">Write your response first, then press Check with AI.</div>`;return}
+  if(emCount(text)<5||text.length<20){out.innerHTML=`<div class="card warn">${text?"Write a bit more first (at least a full sentence), then press Check with AI.":"Write your response first, then press Check with AI."}</div>`;return}
   endClock();dsSave(ti,ta.value);reveal();wMark("ds",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your response… This can take up to a minute.</span></div>`;
   const P=T.professor||{},q=`Professor ${P.name||""}: ${P.text||""}\n`+(T.students||[]).map(s=>`${s.name}: ${s.text}`).join("\n");

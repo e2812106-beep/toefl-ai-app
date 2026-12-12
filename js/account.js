@@ -7,8 +7,8 @@ let ACC=null;
 try{const s=JSON.parse(localStorage.getItem("toefl_session")||"null");if(s&&/^[A-Z2-9]{5}$/.test(s.code))ACC={code:s.code,label:String(s.label||"Student"),admin:!!s.admin}}catch(e){}
 let SY={vd:{},ad:{},xt:{},dirty:false};
 try{const s=JSON.parse(localStorage.getItem("toefl_sync")||"{}");if(s&&typeof s=="object"){if(s.vd&&typeof s.vd=="object")SY.vd=s.vd;if(s.ad&&typeof s.ad=="object")SY.ad=s.ad;if(s.xt&&typeof s.xt=="object")SY.xt=s.xt;SY.dirty=!!s.dirty}}catch(e){}
-const saveSY=()=>{try{localStorage.setItem("toefl_sync",JSON.stringify(SY))}catch(e){}};
-let ST=null,SYNCING=false,PEND=false,CHG=0,LS=0; let GP={};try{const x=JSON.parse(localStorage.getItem("toefl_grammar")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))GP=x}catch(e){} const saveGP=()=>{try{localStorage.setItem("toefl_grammar",JSON.stringify(GP))}catch(e){}changed()};
+const saveSY=()=>{lsSet("toefl_sync",JSON.stringify(SY))};
+let ST=null,SYNCING=false,PEND=false,CHG=0,LS=0; let GP={};try{const x=JSON.parse(localStorage.getItem("toefl_grammar")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))GP=x}catch(e){} const saveGP=()=>{lsSet("toefl_grammar",JSON.stringify(GP));changed()};
 // ms = how long to wait for more changes before saving to the cloud (longer while the student is typing).
 function changed(ms){CHG++;SY.dirty=true;saveSY();if(!ACC)return;clearTimeout(ST);ST=setTimeout(syncNow,ms||2000)}
 const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{},k:{},x:{}};
@@ -66,8 +66,8 @@ function mergeDoc(a,b){
  return {v,vd,p,la,ad,g,k,x};
 }
 function applyDoc(d){
- V=d.v;P=d.p;AL=d.la;SY.vd=d.vd;SY.ad=d.ad;GP=d.g||{};SK=d.k||{};try{localStorage.setItem("toefl_grammar",JSON.stringify(GP));localStorage.setItem("toefl_streak",JSON.stringify(SK))}catch(e){}
- try{localStorage.setItem("toefl_vocab",JSON.stringify(V));localStorage.setItem("toefl_progress",JSON.stringify(P));localStorage.setItem("toefl_academic",JSON.stringify({learned:AL}))}catch(e){}
+ V=d.v;P=d.p;AL=d.la;SY.vd=d.vd;SY.ad=d.ad;GP=d.g||{};SK=d.k||{};lsSet("toefl_grammar",JSON.stringify(GP));lsSet("toefl_streak",JSON.stringify(SK));
+ lsSet("toefl_vocab",JSON.stringify(V));lsSet("toefl_progress",JSON.stringify(P));lsSet("toefl_academic",JSON.stringify({learned:AL}));
  xApply(d.x);saveSY();
 }
 // ----- cloud save status -----
@@ -93,14 +93,14 @@ function slimDoc(d){
 // A small bar above the tabs that says when progress isn't saved to the cloud, with a "Try again" button.
 function syncBar(){
  let b=document.getElementById("syb");
- const show=!!ACC&&!guard&&SY.dirty&&!!SYE;
+ const cloud=SY.dirty&&!!SYE,show=!!ACC&&!guard&&(cloud||LSERR); // LSERR: saving on this device failed (lsSet in js/helpers.js)
  const ps=document.getElementById("sys");if(ps)ps.innerHTML=syncStatusHTML();
  document.body.classList.toggle("syo",show);
  if(!show){if(b)b.remove();return}
  if(!b){b=document.createElement("div");b.id="syb";b.setAttribute("role","status");document.body.appendChild(b)}
- const msg=SYE==="big"?"Your progress is too big to save to the cloud. It's still saved on this device. Please tell your teacher.":"Your latest progress isn't saved to the cloud yet. It's safe on this device.";
- b.className="syb"+(SYE==="big"?" big":"");
- b.innerHTML=`<svg class="mi" aria-hidden="true"><use href="#i-bug"/></svg><span>${msg}</span>${SYE==="big"?"":'<button id="sybt">Try again</button>'}`;
+ const msg=!cloud?"This device's storage is full or blocked (for example in private browsing), so progress can't be kept on this device. It is still saved to your account while you are online.":SYE==="big"?"Your progress is too big to save to the cloud. It's still saved on this device. Please tell your teacher.":LSERR?"Your latest progress isn't saved to the cloud yet, and this device's storage is full or blocked. Stay online until it's saved.":"Your latest progress isn't saved to the cloud yet. It's safe on this device.";
+ b.className="syb"+(SYE==="big"||!cloud?" big":"");
+ b.innerHTML=`<svg class="mi" aria-hidden="true"><use href="#i-bug"/></svg><span>${msg}</span>${SYE==="big"||!cloud?"":'<button id="sybt">Try again</button>'}`;
  const t=document.getElementById("sybt");if(t)t.onclick=()=>{t.disabled=true;t.textContent="Saving\u2026";syncNow()};
 }
 // A line for the My progress page: is everything saved, and how full is the cloud space?
@@ -144,15 +144,17 @@ function paintQuota(){
  document.getElementById("qb").setAttribute("aria-valuenow",p);
 }
 const quotaHTML=()=>`<div id="qw" class="wc qbar" hidden><div class="r"><b>AI requests today</b><span id="qt"></span></div><div class="pb" role="progressbar" id="qb" aria-label="AI left today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:6px"><i id="qf" style="width:0;transition:width .6s ease"></i></div></div>`;
+// The AI allowance is counted per day in UTC (the Worker's day), so it resets at midnight UTC: 03:00 in Moscow.
+const aiReset=()=>{const d=new Date();d.setUTCHours(24,0,0,0);return d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
 function limitDialog(){
  if(document.getElementById("lim"))return;
  const o=document.createElement("div");o.id="lim";o.className="ov";
- o.innerHTML=`<div class="card"><b>Today's AI allowance is used up</b><p style="margin:6px 0 12px">It resets tomorrow. Everything else still works, including saved tests and your saved words.</p><div class="row" style="margin:0;justify-content:flex-end"><button class="btn" id="limok">OK</button></div></div>`;
- document.body.appendChild(o);document.getElementById("limok").onclick=()=>o.remove();
+ o.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="limh"><b id="limh">Today's AI allowance is used up</b><p style="margin:6px 0 12px">It resets at ${aiReset()} (your time). Everything else still works, including saved tests and your saved words.</p><div class="row" style="margin:0;justify-content:flex-end"><button class="btn" id="limok">OK</button></div></div>`;
+ document.body.appendChild(o);const ok=document.getElementById("limok");ok.onclick=()=>o.remove();ok.focus();
 }
 function wipe(){
  ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
- V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);clearInterval(S.tick);
+ V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){
@@ -173,7 +175,7 @@ function login(msg){
   try{r=await callAI({task:"login",code})}
   catch(err){b.disabled=false;b.textContent="Sign in";say(err&&err.message=="http 401"?"That code isn't right. Check it and try again.":err&&err.message=="http 429"?"Too many wrong attempts. Please try again in an hour.":"Couldn't sign in. Check your connection and try again.");return}
   ACC={code,label:String(r.label||"Student"),admin:!!r.admin};
-  try{localStorage.setItem("toefl_session",JSON.stringify(ACC))}catch(e){}
+  lsSet("toefl_session",JSON.stringify(ACC));
   b.textContent="Loading your progress\u2026";
   await syncNow();
   home();

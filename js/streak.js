@@ -3,7 +3,7 @@
 // SK is saved on the device (toefl_streak) and synced to the cloud as "k" (see mergeDoc in js/account.js).
 // SK looks like {"2026-12-02":{w:1,v:1,t:1}}. Days use the student's own local date.
 let SK={};try{const x=JSON.parse(localStorage.getItem("toefl_streak")||"{}");if(x&&typeof x=="object"&&!Array.isArray(x))SK=x}catch(e){}
-const saveSK=()=>{try{localStorage.setItem("toefl_streak",JSON.stringify(SK))}catch(e){}changed()};
+const saveSK=()=>{lsSet("toefl_streak",JSON.stringify(SK));changed()};
 const SKT=[["w","Save a new word","Look a word up in the Dictionary or tap a word in a text, then save it.","vocab"],["v","Review your words","Words → Today's practice. Finish a practice session.","vocab"],["t","Do a Train text exercise","TOEFL → Exam practice → Train text. Finish the task.","textMenu"]];
 const skKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const skDone=k=>{const x=SK[k];return !!(x&&x.w&&x.v&&x.t)};

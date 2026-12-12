@@ -2,11 +2,25 @@
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+// A fair shuffle (Fisher–Yates): returns a new array in random order; every order is equally likely.
+function shuffle(a){const o=[...a];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+// Splits a passage into sentences, paragraph by paragraph (paragraphs are separated by a blank line).
+// Used for "click the sentence" questions (js/exam.js, js/ai-practice.js) and the check in js/sheet.js, so all three agree.
+// Returns [[sentence, ...], ...] with each sentence as written (with its trailing space); trim it to compare.
+const sentencesOf=t=>String(t).replace(/\{[A-D]\}/g,"").split("\n\n").map(p=>p.match(/[^.!?]+[.!?]+\s*/g)||[p]);
+// Saves to the device. If the browser's storage is full or blocked (for example Safari private mode),
+// it says so in the bar above the tabs (syncBar in js/account.js) instead of failing silently.
+let LSERR=false;
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){if(!LSERR){LSERR=true;if(typeof syncBar=="function")syncBar()}return false}}
+// Screen readers: one small hidden live region for short important messages (like "1 minute left").
+// The rest of the screen is not read aloud by itself (the main area has no aria-live, on purpose).
+function srSay(t){const r=document.getElementById("srl");if(!r)return;r.textContent="";setTimeout(()=>{r.textContent=t},50)}
+// Keyboard: things that act like buttons but are not <button>s (tap-to-translate words .w, "click the sentence" .sn)
+// can be reached with Tab and used with Enter or Space.
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches&&e.target.matches(".w,.sn,[role=button]:not(button)")){e.preventDefault();e.target.click()}});
 
 // Menu card: ic is an icon name, or a number (shown big and bold instead of an icon)
 const mcard=(attrs,ic,title,desc,cls)=>`<button class="mc${cls||""}" ${attrs}><span class="mb">${/^\d+$/.test(ic)?`<b class="mn">${ic}</b>`:`<svg class="mi" aria-hidden="true"><use href="#i-${ic}"/></svg>`}</span><span class="mt"><span class="mh">${esc(title)}</span>${desc?`<span class="md">${esc(desc)}</span>`:""}</span><svg class="ma" aria-hidden="true"><use href="#i-go"/></svg></button>`;
-const acard=(id,ic,t,d,n)=>`<button class="mc ac" id="${id}"><span class="mb"><svg class="mi" aria-hidden="true"><use href="#i-${ic}"/></svg></span><span class="mt"><span class="mh">${t}</span><span class="md">${d}</span></span><b class="cnt">${n}</b><svg class="ma" aria-hidden="true"><use href="#i-go"/></svg></button>`;
-function soonPage(){app.innerHTML=`<h1>Coming soon</h1><div class="card">This part of the app is coming soon.</div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;document.getElementById("bk").onclick=goBack}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function comingSoon(b){
  if(b.dataset.cs)return;

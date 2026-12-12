@@ -9,7 +9,7 @@ function loading(m){app.innerHTML=`<h1>Please wait</h1><div class="card"><span c
 function failed(e){
  guard=false;
  const dg=ACC&&ACC.admin&&e?`<div class="card"><b>For the teacher only</b><p class="muted" style="margin:6px 0 0;word-break:break-word">${esc((e.message||"")+(e.detail?": "+e.detail:""))}</p></div>`:"";
- app.innerHTML=`<h1>Something went wrong</h1><div class="card"><p class="warn" style="margin:0">The AI could not create the exercise. Try again in a moment. If this keeps happening, the free daily limit may be used up.</p></div>${dg}<div class="row"><button class="btn alt" id="bk">Back to menu</button></div>`;
+ app.innerHTML=`<h1>Something went wrong</h1><div class="card"><p class="warn" style="margin:0">${e&&(e.message=="timeout"||e.message=="network")?"The AI didn't answer in time. Check your internet connection and try again.":"The AI could not create the exercise. Try again in a moment. If this keeps happening, the free daily limit may be used up."}</p></div>${dg}<div class="row"><button class="btn alt" id="bk">Back to menu</button></div>`;
  document.getElementById("bk").onclick=goBack;
 }
 const RT={ctw:["Complete the words","ctw"],short:["Read in daily life (short)","daily_short"],long:["Read in daily life (long)","daily_long"],academic:["Academic reading","academic"]};
@@ -31,7 +31,7 @@ async function readRun(t){
 }
 function ctwQuiz(text,again){
  guard="exercise";const full=[],hid=[];
- const html=esc(text).replace(RX,(_,s,h)=>{const k=hid.length;full.push(s+h);hid.push(h);return `${s}<input class="blank" data-b="${k}" maxlength="${h.length}" size="${h.length+1}" placeholder="${"_".repeat(h.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing ${h.length} letters">`});
+ const html=esc(text).replace(RX,(_,s,h)=>{const k=hid.length;full.push(s+h);hid.push(h);return s+ctwBox(k,h)});
  app.innerHTML=`<h1>Complete the words</h1><p class="muted">Type the missing letters in each gap, then press Check.</p><div class="passage" style="max-height:none">${html}</div><div class="card" id="sc" hidden></div><div class="row"><button class="btn" id="ck">Check answers</button></div><div class="row"><button class="btn alt" id="rs">Reset</button><button class="btn alt" id="bk">Back to menu</button></div>`;
  document.getElementById("ck").onclick=e=>{
   let ok=0;
@@ -44,7 +44,7 @@ function ctwQuiz(text,again){
 }
 function passHTML(text,q,sel){
  const k=q.kind;
- if(k=="sentence")return text.replace(/\{[A-D]\}/g,"").split("\n\n").map(p=>(p.match(/[^.!?]+[.!?]+\s*/g)||[p]).map(x=>{const t=x.trim(),c=sel==null?"":" locked"+(t==q.answer?" good":t==sel?" bad":"");return `<span class="sn${c}" data-t="${esc(t)}">${wrap(x)}</span>`}).join("")).join("\n\n");
+ if(k=="sentence")return sentencesOf(text).map(p=>p.map(x=>{const t=x.trim(),c=sel==null?"":" locked"+(t==q.answer?" good":t==sel?" bad":"");return `<span class="sn${c}"${sel==null?' role="button" tabindex="0"':""} data-t="${esc(t)}">${wrap(x)}</span>`}).join("")).join("\n\n");
  if(k=="insert")return text.split(/(\{[A-D]\})/).map(x=>/^\{[A-D]\}$/.test(x)?`<b class="mk">[${x[1]}]</b>`:wrap(x)).join("");
  return text.replace(/\{[A-D]\}/g,"").split("\n\n").map((p,n)=>(k=="paragraph"?`<b class="mk">Paragraph ${n+1}</b>\n`:"")+wrap(p)).join("\n\n");
 }

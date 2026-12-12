@@ -3,7 +3,7 @@
 `worker.js` is a **copy** of the code that runs on Cloudflare at `https://toefl-ai.e2812106.workers.dev/`.
 
 **Important:** editing this file does **not** change the live Worker. To change the live Worker:
-1. Edit the code in the Cloudflare dashboard (Workers & Pages → toefl-ai → Edit code) and click Deploy.
+1. Edit the code in the Cloudflare dashboard (Workers & Pages → toefl-ai → Edit code) and click Deploy. (Claude can also deploy it from a cloud session with Eldar's API token, through the Cloudflare API: it uploads only the code and keeps the bindings.)
 2. Paste the same code into `worker/worker.js` here and commit it, so this copy stays up to date.
 
 If the two copies ever differ, the one in Cloudflare is what students are really using.
@@ -11,10 +11,15 @@ If the two copies ever differ, the one in Cloudflare is what students are really
 ## What it does
 
 The website (`callAI()` in `js/ai.js`) sends every request here as `POST` JSON with a `task` and the student's `code`. The Worker:
-- checks the student code against the database (and blocks an internet address after 10 wrong codes for 1 hour);
-- runs the AI jobs (`lookup`, `define`, `vocab`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`, `email`, `discussion`) with Cloudflare Workers AI;
+- checks the student code against the database. After 10 wrong codes from one internet address in an hour, wrong codes from it get "too many attempts". The code is checked first, so students who already used the app on that network (school or dorm Wi-Fi) keep working (table `known_ips`); unknown codes from a locked address still get "too many attempts", so guessing doesn't work;
+- runs the AI jobs (`lookup`, `define`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`, `email`, `discussion`) with Cloudflare Workers AI;
 - loads and saves each student's progress (`load`, `save`);
-- counts each student's AI use per day and refuses when the daily allowance is used up.
+- counts each student's AI use per day and refuses when the daily allowance is used up. An estimate is reserved before each AI call (in one database step), then corrected to the real use, so many requests at once can't go over the limit;
+- sends raw error details (`detail`) only to admin codes.
+
+The `vocab` task (old AI vocabulary exercises) was removed on 2026-12-12; the app stopped using it on 2026-12-08.
+
+**About the `Origin` check:** it only stops other websites. Any program can fake it, so someone with a valid code could call the Worker directly. The real protection is the student code and the daily AI allowance (decided 2026-12-12: accepted as it is).
 
 The AI prompts are all in this file, so this is where to change how exercises are written.
 
@@ -22,7 +27,7 @@ The AI prompts are all in this file, so this is where to change how exercises ar
 
 These are set in the Cloudflare dashboard (Worker → Settings → Bindings), not in the code:
 - **`AI`**: Workers AI binding.
-- **`DB`**: a D1 database with four tables: `students`, `progress`, `login_fails`, `ai_usage`.
+- **`DB`**: a D1 database (`studio-db`) with five tables: `students`, `progress`, `login_fails`, `ai_usage`, `known_ips`.
 
 In the code:
 - **`ALLOWED`**: the only website allowed to call the Worker (`https://e2812106-beep.github.io`). Requests from anywhere else, including `localhost`, get "forbidden".
@@ -38,6 +43,7 @@ This is worked out from the code. It is not an exact copy of the real table defi
 | `progress` | `student_id` (unique), `data` (the student's progress as JSON text), `ver` (version number, goes up by 1 on each save), `updated_at` |
 | `login_fails` | `ip` (unique), `n` (wrong attempts), `ts` (time of first failure) |
 | `ai_usage` | `student_id`, `day` (e.g. `2026-11-30`, UTC), `used` (Neurons used that day); unique on (`student_id`, `day`) |
+| `known_ips` | `student_id`, `ip_hash` (a SHA-256 fingerprint of the address + student id, not the address itself), `ts` (last seen); primary key (`student_id`, `ip_hash`). Created 2026-12-12 with `CREATE TABLE IF NOT EXISTS known_ips (student_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (student_id, ip_hash))`. Rows older than 30 days are deleted now and then. |
 
 To add a student, add a row to `students` in the D1 console in Cloudflare.
 
