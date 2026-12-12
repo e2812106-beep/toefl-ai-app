@@ -54,7 +54,8 @@ function examMenu(){rs("examMenu");
  </div></div>
  <div><div class="sh2"><h2>AI Training</h2><span>New tasks made by AI</span></div><div class="lc">
  ${hubRow("ai","ai","Reading","A new reading task in the exam format")}
- ${["head|Listening","pencil|Writing","mic|Speaking"].map(x=>{const[i,t]=x.split("|");return `<button class="lr dim" data-soon><span class="ic gr">${ico(i)}</span><span class="tx"><span class="tt">${t}</span><span class="st">Coming soon</span></span></button>`}).join("")}
+ ${hubRow("aw","pencil","Writing","A new e-mail or discussion task")}
+ ${["head|Listening","mic|Speaking"].map(x=>{const[i,t]=x.split("|");return `<button class="lr dim" data-soon><span class="ic gr">${ico(i)}</span><span class="tx"><span class="tt">${t}</span><span class="st">Coming soon</span></span></button>`}).join("")}
  </div></div>
  <div><div class="sh2"><h2>Study tools</h2></div><div class="tg">
  <button class="tl" id="pl">${ico("list")}<b>8-week plan</b>${pdone?`<span class="pb"><i style="width:${pc(pdone,16*PLSEC.length)}%"></i></span><span>${pt>16?"All 16 topics done":`Week ${week} of 8`}</span>`:"<span>16 topics: words, reading, listening, speaking</span>"}</button>
@@ -66,7 +67,7 @@ function examMenu(){rs("examMenu");
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
  document.getElementById("sp").onclick=e=>comingSoon(e.currentTarget.querySelector(".st"));
  document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
- document.getElementById("ai").onclick=aiReading;document.getElementById("rx").onclick=randomExam;
+ document.getElementById("ai").onclick=aiReading;document.getElementById("aw").onclick=aiWriting;document.getElementById("rx").onclick=randomExam;
  app.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>comingSoon(b.querySelector(".st")));
  // Listening tests and the writing files load separately, so their numbers are filled in when they arrive.
  loadListening().then(L=>{if(tok!==GEN||!L)return;const ln=[...new Set(L.tasks.map(t=>t.test).filter(Boolean))],d=ln.filter(n=>did("Listening \u00B7 "+n)).length,e=document.getElementById("lss");hero(ln);if(!e||!ln.length)return;e.textContent=`${d} of ${ln.length} tests done`;const bb=e.parentNode.querySelector(".pb i");if(bb)bb.style.width=pc(d,ln.length)+"%"}).catch(()=>{});

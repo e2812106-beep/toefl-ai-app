@@ -224,12 +224,14 @@ const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||
 function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_email",JSON.stringify(d));xNote("em")}
 const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
 function emMenu(){wTab="em";writingMenu()}
-async function emRun(ti){rs("emMenu");
+// G = a task written by the AI (AI Training → Writing, js/ai-practice.js): no draft box, no Done mark, "New task" instead of "Next test".
+async function emRun(ti,G){rs(G?"aiWriteMenu":"emMenu");
  const tok=GEN;
- let d;try{d=await loadEM()}catch(e){if(tok===GEN)swap(emMenu);return}
+ let d;if(G)d={tests:[]};else{try{d=await loadEM()}catch(e){if(tok===GEN)swap(emMenu);return}}
  if(tok!==GEN)return;
  if(d.tests[ti])lastNote(["em",ti,"Write an E-mail \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
- const T=d.tests[ti];if(!T){swap(emMenu);return}
+ const T=G||d.tests[ti];if(!T){swap(emMenu);return}
+ const wMk=G?()=>{}:wMark,save=G?()=>{}:emSave;
  let left=EML.minutes*60,stop=false;scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
  <div class="card" style="margin-top:12px"><p class="em-sit">${wrap(T.situation)}</p><p style="margin:0 0 6px"><b>${wrap(T.task)}</b></p><ul class="em-pts">${T.points.map(p=>`<li>${wrap(p)}</li>`).join("")}</ul><p class="muted" style="font-size:14px;margin:0">Tap any word to translate it.</p></div>
@@ -238,30 +240,30 @@ async function emRun(ti){rs("emMenu");
  <div class="em-info"><span id="emwc">0 words</span><span id="emsv" class="muted"></span></div>
  <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv">Reveal sample answer</button></div>
  <div id="emai"></div><div id="emsm"></div>
- <div class="row"><button class="btn alt" id="bk">Back to tests</button><button class="btn alt" id="nx"${d.tests[ti+1]?"":" hidden"}>Next test ›</button></div>`;
+ <div class="row"><button class="btn alt" id="bk">${G?"Back":"Back to tests"}</button><button class="btn alt" id="nx"${G||d.tests[ti+1]?"":" hidden"}>${G?"New task ›":"Next test ›"}</button></div>`;
  const ta=document.getElementById("emta"),wc=document.getElementById("emwc"),sv=document.getElementById("emsv");
- ta.value=emDrafts()[ti]||"";
+ ta.value=G?"":emDrafts()[ti]||"";
  const count=()=>{const n=emCount(ta.value);wc.textContent=n+(n==1?" word":" words")};count();
  if(ta.value)sv.textContent="Your saved draft";
- let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w&&!w.closest("[data-ai]"))w.remove();clearTimeout(st);st=setTimeout(()=>{emSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
+ let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w&&!w.closest("[data-ai]"))w.remove();clearTimeout(st);st=setTimeout(()=>{save(ti,ta.value);if(!G&&document.body.contains(sv))sv.textContent="Draft saved"},600)});
  wClock(left,tok,()=>stop,l=>{left=l});
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(EML.minutes*60-left)};
  const reveal=()=>{
   const b=document.getElementById("emsm");if(b.innerHTML)return;
   b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample)} words.</p></div>`;
   const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
- document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("em",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMk("em",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
   if(emCount(text)<5||text.length<20){out.innerHTML=`<div class="card warn">${text?"Write a bit more first (at least a full sentence), then press Check with AI.":"Write your e-mail first, then press Check with AI."}</div>`;return}
-  endClock();emSave(ti,ta.value);reveal();wMark("em",ti,true);
+  endClock();save(ti,ta.value);reveal();wMk("em",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your e-mail… This can take up to a minute.</span></div>`;
   const q=T.situation+"\n"+T.task+"\n"+T.points.map(p=>"- "+p).join("\n");
   try{
    const r=await callAI({task:"email",question:q.slice(0,2000),answer:text.slice(0,4000),model:T.sample.slice(0,2000),lang:GRLANG});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
-   if(typeof r.score=="number")wMark("em",ti,r.score);
+   if(typeof r.score=="number")wMk("em",ti,r.score);
    const pts=T.points.map((p,k)=>{const ok=r.points&&r.points[k];return `<li class="${ok?"ok":"warn"}">${ok?"✓":"✗"} ${esc(p)}</li>`}).join("");
    out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
    ${r.points&&r.points.length?`<b>The three points</b><ul class="em-chk">${pts}</ul>`:""}<p style="margin:0">${esc(r.feedback)}</p>
@@ -273,7 +275,7 @@ async function emRun(ti){rs("emMenu");
   btn.disabled=false;btn.textContent="Check again with AI";
  };
  document.getElementById("bk").onclick=goBack;
- document.getElementById("nx").onclick=()=>swap(()=>emRun(ti+1));
+ document.getElementById("nx").onclick=()=>G?G.again():swap(()=>emRun(ti+1));
 }
 
 // ===== WRITE FOR AN ACADEMIC DISCUSSION =====
@@ -293,12 +295,14 @@ async function loadDS(){
 const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
 function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_discussion",JSON.stringify(d));xNote("ds")}
 function dsMenu(){wTab="ds";writingMenu()}
-async function dsRun(ti){rs("dsMenu");
+// G = a task written by the AI (AI Training → Writing), like emRun.
+async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
  const tok=GEN;
- let d;try{d=await loadDS()}catch(e){if(tok===GEN)swap(dsMenu);return}
+ let d;if(G)d={tests:[]};else{try{d=await loadDS()}catch(e){if(tok===GEN)swap(dsMenu);return}}
  if(tok!==GEN)return;
  if(d.tests[ti])lastNote(["ds",ti,"Academic Discussion \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
- const T=d.tests[ti];if(!T){swap(dsMenu);return}
+ const T=G||d.tests[ti];if(!T){swap(dsMenu);return}
+ const wMk=G?()=>{}:wMark,save=G?()=>{}:dsSave;
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
  const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;
  const D=T.directions||{},SM=(T.samples||[]).filter(x=>x&&x.text);
@@ -311,12 +315,12 @@ async function dsRun(ti){rs("dsMenu");
  <div class="ds-bar" aria-hidden="true"><span id="dsb"></span></div>
  <div class="row em-btns"><button class="btn" id="ck">Check with AI</button><button class="btn alt" id="rv"${SM.length?"":" disabled"}>${SM.length?(SM.length>1?"Reveal sample answers":"Reveal sample answer"):"No sample answer for this one"}</button></div>
  <div id="emai"></div><div id="emsm"></div>
- <div class="row"><button class="btn alt" id="bk">Back to tests</button><button class="btn alt" id="nx"${d.tests[ti+1]?"":" hidden"}>Next test ›</button></div>`;
+ <div class="row"><button class="btn alt" id="bk">${G?"Back":"Back to tests"}</button><button class="btn alt" id="nx"${G||d.tests[ti+1]?"":" hidden"}>${G?"New task ›":"Next test ›"}</button></div>`;
  const ta=document.getElementById("emta"),wc=document.getElementById("emwc"),sv=document.getElementById("emsv"),bar=document.getElementById("dsb");
- ta.value=dsDrafts()[ti]||"";
+ ta.value=G?"":dsDrafts()[ti]||"";
  const count=()=>{const n=emCount(ta.value);wc.textContent=n+" / 120 words";bar.style.width=Math.min(100,n/1.2)+"%";bar.classList.toggle("ok",n>=120)};count();
  if(ta.value)sv.textContent="Your saved draft";
- let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w)w.remove();clearTimeout(st);st=setTimeout(()=>{dsSave(ti,ta.value);if(document.body.contains(sv))sv.textContent="Draft saved"},600)});
+ let st=null;ta.addEventListener("input",()=>{count();const w=document.querySelector("#emai .warn");if(w)w.remove();clearTimeout(st);st=setTimeout(()=>{save(ti,ta.value);if(!G&&document.body.contains(sv))sv.textContent="Draft saved"},600)});
  wClock(left,tok,()=>stop,l=>{left=l});
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(DSC.minutes*60-left)};
  const reveal=()=>{
@@ -324,18 +328,18 @@ async function dsRun(ti){rs("dsMenu");
   b.innerHTML=SM.map(x=>`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">${esc(x.label||"Sample answer").toUpperCase()}</p><div class="em-text">${wrap(x.text)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">${emCount(x.text)} words${/template/i.test(x.label||"")?` \u00B7 <a href="#" class="bs-link" data-tpl>see the templates</a>`:""}</p></div>`).join("")+`<p class="muted" style="font-size:14px;margin:0 2px 10px">Tap any word in a sample to translate it and save it to your vocabulary.</p>`;
   b.querySelectorAll("[data-tpl]").forEach(a=>a.onclick=ev=>{ev.preventDefault();go(wtPage)});
   const r=document.getElementById("rv");r.disabled=true;r.textContent=SM.length>1?"Sample answers shown below":"Sample answer shown below"};
- document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMark("ds",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
+ document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMk("ds",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
   const out=document.getElementById("emai"),text=ta.value.trim(),btn=e.currentTarget;
   if(emCount(text)<5||text.length<20){out.innerHTML=`<div class="card warn">${text?"Write a bit more first (at least a full sentence), then press Check with AI.":"Write your response first, then press Check with AI."}</div>`;return}
-  endClock();dsSave(ti,ta.value);reveal();wMark("ds",ti,true);
+  endClock();save(ti,ta.value);reveal();wMk("ds",ti,true);
   btn.disabled=true;out.innerHTML=`<div class="card"><span class="muted">The AI is reading your response… This can take up to a minute.</span></div>`;
   const P=T.professor||{},q=`Professor ${P.name||""}: ${P.text||""}\n`+(T.students||[]).map(s=>`${s.name}: ${s.text}`).join("\n");
   try{
    const r=await callAI({task:"discussion",question:q.slice(0,3000),answer:text.slice(0,4000),model:String(SM[0]?SM[0].text:"").slice(0,2000),lang:GRLANG});
    if(tok!==GEN)return;
    if(!r||!r.feedback)throw new Error("empty");
-   if(typeof r.score=="number")wMark("ds",ti,r.score);
+   if(typeof r.score=="number")wMk("ds",ti,r.score);
    out.innerHTML=`<div class="card"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(r.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate of your TOEFL score for this task. The real exam scores it from 0 to 5.</p>
    <p style="margin:0">${esc(r.feedback)}</p>
    ${r.corrected&&r.corrected.replace(/\s+/g," ")!==text.replace(/\s+/g," ")?`<details class="ga" style="margin:10px 0 0"><summary>Show your response with mistakes fixed</summary><div class="em-text" style="margin-top:6px">${esc(r.corrected.replace(/\\n/g,"\n"))}</div></details>`:""}</div>`;
@@ -346,5 +350,5 @@ async function dsRun(ti){rs("dsMenu");
   btn.disabled=false;btn.textContent="Check again with AI";
  };
  document.getElementById("bk").onclick=goBack;
- document.getElementById("nx").onclick=()=>swap(()=>dsRun(ti+1));
+ document.getElementById("nx").onclick=()=>G?G.again():swap(()=>dsRun(ti+1));
 }

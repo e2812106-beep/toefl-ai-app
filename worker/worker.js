@@ -3,7 +3,7 @@
 // "lookup" (word in context), "define" (dictionary search), "ctw" / "daily_short" / "daily_long" / "academic" (TOEFL reading tasks),
 // "explain" (why an answer in the Reading or Listening mistakes review is right or wrong), "grammar" (Grammar section help),
 // "email" and "discussion" (TOEFL Writing feedback and score), "sentence" (Today's practice, top word level: is the
-// student's own sentence with a saved word right?).
+// student's own sentence with a saved word right?), "writegen" (AI Training → Writing: a new E-mail or Academic Discussion task).
 // Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
 // Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips).
@@ -42,7 +42,7 @@ const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
 
 // Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
 const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
-const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5 };
+const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5, writegen: 20 };
 
 async function gen(env, prompt, max, temp, check, meter, model) {
   const mdl = model || MODEL;
@@ -188,6 +188,17 @@ async function rememberNetwork(env, who) {
     if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM known_ips WHERE ts < ?").bind(who.now - 30 * 86400).run();
   } catch { /* the table may be missing; sign-in still works */ }
 }
+
+
+// AI Training → Writing ("writegen"): ideas, so the AI writes a different task each time.
+const EM_IDEAS = {
+  University: ["a problem with course registration", "asking a professor for an extension", "a mistake in a grade", "booking a study room", "a lost item in a lecture hall", "joining a research project", "a problem with the campus Wi-Fi", "a group project member who does not help"],
+  Housing: ["a broken heater or air conditioner", "a noisy neighbour", "moving out early from a lease", "a problem with the deposit", "a shared kitchen that is always dirty", "a repair that was never finished", "asking to have a pet"],
+  Shopping: ["a wrong item delivered", "a refund that never arrived", "a product that broke after a week", "a gym membership charge", "a late furniture delivery", "a discount that was not applied"],
+  Travel: ["a cancelled train or flight", "a hotel booking problem", "a lost suitcase", "changing a tour date", "a bus pass that does not work", "a car rental problem"],
+  Work: ["asking a manager for a day off", "a mistake in a paycheck", "a schedule change at a part-time job", "applying for a campus job", "a problem with a co-worker's shift swap", "asking for a reference letter"],
+};
+const DS_TOPICS = ["education", "sociology", "business", "environmental science", "public policy", "urban planning", "psychology", "technology and society", "health sciences", "media studies", "economics", "ethics", "communication", "agriculture", "architecture", "tourism", "sports science", "history"];
 
 const okItem = (q) => q && Array.isArray(q.options) && q.options.length === 4 && Number(q.answer) >= 0 && Number(q.answer) < 4;
 
@@ -475,6 +486,43 @@ export default {
         if (f.length < 5 || f.length > 800) return null;
         return { ok: j.ok === true || j.ok === "true", feedback: f, corrected: String(j.corrected || "").replace(/\s+/g, " ").trim().slice(0, 400) };
       };
+    } else if (task === "writegen") {
+      // AI Training → Writing: a new task in the format of the app's saved tests (tests/write-email.json, tests/academic-discussion.json).
+      const kind = b.kind;
+      if (kind !== "email" && kind !== "discussion") return reply({ error: "bad input" }, 400);
+      const txt = (x, n) => String(x || "").replace(/[ \t]+/g, " ").trim().slice(0, n);
+      if (kind === "email") {
+        const cat = pick(Object.keys(EM_IDEAS)), idea = pick(EM_IDEAS[cat]);
+        prompt =
+          `/no_think\nWrite an original task for the 2026 TOEFL "Write an E-mail" writing question. Category: ${cat}. Idea: ${idea} (change the details so it feels new). ` +
+          `Rules: "situation" is 2 to 4 sentences in the second person ("You ..."), 45 to 80 words, a realistic problem or request a student could have; give names of places or people where useful. ` +
+          `"task" is exactly in the form "Write an email to <name and role>. In your email, do the following:". ` +
+          `"points" are exactly 3 things to do in the e-mail, each one sentence that starts with a verb (Explain, Describe, Ask, Suggest, Tell...). ` +
+          `"sample" is a high-scoring sample answer, 120 to 170 words, with a greeting and a sign-off, that does all three points, using \\n for new lines. ` +
+          `"summary" is 3 to 5 words for a list, like "Leak in the living room". Never use the straight double quote mark inside a text. ` +
+          `Reply with JSON only, no other text: {"summary":"...","situation":"...","task":"...","points":["...","...","..."],"sample":"..."}`;
+        max = 1500; temp = 0.9;
+        check = (j) => {
+          const sit = txt(j.situation, 900), tk = txt(j.task, 300), sm = String(j.sample || "").replace(/\\n/g, "\n").trim().slice(0, 2500);
+          const pts = Array.isArray(j.points) ? j.points.map((p) => txt(p, 300)).filter(Boolean) : [];
+          if (wc(sit) < 25 || wc(sit) > 120 || !/^Write an e-?mail to /i.test(tk) || pts.length !== 3 || wc(sm) < 80 || wc(sm) > 230) return null;
+          return { summary: txt(j.summary, 60) || idea, category: cat, situation: sit, task: tk, points: pts, sample: sm };
+        };
+      } else {
+        const topic = pick(DS_TOPICS);
+        prompt =
+          `/no_think\nWrite an original task for the 2026 TOEFL "Write for an Academic Discussion" writing question, for a university class on ${topic}. ` +
+          `"professor": {"name": "Dr. <surname>", "text": 60 to 100 words that introduce a real issue in this field and end with a clear question that students can answer with their opinion (for example two options to choose from, or "Do you agree?")}. ` +
+          `"students": two replies by students with different first names, 45 to 80 words each, with different opinions and one reason each, in a natural student voice. ` +
+          `"sample": a high-scoring response of 110 to 150 words that answers the professor, gives a clear opinion, mentions one student by name, and adds a new reason with an example. ` +
+          `Never use the straight double quote mark inside a text. Reply with JSON only, no other text: {"professor":{"name":"...","text":"..."},"students":[{"name":"...","text":"..."},{"name":"...","text":"..."}],"sample":"..."}`;
+        max = 1800; temp = 0.9;
+        check = (j) => {
+          const P = j.professor || {}, S = Array.isArray(j.students) ? j.students : [], sm = txt(j.sample, 2000);
+          if (!P.name || wc(P.text) < 35 || wc(P.text) > 140 || !/\?/.test(P.text) || S.length !== 2 || !S.every((x) => x && x.name && wc(x.text) >= 30 && wc(x.text) <= 120) || wc(sm) < 80 || wc(sm) > 200) return null;
+          return { topic, professor: { name: txt(P.name, 40), text: txt(P.text, 900) }, students: S.map((x) => ({ name: txt(x.name, 30), text: txt(x.text, 900) })), samples: [{ label: "Sample answer (written by AI)", text: sm }] };
+        };
+      }
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";
       if (!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(word)) return reply({ error: "bad word" }, 400);
