@@ -2,7 +2,7 @@
 // ===== SETTINGS =====
 // file = the Reading tests file in this repo (increase ?v= after editing it). Empty = no Reading tests.
 // minutes = [routing module, second module].
-const CFG={file:"tests/reading.json?v=7",minutes:[20,10],hardThreshold:0.6};
+const CFG={file:"tests/reading.json?v=8",minutes:[20,10],hardThreshold:0.6};
 const AI_URL="https://toefl-ai.e2812106.workers.dev/"; // the address of your Cloudflare Worker
 // Listening tests: file = the Listening tests file in this repo (increase ?v= after editing it).
 // seconds = the countdown for each question, like the real exam (see the Exam guide): 30 seconds for a question
