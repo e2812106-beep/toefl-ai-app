@@ -2,7 +2,7 @@
 // ===== ACADEMIC VOCABULARY =====
 let AW=null;
 let AL={};try{const a=JSON.parse(localStorage.getItem("toefl_academic")||"{}");if(a&&a.learned&&typeof a.learned=="object"&&!Array.isArray(a.learned))AL=a.learned}catch(e){}
-const saveAL=()=>{try{localStorage.setItem("toefl_academic",JSON.stringify({learned:AL}))}catch(e){}changed()};
+const saveAL=()=>{lsSet("toefl_academic",JSON.stringify({learned:AL}));changed()};
 const isL=id=>Object.prototype.hasOwnProperty.call(AL,id);
 async function loadAcad(){
  if(AW)return AW;

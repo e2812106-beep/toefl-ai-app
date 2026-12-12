@@ -239,7 +239,7 @@ async function grMenu() {
     app.querySelectorAll("[data-lg]").forEach((b) => b.onclick = () => {
       if (b.dataset.lg === GRLANG) return;
       GRLANG = b.dataset.lg === "ru" ? "ru" : "en";
-      try { localStorage.setItem("toefl_grlang", GRLANG); } catch (e) {}
+      lsSet("toefl_grlang", GRLANG);
       xNote("gl");
       swap(grMenu);
     });
@@ -366,7 +366,7 @@ async function grLib() {
     grLangMenu(false);
     if (b.dataset.lang === GRLANG) return;
     GRLANG = b.dataset.lang === "ru" ? "ru" : "en";
-    try { localStorage.setItem("toefl_grlang", GRLANG); } catch (e) {}
+    lsSet("toefl_grlang", GRLANG);
     xNote("gl"); // synced to the cloud
     swap(grLib); // draw the library again in the new language
   };

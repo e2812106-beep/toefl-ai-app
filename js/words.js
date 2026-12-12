@@ -2,22 +2,22 @@
 // ===== CLICKABLE WORDS + VOCABULARY =====
 let V=[];try{V=JSON.parse(localStorage.getItem("toefl_vocab")||"[]")}catch(e){}
 if(!Array.isArray(V))V=[];V.forEach((x,i)=>{if(x&&x.t==null)x.t=i+1});
-const saveV=()=>{V.forEach(x=>{if(x&&x.t==null)x.t=Date.now()});try{localStorage.setItem("toefl_vocab",JSON.stringify(V))}catch(e){}changed()};
+const saveV=()=>{V.forEach(x=>{if(x&&x.t==null)x.t=Date.now()});lsSet("toefl_vocab",JSON.stringify(V));changed()};
 let P=[];try{const p=JSON.parse(localStorage.getItem("toefl_progress")||"[]");if(Array.isArray(p))P=p.filter(x=>x&&Array.isArray(x.s)&&x.s.length==2&&x.s.every(y=>y&&y.t>0))}catch(e){}
-const saveP=()=>{try{localStorage.setItem("toefl_progress",JSON.stringify(P))}catch(e){}changed()};
+const saveP=()=>{lsSet("toefl_progress",JSON.stringify(P));changed()};
 const hasV=w=>V.some(x=>x.word.toLowerCase()==w.toLowerCase());
 const CACHE={};
 // Like wrap(), but the given words (and their -s, -ed, -ing forms, from wForms) are bold. Used for examples on the word pages.
 function wrapHi(s,forms){
  const V2=new Set();(forms||[]).forEach(f=>wForms(f).forEach(x=>V2.add(x))); // wForms is in js/practice.js
- return wrap(s).replace(/<span class="w">([^<]+)<\/span>/g,(m,w)=>V2.has(w.toLowerCase())?`<span class="w"><b>${w}</b></span>`:m);
+ return wrap(s).replace(/<span class="w" tabindex="0">([^<]+)<\/span>/g,(m,w)=>V2.has(w.toLowerCase())?`<span class="w" tabindex="0"><b>${w}</b></span>`:m);
 }
-const wrap=s=>{let o="",l=0;for(const m of s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){o+=esc(s.slice(l,m.index))+`<span class="w">${m[0]}</span>`;l=m.index+m[0].length}return o+esc(s.slice(l))};
+const wrap=s=>{let o="",l=0;for(const m of s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){o+=esc(s.slice(l,m.index))+`<span class="w" tabindex="0">${m[0]}</span>`;l=m.index+m[0].length}return o+esc(s.slice(l))};
 // Where a word was saved from, shown under it in the Words tab ("from Reading Test 5"). Uses the screen the student is on.
 function wSrc(){
  let k="";try{k=sessionStorage.getItem("toefl_where")||""}catch(e){}
  const n=String(S&&S.name||"");
- if(k=="savedTests"||k=="listenTests"||(k=="practiceMenu"&&n))return n?"from "+(n.startsWith("Listening \u00B7 ")?"Listening "+n.slice(12):n=="Random exam"?"a Random exam":"Reading "+n):"from a TOEFL test";
+ if(k=="savedTests"||k=="listenTests"||(k=="examMenu"&&n=="Random exam"))return n?"from "+(n.startsWith("Listening \u00B7 ")?"Listening "+n.slice(12):n=="Random exam"?"a Random exam":"Reading "+n):"from a TOEFL test";
  return {textMenu:"from Train text",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen"}[k]||"";
 }
 function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}

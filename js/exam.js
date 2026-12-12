@@ -1,10 +1,12 @@
 // TOEFL tab: exam menu, saved tests, random exam, running a timed test, results and AI explanations of mistakes.
 // ===== EXAM =====
-const mins=()=>S.sec=="listening"?LISTEN.minutes:CFG.minutes; // exam minutes for the current section
+const mins=()=>CFG.minutes; // Reading module minutes (Listening has no module clock: each question has its own countdown, lSec in js/listening.js)
 let S={mod:1,items:[],i:0,ans:[],left:0,tick:null,scores:[],level:null,rev:false};
-const RX=/(\w+)\[(\w+)\]/g;const RK={ctw:0,daily:1,academic:2};const key=t=>RK[t.type]*2+(t.type=="daily"&&t.text.length>450?1:0);
+const RX=/(\w+)\[(\w+)\]/g; // a Complete the Words gap: inves[tigate] = shown part + hidden letters
+// The box for one Complete the Words gap (k = its number, h = the hidden letters). Also used by Train text (js/ai-practice.js).
+const ctwBox=(k,h,val)=>`<input class="blank" data-b="${k}" maxlength="${h.length}" size="${h.length+1}" value="${esc(val||"")}" placeholder="${"_".repeat(h.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing ${h.length} letters">`;const RK={ctw:0,daily:1,academic:2};const key=t=>RK[t.type]*2+(t.type=="daily"&&t.text.length>450?1:0);
 function pass(it,sel){const t=it.t.text,k=it.q.kind;
- if(k=="sentence")return t.replace(/\{[A-D]\}/g,"").split("\n\n").map(p=>(p.match(/[^.!?]+[.!?]+\s*/g)||[p]).map(s=>`<span class="sn${sel===s.trim()?" sel":""}" data-t="${esc(s.trim())}">${esc(s)}</span>`).join("")).join("\n\n");
+ if(k=="sentence")return sentencesOf(t).map(p=>p.map(s=>`<span class="sn${sel===s.trim()?" sel":""}" role="button" tabindex="0" aria-pressed="${sel===s.trim()}" data-t="${esc(s.trim())}">${esc(s)}</span>`).join("")).join("\n\n");
  if(k=="paragraph")return esc(t).replace(/\{[A-D]\}/g,"").split("\n\n").map((p,n)=>`<b class="mk">Paragraph ${n+1}</b>\n${p}`).join("\n\n");
  return esc(t).replace(/\{([A-D])\}/g,k=="insert"?'<b class="mk">[$1]</b>':"")}
 function build(m,level){const out=[];
@@ -16,8 +18,6 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  if(it.k=="mc"){t++;if(it.q.kind=="sentence"?(a||"")==it.q.correct.trim():a!=null&&"ABCD"[a]==it.q.correct)r++}
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
-// TOEFL hub (new design): Recommended next (coming soon), mock exam by section, study tools.
-function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><span class="ic">${ico(ic)}</span><span class="tx"><span class="tr2"><span class="tt">${t}</span>${right||""}</span>${pct==null?"":`<span class="pb"><i style="width:${pct}%"></i></span>`}<span class="st" id="${id}s">${sub}</span></span></button>`}
 // Recommended next: a section with no results yet comes first (Reading, Listening, Writing);
 // otherwise the section with the lowest band. Then the first test in it that isn't done yet.
 function recPick(sc,rn,ln){
@@ -26,9 +26,10 @@ function recPick(sc,rn,ln){
  if(!k)k=["R","L","W"].reduce((a,x)=>sc[x]<sc[a]?x:a,"R");
  const why=sc[k]==null?"You haven't tried this section yet.":"Your weakest section right now.";
  if(k=="R"&&rn.length){const n=first(rn,x=>x);return {t:`Reading \u00B7 ${n}`,x:`${why} Two adaptive modules, about 30 minutes.`,go:()=>go(()=>intro(n))}}
- if(k=="L"){if(!ln)return {t:"Listening",x:`${why} Pick a test with audio. Use headphones.`,go:()=>go(listenTests)};const n=first(ln,x=>"Listening \u00B7 "+x);return {t:`Listening \u00B7 ${n}`,x:`${why} Two modules with audio, about 25 minutes. Use headphones.`,go:()=>{go(()=>lIntro(n))}}}
+ if(k=="L"){if(!ln)return {t:"Listening",x:`${why} Pick a test with audio. Use headphones.`,go:()=>go(listenTests)};const n=first(ln,x=>"Listening \u00B7 "+x);return {t:`Listening \u00B7 ${n}`,x:`${why} Two modules with audio, about 30 minutes. Use headphones.`,go:()=>{go(()=>lIntro(n))}}}
  const W=wDone(),em=(W.em||{}),ds=(W.ds||{});
- const ei=[...Array(16).keys()].find(i=>em[i]==null),di=[...Array(25).keys()].find(i=>ds[i]==null);
+ const ne=EMD&&EMD.tests?EMD.tests.length:16,nd=DSD&&DSD.tests?DSD.tests.length:25; // the loaded files decide (js/writing.js); the numbers are only for before they load
+ const ei=[...Array(ne).keys()].find(i=>em[i]==null),di=[...Array(nd).keys()].find(i=>ds[i]==null);
  if(ei!=null)return {t:`Write an E-mail \u00B7 Test ${ei+1}`,x:`${why} One e-mail, 7 minutes, with AI feedback.`,go:()=>go(()=>emRun(ei))};
  if(di!=null)return {t:`Academic Discussion \u00B7 Test ${di+1}`,x:`${why} One post, 10 minutes, with AI feedback.`,go:()=>go(()=>dsRun(di))};
  return {t:"Writing practice",x:why,go:()=>go(writingMenu)};
@@ -73,11 +74,6 @@ function mockMenu(){rs("mockMenu");
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);document.getElementById("bk").onclick=goBack;
  ["fe","sp"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
 }
-// TOEFL tab → Exam practice: AI tasks and random mixes
-function practiceMenu(){rs("practiceMenu");
- app.innerHTML=`<h1>Exam practice</h1>${mcard('id="tt"',"doc","Train text","AI reading tasks in the exam format")}${mcard('id="rx"',"shuffle","Random exam","A new mix of tasks every time")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;document.getElementById("bk").onclick=goBack;
-}
 // Reading tests list (design-inner-screens, screen 01). Status and band of each test come from its latest run in P
 // (testBand in js/home.js); the grey line under each test lists its academic passages from tests/reading.json.
 let rtF="all"; // the chosen filter chip: all / todo / done (not saved)
@@ -107,7 +103,7 @@ function savedTests(){rs("savedTests");
 function loadErr(){return D.error?`<div class="card warn"><b>The Reading tests could not be loaded.</b><p style="margin:6px 0 0">${esc(D.error)}</p><button class="btn" id="lretry" style="margin-top:8px">Try again</button></div>`:""}
 function retryBtn(){const b=document.getElementById("lretry");if(b)b.onclick=()=>location.reload()}
 function randomSet(){
- const T=ALL.tasks,pk=a=>[...a].sort(()=>Math.random()-.5);
+ const T=ALL.tasks,pk=shuffle; // shuffle() is in js/helpers.js
  const qn=t=>t.type=="ctw"?[...t.text.matchAll(RX)].length:ALL.q.filter(q=>q.task==t.id).length;
  const isLong=t=>t.text.length>450,sel=f=>T.filter(f);
  const pickTo=(first,rest,target)=>{const c=[];let n=0;
@@ -140,18 +136,34 @@ function intro(name,rnd){
  if(!empty.length)document.getElementById("go").onclick=()=>{if(pr)runPut("reading",null);S.sec="reading";S.noHard=false;S.noEasy=false;S.name=name;S.scores=[];S.hist=[];S.level=null;S.items=build(1);go(()=>startMod(1))};
 }
 function startMod(m){
- S.mod=m;S.i=0;S.ans=[];S.rev=false;S.left=mins()[m-1]*60;S.mid=false;S.live=true;guard="test";
+ if(S.audio)lStop();S.paused=false; // never start a module with an old recording still "playing" (the clock would never move)
+ S.mod=m;S.i=0;S.ans=[];S.rev=false;S.mid=false;S.live=true;guard="test";S.qAt=-1;
+ S.left=S.sec=="listening"?0:mins()[m-1]*60; // Listening: each question sets its own countdown (lShow in js/listening.js)
  startTick();show();
 }
-// The module clock: one tick a second, paused while a Listening recording plays (S.paused).
-function startTick(){
- clearInterval(S.tick);
- S.tick=setInterval(()=>{if(S.paused)return;S.left--;const t=document.getElementById("t");if(t)t.textContent=fmt(Math.max(S.left,0));if(S.left<=0)endMod()},1000);
+// The clock. Reading: one clock for the whole module. Listening: a countdown for each question (20 or 30 seconds).
+// It works from the real time, not by counting ticks: S.end is the moment time runs out, and the seconds left are
+// worked out from it. So the clock stays right when the phone is locked or the browser slows timers in the background.
+// While S.paused is true (Listening: a recording is waiting or playing), the end moves forward, so no time is used.
+function startTick(){stopTick();S.end=Date.now()+S.left*1000;S.tick=setInterval(clockTick,250)}
+function stopTick(){clearInterval(S.tick);S.tick=null}
+function clockTick(){
+ if(!S.tick)return;
+ const now=Date.now();
+ if(S.paused){S.end=now+S.left*1000;return}
+ const left=Math.max(0,Math.ceil((S.end-now)/1000));
+ if(left!==S.left){S.left=left;const t=document.getElementById("t");if(t){t.textContent=fmt(left);t.parentNode.classList.toggle("low",clockLow())}
+  if(S.sec!="listening"&&left==60)srSay("One minute left in this module.");if(S.sec=="listening"&&left==5)srSay("5 seconds left for this question.")}
+ if(left<=0){if(S.sec=="listening")lTimeUp();else endMod()}
 }
+// The clock turns red near the end: the last minute of a Reading module, the last 5 seconds of a Listening question.
+const clockLow=()=>S.sec=="listening"?S.left<=5&&!S.paused:S.left<=60;
+// Coming back to the app (phone unlocked, tab shown again): update the clock straight away.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)clockTick()});
 // The dark green bar at the top of a running test (also used by js/listening.js).
 // The close button goes Back, which asks "Leave this test?" first (see leaveDialog in js/navigation.js).
 function xHead(){const n=S.items.length,a=S.items.filter((_,i)=>S.sec=="listening"?S.ans[i]!=null:done(i)).length,sec=S.sec=="listening"?"Listening":"Reading";
- return `<div class="xt"><div class="r1"><button class="x" id="xc" aria-label="Leave the test">${ico("x")}</button><div class="c"><b>${sec} \u00B7 Module ${S.mod}</b><span>${esc(String(S.name||"").replace(/^Listening \u00B7 /,""))}</span></div><span class="tm">${ico("clock")}<span id="t">${fmt(Math.max(S.left,0))}</span></span></div><div class="r2"><span>Question ${S.i+1} of ${n}</span><span>${a} answered</span></div><div class="hbar"><i style="width:${n?100*(S.i+1)/n:0}%"></i></div></div>`}
+ return `<div class="xt"><div class="r1"><button class="x" id="xc" aria-label="Leave the test">${ico("x")}</button><div class="c"><b>${sec} \u00B7 Module ${S.mod}</b><span>${esc(String(S.name||"").replace(/^Listening \u00B7 /,""))}</span></div><span class="tm${clockLow()?" low":""}" role="timer">${ico("clock")}<span id="t">${fmt(Math.max(S.left,0))}</span></span></div><div class="r2"><span>Question ${S.i+1} of ${n}</span><span>${a} answered</span></div><div class="hbar"><i style="width:${n?100*(S.i+1)/n:0}%"></i></div></div>`}
 function show(){if(S.sec=="listening"){lShow();return}
  const it=S.items[S.i],last=S.i==S.items.length-1;let body;
  if(S.rev){
@@ -159,7 +171,7 @@ function show(){if(S.sec=="listening"){lShow();return}
   <div class="grid">${S.items.map((_,i)=>`<button data-j="${i}" class="${done(i)?"done":""} ${i==S.i?"cur":""}" aria-label="Item ${i+1}">${i+1}</button>`).join("")}</div></div>`;
  }else if(it.k=="ctw"){
   let n=0;const a=S.ans[S.i]||[];
-  const html=esc(it.t.text).replace(RX,(_,s,h)=>{const k=n++;return `${s}<input class="blank" data-b="${k}" maxlength="${h.length}" size="${h.length+1}" value="${esc(a[k]||"")}" placeholder="${"_".repeat(h.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing ${h.length} letters">`});
+  const html=esc(it.t.text).replace(RX,(_,s,h)=>{const k=n++;return s+ctwBox(k,h,a[k])});
   body=`<p class="q">Type the missing letters to complete the words.</p><div class="passage">${html}</div>`;
  }else{
   const sel=S.ans[S.i];
@@ -171,7 +183,7 @@ function show(){if(S.sec=="listening"){lShow();return}
  <button class="btn" id="nx">${last?"Finish module":"Next"}</button></div>`;
  document.getElementById("xc").onclick=goBack;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;show()});
- app.querySelectorAll(".sn").forEach(s=>s.onclick=()=>{S.ans[S.i]=s.dataset.t;app.querySelectorAll(".sn").forEach(x=>x.classList.toggle("sel",x===s))});
+ app.querySelectorAll(".sn").forEach(s=>s.onclick=()=>{S.ans[S.i]=s.dataset.t;app.querySelectorAll(".sn").forEach(x=>{x.classList.toggle("sel",x===s);x.setAttribute("aria-pressed",x===s)})});
  app.querySelectorAll(".blank").forEach(inp=>inp.oninput=()=>{(S.ans[S.i]=S.ans[S.i]||[])[+inp.dataset.b]=inp.value});
  app.querySelectorAll(".grid button").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;S.rev=false;show()});
  document.getElementById("bk").onclick=()=>{if(S.rev)S.rev=false;else S.i--;show()};
@@ -180,11 +192,12 @@ function show(){if(S.sec=="listening"){lShow();return}
 }
 function saveRun(){
  const pr=runGet(S.sec);if(pr&&pr.name===S.name)runPut(S.sec,null); // the test is finished, so it is no longer paused
- P.push({d:Date.now(),name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level});
+ // nh: the test has no hard Module 2, so the easy route didn't limit the score (testBand in js/home.js doesn't cap it)
+ P.push({d:Date.now(),name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level,...(S.noHard?{nh:1}:{})});
  P=P.slice(-200);saveP();
 }
 function endMod(){
- clearInterval(S.tick);if(S.sec=="listening")lStop();
+ stopTick();if(S.sec=="listening")lStop();
  const {r,t}=score();S.scores.push({r,t});S.hist.push({mod:S.mod,items:S.items,ans:S.ans});
  if(S.mod==1){
   S.level=r/t>=CFG.hardThreshold?"hard":"easy";S.items=build(2,S.level);
@@ -196,7 +209,7 @@ function endMod(){
 // The screen between the two modules. S.mid = true while it shows, so "Save and leave" knows Module 2 hasn't started.
 function modBreak(){
  S.mid=true;S.live=true;guard="test";
- app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.</p><button class="btn" id="m2">Start Module 2</button>`;
+ app.innerHTML=`<h1>Module 1 complete</h1><p>You can't return to it. ${S.sec=="listening"?"In Module 2 each question again has its own countdown (20 or 30 seconds), which starts after its recording. Module 2 starts when you press the button.":`Module 2 has a ${mins()[1]}-minute timer that starts when you press the button.`}</p><button class="btn" id="m2">Start Module 2</button>`;srSay("Module 1 complete.");
  document.getElementById("m2").onclick=()=>startMod(2);
 }
 // ===== PAUSE AND CONTINUE A TEST (design-inner-screens, Step 8) =====
@@ -208,7 +221,7 @@ function modBreak(){
 // mid (Module 1 finished, Module 2 not started), played (Listening clips already heard), d (when it was saved).
 const runAll=()=>{try{const o=JSON.parse(localStorage.getItem("toefl_run")||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
 function runGet(sec){try{const r=JSON.parse(runAll()[sec]||"null");return r&&typeof r=="object"&&r.test?r:null}catch(e){return null}}
-function runPut(sec,r){const o=runAll();if(r)o[sec]=JSON.stringify(r);else delete o[sec];try{localStorage.setItem("toefl_run",JSON.stringify(o))}catch(e){}xNote("ru")}
+function runPut(sec,r){const o=runAll();if(r)o[sec]=JSON.stringify(r);else delete o[sec];lsSet("toefl_run",JSON.stringify(o));xNote("ru")}
 const runOf=(sec,test)=>{const r=runGet(sec);return r&&r.test===test?r:null};
 const runTest=()=>S.sec=="listening"?String(S.name||"").replace(/^Listening \u00B7 /,""):S.name;
 // Only a running Reading or Listening test (S.live; Build a Sentence also uses guard "test") can be paused,
@@ -218,16 +231,18 @@ function runSave(){
  if(!runCan())return false;
  if(S.sec=="listening"&&S.audio){const it=S.items[S.i];if(it)S.played[it.t.id]=1;lStop()} // a clip that started counts as heard
  const h1=S.hist&&S.hist[0];
- runPut(S.sec,{test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?mins()[1]*60:Math.max(S.left,0),n:S.mid?0:S.items.length,
+ runPut(S.sec,{test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?(S.sec=="listening"?0:mins()[1]*60):Math.max(S.left,0),n:S.mid?0:S.items.length,
   level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,scores:S.mod==2||S.mid?S.scores:[],h1:h1?h1.ans:null,mid:!!S.mid,played:S.sec=="listening"?Object.keys(S.played||{}):[],d:Date.now()});
  lastNote(["run",S.sec,runTest()]);
  return true;
 }
 // "Module 2 · 6 min left" for the Continue cards and rows
-const runLine=r=>`Module ${r.mod} \u00B7 ${r.mid?"not started":Math.max(1,Math.round(r.left/60))+" min left"}`;
+const runLine=r=>`Module ${r.mod} \u00B7 ${r.mid?"not started":/^Listening/.test(r.name||"")?`question ${(r.i||0)+1} of ${r.n}`:Math.max(1,Math.round(r.left/60))+" min left"}`;
 // Opens a paused test where the student stopped. Reading tests are already loaded; Listening loads its file first.
 async function runResume(sec){
  const r=runGet(sec);if(!r)return;
+ // The Reading tests file didn't load (slow or no internet): keep the paused test and show the error with "Try again".
+ if(sec=="reading"&&!ALL.tasks.length){go(savedTests);return}
  let src=ALL;
  if(sec=="listening"){src=await loadListening();if(!src){go(listenTests);return}}
  D.tasks=src.tasks.filter(t=>t.test==r.test);D.q=src.q;
@@ -237,15 +252,17 @@ async function runResume(sec){
  if(!items.length||(!r.mid&&items.length!==r.n)){runPut(sec,null);go(()=>runGone(r));return}
  S.items=items;
  go(()=>{if(r.mid){S.mod=1;modBreak();return}
-  S.mod=r.mod;S.i=Math.min(r.i||0,items.length-1);S.ans=Array.isArray(r.ans)?r.ans:[];S.left=r.left;S.rev=false;S.mid=false;S.live=true;guard="test";startTick();show()});
+  S.mod=r.mod;S.i=Math.min(r.i||0,items.length-1);S.ans=Array.isArray(r.ans)?r.ans:[];S.left=r.left;S.rev=false;S.mid=false;S.live=true;guard="test";
+  S.paused=false;S.qAt=S.i; // Listening: keep the seconds this question had left (a recording not heard yet resets them in lShow)
+  startTick();show()});
 }
 // When a paused test can't be continued because the test itself has changed since.
 function runGone(r){app.innerHTML=`<h1>${esc(r.test)}</h1><div class="card warn"><b>This paused test can't be continued.</b><p style="margin:6px 0 0">The test has changed since you paused it. Please start it again.</p></div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;document.getElementById("bk").onclick=goBack}
 // The card on a test's start screen when it is paused: Continue / Start again.
-function runCard(r){return `<div class="card" style="border-color:var(--amber-line);background:var(--amber-50)"><b>You paused this test</b><p style="margin:6px 0 0">${r.mid?"You finished Module 1. Module 2 hasn't started yet.":`Module ${r.mod}, question ${(r.i||0)+1} of ${r.n}, ${fmt(r.left)} left.`}</p><p class="muted" style="margin:4px 0 0">Continue where you stopped, or start again from Module 1.</p></div>`}
+function runCard(r){return `<div class="card" style="border-color:var(--amber-line);background:var(--amber-50)"><b>You paused this test</b><p style="margin:6px 0 0">${r.mid?"You finished Module 1. Module 2 hasn't started yet.":`Module ${r.mod}, question ${(r.i||0)+1} of ${r.n}${/^Listening/.test(r.name||"")?"":`, ${fmt(r.left)} left`}.`}</p><p class="muted" style="margin:4px 0 0">Continue where you stopped, or start again from Module 1.</p></div>`}
 let EX=[];const EXC={};
-function mistakes(){const out=[];EX=[];for(const k in EXC)delete EXC[k];
- S.hist.forEach(h=>h.items.forEach((it,i)=>{const a=h.ans[i];
+function mistakes(hist){const out=[];EX=[];for(const k in EXC)delete EXC[k];
+ hist.forEach(h=>h.items.forEach((it,i)=>{const a=h.ans[i];
   if(it.k=="ctw"){
    const w=it.bl.map((b,k)=>({b,y:((a||[])[k]||"").trim()})).filter(x=>x.y.toLowerCase()!=x.b.ans.toLowerCase());
    if(w.length)out.push(`<div class="card"><b>Module ${h.mod} · Complete the words</b><p class="muted">${w.length} of ${it.bl.length} words wrong</p>${w.map(x=>`<div><span class="warn">${esc(x.b.stem+(x.y||"(blank)"))}</span> → <b class="ok">${esc(x.b.stem+x.b.ans)}</b></div>`).join("")}</div>`);
@@ -254,7 +271,7 @@ function mistakes(){const out=[];EX=[];for(const k in EXC)delete EXC[k];
    if(!good){const ci="ABCD".indexOf(q.correct);
     const yours=s?(a||""):(a==null?"":"ABCD"[a]+". "+q.opts[a]);
     const cor=s?q.correct:"ABCD"[ci]+". "+q.opts[ci],n=EX.length;
-    EX.push({kind:q.kind||"",passage:q.kind=="insert"?it.t.text:it.t.text.replace(/\{[A-D]\}/g,"").slice(0,4000),question:q.q,options:s?[]:q.opts,correct:cor,chosen:yours});
+    EX.push({section:it.t.audio?"listening":"reading",kind:q.kind||"",passage:q.kind=="insert"?it.t.text:it.t.text.replace(/\{[A-D]\}/g,"").slice(0,4000),question:q.q,options:s?[]:q.opts,correct:cor,chosen:yours});
     out.push(`<div class="card"><b>Module ${h.mod} · ${esc(it.t.title)}</b><p>${esc(q.q)}</p><p><span class="muted">Your answer:</span> <span class="warn">${esc(yours||"No answer")}</span></p><p><span class="muted">Correct answer:</span> <b class="ok">${esc(cor)}</b></p>${it.t.audio?`<audio controls preload="none" src="${esc(audioSrc(it.t.audio))}" style="width:100%;margin:0 0 10px"></audio>`:""}${it.t.text?`<button class="btn alt" data-ex="${n}">Show AI explanation</button>`:""}<div id="exb${n}"></div></div>`)}
   }}));
  return out}
@@ -296,15 +313,21 @@ async function explain(i,b){
   box.innerHTML=`<p class="warn" style="margin:10px 0 0">Couldn't get an explanation. Try again in a moment. If this keeps happening, the free daily limit may be used up.</p>`;
  }
 }
+// The results page. It keeps its own copy of the scores (X), so going Back or Forward to an old results page
+// later shows that test, not the one started after it.
 function results(){
- guard=false;S.live=false;R[idx]=results;
- const [a,b]=S.scores,hard=S.level=="hard",mk=mistakes(),sec=S.sec=="listening"?"Listening":"Reading",sl=sec.toLowerCase();
+ const X={sec:S.sec,scores:S.scores.map(x=>({...x})),level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,hist:S.hist.slice()};
+ R[idx]=()=>resultsPage(X);resultsPage(X);srSay("Test complete. Your results are on the screen.");
+}
+function resultsPage(X){
+ guard=false;S.live=false;
+ const [a,b]=X.scores,hard=X.level=="hard",mk=mistakes(X.hist),sec=X.sec=="listening"?"Listening":"Reading",sl=sec.toLowerCase();
  app.innerHTML=`<h1>${sec} complete</h1>
  <div class="card"><div class="big">${a.r+b.r}/${a.t+b.t}</div><p class="muted">raw score (correct answers)</p></div>
  <div class="card"><b>Module 1:</b> ${a.r} of ${a.t} correct (${Math.round(100*a.r/a.t)}%)</div>
- <div class="card"><b>Module 2, ${S.level} version:</b> ${b.r} of ${b.t} correct<br>
- <span class="muted">${S.noEasy?"This test has only the hard version of Module 2, so everyone gets it, whatever their Module 1 score.":S.noHard?"You did well enough in Module 1 for the hard version, but this test doesn't have one yet, so you got the easy version.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score (in this app's estimate, at 4.0).`}</span></div>
- <div class="card"><div class="big" style="font-size:32px">${bandTxt(testBand({s:S.scores,level:S.level}))} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">/ 6</span></div><p class="muted" style="margin:6px 0 0">Estimated band for this test. Unofficial: it uses a teacher's rubric (raw score out of 50), because ETS publishes no official conversion chart.${S.level=="easy"?"":""}</p></div>
+ <div class="card"><b>Module 2, ${X.level} version:</b> ${b.r} of ${b.t} correct<br>
+ <span class="muted">${X.noEasy?"This test has only the hard version of Module 2, so everyone gets it, whatever their Module 1 score.":X.noHard?"This test has only the easy version of Module 2, so everyone gets it. Your score is not capped.":hard?`You reached the hard version, so the top ${sl} scores were open to you.`:`Module 1 routed you to the easy version, which caps the maximum ${sl} score (in this app's estimate, at ${EASY_CAP.toFixed(1)}, as the Exam guide describes).`}</span></div>
+ <div class="card"><div class="big" style="font-size:32px">${bandTxt(testBand({s:X.scores,level:X.level,nh:X.noHard}))} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">/ 6</span></div><p class="muted" style="margin:6px 0 0">Estimated band for this test. Unofficial: it uses a teacher's rubric (raw score out of 50), because ETS publishes no official conversion chart.</p></div>
  <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
  ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}
  <button class="btn" id="again">Practice again</button>`;

@@ -3,7 +3,9 @@
 const ico=(n,cls)=>`<svg class="mi${cls?" "+cls:""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 // ----- TOEFL score estimate (1–6), worked out from results the app already saves -----
 // Reading and Listening: Eldar's rubric (raw score out of 50 → band). A test's correct answers are scaled to 50.
-// The easy Module 2 is capped at 4.0, because the easy route can't reach the top scores.
+// The easy Module 2 is capped at EASY_CAP (3.5), because the easy route can't reach the top scores. The Exam guide
+// (exam-guide.json) says the easy route caps the score at "around 3.0 or 3.5"; the app uses the higher number.
+// No cap when the test has no hard Module 2 at all (nh, saved by saveRun in js/exam.js): there the easy one is the only route.
 // Writing: Build a Sentence uses the same rubric (10 questions → out of 50); E-mail and Discussion use the AI score 0–5 + 1.
 // A section's band = the average of its last 3 results, rounded to 0.5 (like ETS rounds). Speaking has no tests yet.
 const BANDS=[[49,6],[46,5.5],[40,5],[38,4.5],[30,4],[20,3.5],[10,3],[6,2.5],[5,2],[3,1.5],[0,1]];
@@ -11,7 +13,10 @@ const rawBand=raw=>(BANDS.find(([m])=>raw>=m)||[0,1])[1];
 const half=v=>Math.round(v*2)/2;
 const bandTxt=b=>b==null?"–":b.toFixed(1);
 const isListen=x=>/^Listening · /.test(x.name||"");
-function testBand(x){const r=x.s[0].r+x.s[1].r,t=x.s[0].t+x.s[1].t;const b=rawBand(Math.round(50*r/t));return x.level=="easy"?Math.min(b,4):b}
+const EASY_CAP=3.5;
+// Listening results saved before this change (12 Dec 2026) have no nh mark, but every easy Listening run then was a test without a hard Module 2.
+const noHardRun=x=>!!x.nh||(isListen(x)&&x.d<1797094800000);
+function testBand(x){const r=x.s[0].r+x.s[1].r,t=x.s[0].t+x.s[1].t;const b=rawBand(Math.round(50*r/t));return x.level=="easy"&&!noHardRun(x)?Math.min(b,EASY_CAP):b}
 function writingResults(){
  const W=wDone(),xt=(SY.xt&&SY.xt.w)||{},out=[];
  for(const part of ["bs","em","ds"])for(const i in W[part]||{}){const v=W[part][i];if(typeof v!="number")continue;out.push({t:xt[part+"|"+i]||0,b:part=="bs"?rawBand(Math.round(50*v/10)):Math.min(6,Math.max(1,v+1))})}
@@ -27,11 +32,11 @@ function scores(){
 // ----- Exam goal (toefl_goal, synced as box "go") and "Continue where you left off" (toefl_last, synced as box "la") -----
 const lsObj=k=>{try{const o=JSON.parse(localStorage.getItem(k)||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
 const goalGet=()=>{const g=lsObj("toefl_goal");return {date:/^\d{4}-\d\d-\d\d$/.test(g.date||"")?g.date:"",target:typeof g.target=="number"?g.target:null}};
-function goalSet(g){const o={};if(g.date)o.date=g.date;if(g.target!=null)o.target=g.target;try{localStorage.setItem("toefl_goal",JSON.stringify(o))}catch(e){}xNote("go")}
+function goalSet(g){const o={};if(g.date)o.date=g.date;if(g.target!=null)o.target=g.target;lsSet("toefl_goal",JSON.stringify(o));xNote("go")}
 const daysLeft=d=>{const [y,m,dd]=d.split("-").map(Number),t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,dd)-t)/864e5)};
 const longDate=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
 // v = ["pl", topic number, topic name] | ["gr", lesson id, lesson title, topic id] | ["em" or "ds", test index, title]. Saved as one piece.
-function lastNote(v){try{localStorage.setItem("toefl_last",JSON.stringify({v}))}catch(e){}xNote("la")}
+function lastNote(v){lsSet("toefl_last",JSON.stringify({v}));xNote("la")}
 // What the Continue card shows: the last activity if it isn't finished, otherwise the next 8-week plan topic.
 function contInfo(){
  const v=lsObj("toefl_last").v,W=wDone();
@@ -60,7 +65,6 @@ function sinceTxt(){
  if(!ts.length)return "";const d=new Date(Math.min(...ts)),n=new Date();
  return " \u00B7 since "+d.toLocaleDateString("en-GB",d.getFullYear()==n.getFullYear()?{month:"long"}:{month:"long",year:"numeric"});
 }
-const soonBadge=()=>`<span class="soonb">Coming soon</span>`;
 // Reads a word aloud with the device's own voice (no AI, nothing sent anywhere).
 function sayWord(w){try{const u=new SpeechSynthesisUtterance(w);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 async function fillWord(){  const tok=GEN,box=document.getElementById("wdb");  try{   const ws=await loadAcad();   if(tok!==GEN||!box)return;   const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);   const w=ws[(day*7919)%ws.length],ex=w.examples[0]||"",saved=()=>hasV(w.word);   box.innerHTML=`<p class="wn">${esc(w.word)} <span>${esc(w.pos)}</span></p><p class="ru">${esc(w.ru)}</p><p class="ex">${wrap(ex)}</p>${w.ex_ru?`<p class="ru" style="font-size:14px">${esc(w.ex_ru)}</p>`:""}<button class="obtn" id="wsv"></button>`;   const s=document.getElementById("wsd");if(s){s.hidden=false;s.onclick=()=>sayWord(w.word)}   const b=document.getElementById("wsv"),paint=()=>{b.textContent=saved()?"Saved ✓":"Save to my words";b.disabled=saved()};   paint();   b.onclick=()=>{V.push({word:w.word,pos:w.pos,translation:w.ru.slice(0,60),example:ex,example_ru:w.ex_ru||"",src:"Word of the day"});saveV();skMark("w");paint();goalsPaint()};  }catch(e){if(tok===GEN&&box)box.innerHTML=`<p class="ru">Couldn't load the word. Check your connection.</p>`} }
@@ -77,7 +81,7 @@ function home(){rs("home");
  app.innerHTML=`<div class="pg">
  <div class="ph"><div><p class="date">${esc(date)}</p><h1>${hi}, ${esc(firstName())}</h1></div><button class="streak" id="sk" aria-label="Your streak: ${n} ${n==1?"day":"days"}">${ico("flame")}${n}</button></div>
  <div class="hero"><p class="hk">${c.src?"Continue where you left off":"Up next"} <span>${esc(c.src)}</span></p><div class="ht"><p class="hs">${esc(c.sub)}</p><h2>${esc(c.t)}</h2></div>${c.p==null?"":`<div style="display:flex;flex-direction:column;gap:8px"><div class="hbar"><i style="width:${Math.round(100*c.p)}%"></i></div><p class="hs" style="font-size:13px">${esc(c.st)}</p></div>`}<button class="hbtn" id="cn">${c.btn||"Resume"} ${ico("go")}</button></div>
- <div class="wc est"><div class="top"><div><p class="lb">Your TOEFL estimate</p><p class="num">${bandTxt(sc.overall)} <span>/ 6</span></p></div>${gl.target!=null?`<span class="chip">Target ${gl.target.toFixed(1)}</span>`:`<button class="chip lnk" id="gtc">Set a target</button>`}</div><div class="e4">${sec.map(([s,k])=>`<div><div class="r"><span>${s}</span>${sc[k]==null?"<span>Not yet</span>":`<b>${bandTxt(sc[k])}</b>`}</div><div class="pb"><i style="width:${sc[k]==null?0:Math.round(100*sc[k]/6)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:0;font-size:13px">${sc.n?"An unofficial estimate from your last 3 results in each section.":"Finish a mock test to see your first estimate."}</p><button class="lnk" id="mk">Take a mock exam to update →</button></div>
+ <div class="wc est"><div class="top"><div><p class="lb">Your TOEFL estimate</p><p class="num">${bandTxt(sc.overall)} <span>/ 6</span></p></div>${gl.target!=null?`<span class="chip">Target ${gl.target.toFixed(1)}</span>`:`<button class="chip lnk" id="gtc">Set a target</button>`}</div><div class="e4">${sec.map(([s,k])=>`<div><div class="r"><span>${s}</span>${sc[k]==null?"<span>Not yet</span>":`<b>${bandTxt(sc[k])}</b>`}</div><div class="pb"><i style="width:${sc[k]==null?0:Math.round(100*sc[k]/6)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:0;font-size:13px">${sc.n?`An unofficial estimate from your last 3 results in each section. Based on ${sc.n} of 4 sections${sc.n<4?" (the real overall score averages all four)":""}.`:"Finish a mock test to see your first estimate."}</p><button class="lnk" id="mk">Take a mock exam to update →</button></div>
  <div><div class="sh2"><h2>Today's goals</h2><span id="gln"></span></div><div class="lc gl" id="gls"></div></div>
  <div class="wc wod"><div class="top"><span class="k">Word of the day</span><button class="ibtn" id="wsd" aria-label="Play pronunciation" hidden>${ico("sound")}</button></div><div id="wdb" class="wod"><p class="ru">Loading…</p></div></div>
  </div>`;
@@ -116,7 +120,7 @@ function profile(){rs("profile");
  document.getElementById("skc").onclick=()=>{SKM=0;go(streakPage)};
  document.getElementById("tc").onclick=()=>go(progress);document.getElementById("wc").onclick=()=>go(myVocab);document.getElementById("pp").onclick=()=>go(progress);
  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);app.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
- app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{GRLANG=b.dataset.lg==="ru"?"ru":"en";try{localStorage.setItem("toefl_grlang",GRLANG)}catch(e){}xNote("gl");app.querySelectorAll("[data-lg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{GRLANG=b.dataset.lg==="ru"?"ru":"en";lsSet("toefl_grlang",GRLANG);xNote("gl");app.querySelectorAll("[data-lg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  const ia=document.getElementById("ia");if(ia)ia.onclick=()=>go(installPage);
  document.getElementById("so").onclick=signOut;document.getElementById("bg").onclick=()=>window.open("https://forms.yandex.ru/u/6ae48c1ac45c07ddb60f479b","_blank","noopener");
 }

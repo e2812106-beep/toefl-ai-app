@@ -28,6 +28,12 @@ async function load(){
   const q=J.questions.map((r,i)=>{
    const kind=(r.type||"").toLowerCase(),o=kind=="insert"?["At [A]","At [B]","At [C]","At [D]"]:[r.option_a,r.option_b,r.option_c,r.option_d];if(kind=="sentence")o.fill("-");
    if(!ids.includes(r.task_id)||!r.question||o.some(x=>!x)||(kind=="sentence"?!r.correct:!/^[ABCD]$/i.test(r.correct)))throw new Error("reading.json, question "+(i+1)+": needs a task_id that exists in tasks, a question, four options and a correct letter (A–D).");
+   // Two more checks, so a typo can't make a question that can't be answered:
+   // an "insert" passage needs the markers {A} {B} {C} {D}, each exactly once, and a "sentence" answer must be
+   // exactly one sentence of the passage, as the test screen splits it (sentencesOf in js/helpers.js).
+   const tx=(tasks.find(t=>t.id==r.task_id)||{}).text||"";
+   if(kind=="insert"&&!["A","B","C","D"].every(m=>tx.split("{"+m+"}").length==2))throw new Error("reading.json, question "+(i+1)+" ("+r.task_id+"): an insert question needs {A} {B} {C} {D} in its passage, each exactly once.");
+   if(kind=="sentence"&&!sentencesOf(tx).flat().some(x=>x.trim()==r.correct))throw new Error("reading.json, question "+(i+1)+" ("+r.task_id+"): the correct sentence is not exactly one sentence of the passage.");
    return {task:r.task_id,q:r.question,opts:o,kind,correct:kind=="sentence"?r.correct:r.correct.toUpperCase()}});
   ALL={tasks,q};
  }catch(e){D.error=stop.signal.aborted?"The Reading tests took too long to load. Check your internet connection and try again.":e.message||"Could not load the Reading tests."}
