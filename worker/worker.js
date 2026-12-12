@@ -3,7 +3,9 @@
 // "lookup" (word in context), "define" (dictionary search), "ctw" / "daily_short" / "daily_long" / "academic" (TOEFL reading tasks),
 // "explain" (why an answer in the Reading or Listening mistakes review is right or wrong), "grammar" (Grammar section help),
 // "email" and "discussion" (TOEFL Writing feedback and score), "sentence" (Today's practice, top word level: is the
-// student's own sentence with a saved word right?), "writegen" (AI Training → Writing: a new E-mail or Academic Discussion task).
+// student's own sentence with a saved word right?), "writegen" (AI Training → Writing: a new E-mail or Academic Discussion task),
+// "listengen" (AI Training → Listening: a script and questions; the app reads the script aloud), "speakgen" and "speakcheck"
+// (AI Training → Speaking: Listen and Repeat sentences or interview questions, and feedback on a spoken interview answer).
 // Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
 // Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips).
@@ -42,7 +44,7 @@ const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
 
 // Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
 const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
-const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5, writegen: 20 };
+const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5, writegen: 20, listengen: 20, speakgen: 12, speakcheck: 10 };
 
 async function gen(env, prompt, max, temp, check, meter, model) {
   const mdl = model || MODEL;
@@ -199,6 +201,11 @@ const EM_IDEAS = {
   Work: ["asking a manager for a day off", "a mistake in a paycheck", "a schedule change at a part-time job", "applying for a campus job", "a problem with a co-worker's shift swap", "asking for a reference letter"],
 };
 const DS_TOPICS = ["education", "sociology", "business", "environmental science", "public policy", "urban planning", "psychology", "technology and society", "health sciences", "media studies", "economics", "ethics", "communication", "agriculture", "architecture", "tourism", "sports science", "history"];
+
+// AI Training → Listening and Speaking: ideas for variety.
+const LS_PLACES = ["the library", "the campus bookstore", "the housing office", "a professor's office hours", "the student health center", "the dining hall", "the career center", "a campus job", "the registrar's office", "a study group", "the gym", "the computer lab", "a museum visit", "a train station", "a dentist's office", "a bank"];
+const SPEAK_SITUATIONS = ["a tour of the campus library", "lab safety rules", "booking an appointment online", "a tour of a science museum", "first day at a part-time job in a cafe", "using the campus bus system", "a visit to the student health center", "joining a sports club", "checking in at a hotel", "a guided walk in a national park", "registering for classes", "using the new printers in the computer lab"];
+const INTERVIEW_TOPICS = ["exercise", "study habits", "reading", "travel", "food and cooking", "technology", "friends", "music", "free time", "shopping", "the city you live in", "learning languages", "work and jobs", "the weather and seasons", "holidays", "sleep", "social media", "nature"];
 
 const okItem = (q) => q && Array.isArray(q.options) && q.options.length === 4 && Number(q.answer) >= 0 && Number(q.answer) < 4;
 
@@ -523,6 +530,105 @@ export default {
           return { topic, professor: { name: txt(P.name, 40), text: txt(P.text, 900) }, students: S.map((x) => ({ name: txt(x.name, 30), text: txt(x.text, 900) })), samples: [{ label: "Sample answer (written by AI)", text: sm }] };
         };
       }
+    } else if (task === "listengen") {
+      // AI Training → Listening: a new script with questions (the app reads it aloud with the phone's own voice).
+      const kind = b.kind, txt = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
+      if (!["response", "conversation", "announcement", "talk"].includes(kind)) return reply({ error: "bad input" }, 400);
+      const qShape = `{"q":"...","options":["...","...","...","..."],"answer":0}`;
+      const rules = `Each question has exactly 4 options and exactly one correct option; wrong options are plausible (they may repeat words from the audio but say something wrong). The correct option paraphrases what was said. Vary the index of the correct option. Never use the straight double quote mark inside a text. `;
+      if (kind === "response") {
+        prompt =
+          `/no_think\nWrite 5 items for the TOEFL Listening task "Listen and Choose a Response". Each item is one natural spoken sentence ("prompt", 6 to 16 words) that someone says on campus or in daily life: mix direct questions, yes/no questions, requests, suggestions and statements. ` +
+          `Then 4 short spoken replies ("options"); exactly one is the most natural response. Traps: a reply that repeats a word from the prompt but does not answer, a reply on a related topic that does not fit, a reply in the wrong tense or for the wrong person. Real answers often contain neither yes nor no. ` +
+          `Vary the index of the correct option. Never use the straight double quote mark. Reply with JSON only, no other text: {"items":[{"prompt":"...","options":["...","...","...","..."],"answer":0}]}`;
+        max = 1500; temp = 0.9;
+        check = (j) => {
+          const it = Array.isArray(j.items) ? j.items : [];
+          if (it.length < 4 || !it.every((x) => typeof x.prompt === "string" && wc(x.prompt) >= 3 && okItem(x))) return null;
+          return { items: it.slice(0, 5).map((x) => ({ prompt: txt(x.prompt, 200), options: x.options.map((o) => txt(o, 160)), answer: Number(x.answer) })) };
+        };
+      } else if (kind === "conversation") {
+        prompt =
+          `/no_think\nWrite a conversation for the TOEFL Listening task "Conversation", set at ${pick(LS_PLACES)}. Two speakers: a student and another person (a friend, a professor, or a staff member), with first names; give each a gender ("f" or "m"), different from each other. ` +
+          `8 to 12 short turns, 120 to 180 words in total, natural spoken English (contractions, short reactions), with a clear problem or purpose and a result. ` +
+          `Then exactly 2 questions: 1) the main topic or purpose of the conversation, 2) a detail or an inference (what will the student probably do next?). ` + rules +
+          `Reply with JSON only, no other text: {"title":"a short title","speakers":[{"name":"...","g":"f"},{"name":"...","g":"m"}],"lines":[{"s":0,"t":"..."},{"s":1,"t":"..."}],"questions":[${qShape}]}`;
+        max = 1800; temp = 0.9;
+      } else if (kind === "announcement") {
+        prompt =
+          `/no_think\nWrite an announcement for the TOEFL Listening task "Announcement", as it would be heard at ${pick(LS_PLACES)} or in a class (a change of schedule, a new rule, an event, a service). One speaker; give a first name and a gender ("f" or "m"). ` +
+          `80 to 120 words, natural spoken English. Then exactly 2 questions: 1) the main purpose of the announcement, 2) a detail (what listeners must do, when, or where). ` + rules +
+          `Reply with JSON only, no other text: {"title":"a short title","speakers":[{"name":"...","g":"f"}],"lines":[{"s":0,"t":"the whole announcement"}],"questions":[${qShape}]}`;
+        max = 1400; temp = 0.9;
+      } else {
+        prompt =
+          `/no_think\nWrite a short lecture for the TOEFL Listening task "Academic Talk": a professor speaks to a class about one specific point within this topic: ${pick(TOPICS)}. One speaker; give a name like "Professor Lane" and a gender ("f" or "m"). ` +
+          `180 to 250 words in 3 to 5 parts ("lines"), natural spoken style (for example "Today I want to look at...", "So, what does this mean?"), with a clear main idea, an example and a conclusion. ` +
+          `Then exactly 4 questions: 1) the main topic, 2) a detail, 3) another detail or an inference, 4) why the professor mentions the example, or how the talk is organised. ` + rules +
+          `Reply with JSON only, no other text: {"title":"a short title","speakers":[{"name":"...","g":"m"}],"lines":[{"s":0,"t":"..."}],"questions":[${qShape}]}`;
+        max = 2200; temp = 0.8;
+      }
+      if (kind !== "response") {
+        const need = kind === "talk" ? 4 : 2, lo = { conversation: 90, announcement: 60, talk: 140 }[kind], hi = { conversation: 230, announcement: 160, talk: 300 }[kind];
+        check = (j) => {
+          const sp = Array.isArray(j.speakers) ? j.speakers.slice(0, 2) : [], L = Array.isArray(j.lines) ? j.lines : [], qs = Array.isArray(j.questions) ? j.questions : [];
+          const lines = L.map((x) => ({ s: Number(x.s) === 1 && sp.length > 1 ? 1 : 0, t: txt(x.t, 1500) })).filter((x) => x.t);
+          const n = lines.reduce((a, x) => a + wc(x.t), 0);
+          if (!sp.length || !lines.length || n < lo || n > hi || qs.length !== need || !qs.every((q) => typeof q.q === "string" && okItem(q))) return null;
+          if (kind === "conversation" && (sp.length < 2 || !lines.some((x) => x.s === 1))) return null;
+          return {
+            title: txt(j.title, 80) || "Listening", speakers: sp.map((x) => ({ name: txt(x.name, 30) || "Speaker", g: x.g === "m" ? "m" : "f" })), lines,
+            questions: qs.map((q) => ({ q: txt(q.q, 300), options: q.options.map((o) => txt(o, 200)), answer: Number(q.answer) })),
+          };
+        };
+      }
+    } else if (task === "speakgen") {
+      // AI Training → Speaking: "repeat" = 7 Listen and Repeat sentences on one situation; "interview" = 4 interview questions.
+      const kind = b.kind, txt = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
+      if (kind === "repeat") {
+        const sit = pick(SPEAK_SITUATIONS);
+        prompt =
+          `/no_think\nWrite 7 sentences for the TOEFL Speaking task "Listen and Repeat". They are all connected to one situation: ${sit}, said by a guide or staff member. ` +
+          `Length: sentences 1 and 2 have 9 to 11 syllables; sentences 3, 4 and 5 have 14 to 16 syllables; sentences 6 and 7 have 19 to 23 syllables. Clear, natural spoken English, everyday words, no names that are hard to say. ` +
+          `Reply with JSON only, no other text: {"situation":"${sit}","sentences":["...","...","...","...","...","...","..."]}`;
+        max = 900; temp = 0.8;
+        check = (j) => {
+          const S = Array.isArray(j.sentences) ? j.sentences.map((x) => txt(x, 220)).filter(Boolean) : [];
+          if (S.length !== 7 || !S.every((x) => wc(x) >= 4 && wc(x) <= 28) || wc(S[0]) > wc(S[6])) return null;
+          return { situation: txt(j.situation, 100) || sit, sentences: S };
+        };
+      } else if (kind === "interview") {
+        const topic = pick(INTERVIEW_TOPICS);
+        prompt =
+          `/no_think\nWrite a TOEFL Speaking "Take an Interview" set on the everyday topic: ${topic}. An interviewer asks 4 questions, as they would be spoken (12 to 35 words each). Mix the three styles: opinion or preference, an aspect of your life, and an event or experience ("Think back to a time when..."). ` +
+          `For each question also write a sample answer a strong student could say in 45 seconds (70 to 95 words, natural spoken English, with a clear answer, a reason and an example). Never use the straight double quote mark. ` +
+          `Reply with JSON only, no other text: {"topic":"${topic}","questions":[{"q":"...","type":"opinion","sample":"..."}]}`;
+        max = 2000; temp = 0.8;
+        check = (j) => {
+          const Q = Array.isArray(j.questions) ? j.questions : [];
+          if (Q.length !== 4 || !Q.every((x) => wc(x.q) >= 6 && wc(x.q) <= 50 && wc(x.sample) >= 40 && wc(x.sample) <= 140)) return null;
+          return { topic, questions: Q.map((x) => ({ q: txt(x.q, 400), type: txt(x.type, 20), sample: txt(x.sample, 1000) })) };
+        };
+      } else return reply({ error: "bad input" }, 400);
+    } else if (task === "speakcheck") {
+      // AI Training → Speaking, interview: feedback on what the student said (the phone's speech-to-text, or typed).
+      const str = (s, n) => typeof s === "string" && s.length <= n;
+      const { question, answer } = b;
+      if (!str(question, 500) || !str(answer, 2000) || wc(answer) < 5) return reply({ error: "bad input" }, 400);
+      const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
+      prompt =
+        `/no_think\nYou are an experienced TOEFL Speaking rater and a kind teacher for Russian-speaking learners. This is the 2026 TOEFL "Take an Interview" task: the student heard the question and spoke for up to 45 seconds.\n` +
+        `Question: ${clean(question)}\nWhat the student said (written down by speech recognition, so punctuation and some words may be wrong; do not judge spelling or punctuation):\n"""\n${answer.trim()}\n"""\n` + INJECT +
+        `Score it on the 0-5 scale: 5 = answers the question fully, well developed with reasons and an example, clear and coherent, varied and accurate grammar and vocabulary; 4 = answers well with small gaps or a few errors; 3 = answers but is limited or unclear in places, noticeable errors; 2 = partly answers, very limited development, frequent errors; 1 = very little relevant content; 0 = no answer or off-topic. You cannot hear pronunciation, so do not score it. ` +
+        `Give feedback ${fbLang} in 3 to 5 short sentences: what is good, then the most important ways to improve (answering the question directly, a reason, an example, linking words, grammar). ` +
+        `Also give "better": the student's answer rewritten as a stronger spoken answer of about the same length, keeping their ideas, in English. Do not use Markdown. ` +
+        `Reply with JSON only, no other text: {"score":0-5,"feedback":"...","better":"..."}`;
+      max = 1500; temp = 0.2;
+      check = (j) => {
+        const f = String(j.feedback || "").replace(/\s+/g, " ").trim(), sc = Number(j.score);
+        if (f.length < 20 || f.length > 2500 || !(sc >= 0 && sc <= 5)) return null;
+        return { score: Math.round(sc * 2) / 2, feedback: f, better: String(j.better || "").replace(/\s+/g, " ").trim().slice(0, 2000) };
+      };
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";
       if (!/^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(word)) return reply({ error: "bad word" }, 400);
