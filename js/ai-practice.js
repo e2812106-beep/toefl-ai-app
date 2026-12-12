@@ -1,4 +1,4 @@
-// AI exercises: Train text (reading tasks). The vocabulary practice is in js/practice.js.
+// AI Training (TOEFL tab): Reading tasks written by the AI (textMenu). Listening, Writing and Speaking are "Coming soon" on the TOEFL hub. The vocabulary practice is in js/practice.js.
 // ===== AI PRACTICE =====
 const WARN="The exercises you will see are AI-generated and will use your free daily limits. Proceed with caution.";
 function confirmScreen(title,onOk){
@@ -14,10 +14,11 @@ function failed(e){
 }
 const RT={ctw:["Complete the words","ctw"],short:["Read in daily life (short)","daily_short"],long:["Read in daily life (long)","daily_long"],academic:["Academic reading","academic"]};
 const RD={ctw:["pencil","Fill in the missing letters"],short:["mail","Short messages and notices"],long:["doc","Longer emails and letters"],academic:["book","A passage with five questions"]};
+// Opens AI Training → Reading: the AI warning first, then the task list. Used by the TOEFL hub, the Exam guide and Today's goals.
+const aiReading=()=>go(()=>confirmScreen("AI Training \u00B7 Reading",()=>swap(textMenu)));
 function textMenu(){rs("textMenu");
- app.innerHTML=`<h1>Train text</h1><p class="muted">Choose a TOEFL reading task. The AI writes a new one in the real exam format.</p>${Object.keys(RT).map(t=>mcard(`data-t="${t}"`,RD[t][0],RT[t][0],RD[t][1])).join("")}<div class="row"><button class="btn alt" id="bk">Back to menu</button></div>`;
+ app.innerHTML=`<div class="pg">${backHead("TOEFL \u00B7 AI Training","Reading","Choose a TOEFL reading task. The AI writes a new one in the real exam format.")}<div>${Object.keys(RT).map(t=>mcard(`data-t="${t}"`,RD[t][0],RT[t][0],RD[t][1])).join("")}</div></div>`;
  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;go(()=>readRun(t))});
- document.getElementById("bk").onclick=goBack;
 }
 async function readRun(t){
  const tok=++GEN,name=RT[t][0];guard="exercise";R[idx]=()=>confirmScreen(name,()=>readRun(t));

@@ -3,7 +3,7 @@
 const mins=()=>CFG.minutes; // Reading module minutes (Listening has no module clock: each question has its own countdown, lSec in js/listening.js)
 let S={mod:1,items:[],i:0,ans:[],left:0,tick:null,scores:[],level:null,rev:false};
 const RX=/(\w+)\[(\w+)\]/g; // a Complete the Words gap: inves[tigate] = shown part + hidden letters
-// The box for one Complete the Words gap (k = its number, h = the hidden letters). Also used by Train text (js/ai-practice.js).
+// The box for one Complete the Words gap (k = its number, h = the hidden letters). Also used by AI Training → Reading (js/ai-practice.js).
 const ctwBox=(k,h,val)=>`<input class="blank" data-b="${k}" maxlength="${h.length}" size="${h.length+1}" value="${esc(val||"")}" placeholder="${"_".repeat(h.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing ${h.length} letters">`;const RK={ctw:0,daily:1,academic:2};const key=t=>RK[t.type]*2+(t.type=="daily"&&t.text.length>450?1:0);
 function pass(it,sel){const t=it.t.text,k=it.q.kind;
  if(k=="sentence")return sentencesOf(t).map(p=>p.map(s=>`<span class="sn${sel===s.trim()?" sel":""}" role="button" tabindex="0" aria-pressed="${sel===s.trim()}" data-t="${esc(s.trim())}">${esc(s)}</span>`).join("")).join("\n\n");
@@ -52,18 +52,22 @@ function examMenu(){rs("examMenu");
  ${hubRow("wr","pencil","Writing",`${wd} ${wd==1?"task":"tasks"} done`,0,b("W"))}
  <button class="lr dim" id="sp"><span class="ic gr">${ico("mic")}</span><span class="tx"><span class="tt">Speaking</span><span class="st">Coming soon</span></span></button>
  </div></div>
+ <div><div class="sh2"><h2>AI Training</h2><span>New tasks made by AI</span></div><div class="lc">
+ ${hubRow("ai","ai","Reading","A new reading task in the exam format")}
+ ${["head|Listening","pencil|Writing","mic|Speaking"].map(x=>{const[i,t]=x.split("|");return `<button class="lr dim" data-soon><span class="ic gr">${ico(i)}</span><span class="tx"><span class="tt">${t}</span><span class="st">Coming soon</span></span></button>`}).join("")}
+ </div></div>
  <div><div class="sh2"><h2>Study tools</h2></div><div class="tg">
  <button class="tl" id="pl">${ico("list")}<b>8-week plan</b>${pdone?`<span class="pb"><i style="width:${pc(pdone,16*PLSEC.length)}%"></i></span><span>${pt>16?"All 16 topics done":`Week ${week} of 8`}</span>`:"<span>16 topics: words, reading, listening, speaking</span>"}</button>
- <button class="tl" id="tt">${ico("ai")}<b>Train text</b><span>A new AI reading task in the exam format</span></button>
  <button class="tl" id="rx">${ico("shuffle")}<b>Random exam</b><span>Mixed tasks from the saved tests</span></button>
- <button class="tl" id="eg">${ico("chat")}<b>Exam guide</b><span>How each section works</span></button>
+ <button class="tl" id="eg" style="grid-column:1/-1">${ico("chat")}<b>Exam guide</b><span>How each section works</span></button>
  </div></div></div>`;
  const hero=ln=>{const r=recPick(sc,rn,ln),h=document.getElementById("rec");if(!h)return;h.innerHTML=`<div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>${esc(r.t)}</h2></div></div><p class="hx">${esc(r.x)}</p><button class="hbtn" id="hx">Start</button>`;document.getElementById("hx").onclick=r.go};
  hero(null);
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
  document.getElementById("sp").onclick=e=>comingSoon(e.currentTarget.querySelector(".st"));
  document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
- document.getElementById("tt").onclick=()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)));document.getElementById("rx").onclick=randomExam;
+ document.getElementById("ai").onclick=aiReading;document.getElementById("rx").onclick=randomExam;
+ app.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>comingSoon(b.querySelector(".st")));
  // Listening tests and the writing files load separately, so their numbers are filled in when they arrive.
  loadListening().then(L=>{if(tok!==GEN||!L)return;const ln=[...new Set(L.tasks.map(t=>t.test).filter(Boolean))],d=ln.filter(n=>did("Listening \u00B7 "+n)).length,e=document.getElementById("lss");hero(ln);if(!e||!ln.length)return;e.textContent=`${d} of ${ln.length} tests done`;const bb=e.parentNode.querySelector(".pb i");if(bb)bb.style.width=pc(d,ln.length)+"%"}).catch(()=>{});
  Promise.all([loadBS(),loadEM(),loadDS()]).then(([x,y,z])=>{if(tok!==GEN)return;const tot=x.tests.length+y.tests.length+z.tests.length,e=document.getElementById("wrs");if(!e)return;e.textContent=`${wd} of ${tot} tasks done`;const bb=e.parentNode.querySelector(".pb i");if(bb)bb.style.width=pc(wd,tot)+"%"}).catch(()=>{});

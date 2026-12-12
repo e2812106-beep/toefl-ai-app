@@ -12,7 +12,7 @@ async function loadGuide(){
 const GICON={reading:"book",listening:"head",writing:"pencil",speaking:"mic"};
 const GGO={
  saved:["folder","Saved tests","Real timed practice",()=>go(savedTests)],
- train:["doc","Train text","AI reading tasks in the exam format",()=>go(()=>confirmScreen("Train text",()=>swap(textMenu)))],
+ train:["ai","AI Training \u00B7 Reading","New AI reading tasks in the exam format",aiReading],
  acad:["grad","Academic list","Word families common in academic texts",()=>go(acad)],
  sentence:["pencil","Build a Sentence","Put mixed-up words in order, tests 1\u20138",()=>go(bsMenu)],
  email:["mail","Write an E-mail","16 e-mail tasks with sample answers and AI feedback",()=>go(emMenu)],
