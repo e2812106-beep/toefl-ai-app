@@ -50,6 +50,7 @@ manifest.webmanifest     Lets students install the site on the phone's home scre
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
 worker/README.md         How the Worker is set up (bindings, database tables)
+tools/check-content.js   Content checker: `node tools/check-content.js` checks every test and content JSON file (NOT part of the website)
 ```
 
 ### The JavaScript files (in the order index.html loads them)
@@ -245,7 +246,7 @@ The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. It on
 
 ## How to test a change
 
-There are no automatic tests. To check a change:
+There are few automatic checks. **After changing any content file (tests, words, grammar, plan), run `node tools/check-content.js`**: it lists errors (things students would hit) and warnings, and exits with code 1 on errors. It also runs on GitHub for every push and pull request (`.github/workflows/check-content.yml`). Vocabulary practice rules: `node design-vocabulary/checks/practice.check.js`. To check a change:
 1. Run a local server in the project folder, for example `python3 -m http.server 8000`, and open `http://localhost:8000`. (Opening `index.html` directly as a file won't load the JSON files.)
 2. The local copy can show the screens, but **sign-in and AI will not work on localhost**: the Worker only accepts requests from the GitHub Pages address. To test those, push to a branch and test on the live site after merging, or test very carefully.
 3. Click through the parts you changed **and** the main features: a saved test (both modules, results), clicking a word, Dictionary, Academic list, Grammar lesson + test, Exam guide, sign out / sign in.
