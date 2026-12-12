@@ -6,9 +6,11 @@ const root=path.join(__dirname,"..","..");
 const eq=(a,b)=>assert.deepStrictEqual(JSON.parse(JSON.stringify(a)),b);
 // ----- practice rules -----
 const c=vm.createContext({SRI:[1,2,4,8,16],Set,Math,JSON});
-vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n"+fs.readFileSync(path.join(root,"js/practice-games.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle};",c);
-const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle}=c.T;
-eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,4,4]);
+vm.runInContext(fs.readFileSync(path.join(root,"js/practice.js"),"utf8")+"\n"+fs.readFileSync(path.join(root,"js/practice-games.js"),"utf8")+"\n;this.T={prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle,prSentOk};",c);
+const {prStep,prNext,wForms,prNorm,prGap,prCheck,prOptions,prParse,mpRounds,mpMiss,fgItems,fgRounds,hcOptions,dcCheck,dcDiff,sbTokens,sbItems,sbCheck,sbShuffle,prSentOk}=c.T;
+eq([0,1,2,3,4,5].map(prStep),[1,2,3,4,5,5]);
+// "Use it": the sentence needs the word (or a form) and 4+ words
+eq(prSentOk("We analyzed the data carefully.","analyze"),true);eq(prSentOk("analyze it now","analyze"),false);eq(prSentOk("I like my new car a lot.","analyze"),false);
 eq(prNext(0,true,false),{box:1,days:1});
 eq(prNext(4,true,false),{box:5,days:16});
 eq(prNext(5,true,false),{box:5,days:16});

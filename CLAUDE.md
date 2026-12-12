@@ -151,14 +151,15 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 
 ## Vocabulary practice (js/practice.js and js/practice-games.js)
 
-*Today's practice* on the Words tab (design in `design-vocabulary/DESIGN.md`) replaces the old flashcards and the AI *Train vocabulary*. No AI, no Worker. Each saved word's level is its review box in `toefl_srs` (0–5):
+*Today's practice* on the Words tab (design in `design-vocabulary/DESIGN.md`) replaces the old flashcards and the AI *Train vocabulary*. No AI, except the top level (*Use it*, since 2026-12-12). Each saved word's level is its review box in `toefl_srs` (0–5):
 
 | Box | Task (level bar step) |
 |---|---|
 | 0 | English word → choose the Russian from 4 (Recognise) |
 | 1 | Russian → choose the English word from 4 (Recall) |
 | 2 | hear the word → choose the Russian from 4 (Listen; shows the word if the device can't speak, or with "Can't listen now?") |
-| 3, 4, 5 | type the word into its example sentence, Russian as a hint (Type); no example with the word → type the English for the Russian |
+| 3 | type the word into its example sentence, Russian as a hint (Type); no example with the word → type the English for the Russian |
+| 4, 5 | write your own sentence with the word; the AI checks it (Use it: `prUse` in `js/practice.js`, Worker task `sentence`). The app first checks the sentence has the word or a form of it and 4+ words (`prSentOk`). If the AI can't answer (no connection, daily limit) or the student taps *Type the word instead*, the word is typed (level 3 task). A missed word's second try at the end is typed too |
 
 - The app checks every answer and saves it at once (`srSet`). Right: up one box, next review in 1, 2, 4, 8 or 16 days. Wrong (or *I don't know*): down one box, due tomorrow. Box 5 = Learned.
 - Wrong options come from the other saved words, then the Academic list; same part of speech first; never two options that share a meaning. If there is no wrong option, the word is typed instead.
@@ -222,6 +223,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `explain` | Explain a mistake after a test (in Russian when `lang` is `ru`) |
 | `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback (in Russian when `lang` is `ru`) and a corrected version |
 | `discussion` | Academic Discussion: score (0–5), feedback (in Russian when `lang` is `ru`) and a corrected version |
+| `sentence` | Today's practice, top level: is the student's own `sentence` with `word` (Russian `meaning`) right? Returns `ok`, `feedback` (Russian when `lang` is `ru`) and `corrected` |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
