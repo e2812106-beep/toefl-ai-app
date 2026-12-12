@@ -1,4 +1,4 @@
-// AI Training (TOEFL tab): Reading tasks written by the AI (textMenu). Listening, Writing and Speaking are "Coming soon" on the TOEFL hub. The vocabulary practice is in js/practice.js.
+// AI Training (TOEFL tab): Reading tasks written by the AI (textMenu) and Writing tasks (aiWriteMenu). Listening and Speaking are further down. The vocabulary practice is in js/practice.js.
 // ===== AI PRACTICE =====
 const WARN="The exercises you will see are AI-generated and will use your free daily limits. Proceed with caution.";
 function confirmScreen(title,onOk){
@@ -65,4 +65,28 @@ function readQuiz(head,task,qs,again){
   document.getElementById("rs").onclick=again;document.getElementById("bk").onclick=goBack;
  };
  draw();
+}
+
+// ===== AI TRAINING → WRITING (2026-12-12) =====
+// The AI writes a new "Write an E-mail" or "Academic Discussion" task (Worker task "writegen"), in the same format as the
+// saved tests, and it opens in the normal writing screen (emRun / dsRun in js/writing.js, with the task passed in as G):
+// same clock, word count, Check with AI and sample answer. AI tasks have no saved draft and no Done mark.
+const aiWriting=()=>go(()=>confirmScreen("AI Training \u00B7 Writing",()=>swap(aiWriteMenu)));
+const AWK={email:["Write an E-mail","mail","A new everyday situation, 7 minutes"],discussion:["Academic Discussion","chat","A new class discussion, 10 minutes"]};
+function aiWriteMenu(){rs("aiWriteMenu");
+ app.innerHTML=`<div class="pg">${backHead("TOEFL \u00B7 AI Training","Writing","Choose a TOEFL writing task. The AI writes a new one in the real exam format, then checks your answer.")}<div>${Object.keys(AWK).map(k=>mcard(`data-k="${k}"`,AWK[k][1],AWK[k][0],AWK[k][2])).join("")}</div>
+ <p class="muted" style="margin:0">Each new task and each check uses some of your daily AI allowance.</p></div>`;
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;go(()=>aiWriteRun(k))});
+}
+async function aiWriteRun(k){
+ const tok=++GEN,name=AWK[k][0];
+ loading("Writing a new task: "+name+"\u2026");
+ try{
+  const r=await callAI({task:"writegen",kind:k});
+  if(tok!==GEN)return;
+  if(!r||(k=="email"?!r.situation:!r.professor))throw new Error("empty");
+  const G={...r,name:"AI task",again:()=>swap(()=>aiWriteRun(k))};
+  if(k=="email"){G.task=G.task||"Write an email. In your email, do the following:";emRun(0,G)}
+  else{G.directions={head:`Your professor is teaching a class on ${r.topic||"this subject"}. Write a post responding to the professor\u2019s question. In your response, you should do the following.`,bullets:["Express and support your opinion.","Make a contribution to the discussion in your own words."],note:"An effective response will contain at least 100 words."};dsRun(0,G)}
+ }catch(e){if(tok===GEN)failed(e)}
 }

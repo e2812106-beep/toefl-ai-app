@@ -1,7 +1,7 @@
 // Talks to the Cloudflare Worker (AI, accounts, saving). Every request to the Worker goes through callAI().
 // How long to wait for an answer before giving up (seconds): cloud load/save and sign-in are quick; making a new
 // reading task (Train text) and checking writing can take a while; everything else is in between.
-const AI_WAIT={load:20,save:20,login:20,ctw:90,daily_short:90,daily_long:90,academic:120,email:90,discussion:90};
+const AI_WAIT={load:20,save:20,login:20,ctw:90,daily_short:90,daily_long:90,academic:120,email:90,discussion:90,writegen:90};
 async function callAI(payload){
  if(!AI_URL||AI_URL.startsWith("PASTE"))throw new Error("na");
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),(AI_WAIT[payload.task]||45)*1000);
