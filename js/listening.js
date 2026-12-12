@@ -30,29 +30,33 @@ async function loadListening(){
  finally{clearTimeout(timer)}
  return LALL;
 }
-// Listening tests grid (design-inner-screens, screen 02). Tests are split into two groups by their Module 2:
-// Standard = an easy Module 2, Advanced = a hard one (read from tests/listening.json, so new tests sort themselves).
+// Listening tests grid (design-inner-screens, screen 02). Tests are grouped by their Module 2 (read from
+// tests/listening.json, so new tests sort themselves): Adaptive = both an easy and a hard Module 2, like the real exam;
+// Standard = only an easy one; Advanced = only a hard one.
 // A tile is green with the band of its latest run in P (name "Listening · Test 5"), amber with "M1"/"M2" when the test
 // is paused in that module (toefl_run, js/exam.js), or white when not done.
-const lsQn=(L,n)=>{const ids=L.tasks.filter(t=>t.test==n).map(t=>t.id);return L.q.filter(q=>ids.includes(q.task)).length};
+// lsQn: the number of questions a student answers in a test, one number per route (Module 1 + easy, Module 1 + hard).
+const lsQn=(L,n)=>{const c=(m,l)=>{const ids=L.tasks.filter(t=>t.test==n&&t.module==m&&(!l||t.level==l||t.level=="all")).map(t=>t.id);return L.q.filter(q=>ids.includes(q.task)).length};
+ const m1=c("1"),r=["easy","hard"].map(l=>c("2",l)).filter(x=>x);return r.length?r.map(x=>m1+x):[m1]};
 async function listenTests(){rs("listenTests");
  const tok=GEN;
  const head=sub=>backHead("TOEFL \u00B7 Mock exam","Listening",sub);
  app.innerHTML=`<div class="pg">${head("Loading\u2026")}</div>`;
  const L=await loadListening();if(tok!==GEN)return;
- const names=L?[...new Set(L.tasks.map(t=>t.test).filter(Boolean))]:[];
+ const num=n=>{const m=String(n).match(/\d+/);return m?+m[0]:1e9};
+ const names=L?[...new Set(L.tasks.map(t=>t.test).filter(Boolean))].sort((a,b)=>num(a)-num(b)):[]; // Test 4 sits between 3 and 5
  const last={};for(const x of P){const n=x.name.startsWith("Listening \u00B7 ")?x.name.slice(12):"";if(names.includes(n)&&(!last[n]||x.d>=last[n].d))last[n]=x}
  const bands=Object.values(last).map(testBand),done=bands.length;
  const sub=names.length?`${names.length} tests \u00B7 ${done?`${done} done \u00B7 average band ${bandTxt(half(bands.reduce((a,b)=>a+b,0)/done))}`:"none done yet"}`:"";
- const hard=n=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level=="hard"),pr=runGet("listening"); // pr: the paused Listening test, if any
+ const has=(n,l)=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level==l),hard=n=>has(n,"hard")&&!has(n,"easy"),both=n=>has(n,"hard")&&has(n,"easy"),pr=runGet("listening"); // pr: the paused Listening test, if any
  const group=(title,list,m2)=>{if(!list.length)return"";
-  const qs=[...new Set(list.map(n=>lsQn(L,n)))].sort((a,b)=>a-b),qt=qs.length>1?`${qs[0]}\u2013${qs[qs.length-1]}`:qs[0];
-  return `<div style="display:flex;flex-direction:column;gap:10px">${secHead(title,`${qt} questions \u00B7 ${m2} Module 2`)}<div class="in-tiles">${list.map(n=>{const m=n.match(/\d+/),x=last[n],pz=pr&&pr.test===n;
+  const qs=[...new Set(list.flatMap(n=>lsQn(L,n)))].sort((a,b)=>a-b),qt=qs.length>1?`${qs[0]}\u2013${qs[qs.length-1]}`:qs[0];
+  return `<div style="display:flex;flex-direction:column;gap:10px">${secHead(title,`${qt} questions \u00B7 ${m2}`)}<div class="in-tiles">${list.map(n=>{const m=n.match(/\d+/),x=last[n],pz=pr&&pr.test===n;
    return testTile({n:m?m[0]:n,status:pz?"paused":x?"done":"new",chip:pz?"M"+pr.mod:"",band:x?bandTxt(testBand(x)):"",attrs:`data-i="${names.indexOf(n)}"`})}).join("")}</div></div>`};
  app.innerHTML=`<div class="pg">${head(sub)}
  <div class="in-tip"><svg class="mi" aria-hidden="true"><use href="#i-head"/></svg><p>Use headphones. Each clip plays <b>once</b>, like the real exam.</p></div>
  ${LERR?`<div class="wc warn"><p>${esc(LERR)}</p>${L?"":`<button class="btn" id="re" style="margin-top:10px">Try again</button>`}</div>`:""}
- ${names.length?group("Standard",names.filter(n=>!hard(n)),"easier")+group("Advanced",names.filter(hard),"harder")
+ ${names.length?group("Adaptive",names.filter(both),"routed Module 2")+group("Standard",names.filter(n=>!hard(n)&&!both(n)),"easier Module 2")+group("Advanced",names.filter(hard),"harder Module 2")
   +`<div class="in-leg"><span><i class="ok"></i>Done, with band</span><span><i class="amb"></i>Paused (M1 / M2)</span><span><i></i>New</span></div>`:L?'<div class="wc"><p>No listening tests yet.</p></div>':""}</div>`;
  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const nm=names[+b.dataset.i];go(()=>lIntro(nm))});
  if(!L)document.getElementById("re").onclick=()=>swap(listenTests);
