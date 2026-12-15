@@ -203,12 +203,28 @@ function checkPlan() {
   return (j.topics || []).length;
 }
 
+// ===== SPEAKING =====
+function checkSpeaking() {
+  const f = "tests/speaking.json", j = readJSON(f); if (!j) return 0;
+  const aud = (w, a) => { if (!has(a)) err(f, `${w}: no audio`); else if (!fs.existsSync(path.join(ROOT, "audio", a))) err(f, `${w}: audio file audio/${a} is missing`); };
+  (j.tests || []).forEach((t, i) => {
+    const w = t.name || `test ${i + 1}`, r = t.repeat || {}, iv = t.interview || {};
+    fields(f, w, t, ["name", "repeat", "interview"]); fields(f, w + " repeat", r, ["situation", "sentences", "audio"]); fields(f, w + " interview", iv, ["situation", "questions"]);
+    if (!Array.isArray(r.sentences) || r.sentences.length !== 7) err(f, `${w}: Listen and Repeat needs 7 sentences`);
+    if (!Array.isArray(r.audio) || r.audio.length !== (r.sentences || []).length) err(f, `${w}: Listen and Repeat needs one recording per sentence`);
+    (r.audio || []).forEach((a, k) => aud(`${w} sentence ${k + 1}`, a));
+    if (!Array.isArray(iv.questions) || iv.questions.length !== 4) err(f, `${w}: Take an Interview needs 4 questions`);
+    (iv.questions || []).forEach((q, k) => { fields(f, `${w} question ${k + 1}`, q, ["q", "sample", "audio", "read"]); if (q.read && !has(q.q)) err(f, `${w} question ${k + 1}: "read" needs the question text`); if (!q.read) aud(`${w} question ${k + 1}`, q.audio); if (!has(q.sample)) warn(f, `${w} question ${k + 1}: no sample answer`); });
+  });
+  return (j.tests || []).length;
+}
+
 // ===== RUN =====
 const R = checkTests("tests/reading.json", "reading"), L = checkTests("tests/listening.json", "listening");
 const out = {
   "Reading": R && `${R.tests} tests, ${R.tasks} tasks, ${R.questions} questions`,
   "Listening": L && `${L.tests} tests, ${L.tasks} tasks, ${L.questions} questions`,
-  "Build a Sentence": checkBS() + " tests", "Write an E-mail": checkEM() + " tests", "Academic Discussion": checkDS() + " tests",
+  "Build a Sentence": checkBS() + " tests", "Write an E-mail": checkEM() + " tests", "Academic Discussion": checkDS() + " tests", "Speaking": checkSpeaking() + " tests",
   "Academic words": checkAcademic() + " words", "Topic packs": checkPacks() + " packs", "Grammar": checkGrammar() + " topics", "8-week plan": checkPlan() + " topics",
 };
 for (const l of [...errors, ...warns]) console.log(l);
