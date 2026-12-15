@@ -39,7 +39,7 @@ function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><sp
 function examMenu(){rs("examMenu");
  const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n),sc=scores();
  const rn=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))],rd=rn.filter(did).length;
- const W=wDone(),wd=Object.values(W).reduce((n,o)=>n+(o&&typeof o=="object"?Object.keys(o).length:0),0);
+ const W=wDone(),wd=["bs","em","ds"].reduce((n,k)=>n+(W[k]&&typeof W[k]=="object"?Object.keys(W[k]).length:0),0),spd=Object.keys(W.spr||{}).filter(k=>(W.spi||{})[k]!=null).length; // spr / spi: Speaking parts (js/speaking.js)
  let pt=1;while(pt<=16&&plProg(pt)>=PLSEC.length)pt++;
  const week=Math.min(8,Math.ceil(pt/2)),pdone=[...Array(16).keys()].reduce((n,i)=>n+plProg(i+1),0);
  const b=k=>sc[k]==null?"":bandTxt(sc[k]);
@@ -50,7 +50,7 @@ function examMenu(){rs("examMenu");
  ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length),b("R"))}
  ${hubRow("ls","head","Listening","Timed listening tests with audio",0,b("L"))}
  ${hubRow("wr","pencil","Writing",`${wd} ${wd==1?"task":"tasks"} done`,0,b("W"))}
- <button class="lr dim" id="sp"><span class="ic gr">${ico("mic")}</span><span class="tx"><span class="tt">Speaking</span><span class="st">Coming soon</span></span></button>
+ ${hubRow("sp","mic","Speaking",spd?`${spd} ${spd==1?"test":"tests"} done`:"Listen and Repeat, Take an Interview")}
  </div></div>
  <div><div class="sh2"><h2>AI Training</h2><span>New tasks made by AI</span></div><div class="lc">
  ${hubRow("ai","ai","Reading","A new reading task in the exam format")}
@@ -66,7 +66,7 @@ function examMenu(){rs("examMenu");
  const hero=ln=>{const r=recPick(sc,rn,ln),h=document.getElementById("rec");if(!h)return;h.innerHTML=`<div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>${esc(r.t)}</h2></div></div><p class="hx">${esc(r.x)}</p><button class="hbtn" id="hx">Start</button>`;document.getElementById("hx").onclick=r.go};
  hero(null);
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
- document.getElementById("sp").onclick=e=>comingSoon(e.currentTarget.querySelector(".st"));
+ document.getElementById("sp").onclick=()=>go(speakTests);
  document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
  document.getElementById("ai").onclick=aiReading;document.getElementById("aw").onclick=aiWriting;document.getElementById("al").onclick=aiListening;document.getElementById("as").onclick=aiSpeaking;document.getElementById("rx").onclick=randomExam;
  app.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>comingSoon(b.querySelector(".st")));
@@ -76,9 +76,9 @@ function examMenu(){rs("examMenu");
 }
 // TOEFL tab → Mock exam: the full timed tests
 function mockMenu(){rs("mockMenu");
- app.innerHTML=`<h1>Mock exam</h1>${mcard('id="fe"',"exam","Full Exam","All four sections, like the real test")}${mcard('id="st"',"doc","Reading Section","Timed reading tests")}${mcard('id="ls"',"head","Listening Section","Timed listening tests with audio")}${mcard('id="wr"',"pencil","Writing Section","Timed writing tasks")}${mcard('id="sp"',"mic","Speaking Section","Timed speaking tasks")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
- document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);document.getElementById("bk").onclick=goBack;
- ["fe","sp"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
+ app.innerHTML=`<h1>Mock exam</h1>${mcard('id="fe"',"exam","Full Exam","All four sections, like the real test")}${mcard('id="st"',"doc","Reading Section","Timed reading tests")}${mcard('id="ls"',"head","Listening Section","Timed listening tests with audio")}${mcard('id="wr"',"pencil","Writing Section","Timed writing tasks")}${mcard('id="sp"',"mic","Speaking Section","Listen and Repeat, Take an Interview")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
+ document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);document.getElementById("sp").onclick=()=>go(speakTests);document.getElementById("bk").onclick=goBack;
+ ["fe"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
 }
 // Reading tests list (design-inner-screens, screen 01). Status and band of each test come from its latest run in P
 // (testBand in js/home.js); the grey line under each test lists its academic passages from tests/reading.json.

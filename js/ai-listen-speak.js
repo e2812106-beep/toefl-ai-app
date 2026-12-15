@@ -159,26 +159,32 @@ async function asRun(k){
  if(k=="repeat")asRepeat(r,again);else asInterview(r,again);
 }
 // Listen and Repeat: hear a sentence, then say it. The words you said are compared with the sentence on the phone (no AI).
-function asRepeat(r,again){
- const tok=GEN,S=r.sentences,res=[],say=prCanSay(),rec=lsRecOK();let i=0,mic=null;
+// o (saved Speaking tests, js/speaking.js) = {clips: recordings, one per sentence; eyebrow; intro: the situation; done(avg)}:
+// the recordings play instead of the phone's voice. Without o it is AI Training.
+function asRepeat(r,again,o){
+ const tok=GEN,S=r.sentences,res=[],rec=lsRecOK();let i=0,mic=null,say=o?true:prCanSay();
+ const play=(j,cb)=>o?spPlay(o.clips[j],ok=>{if(!ok)say=false;cb&&cb(ok)}):lsSpeak([{s:0,t:S[j]}],[{g:j%2?"m":"f"}],cb);
  const end=()=>{
   guard=false;const avg=res.length?Math.round(10*res.reduce((a,x)=>a+x.band,0)/res.length)/10:0;
-  app.innerHTML=lsShell("AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${res.length} sentences (words only, not pronunciation)</span></div>
+  if(o&&o.done&&res.length)o.done(avg);
+  app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${res.length} sentences (words only, not pronunciation)</span></div>
   <div class="lc">${S.map((t,j)=>{const x=res[j];return `<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${x?asMarked(t,x.ok):esc(t)}</b><span>${x?x.band+" / 5"+(x.said?" · you said: "+esc(x.said):""):"skipped"}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`}).join("")}</div>
-  <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">New task</button></div>`);
-  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>sayWord(S[+b.dataset.j]));
+  <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">${o?"Try again":"New task"}</button></div>`);
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>o?spPlay(o.clips[+b.dataset.j]):sayWord(S[+b.dataset.j]));
   document.getElementById("asb").onclick=goBack;document.getElementById("asn").onclick=again;
  };
  const draw=(state,said)=>{
   if(tok!==GEN)return;if(i>=S.length){end();return}
   const t=S[i],x=res[i];
-  app.innerHTML=lsShell("Listen and Repeat · "+(r.situation||""),`Sentence ${i+1} of ${S.length}`,`<div class="pb"><i style="width:${100*i/S.length}%"></i></div>
+  app.innerHTML=lsShell(o?o.eyebrow:"Listen and Repeat · "+(r.situation||""),`Sentence ${i+1} of ${S.length}`,`<div class="pb"><i style="width:${100*i/S.length}%"></i></div>
+  ${o&&o.intro&&i==0&&!x?`<p class="muted" style="margin:0">${esc(o.intro)}${say?" The first recording starts with the directions.":""}</p>`:""}
+  ${o&&!say?`<div class="wc warn"><p style="margin:0">The recording didn't play, so the sentence is shown instead. Check your connection.</p></div>`:""}
   <div class="wc" style="display:flex;align-items:center;gap:14px">${say?`<button class="pr-play" id="asp" aria-label="Play the sentence">${ico("sound")}</button>`:""}<p style="margin:0" class="${x||!say?"":"muted"}">${x?asMarked(t,x.ok):!say?esc(t):state=="heard"||state=="rec"?"Now say the sentence.":"Tap to hear the sentence. Then repeat it."}</p></div>
   ${state=="rec"?`<div class="wc"><p class="muted" style="margin:0 0 6px">Listening… say it once, then tap Done.</p><p style="margin:0" id="ast">${esc(said||"")}</p></div>`:""}
   ${x?`<div class="pr-fb${x.band>=4?"":" bad"}" role="status"><b>${x.band} / 5 · ${x.pct}% of the words</b><span>${x.said?"You said: "+esc(x.said):"Nothing was heard."}</span>${x.band<4?"<span>Missed words are underlined. Listen again and try the next one.</span>":""}</div>`:""}
   ${!rec&&!x&&(state=="heard"||!say)?`<form id="asf" class="pr-tf"><label for="asi" class="muted">Say it aloud, then type what you said</label><input id="asi" class="pr-in" autocomplete="off" autocapitalize="off" spellcheck="false"></form>`:""}
   <div class="row" style="margin:0;gap:10px">${x?`<button class="btn" id="asx">${i+1<S.length?"Next sentence":"See results"}</button>`:state=="rec"?`<button class="btn" id="asd">Done</button>`:(state=="heard"||!say)?(rec?`<button class="lnk" id="ask">Skip</button><button class="btn" id="asr">${ico("mic")}Repeat now</button>`:`<button class="lnk" id="ask">Skip</button><button class="btn" id="asc">Check</button>`):`<button class="lnk" id="ask">Skip</button>`}</div>`);
-  const p=document.getElementById("asp");if(p)p.onclick=()=>{if(mic){mic.stop();mic=null}lsSpeak([{s:0,t}],[{g:i%2?"m":"f"}],()=>{if(tok===GEN&&!res[i]&&state!="rec"&&state!="heard")draw("heard")})};
+  const p=document.getElementById("asp");if(p)p.onclick=()=>{if(mic){mic.stop();mic=null}play(i,ok=>{if(tok===GEN&&!res[i]&&state!="rec"&&(state!="heard"||ok===false))draw("heard")})};
   const score=v=>{const m=lsMatch(t,v);res[i]={ok:m.ok,pct:m.pct,band:lsBand(m.pct),said:String(v||"").trim()};draw("done")};
   const rr=document.getElementById("asr");if(rr)rr.onclick=()=>{let txt="";draw("rec","");mic=lsListen((f,inter)=>{txt=f;const e=document.getElementById("ast");if(e)e.textContent=(f+" "+inter).trim()},()=>{mic=null;draw("heard")});const g2=setInterval(()=>{if(tok!==GEN||!mic){clearInterval(g2);if(mic&&tok!==GEN){mic.stop();mic=null}}},1000)
    ;document.getElementById("asd").onclick=()=>{if(mic){mic.stop();mic=null}setTimeout(()=>{const e=document.getElementById("ast");score(txt||(e?e.textContent:""))},400)}};
@@ -192,30 +198,37 @@ const asMarked=(t,ok)=>{let k=0;return esc(t).replace(/[A-Za-z0-9’']+/g,w=>ok[
 // Take an Interview: hear a question (the text stays hidden, like the exam, unless asked), answer for up to 45 seconds,
 // then the AI gives an estimate (0–5) and tips. Without speech recognition, the student types what they said.
 const AS_SECS=45;
-function asInterview(r,again){
- const tok=GEN,Q=r.questions,say=prCanSay(),rec=lsRecOK(),res=[];let i=0,mic=null,timer=null;
+// o (saved Speaking tests) = {eyebrow, intro, ask(q): the question text sent to the AI when the question is only heard,
+// done(avg)}; each question then has its recording (q.audio), and q.q (the text) may be missing.
+function asInterview(r,again,o){
+ const tok=GEN,Q=r.questions,rec=lsRecOK(),res=[];let i=0,mic=null,timer=null,say=o?true:prCanSay();
+ const qText=(q,j)=>q.q||`Question ${j+1} (heard, not written)`;
  const stopAll=()=>{if(mic){mic.stop();mic=null}clearInterval(timer);timer=null};
  const end=()=>{
   guard=false;const sc=res.filter(x=>x&&typeof x.score=="number"),avg=sc.length?Math.round(10*sc.reduce((a,x)=>a+x.score,0)/sc.length)/10:null;
-  app.innerHTML=lsShell("AI Training · Speaking","Interview: "+(r.topic||""),`<div class="wc pr-sc"><b>${avg==null?"–":avg+" / 5"}</b><span class="muted">${avg==null?"no answers were checked":"AI estimate for the "+sc.length+" answers (content and language, not pronunciation)"}</span></div>
-  <div class="lc">${Q.map((q,j)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(q.q)}</b><span>${res[j]&&typeof res[j].score=="number"?res[j].score+" / 5":"not checked"}</span></span></div>`).join("")}</div>
-  <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">New interview</button></div>`);
+  if(o&&o.done&&res.length)o.done(avg==null?true:avg);
+  app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking",o?"Take an Interview":"Interview: "+(r.topic||""),`<div class="wc pr-sc"><b>${avg==null?"–":avg+" / 5"}</b><span class="muted">${avg==null?"no answers were checked":"AI estimate for the "+sc.length+" answers (content and language, not pronunciation)"}</span></div>
+  <div class="lc">${Q.map((q,j)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(qText(q,j))}</b><span>${res[j]&&typeof res[j].score=="number"?res[j].score+" / 5":"not checked"}</span></span></div>`).join("")}</div>
+  <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">${o?"Try again":"New interview"}</button></div>`);
   document.getElementById("asb").onclick=goBack;document.getElementById("asn").onclick=again;
  };
  const draw=(state,ans,fb)=>{
   if(tok!==GEN)return;if(i>=Q.length){end();return}
-  const q=Q[i];
-  app.innerHTML=lsShell("Interview · "+(r.topic||""),`Question ${i+1} of ${Q.length}`,`<div class="pb"><i style="width:${100*i/Q.length}%"></i></div>
-  <div class="wc" style="display:flex;align-items:center;gap:14px">${say?`<button class="pr-play" id="asp" aria-label="Hear the question">${ico("sound")}</button>`:""}<div style="flex:1"><p style="margin:0" id="asq" class="${say&&state!="fb"?"muted":""}">${say&&state!="fb"?"Tap to hear the question. In the exam you can't read it.":esc(q.q)}</p>${say&&state!="fb"?`<button class="lnk" id="asw" style="padding:4px 0 0">Show the question</button>`:""}</div></div>
+  const q=Q[i],hide=say&&state!="fb"&&!q.read; // q.read: the recording of this question is missing, so it is shown
+  app.innerHTML=lsShell(o?o.eyebrow:"Interview · "+(r.topic||""),`Question ${i+1} of ${Q.length}`,`<div class="pb"><i style="width:${100*i/Q.length}%"></i></div>
+  ${o&&o.intro&&i==0&&!state?`<p class="muted" style="margin:0">${esc(o.intro)}${say?" The first recording starts with the directions.":""}</p>`:""}
+  ${o&&!say?`<div class="wc warn"><p style="margin:0">The recording didn't play.${q.q?" The question is shown instead.":" Check your connection and try again."}</p></div>`:""}
+  ${o&&q.read?`<p class="muted" style="margin:0">This question has no recording, so read it instead.</p>`:""}
+  <div class="wc" style="display:flex;align-items:center;gap:14px">${(say||o)&&!q.read?`<button class="pr-play" id="asp" aria-label="Hear the question">${ico("sound")}</button>`:""}<div style="flex:1"><p style="margin:0" id="asq" class="${hide?"muted":""}">${hide?"Tap to hear the question. In the exam you can't read it.":esc(qText(q,i))}</p>${hide&&q.q?`<button class="lnk" id="asw" style="padding:4px 0 0">Show the question</button>`:""}</div></div>
   ${state=="rec"?`<div class="wc"><div style="display:flex;justify-content:space-between"><span class="muted">Speak now</span><b class="timer" id="astm">0:${AS_SECS}</b></div><p style="margin:8px 0 0" id="ast"></p></div>`:""}
   ${state=="type"?`<form id="asf" class="pr-tf"><label for="asi" class="muted">${rec?"Check the text and fix it if the phone misheard you":"Say your answer aloud (45 seconds), then type what you said"}</label><textarea id="asi" class="pr-in pr-ta" rows="5" maxlength="2000" spellcheck="false"></textarea></form>`:""}
   ${state=="wait"?`<div class="wc"><p style="margin:0 0 8px">${esc(ans)}</p><p class="muted" style="margin:0" role="status">The AI is listening to your answer…</p></div>`:""}
   ${state=="fb"?asFb(ans,fb,q):""}
   <div class="row" style="margin:0;gap:10px">${state=="rec"?`<button class="btn" id="asd">Done</button>`:state=="type"?`<button class="lnk" id="ask">Skip</button><button class="btn" id="asc">Get AI feedback</button>`:state=="fb"?`<button class="btn" id="asx">${i+1<Q.length?"Next question":"See results"}</button>`:state=="wait"?"":`<button class="lnk" id="ask">Skip</button>${rec?`<button class="btn" id="asr">${ico("mic")}Start answering</button>`:`<button class="btn" id="ast2">Write my answer</button>`}`}</div>`);
-  const p=document.getElementById("asp");if(p)p.onclick=()=>lsSpeak([{s:0,t:q.q}],[{g:"f"}]);
+  const p=document.getElementById("asp");if(p)p.onclick=()=>o?spPlay(q.audio,ok=>{if(!ok&&tok===GEN){say=false;draw(state,ans,fb)}}):lsSpeak([{s:0,t:q.q}],[{g:"f"}]);
   const w=document.getElementById("asw");if(w)w.onclick=()=>{document.getElementById("asq").textContent=q.q;document.getElementById("asq").classList.remove("muted");w.remove()};
   const rr=document.getElementById("asr");if(rr)rr.onclick=()=>{
-   try{speechSynthesis.cancel()}catch(e){}
+   try{speechSynthesis.cancel()}catch(e){}if(o)spStop();
    let txt="",left=AS_SECS;draw("rec");const end2=()=>{stopAll();setTimeout(()=>{const e=document.getElementById("ast");const v=(txt||(e?e.textContent:"")).trim();draw("type",v);const a=document.getElementById("asi");if(a)a.value=v},400)};
    mic=lsListen((f,inter)=>{txt=f;const e=document.getElementById("ast");if(e)e.textContent=(f+" "+inter).trim()},()=>{stopAll();draw("type","")});
    timer=setInterval(()=>{if(tok!==GEN){stopAll();return}left--;const t=document.getElementById("astm");if(t)t.textContent=fmt(Math.max(0,left));if(left==10)srSay("10 seconds left");if(left<=0)end2()},1000);
@@ -225,7 +238,7 @@ function asInterview(r,again){
    const a=document.getElementById("asi").value.replace(/\s+/g," ").trim();
    if(lsWords(a).length<5){document.getElementById("asi").focus();srSay("Say or write a bit more first");return}
    draw("wait",a);
-   try{const f=await callAI({task:"speakcheck",question:q.q.slice(0,500),answer:a.slice(0,2000),lang:typeof grRu=="function"&&grRu()?"ru":"en"});if(!f||!f.feedback)throw new Error("empty");res[i]=f;if(tok===GEN)draw("fb",a,f)}
+   try{const f=await callAI({task:"speakcheck",question:(q.q||(o&&o.ask?o.ask(q):"")).slice(0,500),answer:a.slice(0,2000),lang:typeof grRu=="function"&&grRu()?"ru":"en"});if(!f||!f.feedback)throw new Error("empty");res[i]=f;if(tok===GEN)draw("fb",a,f)}
    catch(e){if(tok!==GEN)return;res[i]=null;draw("fb",a,{err:e&&e.message=="limit"?"Today's AI allowance is used up, so this answer wasn't checked. Compare it with the sample answer.":"The AI check isn't available right now. Compare your answer with the sample answer."})}
   };
   const sk=document.getElementById("ask");if(sk)sk.onclick=()=>{stopAll();i++;draw("")};
