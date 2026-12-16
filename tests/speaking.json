@@ -244,6 +244,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 6",
+   "repeat": {
+    "situation": "You are training to be a guide at a science museum. Listen to the head guide and repeat what he says.",
+    "sentences": [
+     "Welcome to the Science Museum.",
+     "Please keep your ticket with you at all times.",
+     "The space gallery is on the second floor.",
+     "Visitors may touch the exhibits in the discovery room.",
+     "Our planetarium show starts every hour and lasts twenty minutes.",
+     "Large bags and umbrellas must be left in the lockers near the entrance.",
+     "If you have any questions about the exhibits, please ask one of the guides in blue shirts."
+    ],
+    "audio": [
+     "v2/speaking/test6/r1.mp3",
+     "v2/speaking/test6/r2.mp3",
+     "v2/speaking/test6/r3.mp3",
+     "v2/speaking/test6/r4.mp3",
+     "v2/speaking/test6/r5.mp3",
+     "v2/speaking/test6/r6.mp3",
+     "v2/speaking/test6/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about shopping habits. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for joining the study. To begin, do you enjoy shopping? Why or why not?",
+      "sample": "Honestly, it depends on what I'm shopping for. I don't really enjoy shopping for everyday things like groceries or cleaning products, because it feels like a chore and the stores are often crowded. But I do enjoy shopping for books and for small gifts for my friends. I like taking my time, looking at different options and imagining how happy the person will be when they get the present.",
+      "audio": "v2/speaking/test6/q1.mp3"
+     },
+     {
+      "q": "Do you usually buy things online or in stores? Please explain your choice.",
+      "sample": "These days I buy most things online, especially electronics and household items. It saves time, and it's easy to compare prices and read reviews from other customers before I decide. However, I still prefer to buy clothes and shoes in stores, because I want to try them on and check the quality. When I've ordered clothes online in the past, they often didn't fit, and returning them was a lot of trouble.",
+      "audio": "v2/speaking/test6/q2.mp3"
+     },
+     {
+      "q": "Some people make a careful plan before they shop, while others like to decide in the store. Which kind of shopper are you, and why?",
+      "sample": "I'm definitely a planner. Before I go to the supermarket, I check what I already have at home and write a list on my phone. This helps me avoid buying things I don't need, and it saves me money, which is important for me as a student. Of course, sometimes I see something on sale and buy it anyway, but most of the time I stick to my list and get in and out of the store quickly.",
+      "audio": "v2/speaking/test6/q3.mp3"
+     },
+     {
+      "q": "Finally, many stores now offer discounts and special deals through phone apps. Do you think this is a good thing for customers? Why or why not?",
+      "sample": "I think it's partly good and partly bad. On the positive side, apps can save customers a lot of money, and it's convenient to have all your coupons in one place. But these apps also collect a lot of information about what we buy, and they send constant notifications that encourage us to spend more. So I think customers should use them carefully, perhaps by turning off notifications and only opening the app when they actually need something.",
+      "audio": "v2/speaking/test6/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }

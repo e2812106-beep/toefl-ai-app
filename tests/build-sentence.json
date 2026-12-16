@@ -588,6 +588,122 @@
      "answer": "Yes, I finally learned how to make fresh pasta."
     }
    ]
+  },
+  {
+   "name": "Test 6",
+   "items": [
+    {
+     "prompt": "Did you get the job at the bookstore?",
+     "line": "Yes, ___ ___ ___ next Monday.",
+     "words": [
+      "start",
+      "I",
+      "working",
+      "worked"
+     ],
+     "answer": "Yes, I start working next Monday."
+    },
+    {
+     "prompt": "Where should we meet before the concert?",
+     "line": "___ ___ ___ in front of the main entrance?",
+     "words": [
+      "meet",
+      "we",
+      "Why don't",
+      "meeting"
+     ],
+     "answer": "Why don't we meet in front of the main entrance?"
+    },
+    {
+     "prompt": "Why was the class canceled?",
+     "line": "The professor ___ ___ ___ at a conference.",
+     "words": [
+      "giving",
+      "is",
+      "a talk",
+      "gave"
+     ],
+     "answer": "The professor is giving a talk at a conference."
+    },
+    {
+     "prompt": "Can you tell me where the restrooms are?",
+     "line": "They're ___ ___ ___ the stairs.",
+     "words": [
+      "at",
+      "the bottom",
+      "of",
+      "under"
+     ],
+     "answer": "They're at the bottom of the stairs."
+    },
+    {
+     "prompt": "What did the doctor say?",
+     "line": "She ___ ___ ___ drink more water.",
+     "words": [
+      "me",
+      "told",
+      "to",
+      "said"
+     ],
+     "answer": "She told me to drink more water."
+    },
+    {
+     "prompt": "Have you finished the book I lent you?",
+     "line": "Not yet, but ___ ___ ___ ___ by the weekend.",
+     "words": [
+      "finished",
+      "it",
+      "I'll",
+      "have",
+      "finishing"
+     ],
+     "answer": "Not yet, but I'll have it finished by the weekend."
+    },
+    {
+     "prompt": "Is it going to rain today?",
+     "line": "The forecast ___ ___ ___ sunny all day.",
+     "words": [
+      "it",
+      "says",
+      "will be",
+      "was"
+     ],
+     "answer": "The forecast says it will be sunny all day."
+    },
+    {
+     "prompt": "Which shirt do you prefer?",
+     "line": "I ___ ___ ___ with the stripes.",
+     "words": [
+      "like",
+      "one",
+      "the",
+      "ones"
+     ],
+     "answer": "I like the one with the stripes."
+    },
+    {
+     "prompt": "Why are you studying in the hallway?",
+     "line": "The ___ ___ ___ is too noisy today.",
+     "words": [
+      "reading",
+      "room",
+      "in",
+      "library's"
+     ],
+     "answer": "The library's reading room is too noisy today."
+    },
+    {
+     "prompt": "How was your trip to the mountains?",
+     "line": "Amazing. ___ ___ ___ go back next year.",
+     "words": [
+      "to",
+      "We're",
+      "planning",
+      "plan"
+     ],
+     "answer": "Amazing. We're planning to go back next year."
+    }
+   ]
   }
  ]
 }

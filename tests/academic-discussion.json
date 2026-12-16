@@ -159,6 +159,38 @@
      "text": "I understand Ben's point that clothes are a way to express personality, but overall I agree with Aisha that schools should require uniforms. In my opinion, the biggest advantage is fairness. When everyone wears the same clothes, students from poorer families feel less pressure, and fewer people are judged by what they wear. It is true that students may still compare phones or shoes, but uniforms at least remove the most visible difference during the school day. Students can still express themselves through their ideas, hobbies and the clothes they wear after school. To make uniforms more acceptable, schools could let students help choose the design and offer a few options, such as different colors or styles for different seasons. That way, uniforms would feel less like a rule imposed from above."
     }
    ]
+  },
+  {
+   "name": "Test 6",
+   "topic": "Business",
+   "directions": {
+    "head": "Your professor is teaching a class on business. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Okafor",
+    "text": "Some companies have started testing a four-day work week, in which employees work four days instead of five for the same pay. Supporters say that rested employees work more efficiently and are less likely to quit. Critics argue that it may not work for every type of business and that customers may suffer. Do you think more companies should switch to a four-day work week? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Lucas",
+     "text": "I think it's a great idea. When people have a three-day weekend, they come back to work refreshed and focused. I've read that some companies even became more productive after the change because meetings got shorter and people wasted less time."
+    },
+    {
+     "name": "Mei",
+     "text": "I'm not so sure. It might work for office jobs, but what about hospitals, shops or restaurants? They need staff every day. If everyone works fewer days, these businesses would have to hire more people, and prices would probably go up for customers."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I see Mei's point that some businesses need staff every day, but I still believe that more companies should try a four-day week. The main reason is that tired employees make more mistakes and are more likely to quit, and replacing them is expensive for a company. An extra day off gives people time to rest, see their families and take care of personal tasks, so they can concentrate fully when they are at work. As for shops and hospitals, the four-day week does not mean the business closes on the fifth day. Employees could work different days, so the business stays open all week. I think companies should test the idea for a few months and measure the results before deciding."
+    }
+   ]
   }
  ]
 }
