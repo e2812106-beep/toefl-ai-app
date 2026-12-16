@@ -21,7 +21,7 @@ const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.
 // Recommended next: a section with no results yet comes first (Reading, Listening, Writing);
 // otherwise the section with the lowest band. Then the first test in it that isn't done yet.
 function recPick(sc,rn,ln){
- const did=n=>P.some(x=>x.name===n),first=(ns,f)=>ns.find(n=>!did(f(n)))||ns[0];
+ const did=n=>P.some(x=>x.name===n&&pNow(x)),first=(ns,f)=>ns.find(n=>!did(f(n)))||ns[0];
  let k=["R","L","W"].find(x=>sc[x]==null);
  if(!k)k=["R","L","W"].reduce((a,x)=>sc[x]<sc[a]?x:a,"R");
  const why=sc[k]==null?"You haven't tried this section yet.":"Your weakest section right now.";
@@ -37,7 +37,7 @@ function recPick(sc,rn,ln){
 // TOEFL hub (new design): Recommended next, mock exam by section with bands, study tools.
 function hubRow(id,ic,t,sub,pct,right){return `<button class="lr" id="${id}"><span class="ic">${ico(ic)}</span><span class="tx"><span class="tr2"><span class="tt">${t}</span><span class="sc" id="${id}b">${right||""}</span></span>${pct==null?"":`<span class="pb"><i style="width:${pct}%"></i></span>`}<span class="st" id="${id}s">${sub}</span></span></button>`}
 function examMenu(){rs("examMenu");
- const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n),sc=scores();
+ const tok=GEN,pc=(a,b)=>b?Math.round(100*a/b):0,did=n=>P.some(x=>x.name===n&&pNow(x)),sc=scores();
  const rn=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))],rd=rn.filter(did).length;
  const W=wDone(),wd=["bs","em","ds"].reduce((n,k)=>n+(W[k]&&typeof W[k]=="object"?Object.keys(W[k]).length:0),0),spd=Object.keys(W.spr||{}).filter(k=>(W.spi||{})[k]!=null).length; // spr / spi: Speaking parts (js/speaking.js)
  let pt=1;while(pt<=16&&plProg(pt)>=PLSEC.length)pt++;
@@ -86,7 +86,7 @@ let rtF="all"; // the chosen filter chip: all / todo / done (not saved)
 const rtTopics=n=>ALL.tasks.filter(t=>t.test==n&&t.type=="academic"&&t.title).map(t=>t.title.replace(/^The\s+/,"")).join(" \u00B7 ");
 function savedTests(){rs("savedTests");
  const names=[...new Set(ALL.tasks.map(t=>t.test).filter(Boolean))];
- const last={};for(const x of P)if(names.includes(x.name)&&(!last[x.name]||x.d>=last[x.name].d))last[x.name]=x;
+ const last={};for(const x of P)if(pNow(x)&&names.includes(x.name)&&(!last[x.name]||x.d>=last[x.name].d))last[x.name]=x;
  const bands=Object.values(last).map(testBand),done=bands.length;
  const avg=done?bandTxt(half(bands.reduce((a,b)=>a+b,0)/done)):"\u2013",best=done?bandTxt(Math.max(...bands)):"\u2013";
  const mins=CFG.minutes[0]+CFG.minutes[1],pr=runGet("reading"); // pr: the paused Reading test, if any
@@ -199,7 +199,7 @@ function show(){if(S.sec=="listening"){lShow();return}
 function saveRun(){
  const pr=runGet(S.sec);if(pr&&pr.name===S.name)runPut(S.sec,null); // the test is finished, so it is no longer paused
  // nh: the test has no hard Module 2, so the easy route didn't limit the score (testBand in js/home.js doesn't cap it)
- P.push({d:Date.now(),name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level,...(S.noHard?{nh:1}:{})});
+ P.push({d:Date.now(),e:TED,name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level,...(S.noHard?{nh:1}:{})});
  P=P.slice(-200);saveP();
 }
 function endMod(){
@@ -226,7 +226,7 @@ function modBreak(){
 // module, to notice a changed test), level/noHard/noEasy (Module 2), scores and h1 (Module 1 result and answers),
 // mid (Module 1 finished, Module 2 not started), played (Listening clips already heard), d (when it was saved).
 const runAll=()=>{try{const o=JSON.parse(localStorage.getItem("toefl_run")||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
-function runGet(sec){try{const r=JSON.parse(runAll()[sec]||"null");return r&&typeof r=="object"&&r.test?r:null}catch(e){return null}}
+function runGet(sec){try{const r=JSON.parse(runAll()[sec]||"null");return r&&typeof r=="object"&&r.test&&(r.e||1)===TED?r:null}catch(e){return null}} // a paused run of the old tests (no e) is ignored
 function runPut(sec,r){const o=runAll();if(r)o[sec]=JSON.stringify(r);else delete o[sec];lsSet("toefl_run",JSON.stringify(o));xNote("ru")}
 const runOf=(sec,test)=>{const r=runGet(sec);return r&&r.test===test?r:null};
 const runTest=()=>S.sec=="listening"?String(S.name||"").replace(/^Listening \u00B7 /,""):S.name;
@@ -237,7 +237,7 @@ function runSave(){
  if(!runCan())return false;
  if(S.sec=="listening"&&S.audio){const it=S.items[S.i];if(it)S.played[it.t.id]=1;lStop()} // a clip that started counts as heard
  const h1=S.hist&&S.hist[0];
- runPut(S.sec,{test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?(S.sec=="listening"?0:mins()[1]*60):Math.max(S.left,0),n:S.mid?0:S.items.length,
+ runPut(S.sec,{e:TED,test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?(S.sec=="listening"?0:mins()[1]*60):Math.max(S.left,0),n:S.mid?0:S.items.length,
   level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,scores:S.mod==2||S.mid?S.scores:[],h1:h1?h1.ans:null,mid:!!S.mid,played:S.sec=="listening"?Object.keys(S.played||{}):[],d:Date.now()});
  lastNote(["run",S.sec,runTest()]);
  return true;

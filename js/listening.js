@@ -45,7 +45,7 @@ async function listenTests(){rs("listenTests");
  const L=await loadListening();if(tok!==GEN)return;
  const num=n=>{const m=String(n).match(/\d+/);return m?+m[0]:1e9};
  const names=L?[...new Set(L.tasks.map(t=>t.test).filter(Boolean))].sort((a,b)=>num(a)-num(b)):[]; // Test 4 sits between 3 and 5
- const last={};for(const x of P){const n=x.name.startsWith("Listening \u00B7 ")?x.name.slice(12):"";if(names.includes(n)&&(!last[n]||x.d>=last[n].d))last[n]=x}
+ const last={};for(const x of P){if(!pNow(x))continue;const n=x.name.startsWith("Listening \u00B7 ")?x.name.slice(12):"";if(names.includes(n)&&(!last[n]||x.d>=last[n].d))last[n]=x}
  const bands=Object.values(last).map(testBand),done=bands.length;
  const sub=names.length?`${names.length} tests \u00B7 ${done?`${done} done \u00B7 average band ${bandTxt(half(bands.reduce((a,b)=>a+b,0)/done))}`:"none done yet"}`:"";
  const has=(n,l)=>L.tasks.some(t=>t.test==n&&t.module=="2"&&t.level==l),hard=n=>has(n,"hard")&&!has(n,"easy"),both=n=>has(n,"hard")&&has(n,"easy"),pr=runGet("listening"); // pr: the paused Listening test, if any

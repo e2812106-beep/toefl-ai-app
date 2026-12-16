@@ -7,8 +7,13 @@
 let BSD=null,BSE="";
 // Finished writing tests, saved on the device (localStorage "toefl_writing") and synced to the cloud (box "w" in js/account.js):
 // {bs: {test number: sentences right}, em: {test number: AI score or true}, ds: {...}}. Shown as a ✓ in the test lists.
-const wDone=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function wMark(part,ti,val){const d=wDone();d[part]=d[part]||{};if(val===true&&d[part][ti]!=null)return;d[part][ti]=val;lsSet("toefl_writing",JSON.stringify(d));xNote("w")}
+// Marks and drafts of the current tests are saved under "<edition>:<test index>" (TED in js/settings.js, e.g. "2:0");
+// older keys belong to the old tests and are ignored by wDone, emDrafts and dsDrafts (writingResults still counts their scores).
+const wRaw=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+const wK=ti=>TED+":"+ti;
+const wOwn=o=>{const r={};for(const k in o||{}){const m=/^(\d+):(\d+)$/.exec(k);if(m&&+m[1]===TED)r[m[2]]=o[k]}return r};
+const wDone=()=>{const d=wRaw(),o={};for(const p in d)o[p]=d[p]&&typeof d[p]=="object"?wOwn(d[p]):d[p];return o};
+function wMark(part,ti,val){const d=wRaw(),k=wK(ti);d[part]=d[part]&&typeof d[part]=="object"?d[part]:{};if(val===true&&d[part][k]!=null)return;d[part][k]=val;lsSet("toefl_writing",JSON.stringify(d));xNote("w")}
 // "✓ Done" text for a test card (with the last score if there is one)
 const wTick=(v,of)=>v==null?"":"\u2713 Done"+(typeof v=="number"?" \u00B7 "+v+" / "+of:"");
 const wCount=(part,n)=>{const d=wDone()[part]||{};return Object.keys(d).filter(k=>+k<n).length};
@@ -220,8 +225,9 @@ async function loadEM(){
  return EMD=j;
 }
 // Drafts: {test number: text}
-const emDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function emSave(ti,text){const d=emDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_email",JSON.stringify(d));xNote("em")}
+const emRaw=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_email")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+const emDrafts=()=>wOwn(emRaw());
+function emSave(ti,text){const d=emRaw(),k=wK(ti);if(text.trim())d[k]=text;else delete d[k];lsSet("toefl_email",JSON.stringify(d));xNote("em")}
 const emCount=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
 function emMenu(){wTab="em";writingMenu()}
 // G = a task written by the AI (AI Training → Writing, js/ai-practice.js): no draft box, no Done mark, "New task" instead of "Next test".
@@ -292,8 +298,9 @@ async function loadDS(){
  if(!j||!Array.isArray(j.tests))throw new Error("bad data");
  return DSD=j;
 }
-const dsDrafts=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
-function dsSave(ti,text){const d=dsDrafts();if(text.trim())d[ti]=text;else delete d[ti];lsSet("toefl_discussion",JSON.stringify(d));xNote("ds")}
+const dsRaw=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_discussion")||"{}");return d&&typeof d=="object"?d:{}}catch(e){return {}}};
+const dsDrafts=()=>wOwn(dsRaw());
+function dsSave(ti,text){const d=dsRaw(),k=wK(ti);if(text.trim())d[k]=text;else delete d[k];lsSet("toefl_discussion",JSON.stringify(d));xNote("ds")}
 function dsMenu(){wTab="ds";writingMenu()}
 // G = a task written by the AI (AI Training → Writing), like emRun.
 async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
