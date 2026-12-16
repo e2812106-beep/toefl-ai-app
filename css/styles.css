@@ -573,3 +573,8 @@ body.syo .pr{padding-bottom:180px}
 .tp-ex{font-size:13px;color:var(--muted);line-height:1.4}
 #tpp svg{width:16px;height:16px;fill:currentColor;margin-right:6px;vertical-align:-2px}
 #asr svg,#ast2 svg{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+/* 8-week plan word cards: group label, Russian, word partner and family (2026-12-16) */
+.pl-wg{float:right;margin:0 0 4px 8px;font:600 10px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;background:var(--g50);color:var(--dg)}
+.pl-wg-t{background:color-mix(in srgb,var(--gold) 25%,var(--surface));color:var(--ink)}.pl-wg-s{background:var(--line2);color:var(--ink)}
+.pl-ru{font-size:14px;color:var(--dg);font-weight:600;margin-top:2px}.pl-col{font-size:14px;margin:2px 0}.pl-col b{font-weight:600;color:var(--muted)}
+.pl-words.hide .pl-ru,.pl-words.hide .pl-col{filter:blur(6px);cursor:pointer}.pl-words.hide .peek .pl-ru,.pl-words.hide .peek .pl-col{filter:none}

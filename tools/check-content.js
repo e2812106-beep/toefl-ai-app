@@ -193,13 +193,24 @@ function checkGrammar() {
 }
 
 // ===== 8-WEEK PLAN =====
+// The plan of 2026-12-16 (sources and the stricter content checks are in the project files, content/plan/).
 function checkPlan() {
   const f = "plan.json", j = readJSON(f); if (!j) return;
+  const AB = "ABCD", seen = {};
+  const quiz = (w, qs, n) => { if (!Array.isArray(qs) || qs.length !== n) err(f, `${w}: needs ${n} questions`); (qs || []).forEach((q, k) => { if (!Array.isArray(q.options) || q.options.length !== 4 || !AB.includes(q.answer || "?")) err(f, `${w} question ${k + 1}: needs 4 options and an answer A–D`); }); };
+  const aud = (w, a) => { if (!has(a)) err(f, `${w}: no audio`); else if (!fs.existsSync(path.join(ROOT, "audio", a))) err(f, `${w}: audio/${a} is missing`); };
   (j.topics || []).forEach((t) => {
-    const a = `audio/plan/topic${String(t.n).padStart(2, "0")}.mp3`;
-    if (!fs.existsSync(path.join(ROOT, a))) err(f, `topic ${t.n}: ${a} is missing`);
-    for (const k of ["reading", "summary", "fill", "lecture", "words"]) if (!t[k]) err(f, `topic ${t.n}: no ${k}`);
+    const w = `topic ${t.n}`;
+    for (const k of ["reading", "summary", "fill", "lecture", "conv", "words", "speak", "write", "check"]) if (!t[k]) err(f, `${w}: no ${k}`);
+    if (!Array.isArray(t.words) || t.words.length !== 12) err(f, `${w}: needs 12 words`);
+    (t.words || []).forEach((x) => { fields(f, `${w} word ${x.w}`, x, ["w", "pos", "g", "ru", "d", "col", "fam", "ex", "s", "a"]); if (!"ats".includes(x.g || "?")) err(f, `${w} word ${x.w}: group must be a, t or s`); if ((x.s || "").split("___").length !== 2) err(f, `${w} word ${x.w}: the gap sentence needs one ___`); const k = String(x.w).toLowerCase(); if (seen[k]) err(f, `${w}: "${x.w}" is already a key word in topic ${seen[k]}`); seen[k] = t.n; });
+    for (const g of "ats") if ((t.words || []).filter((x) => x.g === g).length !== 4) err(f, `${w}: needs 4 words in group ${g}`);
+    quiz(`${w} reading`, (t.reading || {}).qs, 6); quiz(`${w} talk`, (t.lecture || {}).qs, 4); quiz(`${w} conversation`, (t.conv || {}).qs, 2);
+    aud(`${w} talk`, (t.lecture || {}).audio); aud(`${w} conversation`, (t.conv || {}).audio);
+    if (((t.fill || {}).parts || []).filter((p) => typeof p === "object").length !== 10) err(f, `${w}: missing letters needs 10 gaps`);
   });
+  (j.final || []).forEach((q, i) => { if (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a < 4)) err(f, `final question ${i + 1}: needs 4 options and an answer`); });
+  if ((j.final || []).length !== 48) err(f, "the final test needs 48 questions");
   return (j.topics || []).length;
 }
 
