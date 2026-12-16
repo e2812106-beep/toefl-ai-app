@@ -704,6 +704,125 @@
      "answer": "Amazing. We're planning to go back next year."
     }
    ]
+  },
+  {
+   "name": "Test 7",
+   "items": [
+    {
+     "prompt": "Is the museum open on Mondays?",
+     "line": "No, ___ ___ ___ on Mondays.",
+     "words": [
+      "it's",
+      "closed",
+      "always",
+      "close"
+     ],
+     "answer": "No, it's always closed on Mondays."
+    },
+    {
+     "prompt": "Why didn't you answer my call?",
+     "line": "Sorry, ___ ___ ___ ___ off.",
+     "words": [
+      "was",
+      "my",
+      "phone",
+      "switched",
+      "switching"
+     ],
+     "answer": "Sorry, my phone was switched off."
+    },
+    {
+     "prompt": "Who will lead the meeting tomorrow?",
+     "line": "___ ___ ___ asked to do it.",
+     "words": [
+      "been",
+      "Lisa",
+      "has",
+      "was"
+     ],
+     "answer": "Lisa has been asked to do it."
+    },
+    {
+     "prompt": "Do you know where the nearest cash machine is?",
+     "line": "There's ___ ___ ___ the supermarket.",
+     "words": [
+      "one",
+      "inside",
+      "right",
+      "on"
+     ],
+     "answer": "There's one right inside the supermarket."
+    },
+    {
+     "prompt": "What did you think of the new café?",
+     "line": "The coffee ___ ___, ___ the service was slow.",
+     "words": [
+      "was",
+      "but",
+      "great",
+      "so"
+     ],
+     "answer": "The coffee was great, but the service was slow."
+    },
+    {
+     "prompt": "Can I borrow your notes from Monday?",
+     "line": "Sure, ___ ___ ___ after class.",
+     "words": [
+      "them",
+      "I'll",
+      "bring",
+      "brought"
+     ],
+     "answer": "Sure, I'll bring them after class."
+    },
+    {
+     "prompt": "Why are you so late?",
+     "line": "I ___ ___ ___ ___ because I missed the bus.",
+     "words": [
+      "a taxi",
+      "had",
+      "to",
+      "take",
+      "took"
+     ],
+     "answer": "I had to take a taxi because I missed the bus."
+    },
+    {
+     "prompt": "When is your flight?",
+     "line": "It ___ ___ ___ at six.",
+     "words": [
+      "leaves",
+      "tomorrow",
+      "morning",
+      "leaving"
+     ],
+     "answer": "It leaves tomorrow morning at six."
+    },
+    {
+     "prompt": "Did you like the book?",
+     "line": "Not really. ___ ___ ___ ___ I expected.",
+     "words": [
+      "than",
+      "boring",
+      "more",
+      "It was",
+      "most"
+     ],
+     "answer": "Not really. It was more boring than I expected."
+    },
+    {
+     "prompt": "Where should I put these chairs?",
+     "line": "Could ___ ___ ___ ___ the wall?",
+     "words": [
+      "you",
+      "them",
+      "put",
+      "against",
+      "puts"
+     ],
+     "answer": "Could you put them against the wall?"
+    }
+   ]
   }
  ]
 }

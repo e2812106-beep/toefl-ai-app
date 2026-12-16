@@ -191,6 +191,38 @@
      "text": "I see Mei's point that some businesses need staff every day, but I still believe that more companies should try a four-day week. The main reason is that tired employees make more mistakes and are more likely to quit, and replacing them is expensive for a company. An extra day off gives people time to rest, see their families and take care of personal tasks, so they can concentrate fully when they are at work. As for shops and hospitals, the four-day week does not mean the business closes on the fifth day. Employees could work different days, so the business stays open all week. I think companies should test the idea for a few months and measure the results before deciding."
     }
    ]
+  },
+  {
+   "name": "Test 7",
+   "topic": "Environmental science",
+   "directions": {
+    "head": "Your professor is teaching a class on environmental science. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Rossi",
+    "text": "Plastic bags are cheap and convenient, but they often end up in rivers and oceans, where they can harm wildlife. Some cities have completely banned single-use plastic bags in stores, while others only charge a small fee for each bag. Which approach do you think is more effective for reducing plastic waste, a complete ban or a small fee? Why?"
+   },
+   "students": [
+    {
+     "name": "Omar",
+     "text": "I think a complete ban is better. A small fee doesn't change much, because most people will just pay it without thinking. If plastic bags aren't available at all, people quickly get used to bringing their own bags, and the problem is solved."
+    },
+    {
+     "name": "Julia",
+     "text": "I prefer a fee. A ban can cause problems for people who forget their bags or who buy a lot at once, and stores often replace plastic bags with paper ones, which also have an environmental cost. A fee lets people choose, and studies show that even a small charge reduces bag use a lot."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "Both Omar and Julia make good points, but I agree with Julia that a fee is the better approach, at least at first. In my country, supermarkets started charging a small amount for each plastic bag a few years ago, and the change was surprising. Almost overnight, most shoppers started bringing reusable bags, because nobody likes paying for something that used to be free. A fee also gives people flexibility. If someone forgets their bag or needs to carry something unexpected, they can still buy one. A complete ban, on the other hand, can make people angry and may push stores toward thick paper bags, which need a lot of energy to produce. If a fee does not reduce bag use enough after a few years, a city could then consider a ban."
+    }
+   ]
   }
  ]
 }
