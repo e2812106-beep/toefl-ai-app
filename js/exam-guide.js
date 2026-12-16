@@ -3,7 +3,7 @@
 let GD=null;
 async function loadGuide(){
  if(GD)return GD;
- const r=await fetch("exam-guide.json?v=4");
+ const r=await fetch("exam-guide.json?v=5");
  if(!r.ok)throw new Error("http "+r.status);
  const j=await r.json();
  if(!j||!j.intro||!Array.isArray(j.sections))throw new Error("bad data");
@@ -14,10 +14,15 @@ const GGO={
  saved:["folder","Saved tests","Real timed practice",()=>go(savedTests)],
  train:["ai","AI Training \u00B7 Reading","New AI reading tasks in the exam format",aiReading],
  acad:["grad","Academic list","Word families common in academic texts",()=>go(acad)],
- sentence:["pencil","Build a Sentence","Put mixed-up words in order, tests 1\u20138",()=>go(bsMenu)],
- email:["mail","Write an E-mail","16 e-mail tasks with sample answers and AI feedback",()=>go(emMenu)],
+ sentence:["pencil","Build a Sentence","Put mixed-up words in order, 10 tests",()=>go(bsMenu)],
+ email:["mail","Write an E-mail","10 e-mail tasks with sample answers and AI feedback",()=>go(emMenu)],
  discussion:["chat","Academic Discussion","Answer a professor's question in about 120 words",()=>go(dsMenu)],
- templates:["list","Writing templates","Outlines for the e-mail and discussion tasks",()=>go(wtPage)]
+ templates:["list","Writing templates","Outlines for the e-mail and discussion tasks",()=>go(wtPage)],
+ listen:["head","Listening tests","Full timed tests with audio",()=>go(listenTests)],
+ ailisten:["ai","AI Training \u00B7 Listening","New AI listening tasks in the exam format",aiListening],
+ speak:["mic","Speaking tests","Listen and Repeat plus an interview",()=>go(speakTests)],
+ aispeak:["ai","AI Training \u00B7 Speaking","New AI speaking tasks with feedback",aiSpeaking],
+ sptpl:["list","Speaking templates","Outlines for the interview questions",()=>go(stPage)]
 };
 const gli=a=>a.map(i=>`<li>${esc(i)}</li>`).join("");
 function gblock(b){
