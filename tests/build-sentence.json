@@ -121,6 +121,122 @@
      "answer": "I didn't know that it was canceled."
     }
    ]
+  },
+  {
+   "name": "Test 2",
+   "items": [
+    {
+     "prompt": "Are you coming to the study session tonight?",
+     "line": "I can't, ___ ___ ___ ___ a shift at work.",
+     "words": [
+      "have",
+      "because",
+      "I",
+      "to cover"
+     ],
+     "answer": "I can't, because I have to cover a shift at work."
+    },
+    {
+     "prompt": "The new printer in the library isn't working.",
+     "line": "___ ___ ___ ___ the help desk?",
+     "words": [
+      "you",
+      "told",
+      "have",
+      "anyone at"
+     ],
+     "answer": "Have you told anyone at the help desk?"
+    },
+    {
+     "prompt": "Who was the speaker at yesterday's lecture?",
+     "line": "It was the scientist ___ ___ ___ on climate.",
+     "words": [
+      "which",
+      "wrote",
+      "who",
+      "the book"
+     ],
+     "answer": "It was the scientist who wrote the book on climate."
+    },
+    {
+     "prompt": "I love the photos on your wall.",
+     "line": "Thanks, they are from the trip ___ ___ ___ ___ summer.",
+     "words": [
+      "took",
+      "where",
+      "I",
+      "that",
+      "last"
+     ],
+     "answer": "Thanks, they are from the trip that I took last summer."
+    },
+    {
+     "prompt": "I'm not sure where to submit my essay.",
+     "line": "___ ___ ___ ___ the online portal?",
+     "words": [
+      "you",
+      "checked",
+      "have",
+      "already"
+     ],
+     "answer": "Have you already checked the online portal?"
+    },
+    {
+     "prompt": "Why is the cafeteria so crowded today?",
+     "line": "___ ___ ___ ___ free lunch for new students.",
+     "words": [
+      "they",
+      "giving",
+      "are",
+      "out"
+     ],
+     "answer": "They are giving out free lunch for new students."
+    },
+    {
+     "prompt": "Can I borrow your notes from Monday?",
+     "line": "Sure, but ___ ___ ___ them ___ by Friday.",
+     "words": [
+      "need",
+      "I",
+      "back",
+      "will"
+     ],
+     "answer": "Sure, but I will need them back by Friday."
+    },
+    {
+     "prompt": "I heard the field trip was moved.",
+     "line": "Do you know ___ ___ ___ ___?",
+     "words": [
+      "it",
+      "why",
+      "was",
+      "postponed"
+     ],
+     "answer": "Do you know why it was postponed?"
+    },
+    {
+     "prompt": "How was your first week at the new job?",
+     "line": "It was busy, ___ ___ ___ ___ a lot already.",
+     "words": [
+      "but",
+      "have",
+      "learned",
+      "I"
+     ],
+     "answer": "It was busy, but I have learned a lot already."
+    },
+    {
+     "prompt": "Is the chemistry lab report due tomorrow?",
+     "line": "No, ___ ___ ___ until next week.",
+     "words": [
+      "isn't",
+      "it",
+      "was",
+      "due"
+     ],
+     "answer": "No, it isn't due until next week."
+    }
+   ]
   }
  ]
 }

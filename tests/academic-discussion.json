@@ -31,6 +31,38 @@
      "text": "I support car-free streets, but I think the way a city introduces them matters more than the idea itself. Leo is right that some people depend on cars, so a city should not simply close a street and hope for the best. Instead, it could start with a trial period, for example only on weekends, and build parking garages and frequent shuttle buses at the edge of the area. That way, older residents and families could still reach the shops easily. A trial would also give shop owners real numbers instead of guesses. If sales go up, as Ana's experience suggests, the change can become permanent. If they go down, the city can adjust the plan. In my view, careful testing is the best way to get the benefits without leaving anyone behind."
     }
    ]
+  },
+  {
+   "name": "Test 2",
+   "topic": "Education",
+   "directions": {
+    "head": "Your professor is teaching a class on education. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Haddad",
+    "text": "Research on sleep suggests that teenagers naturally fall asleep and wake up later than adults. Because of this, some school districts have moved the start of the high school day from around 7:30 to 8:30 or later. Others say that a later start causes problems for families, after-school jobs and sports. What is your view? Should high schools start their day later in the morning? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Mei",
+     "text": "Yes, I think they should. In my last year of high school, I was always tired in my first class, and I remember almost nothing from it. If students are half asleep, the school is wasting the first hour of the day. One more hour of sleep could improve grades and even students' mood."
+    },
+    {
+     "name": "Jonas",
+     "text": "I see the point, but a later start just moves everything later. Sports practice and part-time jobs would end in the dark, and students would have less time for homework in the evening. Many teenagers would simply go to bed even later, so they would not get more sleep at all."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I agree with Mei that high schools should start later, but I think Jonas raises a fair concern about evening schedules. In my opinion, the benefits are still bigger than the problems. A tired student cannot learn well, no matter how early the lesson begins. When my school moved its start time by forty minutes, I noticed that fewer classmates were late and the first lesson felt much more active. As for Jonas's point, schools could solve part of it by shortening the lunch break or moving some practices to the weekend. Also, parents and schools could teach teenagers better sleep habits, such as putting phones away an hour before bed. A later start alone is not a perfect solution, but combined with good habits, it could make a real difference."
+    }
+   ]
   }
  ]
 }
