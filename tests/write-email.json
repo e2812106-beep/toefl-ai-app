@@ -77,6 +77,19 @@
     "Ask who will pay for sending the jacket back."
    ],
    "sample": "Dear Northway Outdoor Customer Service,\n\nI am writing about my recent order, number 48213. Last Monday I ordered the Alpine winter jacket in dark green, size medium. The package arrived yesterday, but the jacket inside is a size large. I checked my order confirmation, and it clearly shows that I ordered a medium.\n\nI really like the jacket, so I would prefer to exchange it rather than get a refund. Could you please send me the same jacket in size medium? I have kept the large one in its original packaging with all the tags attached.\n\nSince the mistake was not mine, I hope that I will not have to pay for returning the jacket. Could you tell me whether you will send me a free return label, or how I should send it back?\n\nThank you for your help. I look forward to your reply.\n\nBest regards,\nAnna Petrova"
+  },
+  {
+   "name": "Test 7",
+   "summary": "Reporting a leaking window",
+   "category": "Housing",
+   "situation": "You rent a small apartment from a landlord named Mr. Patel. For the past two weeks, rainwater has been coming in through the window in your bedroom every time it rains. The wall under the window is now wet, and you are worried that the damage will get worse.",
+   "task": "Write an email to Mr. Patel. In your email, do the following:",
+   "points": [
+    "Describe the problem with the window.",
+    "Explain why the problem needs to be fixed quickly.",
+    "Suggest times when a repair person could come."
+   ],
+   "sample": "Dear Mr. Patel,\n\nI am writing to let you know about a problem in my apartment, number 3B. For the past two weeks, rainwater has been leaking in through the bedroom window whenever it rains. The water seems to come in at the bottom corner of the frame, and it runs down the wall onto the floor.\n\nI think this needs to be repaired as soon as possible. The wall under the window is already wet, and I have noticed a few dark spots that may be the start of mold. More rain is forecast for next week, so I am worried that the damage to the wall and floor will get worse and become more expensive to fix.\n\nI am usually at home on weekday mornings until eleven, and all day on Saturday. If none of these times are convenient, I am happy to leave a key with the building manager.\n\nThank you for your help. I look forward to hearing from you.\n\nBest regards,\nTomás Rivera"
   }
  ]
 }

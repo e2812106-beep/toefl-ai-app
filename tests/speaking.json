@@ -293,6 +293,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 7",
+   "repeat": {
+    "situation": "You have just started a part-time job in a university cafeteria. Listen to the manager and repeat what she says.",
+    "sentences": [
+     "Good morning, and welcome to the team.",
+     "Please wash your hands before you start work.",
+     "Trays and napkins are stored behind the counter.",
+     "Hot food must be kept at the right temperature.",
+     "Every dish should have a label that lists the main ingredients.",
+     "When the lunch rush begins, two people should work at each register.",
+     "At the end of your shift, please wipe down the tables and take the trash out to the back door."
+    ],
+    "audio": [
+     "v2/speaking/test7/r1.mp3",
+     "v2/speaking/test7/r2.mp3",
+     "v2/speaking/test7/r3.mp3",
+     "v2/speaking/test7/r4.mp3",
+     "v2/speaking/test7/r5.mp3",
+     "v2/speaking/test7/r6.mp3",
+     "v2/speaking/test7/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about students and part-time work. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for taking part. First, have you ever had a part-time job? Tell me about it, or about a job you would like to have.",
+      "sample": "Yes, last summer I worked part-time at a small bakery near my home. I started work at six in the morning, so it was hard at first, but I really enjoyed it. I served customers, made coffee and helped the bakers pack bread for local cafés. I learned how to stay calm when there was a long line and how to talk politely with all kinds of people. I also liked the smell of fresh bread every morning.",
+      "audio": "v2/speaking/test7/q1.mp3"
+     },
+     {
+      "q": "What do you think is the most important thing students can learn from a part-time job?",
+      "sample": "I think the most important thing is responsibility. At school, if you are late or forget something, it mostly affects you. At work, if you are late, your coworkers have to do extra work and customers have to wait. That teaches you to be on time and to take your tasks seriously. A part-time job also teaches you the value of money. When you know how many hours it takes to earn something, you think more carefully before you spend.",
+      "audio": "v2/speaking/test7/q2.mp3"
+     },
+     {
+      "q": "Some people say students should focus only on their studies and not work during the school year. Do you agree or disagree? Why?",
+      "sample": "I partly disagree. I think a few hours of work each week can actually help students, because it forces them to organize their time better, and it gives them experience for their future careers. However, I agree that working too much is a problem. If a student works twenty or thirty hours a week, they will probably be too tired to study well. So I think the key is balance, maybe around ten hours a week at most.",
+      "audio": "v2/speaking/test7/q3.mp3"
+     },
+     {
+      "q": "Finally, imagine you could design the perfect job for a university student. What would it be like?",
+      "sample": "The perfect student job would be on campus, so there would be no time wasted traveling. It would have flexible hours, so students could work less during exam periods and more during breaks. Ideally, the job would also be connected to the student's field of study. For example, a biology student could help in a research lab, and a language student could tutor others. That way, the job would pay money and also build useful skills.",
+      "audio": "v2/speaking/test7/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
