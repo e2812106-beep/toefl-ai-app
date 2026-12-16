@@ -36,7 +36,7 @@ const CH={
 function resume(){
  let k="";try{k=sessionStorage.getItem("toefl_where")||""}catch(e){}
  const c=CH[k];
- if(!c){home();return}
+ if(!c||(k=="planMenu"&&!PLAN_ON)){home();return}
  R=c.slice();
  for(let i=1;i<c.length;i++)history.pushState({i},"");
  idx=c.length-1;guard=false;GEN++;

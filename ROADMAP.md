@@ -8,7 +8,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-15, **Speaking Section**: 11 saved Speaking tests from Eldar's recordings and PDFs (Mock exam → Speaking)._
+_Last updated: 2026-12-16, **8-week plan hidden** ("Coming soon") while all tests are replaced with original content (Stage 1, the archive, is done)._
 
 ---
 
@@ -114,6 +114,8 @@ Everything below is merged into `main` (PRs #11–#67) and live on GitHub Pages.
 | **Listen to the Speaking tests** | Added 2026-12-15. Claude cut the recordings by their silences without hearing them. Please play a few clips on a phone, and especially **Test 8, question 4**: its recording seems to have no question (only about 2 seconds of sound), so the app shows the question text from the PDF instead. If the question is really there, tell Claude to remove `"read": true` from it. Also check that the materials may be published on the public site (the PDFs say "Tatiana Golod — TOEFL Resources"). | Eldar |
 | **Check on a phone** | Things merged on 2026-12-05 that only a real phone can fully check: **installing** (Android Chrome → ⋮ → *Install app*; iPhone Safari → Share → *Add to Home Screen*; it should open full screen with the green icon), **Past Tenses** lessons and tests, and the new inner screens (Reading list, Listening grid, Writing tabs, Academic list, sublist circles, My words, word page with Save and Mark as learned), in light and dark mode. Sign-in and AI only work on the live site. | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Explanations to RU on one and check the other follows. | Eldar |
+| **Replace all tests with original content** | Started 2026-12-16 (thread "Replace tests with original content"), in 5 stages with Eldar's OK after each: 1 archive (done: the old tests and audio are in the private repo `toefl-content-archive`, folder `toefl-ai-app/`), 2 recipes, 3 one pilot test per section, 4 switch on the live site, 5 the rest in small batches. AI Training is not touched. | Claude, Eldar approves each stage |
+| **Reminder: new 8-week plan, Exam guide and templates** | When the test replacement is finished: (1) write a new original 8-week plan in the same format (16 topics, new Kokoro talks) and turn it back on (`PLAN_ON` in `js/settings.js`); (2) rewrite the Exam guide and the Writing / Speaking templates in original words (positive, professional style), maybe adding to the templates. | Claude, after the test replacement |
 
 ---
 
@@ -221,6 +223,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-16 | **The 8-week plan is hidden** ("Coming soon" tile on the TOEFL tab; the Today card no longer suggests it and suggests a Reading test instead). Switch: `PLAN_ON` in `js/settings.js`. The plan came from someone else's public material without permission; a new original plan will replace it after the test replacement. Progress in `toefl_plan` is kept. | Eldar, 2026-12-16. |
 | 2026-12-15 | **Speaking tests reuse the AI Training Speaking screens** (`asRepeat` / `asInterview` with an `o` option for recordings) instead of a copy; done marks go in `toefl_writing` (parts `spr`, `spi`) so no new synced box was needed. Long recordings are cut into one clip per sentence / question. | Claude's choice: less new code, nothing new to sync. |
 | 2026-12-12 | **Split the two biggest files** (Eldar's OK): `js/grammar.js` → `grammar.js` (helpers, language, data, progress), `grammar-screens.js` (screens), `grammar-exercises.js` (exercises and the runner); `js/practice.js` → `practice.js` (rules and Today's practice), `practice-games.js` (the exercise library). The code was moved as it was, without changes. | Smaller files are easier to work on. |
 | 2026-12-12 | **Listening content (audit M5):** Claude writes all the missing Listening content (Test 4, the missing easy and hard Module 2s, more Module 1 questions) and makes the audio once as mp3 files. Structure from the Exam guide: Module 1 = 12 + 3 + 3 + 2 tasks (32 questions), easy Module 2 = 7 Listen and Choose + 2 conversations + 2 announcements, hard = 3 + 2 conversations + 2 talks (15 each). The existing tasks are kept as they are. **Voices: Kokoro** (free, open-source text-to-speech, run in Claude's cloud computer) instead of Cloudflare's Deepgram Aura: the Cloudflare account is on the free Workers plan (10,000 AI "neurons" a day, shared with the students' AI), and Aura would need about 120,000, so it would have taken two weeks and used up the students' daily AI. The API token also can't run Workers AI. | Eldar asked for "everything that is missing" without asking him; the voice choice is Claude's. Replaces the 2026-12-02 "No Listening Test 4" decision. |
