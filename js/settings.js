@@ -15,8 +15,8 @@ const LISTEN={file:"tests/listening.json?v=17",seconds:{talk:30,other:20}};
 // this number, so results from the old tests (edition 1) never mark the new tests as done. Old scores still count in the TOEFL estimate.
 const TED=2;
 const pNow=x=>(x&&x.e||1)===TED; // a finished Reading/Listening result of the current tests
-// 8-week plan: false = the plan is hidden ("Coming soon") until the new original plan is ready (Eldar, 2026-12-16).
-const PLAN_ON=false;
+// 8-week plan: false = the plan is hidden ("Coming soon"). The new original plan went live on 2026-12-16.
+const PLAN_ON=true;
 const SPK={file:"tests/speaking.json?v=11"};
 const BAS={file:"tests/build-sentence.json?v=11",minutes:7};
 // Writing practice, Write an E-mail: file = the e-mail tasks file in this repo (increase ?v= after editing it).

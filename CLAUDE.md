@@ -38,7 +38,7 @@ index.html               The page itself: icons, the header, the empty screen ar
 css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold; dark colours are on :root[data-theme="dark"])
 js/                      All the JavaScript (see the table below)
 exam-guide.json          Text of the TOEFL Exam guide
-plan.json                Content of the 8-week plan (16 topics, final test). Talks are in audio/plan/
+plan.json                Content of the 8-week plan (16 original topics of 12 words, final test of 48). Talks and conversations are in audio/v2/plan/
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
 topic-packs.json         Topic packs: 10 themed TOEFL word lists of 12 words (id, title, desc, words: word, pos, ru, example, example_ru)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
@@ -61,13 +61,13 @@ tools/check-content.js   Content checker: `node tools/check-content.js` checks e
 | `js/grammar.js` | Grammar, part 1: the Grammar CSS and two icons, small helpers, the EN/RU language (`GRLANG`, `grS`, `grF`), loading the JSON files (`grIndex`, `grTopicData`) and progress (`grSet`, `grRec`, `grLockBy`) |
 | `js/grammar-screens.js` | Grammar, part 2: the screens (`grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam`) |
 | `js/grammar-exercises.js` | Grammar, part 3: the exercise types (`grItem`, `grAskAI`) and the runner for practice sets, tests, midterms and finals (`grRunPage`) |
-| `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and the seconds per question: 30 after an academic talk, 20 for the rest) , `AI_URL` (the Worker address) and `PLAN_ON` (false = the 8-week plan shows "Coming soon") |
+| `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and the seconds per question: 30 after an academic talk, 20 for the rest) , `AI_URL` (the Worker address) and `PLAN_ON` (false = the 8-week plan shows "Coming soon"; true since 2026-12-16) |
 | `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `fmt()` (m:ss), `shuffle()` (fair random order), `sentencesOf()` (splits a passage into sentences, used by "click the sentence"), `lsSet()` (saves to localStorage; shows a bar if the device storage is full), `srSay()` (a short message for screen readers, in the hidden `#srl` live region), `mcard()` (menu cards), `comingSoon()`, and the inner-screen list pieces (`listRow`, `chips`/`onChips`, `backHead`, `contRow`, `searchBox`, `secHead`, `testTile`; styles are the `.in-*` classes in `css/styles.css`, rules in `design-inner-screens/DESIGN.md`) |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident; during a Reading or Listening test the "Leave this test?" box offers *Save and leave* (and the test is saved by itself if the page is closed) |
 | `js/exam.js` | TOEFL tab: hub with bands and *Recommended next* (`examMenu`), mock exam menu, the Reading tests list (`savedTests`: stats strip, All / To do / Done chips, band chips), random exam, running a timed test (`startMod`, `show`, `endMod`, `modBreak`), pausing and continuing a test (`runSave`, `runResume`, box `toefl_run`), results, AI explanations of mistakes |
 | `js/listening.js` | Listening tests: the tests grid (`listenTests`: Adaptive / Standard / Advanced tiles worked out from the file: both Module 2 versions / easy only / hard only), loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
-| `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")` |
+| `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")`. The plan of 2026-12-16 uses new progress keys (`dn` done marks, `rq` checked quizzes, `s2_`, `f2_`, `m2_`… answers), so answers saved for the old plan are ignored. Words have `g` (a = Academic, t = TOEFL, s = Topic), `ru`, `col` (word partner) and `fam` (word family); each topic has `review` words and a `conv` (campus conversation, quiz kind `c`). Sources and the build/check scripts are in the project files, `content/plan/` |
 | `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) *Add my words* (`addWords`), Edit word (`editWord`) and the saved-word page (`myWord`, with Edit, Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
 | `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here. It gives up after a time limit (`AI_WAIT`: 20 s for load/save/login, 90–120 s for AI Training reading tasks and writing checks, 45 s for the rest) with the error `timeout` (`network` when there is no connection) |
 | `js/ai-practice.js` | AI Training → Reading (AI reading exercises, once called *Train text*): `aiReading` (warning, then `textMenu`), `readRun`, `ctwQuiz`, `readQuiz`; AI Training → Writing: `aiWriting`, `aiWriteMenu`, `aiWriteRun` |
@@ -153,7 +153,7 @@ Browsers keep old copies of files. The `?v=` number forces them to download a ne
 - A grammar JSON file → `GRV` at the top of `js/grammar.js`
 - `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
 - `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
-- `plan.json` → `plan.json?v=1` in `js/plan.js`
+- `plan.json` → `plan.json?v=2` in `js/plan.js`
 - `topic-packs.json` → `topic-packs.json?v=1` in `js/vocabulary.js`
 
 ## Vocabulary practice (js/practice.js and js/practice-games.js)
