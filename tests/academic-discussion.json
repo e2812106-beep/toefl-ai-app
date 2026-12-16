@@ -255,6 +255,38 @@
      "text": "Leo makes an important point about fairness, but I agree with Priya that a small amount of homework is useful for young children. In my opinion, the main value of homework at this age is not learning new material but building habits. A child who spends fifteen minutes each evening reading a book or practicing simple math learns to sit down and focus, and this habit becomes very valuable later. To deal with Leo's concern, schools could design homework that children can do completely on their own, without help from parents, such as reading for pleasure. Schools could also offer a quiet homework room after classes for children who do not have a good place to study at home. That way, homework would build good habits without increasing inequality."
     }
    ]
+  },
+  {
+   "name": "Test 9",
+   "topic": "Public health",
+   "directions": {
+    "head": "Your professor is teaching a class on public health. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Kowalski",
+    "text": "Several countries have introduced a special tax on sugary drinks, such as soda, to reduce the amount of sugar people consume. The money from the tax is often used for health programs. Some people argue that this kind of tax improves public health, while others believe that governments should not try to control what people eat and drink. Do you support a tax on sugary drinks? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Hana",
+     "text": "I support it. Too much sugar causes serious health problems, and treating them is very expensive for everyone. When prices go up, people buy less soda. And if the money is used for things like school sports, the tax helps in two ways."
+    },
+    {
+     "name": "Diego",
+     "text": "I'm against it. Adults should be free to choose what they drink. Also, this kind of tax hurts poor families the most, because they spend a bigger part of their income on food and drinks. I think education about healthy eating would work better than taxes."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I understand Diego's concern about personal freedom, but I support a tax on sugary drinks. People are still free to buy soda; it simply costs a little more, in the same way that cigarettes are taxed. The main reason I support it is that it works. When the price of something goes up, people buy less of it, and drink companies often respond by reducing the sugar in their products to avoid the tax. Diego is right that the tax is harder on poorer families, but this problem can be solved by using the money wisely. For example, the government could use it to provide free drinking water in schools and parks or to make fruit and vegetables cheaper. Combined with education, as Diego suggests, the tax could make a real difference."
+    }
+   ]
   }
  ]
 }

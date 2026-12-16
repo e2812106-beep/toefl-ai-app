@@ -939,6 +939,123 @@
      "answer": "How about trying the one near the station?"
     }
    ]
+  },
+  {
+   "name": "Test 9",
+   "items": [
+    {
+     "prompt": "Are you ready to order?",
+     "line": "Could ___ ___ ___ ___ more minutes?",
+     "words": [
+      "a",
+      "have",
+      "few",
+      "we",
+      "has"
+     ],
+     "answer": "Could we have a few more minutes?"
+    },
+    {
+     "prompt": "Why didn't Tom come to class?",
+     "line": "He ___ ___ ___ with a bad cold.",
+     "words": [
+      "home",
+      "stayed",
+      "sick",
+      "stay"
+     ],
+     "answer": "He stayed home sick with a bad cold."
+    },
+    {
+     "prompt": "What do you think of the new schedule?",
+     "line": "I ___ ___ ___ better than the old one.",
+     "words": [
+      "it's",
+      "think",
+      "much",
+      "more"
+     ],
+     "answer": "I think it's much better than the old one."
+    },
+    {
+     "prompt": "Can you show me how to use the copier?",
+     "line": "Sure, ___ ___ ___ ___ how it works.",
+     "words": [
+      "me",
+      "show",
+      "let",
+      "you",
+      "shows"
+     ],
+     "answer": "Sure, let me show you how it works."
+    },
+    {
+     "prompt": "Where are you going this summer?",
+     "line": "We're ___ ___ ___ in Italy.",
+     "words": [
+      "visit",
+      "going to",
+      "our cousins",
+      "visiting"
+     ],
+     "answer": "We're going to visit our cousins in Italy."
+    },
+    {
+     "prompt": "Did you finish the report?",
+     "line": "Yes, ___ ___ ___ it to the manager.",
+     "words": [
+      "already",
+      "I've",
+      "sent",
+      "send"
+     ],
+     "answer": "Yes, I've already sent it to the manager."
+    },
+    {
+     "prompt": "Is the café still open?",
+     "line": "No, ___ ___ ___ ago.",
+     "words": [
+      "closed",
+      "it",
+      "an hour",
+      "close"
+     ],
+     "answer": "No, it closed an hour ago."
+    },
+    {
+     "prompt": "Why are you taking the stairs?",
+     "line": "The elevator ___ ___ ___ today.",
+     "words": [
+      "being",
+      "is",
+      "repaired",
+      "repairing"
+     ],
+     "answer": "The elevator is being repaired today."
+    },
+    {
+     "prompt": "Which jacket should I buy?",
+     "line": "___ ___ ___ looks warmer.",
+     "words": [
+      "one",
+      "The",
+      "blue",
+      "bluer"
+     ],
+     "answer": "The blue one looks warmer."
+    },
+    {
+     "prompt": "When did you start learning English?",
+     "line": "I ___ ___ ___ I was seven.",
+     "words": [
+      "when",
+      "started",
+      "learning",
+      "learn"
+     ],
+     "answer": "I started learning when I was seven."
+    }
+   ]
   }
  ]
 }
