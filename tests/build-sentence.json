@@ -355,6 +355,124 @@
      "answer": "Who has told you about it?"
     }
    ]
+  },
+  {
+   "name": "Test 4",
+   "items": [
+    {
+     "prompt": "Why weren't you at practice yesterday?",
+     "line": "I ___ ___ ___ the doctor.",
+     "words": [
+      "had",
+      "see",
+      "to",
+      "saw"
+     ],
+     "answer": "I had to see the doctor."
+    },
+    {
+     "prompt": "This soup is delicious.",
+     "line": "___ ___ ___ ___ the recipe?",
+     "words": [
+      "you",
+      "give",
+      "could",
+      "me",
+      "gave"
+     ],
+     "answer": "Could you give me the recipe?"
+    },
+    {
+     "prompt": "Is there a good place to study near here?",
+     "line": "There's a café ___ ___ ___ is very quiet.",
+     "words": [
+      "the corner",
+      "that",
+      "around",
+      "what"
+     ],
+     "answer": "There's a café around the corner that is very quiet."
+    },
+    {
+     "prompt": "Have you finished the book I lent you?",
+     "line": "Not yet, ___ ___ ___ ___ by Sunday.",
+     "words": [
+      "finish",
+      "I'll",
+      "but",
+      "it"
+     ],
+     "answer": "Not yet, but I'll finish it by Sunday."
+    },
+    {
+     "prompt": "I heard the city is building a new stadium.",
+     "line": "Do you know ___ ___ ___ open?",
+     "words": [
+      "it",
+      "when",
+      "will",
+      "does"
+     ],
+     "answer": "Do you know when it will open?"
+    },
+    {
+     "prompt": "My laptop keeps shutting down.",
+     "line": "___ ___ ___ restarting it?",
+     "words": [
+      "have",
+      "tried",
+      "you",
+      "to"
+     ],
+     "answer": "Have you tried restarting it?"
+    },
+    {
+     "prompt": "Who is giving the talk tonight?",
+     "line": "A scientist ___ ___ ___ ___ in Antarctica.",
+     "words": [
+      "has",
+      "who",
+      "worked",
+      "for years",
+      "which"
+     ],
+     "answer": "A scientist who has worked for years in Antarctica."
+    },
+    {
+     "prompt": "The bus was late again this morning.",
+     "line": "I ___ ___ ___ my bike from now on.",
+     "words": [
+      "think",
+      "ride",
+      "I'll",
+      "riding"
+     ],
+     "answer": "I think I'll ride my bike from now on."
+    },
+    {
+     "prompt": "Did you enjoy the concert last night?",
+     "line": "Yes, it was ___ ___ ___ ___ expected.",
+     "words": [
+      "better",
+      "than",
+      "much",
+      "I",
+      "then"
+     ],
+     "answer": "Yes, it was much better than I expected."
+    },
+    {
+     "prompt": "Why is the library so crowded?",
+     "line": "___ ___ ___ for final exams.",
+     "words": [
+      "are",
+      "studying",
+      "everyone",
+      "is"
+     ],
+     "answer": "Everyone is studying for final exams."
+    }
+   ]
   }
  ]
 }

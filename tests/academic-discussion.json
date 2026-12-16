@@ -95,6 +95,38 @@
      "text": "I understand Oliver's concern about costs, but I mostly agree with Hana that public museums should be free. Museums are not only places to look at old objects; they are places where people learn about their own history and other cultures. If there is an entry fee, the people who could benefit the most, such as low-income families and young people, are often the first to stay away. As for the cost, I think a city can find other ways to support its museums, for example through donations, a café or shop, or special exhibitions that charge a fee while the main collection stays free. In my experience, when a museum is free, people also come back more often for short visits, which makes the museum part of everyday life."
     }
    ]
+  },
+  {
+   "name": "Test 4",
+   "topic": "Computer science education",
+   "directions": {
+    "head": "Your professor is teaching a class on computer science education. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Osei",
+    "text": "In several countries, children now start learning basic computer programming in primary school, sometimes as early as age seven. Supporters say coding teaches problem-solving and prepares children for future jobs. Critics argue that young children should spend their limited school time on reading, math and play, and that coding can wait until later. What do you think? Should primary schools teach coding? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Lina",
+     "text": "I think they should. Coding is not just about computers; it teaches children to break a big problem into small steps and to try again when something fails. Those skills are useful in every subject. Also, children who start early are less afraid of technology later."
+    },
+    {
+     "name": "Marcus",
+     "text": "I'm not convinced. Many primary school children still struggle with reading and basic math, and those are the foundations for everything else. Coding languages change quickly, so what a seven-year-old learns today may be useless in ten years. I would rather teach coding in secondary school."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I believe primary schools should teach coding, but in a simple and playful way rather than as a serious technical subject. Marcus is right that reading and math come first, and coding should not take time away from them. However, I don't think young children need to learn a real programming language. They can use games and colorful blocks to give instructions to a robot or a character on a screen. Activities like these teach logical thinking, patience and teamwork, and they can even support math lessons. For example, when my younger brother learned to make a character move on a grid, he also improved his understanding of numbers and directions. So I think short coding activities once a week would be a good balance."
+    }
+   ]
   }
  ]
 }
