@@ -473,6 +473,121 @@
      "answer": "Everyone is studying for final exams."
     }
    ]
+  },
+  {
+   "name": "Test 5",
+   "items": [
+    {
+     "prompt": "Are you ready for the presentation?",
+     "line": "Almost. I ___ ___ ___ the last slide.",
+     "words": [
+      "finish",
+      "need to",
+      "still",
+      "finishing"
+     ],
+     "answer": "Almost. I still need to finish the last slide."
+    },
+    {
+     "prompt": "I'm looking for a quiet place to read.",
+     "line": "___ ___ ___ ___ the garden behind the library?",
+     "words": [
+      "tried",
+      "you",
+      "have",
+      "ever"
+     ],
+     "answer": "Have you ever tried the garden behind the library?"
+    },
+    {
+     "prompt": "Why is Tom so happy today?",
+     "line": "He found out ___ ___ ___ the scholarship.",
+     "words": [
+      "he",
+      "won",
+      "that",
+      "has"
+     ],
+     "answer": "He found out that he won the scholarship."
+    },
+    {
+     "prompt": "What did the librarian tell you?",
+     "line": "She asked ___ ___ ___ the book back.",
+     "words": [
+      "me",
+      "to",
+      "bring",
+      "when"
+     ],
+     "answer": "She asked me to bring the book back."
+    },
+    {
+     "prompt": "Could we meet on Thursday instead?",
+     "line": "Sure, ___ ___ ___ for me.",
+     "words": [
+      "works",
+      "Thursday",
+      "fine",
+      "working"
+     ],
+     "answer": "Sure, Thursday works fine for me."
+    },
+    {
+     "prompt": "I can't find my glasses anywhere.",
+     "line": "___ ___ ___ in your bag?",
+     "words": [
+      "looked",
+      "you",
+      "have",
+      "did"
+     ],
+     "answer": "Have you looked in your bag?"
+    },
+    {
+     "prompt": "Is the new gym open yet?",
+     "line": "Not yet. ___ ___ ___ next month.",
+     "words": [
+      "supposed",
+      "it's",
+      "to open",
+      "opening"
+     ],
+     "answer": "Not yet. It's supposed to open next month."
+    },
+    {
+     "prompt": "Which apartment did you choose?",
+     "line": "The one ___ ___ ___ the park.",
+     "words": [
+      "is",
+      "next to",
+      "that",
+      "who"
+     ],
+     "answer": "The one that is next to the park."
+    },
+    {
+     "prompt": "Why are you leaving so early?",
+     "line": "I ___ ___ ___ before the traffic starts.",
+     "words": [
+      "home",
+      "want to",
+      "get",
+      "going"
+     ],
+     "answer": "I want to get home before the traffic starts."
+    },
+    {
+     "prompt": "Did you enjoy the cooking class?",
+     "line": "Yes, ___ ___ ___ how to make fresh pasta.",
+     "words": [
+      "learned",
+      "finally",
+      "I",
+      "learn"
+     ],
+     "answer": "Yes, I finally learned how to make fresh pasta."
+    }
+   ]
   }
  ]
 }

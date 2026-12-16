@@ -195,6 +195,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 5",
+   "repeat": {
+    "situation": "You are volunteering at a city zoo. Listen to the zoo guide and repeat what she says.",
+    "sentences": [
+     "Welcome to the City Zoo.",
+     "Please stay on the marked paths at all times.",
+     "Feeding the animals is not allowed in any part of the zoo.",
+     "The penguins are fed every afternoon at three o'clock.",
+     "If a child gets lost, bring them to the information desk at the main gate.",
+     "The reptile house is closed today while we clean the large glass tanks.",
+     "Before the zoo closes at six, please check that all visitors are walking toward the exit."
+    ],
+    "audio": [
+     "v2/speaking/test5/r1.mp3",
+     "v2/speaking/test5/r2.mp3",
+     "v2/speaking/test5/r3.mp3",
+     "v2/speaking/test5/r4.mp3",
+     "v2/speaking/test5/r5.mp3",
+     "v2/speaking/test5/r6.mp3",
+     "v2/speaking/test5/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about weather and daily life. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for joining the study. First, what is your favorite season, and why do you like it?",
+      "sample": "My favorite season is autumn. I love the cool, fresh air after the long, hot summer, and the colors of the trees in my city are beautiful, especially in October. It is also a season when I feel very productive. The new academic year has just started, so I feel motivated and full of plans. And I really enjoy simple things like walking through the park, drinking hot tea and wearing a warm sweater again.",
+      "audio": "v2/speaking/test5/q1.mp3"
+     },
+     {
+      "q": "How does the weather affect your mood or your daily plans?",
+      "sample": "The weather affects me more than I would like to admit. On sunny days, I feel energetic, and I usually walk or cycle to class and spend time outside with friends. When it is gray and rainy for several days, I feel a bit tired and less motivated, so I try to plan indoor activities, like going to the gym or meeting friends at a café. I also check the forecast every morning to decide what to wear and how to travel.",
+      "audio": "v2/speaking/test5/q2.mp3"
+     },
+     {
+      "q": "Some people prefer to live in a place with the same warm weather all year. Others prefer a place with four different seasons. Which do you prefer, and why?",
+      "sample": "I prefer living in a place with four seasons. Each season brings something different: snow and holidays in winter, flowers in spring, long evenings in summer and colorful leaves in autumn. These changes make the year feel varied and help me notice time passing. If the weather were the same every day, I think I would get bored. Of course, winter can be hard, but I think it makes me appreciate the warm months even more.",
+      "audio": "v2/speaking/test5/q3.mp3"
+     },
+     {
+      "q": "Finally, summers are becoming hotter in many places. How do you think cities and people should adapt?",
+      "sample": "I think cities should plant many more trees and create green spaces, because trees give shade and cool the air in the streets. Buildings could also use lighter colors and better insulation, so they stay cool without using so much air conditioning. As for people, we may need to change our daily routines, for example working earlier in the morning and resting during the hottest hours. Cities should also open cool public spaces, like libraries, where older people can go during heat waves.",
+      "audio": "v2/speaking/test5/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
