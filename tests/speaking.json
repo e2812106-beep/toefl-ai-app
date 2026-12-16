@@ -391,6 +391,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 9",
+   "repeat": {
+    "situation": "You are training to give campus tours to new students and their families. Listen to the head tour guide and repeat what she says.",
+    "sentences": [
+     "Welcome to our campus tour.",
+     "Please stay together as a group.",
+     "This is the oldest building on campus.",
+     "The library is open twenty-four hours during exams.",
+     "On your right, you can see the new science center and its gardens.",
+     "Most first-year students live in the residence halls behind the main square.",
+     "At the end of the tour, we'll stop at the student center, where you can ask any questions."
+    ],
+    "audio": [
+     "v2/speaking/test9/r1.mp3",
+     "v2/speaking/test9/r2.mp3",
+     "v2/speaking/test9/r3.mp3",
+     "v2/speaking/test9/r4.mp3",
+     "v2/speaking/test9/r5.mp3",
+     "v2/speaking/test9/r6.mp3",
+     "v2/speaking/test9/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about how people follow the news. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for joining us. First, how do you usually find out what is happening in the world?",
+      "sample": "Most of the time, I get the news on my phone. In the morning, I check a news app while I have breakfast and read the main headlines. I also follow a few journalists and news organizations on social media, so I see important stories during the day. Once a week or so, I listen to a longer news podcast while I'm walking to class, because it explains the background of the big stories in more detail.",
+      "audio": "v2/speaking/test9/q1.mp3"
+     },
+     {
+      "q": "Which kind of news interests you most, for example local news, world news, science or sports? Why?",
+      "sample": "I'm most interested in science and technology news. I like reading about new discoveries, for example in medicine or space exploration, because they make me feel hopeful about the future. I also think science news is often useful in daily life, for instance when there is new research about sleep or healthy eating. I follow local news too, especially about public transportation and events in my city, because it directly affects my everyday plans.",
+      "audio": "v2/speaking/test9/q2.mp3"
+     },
+     {
+      "q": "Some people believe that young people today are less informed about current events than young people in the past. Do you agree or disagree? Why?",
+      "sample": "I mostly disagree. Young people today have much more access to information than any generation before. We can read news from all over the world for free and watch events live. The problem is not the amount of information, but its quality. Some young people only see short videos or posts from friends, which can be incomplete or false. So I would say young people are not less informed, but they need better skills to judge which sources are reliable.",
+      "audio": "v2/speaking/test9/q3.mp3"
+     },
+     {
+      "q": "Finally, what do you think schools should teach students about the news and false information?",
+      "sample": "I think schools should teach students how to check information before they believe it or share it. For example, students could practice finding out who wrote an article, whether other reliable sources report the same thing, and whether a photo has been taken out of context. Schools could also explain how social media decides what we see, so students understand why they keep seeing certain opinions. These skills are just as important today as reading and writing.",
+      "audio": "v2/speaking/test9/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }

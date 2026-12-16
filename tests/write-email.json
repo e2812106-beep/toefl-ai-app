@@ -103,6 +103,19 @@
     "Offer to work extra at another time."
    ],
    "sample": "Dear Ms. Lopez,\n\nI am writing to ask whether I could take Friday, June 6, off work. My younger sister is graduating from high school that day, and the ceremony is in my hometown, which is about three hours away by car. It is a very important day for my family, and I would really like to be there to support her.\n\nI know that Friday is a busy day at the shop, so I have already spoken to Jamie, who said she would be happy to take my shift from ten to four. If you prefer, I can also ask Kevin, who has worked that shift before.\n\nTo make up for the missed day, I would be glad to work extra hours next week. I am free on Tuesday and Wednesday afternoons, and I could also help with the new book delivery on Saturday morning.\n\nThank you for considering my request.\n\nBest wishes,\nElena Novak"
+  },
+  {
+   "name": "Test 9",
+   "summary": "A hotel charged you twice",
+   "category": "Travel",
+   "situation": "Last month you stayed for two nights at the Harbor Inn while visiting a friend in another city. Yesterday, when you checked your bank statement, you saw that the hotel had charged your card twice for the same stay.",
+   "task": "Write an email to the hotel manager. In your email, do the following:",
+   "points": [
+    "Give the details of your stay.",
+    "Explain the problem with the payment.",
+    "Say what you would like the hotel to do."
+   ],
+   "sample": "Dear Manager,\n\nI stayed at the Harbor Inn from May 9 to May 11 in a single room, booking number HI-30572. I really enjoyed my stay. The room was clean and quiet, and the staff at the front desk were very helpful.\n\nUnfortunately, when I checked my bank statement yesterday, I noticed that my card was charged twice for the stay. There are two payments of $240, both made on May 11. I only paid once when I checked out, and I have the receipt, which I have attached to this email together with a copy of my bank statement.\n\nCould you please look into this and refund the second payment of $240 to my card? I would also be grateful if you could send me a short email to confirm when the refund has been made.\n\nThank you in advance for your help.\n\nKind regards,\nKarim Haddad"
   }
  ]
 }
