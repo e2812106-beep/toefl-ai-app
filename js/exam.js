@@ -59,7 +59,7 @@ function examMenu(){rs("examMenu");
  ${hubRow("as","mic","Speaking","Repeat sentences or answer interview questions")}
  </div></div>
  <div><div class="sh2"><h2>Study tools</h2></div><div class="tg">
- <button class="tl" id="pl">${ico("list")}<b>8-week plan</b>${pdone?`<span class="pb"><i style="width:${pc(pdone,16*PLSEC.length)}%"></i></span><span>${pt>16?"All 16 topics done":`Week ${week} of 8`}</span>`:"<span>16 topics: words, reading, listening, speaking</span>"}</button>
+ <button class="tl" id="pl"${PLAN_ON?"":' aria-disabled="true" style="opacity:.6"'}>${ico("list")}<b>8-week plan</b>${!PLAN_ON?"<span>Coming soon</span>":pdone?`<span class="pb"><i style="width:${pc(pdone,16*PLSEC.length)}%"></i></span><span>${pt>16?"All 16 topics done":`Week ${week} of 8`}</span>`:"<span>16 topics: words, reading, listening, speaking</span>"}</button>
  <button class="tl" id="rx">${ico("shuffle")}<b>Random exam</b><span>Mixed tasks from the saved tests</span></button>
  <button class="tl" id="eg" style="grid-column:1/-1">${ico("chat")}<b>Exam guide</b><span>How each section works</span></button>
  </div></div></div>`;
@@ -67,7 +67,7 @@ function examMenu(){rs("examMenu");
  hero(null);
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
  document.getElementById("sp").onclick=()=>go(speakTests);
- document.getElementById("pl").onclick=()=>go(planMenu);document.getElementById("eg").onclick=()=>go(guide);
+ document.getElementById("pl").onclick=PLAN_ON?()=>go(planMenu):()=>{};document.getElementById("eg").onclick=()=>go(guide);
  document.getElementById("ai").onclick=aiReading;document.getElementById("aw").onclick=aiWriting;document.getElementById("al").onclick=aiListening;document.getElementById("as").onclick=aiSpeaking;document.getElementById("rx").onclick=randomExam;
  app.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>comingSoon(b.querySelector(".st")));
  // Listening tests and the writing files load separately, so their numbers are filled in when they arrive.
