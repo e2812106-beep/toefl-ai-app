@@ -146,6 +146,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 4",
+   "repeat": {
+    "situation": "You are starting a job at the front desk of a small hotel. Listen to the manager and repeat what he says.",
+    "sentences": [
+     "Welcome to the Lakeside Hotel.",
+     "Guests can check in after two o'clock.",
+     "Breakfast is served in the garden room until ten.",
+     "Please give every guest a map of the town with their key.",
+     "If a guest loses a key card, ask to see a photo ID first.",
+     "Taxis can be called from the front desk at any time of the day or night.",
+     "When a guest checks out, ask whether they enjoyed their stay and write their comments in the book."
+    ],
+    "audio": [
+     "v2/speaking/test4/r1.mp3",
+     "v2/speaking/test4/r2.mp3",
+     "v2/speaking/test4/r3.mp3",
+     "v2/speaking/test4/r4.mp3",
+     "v2/speaking/test4/r5.mp3",
+     "v2/speaking/test4/r6.mp3",
+     "v2/speaking/test4/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about music in everyday life. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thanks for joining us. To start, can you tell me about a song or a piece of music that is important to you? Why does it matter to you?",
+      "sample": "Sure. One song that is very important to me is a folk song my grandmother used to sing while she was cooking. When I was a child, I spent every summer at her house in the countryside, and I heard that song almost every day. Now, whenever I hear it, I immediately remember the smell of her kitchen and the long, warm evenings in her garden. She passed away a few years ago, so the song helps me feel close to her.",
+      "audio": "v2/speaking/test4/q1.mp3"
+     },
+     {
+      "q": "Do you listen to music while you study? Why or why not?",
+      "sample": "It depends on what I'm studying. When I'm doing something simple, like organizing my notes or solving practice math problems, I like to listen to calm music without words, because it helps me stay focused for longer. But when I'm reading a difficult text or writing an essay, I need complete silence. Songs with lyrics especially distract me, because I start following the words instead of my own thoughts.",
+      "audio": "v2/speaking/test4/q2.mp3"
+     },
+     {
+      "q": "Some people think music lessons should be required in every school. Others think they should be optional. What's your opinion?",
+      "sample": "I think basic music lessons should be required, at least in primary school. Learning to sing or play a simple instrument teaches children patience and concentration, and it can be a great way to express feelings. Also, some children never get the chance to try an instrument at home, because lessons are expensive. If music is part of school, every child gets that chance. In secondary school, though, I think students should be able to choose whether to continue.",
+      "audio": "v2/speaking/test4/q3.mp3"
+     },
+     {
+      "q": "Finally, how has technology changed the way people discover new music?",
+      "sample": "Technology has completely changed it. In the past, people mostly heard new music on the radio or from friends, and they had to buy a whole album to hear more. Today, streaming apps suggest new songs automatically based on what we already like, and short videos on social media can make an unknown artist famous overnight. This is great because we can discover music from all over the world. On the other hand, the apps sometimes keep showing us the same style, so it takes some effort to find something truly different.",
+      "audio": "v2/speaking/test4/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
