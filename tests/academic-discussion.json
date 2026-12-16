@@ -287,6 +287,38 @@
      "text": "I understand Diego's concern about personal freedom, but I support a tax on sugary drinks. People are still free to buy soda; it simply costs a little more, in the same way that cigarettes are taxed. The main reason I support it is that it works. When the price of something goes up, people buy less of it, and drink companies often respond by reducing the sugar in their products to avoid the tax. Diego is right that the tax is harder on poorer families, but this problem can be solved by using the money wisely. For example, the government could use it to provide free drinking water in schools and parks or to make fruit and vegetables cheaper. Combined with education, as Diego suggests, the tax could make a real difference."
     }
    ]
+  },
+  {
+   "name": "Test 10",
+   "topic": "Tourism",
+   "directions": {
+    "head": "Your professor is teaching a class on tourism. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Svensson",
+    "text": "Some popular cities are now so crowded with tourists that local residents complain about noise, high rents and packed streets. To deal with this, a few cities have started to limit the number of visitors, for example by charging an entry fee on busy days or limiting the number of cruise ships. Do you think popular cities should limit the number of tourists? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Maya",
+     "text": "Yes, I think limits are necessary. When I visited a famous old town last summer, it was so crowded that I couldn't enjoy anything, and I could see that local people were frustrated. If nothing is done, residents will move away, and the city will lose its character."
+    },
+    {
+     "name": "Kofi",
+     "text": "I don't think limits are fair. Tourism provides jobs for many local people, like hotel workers, guides and shop owners. Also, everyone should have the chance to see famous places, not only people who can afford entry fees. Cities should spread tourists out instead, by promoting less famous areas."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "Kofi is right that tourism creates many jobs, but I agree with Maya that the most crowded cities need some limits. A city is first of all a home for the people who live there. If rents become too high because apartments are turned into holiday rentals, and residents cannot walk down their own streets, the city slowly becomes a kind of theme park. In the long run, that would hurt tourism too, because visitors come to see a living city. However, I think the limits should be smart. For example, an entry fee could apply only on the busiest days, and the money could be used to improve housing for residents. I also like Kofi's idea of promoting other neighborhoods, which would spread the economic benefits more widely."
+    }
+   ]
   }
  ]
 }

@@ -1056,6 +1056,121 @@
      "answer": "I started learning when I was seven."
     }
    ]
+  },
+  {
+   "name": "Test 10",
+   "items": [
+    {
+     "prompt": "Is the new library app useful?",
+     "line": "Yes, ___ ___ ___ book study rooms.",
+     "words": [
+      "it",
+      "lets",
+      "you",
+      "allows"
+     ],
+     "answer": "Yes, it lets you book study rooms."
+    },
+    {
+     "prompt": "Why is Maria so tired?",
+     "line": "She ___ ___ ___ all night.",
+     "words": [
+      "been",
+      "has",
+      "studying",
+      "studied"
+     ],
+     "answer": "She has been studying all night."
+    },
+    {
+     "prompt": "Where did you put the umbrella?",
+     "line": "I ___ ___ ___ the front door.",
+     "words": [
+      "it",
+      "left",
+      "next to",
+      "leave"
+     ],
+     "answer": "I left it next to the front door."
+    },
+    {
+     "prompt": "Can we start the meeting now?",
+     "line": "Let's ___ ___ ___ arrives.",
+     "words": [
+      "until",
+      "wait",
+      "everyone",
+      "waiting"
+     ],
+     "answer": "Let's wait until everyone arrives."
+    },
+    {
+     "prompt": "How did you like the new teacher?",
+     "line": "She ___ ___ ___ I expected.",
+     "words": [
+      "than",
+      "nicer",
+      "was",
+      "more"
+     ],
+     "answer": "She was nicer than I expected."
+    },
+    {
+     "prompt": "Do you need help with the dishes?",
+     "line": "No, ___ ___ ___ them.",
+     "words": [
+      "already",
+      "washed",
+      "I've",
+      "wash"
+     ],
+     "answer": "No, I've already washed them."
+    },
+    {
+     "prompt": "Why are you learning Japanese?",
+     "line": "___ ___ ___ Tokyo next year.",
+     "words": [
+      "I'm",
+      "to",
+      "moving",
+      "move"
+     ],
+     "answer": "I'm moving to Tokyo next year."
+    },
+    {
+     "prompt": "What should I bring to the picnic?",
+     "line": "Could ___ ___ ___ drinks?",
+     "words": [
+      "bring",
+      "you",
+      "some",
+      "brought"
+     ],
+     "answer": "Could you bring some drinks?"
+    },
+    {
+     "prompt": "Is the bookstore far from here?",
+     "line": "No, ___ ___ ___ walk.",
+     "words": [
+      "a",
+      "it's",
+      "short",
+      "shortly"
+     ],
+     "answer": "No, it's a short walk."
+    },
+    {
+     "prompt": "Have you seen my phone?",
+     "line": "I ___ ___ ___ the kitchen table.",
+     "words": [
+      "it",
+      "saw",
+      "on",
+      "seen"
+     ],
+     "answer": "I saw it on the kitchen table."
+    }
+   ]
   }
  ]
 }

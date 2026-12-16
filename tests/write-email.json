@@ -116,6 +116,19 @@
     "Say what you would like the hotel to do."
    ],
    "sample": "Dear Manager,\n\nI stayed at the Harbor Inn from May 9 to May 11 in a single room, booking number HI-30572. I really enjoyed my stay. The room was clean and quiet, and the staff at the front desk were very helpful.\n\nUnfortunately, when I checked my bank statement yesterday, I noticed that my card was charged twice for the stay. There are two payments of $240, both made on May 11. I only paid once when I checked out, and I have the receipt, which I have attached to this email together with a copy of my bank statement.\n\nCould you please look into this and refund the second payment of $240 to my card? I would also be grateful if you could send me a short email to confirm when the refund has been made.\n\nThank you in advance for your help.\n\nKind regards,\nKarim Haddad"
+  },
+  {
+   "name": "Test 10",
+   "summary": "Asking for more bike racks",
+   "category": "University",
+   "situation": "You cycle to campus every day. The bike racks outside the main lecture building are always full by nine in the morning, so many students lock their bikes to trees, benches and railings. Last week, a classmate tripped over a bike that was blocking the entrance.",
+   "task": "Write an email to the student council. In your email, do the following:",
+   "points": [
+    "Describe the problem with bike parking.",
+    "Explain why it is important to solve it.",
+    "Suggest a solution."
+   ],
+   "sample": "Dear Student Council,\n\nI am a second-year student who cycles to campus every day, and I would like to bring a problem to your attention. The bike racks outside the main lecture building are completely full by about nine in the morning. As a result, many students lock their bikes to trees, benches and railings, and some bikes are left right next to the entrance.\n\nThis is not just untidy; it is becoming dangerous. Last week, one of my classmates tripped over a bike that was blocking the doorway and hurt her wrist. Bikes left near the entrance could also be a serious problem for students in wheelchairs or in an emergency when people need to leave the building quickly.\n\nI would like to suggest adding a second set of racks on the grass area beside the building, which is rarely used. A covered bike shelter there would also encourage more students to cycle in winter.\n\nThank you for considering this suggestion.\n\nBest regards,\nLukas Meyer"
   }
  ]
 }

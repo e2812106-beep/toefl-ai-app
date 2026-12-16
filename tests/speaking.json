@@ -440,6 +440,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 10",
+   "repeat": {
+    "situation": "You are helping at a community cooking class. Listen to the chef and repeat what he says.",
+    "sentences": [
+     "Good evening, and welcome to class.",
+     "Please tie your hair back before we start.",
+     "Each pair of students will share one stove.",
+     "Always use a dry towel to hold the hot pans.",
+     "Wash your vegetables carefully and cut them into small pieces.",
+     "We'll cook the rice first, because it takes about twenty minutes.",
+     "When the meal is ready, everyone will sit together and taste each other's dishes."
+    ],
+    "audio": [
+     "v2/speaking/test10/r1.mp3",
+     "v2/speaking/test10/r2.mp3",
+     "v2/speaking/test10/r3.mp3",
+     "v2/speaking/test10/r4.mp3",
+     "v2/speaking/test10/r5.mp3",
+     "v2/speaking/test10/r6.mp3",
+     "v2/speaking/test10/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about the environment and everyday habits. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for joining the study. First, what is one thing you do in your daily life to help the environment?",
+      "sample": "One thing I do every day is avoid single-use plastic. I always carry a reusable water bottle and a cloth bag in my backpack, so I don't need to buy bottled water or take plastic bags when I shop. It's a small habit, but over a year it adds up to hundreds of bottles and bags. I also try to walk or take the bus instead of asking my parents to drive me places.",
+      "audio": "v2/speaking/test10/q1.mp3"
+     },
+     {
+      "q": "How does your family or your household deal with recycling? Do you think it works well?",
+      "sample": "In my household, we separate paper, plastic, glass and food waste into different bins in the kitchen. My mother is very strict about it, so everyone follows the rules. I think it works quite well at home, but I'm not sure what happens after the bins are collected. I've read that some recycled plastic still ends up in landfills, so I think it's even more important to use less plastic in the first place.",
+      "audio": "v2/speaking/test10/q2.mp3"
+     },
+     {
+      "q": "Some people believe that protecting the environment is mainly the job of governments and large companies, not individuals. Do you agree or disagree? Why?",
+      "sample": "I partly agree. Governments and large companies have much more power to make big changes, for example by building clean energy or setting rules on pollution. One person cannot do that. However, I don't think individuals have no role. Our choices as customers influence what companies produce, and when many people change their habits, it sends a strong message. Also, in a democracy, citizens can vote for leaders who take the environment seriously, so individuals and governments are connected.",
+      "audio": "v2/speaking/test10/q3.mp3"
+     },
+     {
+      "q": "Finally, if you could make one change in your city to make it more environmentally friendly, what would it be?",
+      "sample": "If I could change one thing, I would create many more safe bike lanes. In my city, lots of people would like to cycle, but they're afraid because they have to ride next to heavy traffic. With protected bike lanes connecting neighborhoods, schools and the city center, more people would leave their cars at home. That would reduce pollution and noise, and people would also get more exercise, so it would be good for public health too.",
+      "audio": "v2/speaking/test10/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
