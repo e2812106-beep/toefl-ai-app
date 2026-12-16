@@ -237,6 +237,124 @@
      "answer": "No, it isn't due until next week."
     }
    ]
+  },
+  {
+   "name": "Test 3",
+   "items": [
+    {
+     "prompt": "Do you want to get lunch after class?",
+     "line": "I'd love to, but ___ ___ ___ the dentist.",
+     "words": [
+      "have",
+      "I",
+      "to see",
+      "go"
+     ],
+     "answer": "I'd love to, but I have to see the dentist."
+    },
+    {
+     "prompt": "The museum tour was amazing.",
+     "line": "___ ___ ___ the dinosaur exhibit?",
+     "words": [
+      "see",
+      "did",
+      "saw",
+      "you"
+     ],
+     "answer": "Did you see the dinosaur exhibit?"
+    },
+    {
+     "prompt": "Where did you find that old map?",
+     "line": "It was in a box ___ ___ ___ ___ the attic.",
+     "words": [
+      "my",
+      "in",
+      "grandfather",
+      "kept",
+      "who"
+     ],
+     "answer": "It was in a box my grandfather kept in the attic."
+    },
+    {
+     "prompt": "Is Professor Grant teaching the course again?",
+     "line": "No, ___ ___ ___ ___ this year.",
+     "words": [
+      "she",
+      "is",
+      "on leave",
+      "what",
+      "going to be"
+     ],
+     "answer": "No, she is going to be on leave this year."
+    },
+    {
+     "prompt": "I need to print my essay, but the printer is broken.",
+     "line": "___ ___ ___ ___ the library?",
+     "words": [
+      "you",
+      "tried",
+      "have",
+      "the one in"
+     ],
+     "answer": "Have you tried the one in the library?"
+    },
+    {
+     "prompt": "Why are you carrying so many books?",
+     "line": "___ ___ ___ ___ for my history paper.",
+     "words": [
+      "need",
+      "them",
+      "all",
+      "I"
+     ],
+     "answer": "I need them all for my history paper."
+    },
+    {
+     "prompt": "The concert tickets sold out in an hour.",
+     "line": "I wonder ___ ___ ___ ___ a second show.",
+     "words": [
+      "they",
+      "will",
+      "whether",
+      "add",
+      "if not"
+     ],
+     "answer": "I wonder whether they will add a second show."
+    },
+    {
+     "prompt": "Can you tell me how to get to the stadium?",
+     "line": "Sure, ___ ___ ___ at the next light.",
+     "words": [
+      "just",
+      "left",
+      "turn",
+      "go to"
+     ],
+     "answer": "Sure, just turn left at the next light."
+    },
+    {
+     "prompt": "What did the doctor say about your knee?",
+     "line": "She said ___ ___ ___ for two weeks.",
+     "words": [
+      "run",
+      "I",
+      "shouldn't",
+      "than"
+     ],
+     "answer": "She said I shouldn't run for two weeks."
+    },
+    {
+     "prompt": "Everyone is talking about the new photography club.",
+     "line": "___ ___ ___ ___ about it?",
+     "words": [
+      "told",
+      "has",
+      "who",
+      "you"
+     ],
+     "answer": "Who has told you about it?"
+    }
+   ]
   }
  ]
 }

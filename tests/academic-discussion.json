@@ -63,6 +63,38 @@
      "text": "I agree with Mei that high schools should start later, but I think Jonas raises a fair concern about evening schedules. In my opinion, the benefits are still bigger than the problems. A tired student cannot learn well, no matter how early the lesson begins. When my school moved its start time by forty minutes, I noticed that fewer classmates were late and the first lesson felt much more active. As for Jonas's point, schools could solve part of it by shortening the lunch break or moving some practices to the weekend. Also, parents and schools could teach teenagers better sleep habits, such as putting phones away an hour before bed. A later start alone is not a perfect solution, but combined with good habits, it could make a real difference."
     }
    ]
+  },
+  {
+   "name": "Test 3",
+   "topic": "Arts management",
+   "directions": {
+    "head": "Your professor is teaching a class on arts management. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Morales",
+    "text": "Many large museums are paid for partly by taxes and partly by ticket sales. Some people argue that public museums should be free for everyone, because art and history belong to all citizens. Others believe that charging an entry fee is fair, because it helps museums pay for exhibitions and care for their collections. What is your view? Should public museums be free to visit? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Hana",
+     "text": "I think museums should be free. When the museum in my city stopped charging, the number of visitors almost doubled, and many of them were families who had never been there before. Culture should not depend on how much money people have in their pockets."
+    },
+    {
+     "name": "Oliver",
+     "text": "I disagree. Running a museum is very expensive, and if tickets disappear, the money has to come from somewhere else, probably from taxes. Also, people often value something more when they pay for it, even a small amount. A low fee with free days for students seems like a better balance."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I understand Oliver's concern about costs, but I mostly agree with Hana that public museums should be free. Museums are not only places to look at old objects; they are places where people learn about their own history and other cultures. If there is an entry fee, the people who could benefit the most, such as low-income families and young people, are often the first to stay away. As for the cost, I think a city can find other ways to support its museums, for example through donations, a café or shop, or special exhibitions that charge a fee while the main collection stays free. In my experience, when a museum is free, people also come back more often for short visits, which makes the museum part of everyday life."
+    }
+   ]
   }
  ]
 }

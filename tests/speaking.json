@@ -97,6 +97,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 3",
+   "repeat": {
+    "situation": "You are starting a job as a volunteer at a public library. Listen to the librarian and repeat what she says.",
+    "sentences": [
+     "Thank you for helping at the library.",
+     "The children's books are on the second floor.",
+     "Every visitor can borrow up to ten books at a time.",
+     "Please put returned books on the gray cart next to the desk.",
+     "If someone asks for help with the computers, call a staff member.",
+     "We read stories to young children every Saturday at eleven in the morning.",
+     "Before you leave, please make sure all the tables are clean and the chairs are pushed in."
+    ],
+    "audio": [
+     "v2/speaking/test3/r1.mp3",
+     "v2/speaking/test3/r2.mp3",
+     "v2/speaking/test3/r3.mp3",
+     "v2/speaking/test3/r4.mp3",
+     "v2/speaking/test3/r5.mp3",
+     "v2/speaking/test3/r6.mp3",
+     "v2/speaking/test3/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a city survey about life in local neighborhoods. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thank you for taking part. First, could you describe the neighborhood where you live now? What do you like most about it?",
+      "sample": "Sure. I live in a quiet neighborhood about twenty minutes from the city center. There are mostly small apartment buildings, a few cafés, and a large park with a lake. What I like most is the park. In the morning I often go running there, and on weekends it is full of families having picnics and people playing football. It makes the neighborhood feel friendly and relaxed, even though it is close to a busy city.",
+      "audio": "v2/speaking/test3/q1.mp3"
+     },
+     {
+      "q": "How well do you know your neighbors? Why do you think that is?",
+      "sample": "Honestly, I only know a few of my neighbors well. I know the older couple next door, because they once helped me when a package was delivered while I was away. But most people in my building are busy students or workers, and we usually just say hello in the elevator. I think people move often and spend a lot of time online, so they have fewer chances to get to know the people living right next to them.",
+      "audio": "v2/speaking/test3/q2.mp3"
+     },
+     {
+      "q": "Some people prefer to live in the center of a city, while others prefer quieter areas outside the center. Which do you prefer, and why?",
+      "sample": "I prefer living outside the center, in a quieter area. The city center is exciting, but it is also noisy, crowded and very expensive. In a quieter area, I can sleep well, afford a bigger apartment, and enjoy more green spaces. Of course, I need a little more time to travel to classes or events, but with good public transportation, that is not a big problem. For me, peace and space are worth the extra travel time.",
+      "audio": "v2/speaking/test3/q3.mp3"
+     },
+     {
+      "q": "Finally, what could cities do to help neighbors get to know each other better?",
+      "sample": "I think cities could create more shared spaces and simple reasons for people to meet. For example, they could organize small street festivals once or twice a year, where neighbors share food and children play together. Community gardens are another good idea, because people who work side by side naturally start talking. Cities could also support local libraries or community centers that offer free classes in the evening. When people have a reason to come together regularly, friendships grow naturally.",
+      "audio": "v2/speaking/test3/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
