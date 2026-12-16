@@ -8,11 +8,13 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-16, **Test 10 of every section live** (Stage 5 batch 9)._
+_Last updated: 2026-12-16, **Exam guide and templates rewritten in original words**._
 
 ---
 
 ## 1. Current state (live on the site)
+
+**Exam guide and templates in original words (2026-12-16):** every text of `exam-guide.json` and the Writing / Speaking templates (`WRT`, `SPT` in `js/templates.js`) is rewritten in Claude's own words, in a positive, professional style. Same parts, facts, examples and logic, so the *How this task works* links still open the right part. Added: a *Reporting a problem* e-mail template, a friendlier *When you know the reader*, Discussion *Template 3: agree and add*, new sample interview answers, and short tip boxes on both template pages. The guide's Listening and Speaking pages now link to the Listening and Speaking tests, AI Training and the Speaking templates (instead of "coming later"), and the Writing cards show the real number of tests.
 
 **New original tests (2026-12-16):** the old Reading, Listening, Writing and Speaking tests (partly from YouTube and other websites) are off the site and archived in the private repo `toefl-content-archive`. Ten new original tests per section are live (Tests 2–10 added on 2026-12-16 as Stage 5 batches 1–9; Eldar asked for 10 per section and will test them all at once), written by Claude from the recipes in that repo and voiced with Kokoro (audio in `audio/v2/`). Old results never mark the new tests as done (test edition `TED` in `js/settings.js`), but old scores still count in the TOEFL estimate.
 
@@ -113,7 +115,7 @@ Everything below is merged into `main` (PRs #11–#67) and live on GitHub Pages.
 | **Check on a phone** | Things merged on 2026-12-05 that only a real phone can fully check: **installing** (Android Chrome → ⋮ → *Install app*; iPhone Safari → Share → *Add to Home Screen*; it should open full screen with the green icon), **Past Tenses** lessons and tests, and the new inner screens (Reading list, Listening grid, Writing tabs, Academic list, sublist circles, My words, word page with Save and Mark as learned), in light and dark mode. Sign-in and AI only work on the live site. | Eldar |
 | **Check sync across devices** | PR #37 is merged. To check: sign in on two devices (for example phone and computer), write part of an E-mail draft and tick an 8-week plan step on one, then open the app on the other (or reload it after about 10 seconds) and check they are there. Switch Explanations to RU on one and check the other follows. | Eldar |
 | **Replace all tests with original content** | Started 2026-12-16 (thread "Replace tests with original content"), in 5 stages with Eldar's OK after each. Done: 1 archive (private repo `toefl-content-archive`, folder `toefl-ai-app/`), 2 recipes (`recipes/`), 3 pilot (`drafts/`), 4 switch (the old tests and audio are off the site; one new test per section is live). 5 is under way: batches 1–9 (Tests 2–10 of every section) are live; all 10 tests per section are done; Eldar tests everything at once. Each batch is drafted in `drafts/` with a listen list, then goes live. Deleted files are still in the public repo's git history (see the decisions log). AI Training is not touched. | Claude; Eldar tests all new tests at once |
-| **Reminder: new 8-week plan, Exam guide and templates** | When the test replacement is finished: (1) write a new original 8-week plan in the same format (16 topics, new Kokoro talks) and turn it back on (`PLAN_ON` in `js/settings.js`); (2) rewrite the Exam guide and the Writing / Speaking templates in original words (positive, professional style), maybe adding to the templates. | Claude, after the test replacement |
+| **Reminder: new 8-week plan** | When the test replacement is finished: write a new original 8-week plan in the same format (16 topics, new Kokoro talks) and turn it back on (`PLAN_ON` in `js/settings.js`). (The Exam guide and templates part was done on 2026-12-16.) | Claude, after the test replacement |
 
 ---
 
@@ -150,7 +152,7 @@ All 5 steps of the [feature plan](https://claude.ai/artifact/5rD2CGf2bY6quv6bYPF
 Roughly in the order they came up. Nothing here is started.
 
 - **More Listening tests**: send the full mp3 and the PDF, and Claude cuts the clips and adds the test. The cutting scripts are in the project files (`listening/hard-clips/`).
-- **Speaking Section:** link the Speaking templates page from it; a Speaking band in the TOEFL estimate from the saved Speaking scores.
+- **Speaking Section:** link the Speaking templates page from it (the Exam guide's Speaking page links to it since 2026-12-16); a Speaking band in the TOEFL estimate from the saved Speaking scores.
 - **Full Exam** in Mock exam (all four sections in one go, now "Coming soon").
 - **More grammar topics** after Present Tenses (Present Tenses was only the first). Follow the grammar rules in `CLAUDE.md`, with Russian for everything.
 - **Academic Word List sublists 4+**, and practice for the academic list (Steps 9 and 10 of the inner screens).
@@ -221,6 +223,7 @@ Newest first. Add a line whenever Eldar makes a choice that future work should f
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-16 | **Exam guide and templates rewritten** in original words (positive, professional); structure, facts, examples and logic kept; a few tips and three templates added. This replaces the 2026-12-02 rule that templates keep Eldar's wording. | Eldar asked for it on 2026-12-16 ("keep it useful and straight to the point"). |
 | 2026-12-16 | **Speaking Test 1 got a new interview** (how students use their phones). | The first one (free time) was too close in topic to two of Eldar's old PDF tests, which breaks the "no copying" rule. Students who already did that interview keep their mark. |
 | 2026-12-16 | **Old tests replaced by new original ones** (Stage 4). The old test files and audio (Listening 1–16, the 11 Speaking tests) are removed from the site and archived in the private repo `toefl-content-archive`. New audio is in `audio/v2/` (new paths, so no phone can play an old cached clip). **Test edition `TED = 2`:** marks, drafts, results and paused tests are saved with the edition, so old results never mark the new tests as done; old scores still count in the TOEFL estimate. The 8-week plan files stay in the repo (hidden). The deleted files are still visible in the public repo's git history and old pull requests; Eldar decides later whether to rewrite history. | Eldar: "Make sure students' old results don't mark new tests as done." The edition approach is Claude's (keeps old data, nothing deleted from students' accounts). |
 | 2026-12-16 | **The 8-week plan is hidden** ("Coming soon" tile on the TOEFL tab; the Today card no longer suggests it and suggests a Reading test instead). Switch: `PLAN_ON` in `js/settings.js`. The plan came from someone else's public material without permission; a new original plan will replace it after the test replacement. Progress in `toefl_plan` is kept. | Eldar, 2026-12-16. |
