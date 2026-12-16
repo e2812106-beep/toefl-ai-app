@@ -64,6 +64,19 @@
     "Ask whether the library can buy the book or get it in another way."
    ],
    "sample": "Dear Ms. Grant,\n\nMy name is Daniel Kim, and I am a final-year student in the Department of Geography. This year I am writing my research project on the history of public parks in European cities, and how their design changed between 1850 and 1950.\n\nWhile researching, I found a new book called Green Spaces for Everyone, published this spring. It includes detailed maps and photographs of early city parks that I have not been able to find anywhere else, and several of my sources refer to it. Unfortunately, the library does not have a copy, and it is too expensive for me to buy.\n\nWould it be possible for the library to buy this book? I believe it would also be useful for other students in urban planning and history. If that is not possible, could you tell me whether I could borrow it from another library?\n\nThank you very much for your help.\n\nKind regards,\nDaniel Kim"
+  },
+  {
+   "name": "Test 6",
+   "summary": "Exchanging a jacket bought online",
+   "category": "Shopping",
+   "situation": "Last week you ordered a winter jacket from an online store called Northway Outdoor. When the package arrived, you found that the jacket was the wrong size. The order confirmation shows that you ordered a medium, but the store sent a large.",
+   "task": "Write an email to the store's customer service team. In your email, do the following:",
+   "points": [
+    "Explain what you ordered and what the problem is.",
+    "Ask to exchange the jacket for the correct size.",
+    "Ask who will pay for sending the jacket back."
+   ],
+   "sample": "Dear Northway Outdoor Customer Service,\n\nI am writing about my recent order, number 48213. Last Monday I ordered the Alpine winter jacket in dark green, size medium. The package arrived yesterday, but the jacket inside is a size large. I checked my order confirmation, and it clearly shows that I ordered a medium.\n\nI really like the jacket, so I would prefer to exchange it rather than get a refund. Could you please send me the same jacket in size medium? I have kept the large one in its original packaging with all the tags attached.\n\nSince the mistake was not mine, I hope that I will not have to pay for returning the jacket. Could you tell me whether you will send me a free return label, or how I should send it back?\n\nThank you for your help. I look forward to your reply.\n\nBest regards,\nAnna Petrova"
   }
  ]
 }
