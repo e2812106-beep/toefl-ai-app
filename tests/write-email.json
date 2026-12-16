@@ -51,6 +51,19 @@
     "Ask about any rules or fees you need to know about."
    ],
    "sample": "Dear Mr. Daniels,\n\nI hope you are well. I am writing to ask for your permission to keep a cat in my apartment. A close friend of mine is moving abroad next month and cannot take her cat with her, so she has asked me to adopt him. He is five years old, very calm and quiet, and he has always lived indoors.\n\nI understand that a pet can cause damage, so I will take care to protect the apartment. The cat already uses a scratching post, and I will keep his litter box clean and on a mat in the bathroom. I will also have the carpets professionally cleaned when I move out.\n\nCould you please let me know if there are any rules I should follow, or if there is an extra deposit or monthly fee for pets? I would be happy to sign any agreement you need.\n\nThank you for considering my request.\n\nBest regards,\nNadia Silva"
+  },
+  {
+   "name": "Test 5",
+   "summary": "Asking the library to buy a book",
+   "category": "University",
+   "situation": "You are writing your final-year research project about the history of public parks. You have found a recently published book on the topic that would be very useful, but your university library does not have a copy. The book is also too expensive for you to buy yourself.",
+   "task": "Write an email to the head librarian, Ms. Grant. In your email, do the following:",
+   "points": [
+    "Introduce yourself and describe your project.",
+    "Explain why this book would be useful.",
+    "Ask whether the library can buy the book or get it in another way."
+   ],
+   "sample": "Dear Ms. Grant,\n\nMy name is Daniel Kim, and I am a final-year student in the Department of Geography. This year I am writing my research project on the history of public parks in European cities, and how their design changed between 1850 and 1950.\n\nWhile researching, I found a new book called Green Spaces for Everyone, published this spring. It includes detailed maps and photographs of early city parks that I have not been able to find anywhere else, and several of my sources refer to it. Unfortunately, the library does not have a copy, and it is too expensive for me to buy.\n\nWould it be possible for the library to buy this book? I believe it would also be useful for other students in urban planning and history. If that is not possible, could you tell me whether I could borrow it from another library?\n\nThank you very much for your help.\n\nKind regards,\nDaniel Kim"
   }
  ]
 }

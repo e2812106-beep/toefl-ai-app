@@ -127,6 +127,38 @@
      "text": "I believe primary schools should teach coding, but in a simple and playful way rather than as a serious technical subject. Marcus is right that reading and math come first, and coding should not take time away from them. However, I don't think young children need to learn a real programming language. They can use games and colorful blocks to give instructions to a robot or a character on a screen. Activities like these teach logical thinking, patience and teamwork, and they can even support math lessons. For example, when my younger brother learned to make a character move on a grid, he also improved his understanding of numbers and directions. So I think short coding activities once a week would be a good balance."
     }
    ]
+  },
+  {
+   "name": "Test 5",
+   "topic": "Sociology",
+   "directions": {
+    "head": "Your professor is teaching a class on sociology. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Laurent",
+    "text": "In many countries, students must wear a school uniform. Supporters say uniforms reduce pressure to wear expensive clothes and create a sense of belonging. Opponents argue that uniforms limit students' ability to express themselves and that the money spent on them could be used for other things. What is your opinion? Should schools require students to wear uniforms? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Aisha",
+     "text": "I'm in favor of uniforms. At my school, nobody worried about having the latest brands, and mornings were easier because I never had to decide what to wear. I think uniforms help students focus on learning instead of on how they look."
+    },
+    {
+     "name": "Ben",
+     "text": "I disagree. Teenagers are learning who they are, and clothes are one of the few ways they can show their personality. Also, uniforms are often uncomfortable and not cheap. Students will still notice who has expensive shoes or phones, so uniforms don't really remove the pressure."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "I understand Ben's point that clothes are a way to express personality, but overall I agree with Aisha that schools should require uniforms. In my opinion, the biggest advantage is fairness. When everyone wears the same clothes, students from poorer families feel less pressure, and fewer people are judged by what they wear. It is true that students may still compare phones or shoes, but uniforms at least remove the most visible difference during the school day. Students can still express themselves through their ideas, hobbies and the clothes they wear after school. To make uniforms more acceptable, schools could let students help choose the design and offer a few options, such as different colors or styles for different seasons. That way, uniforms would feel less like a rule imposed from above."
+    }
+   ]
   }
  ]
 }
