@@ -90,6 +90,19 @@
     "Suggest times when a repair person could come."
    ],
    "sample": "Dear Mr. Patel,\n\nI am writing to let you know about a problem in my apartment, number 3B. For the past two weeks, rainwater has been leaking in through the bedroom window whenever it rains. The water seems to come in at the bottom corner of the frame, and it runs down the wall onto the floor.\n\nI think this needs to be repaired as soon as possible. The wall under the window is already wet, and I have noticed a few dark spots that may be the start of mold. More rain is forecast for next week, so I am worried that the damage to the wall and floor will get worse and become more expensive to fix.\n\nI am usually at home on weekday mornings until eleven, and all day on Saturday. If none of these times are convenient, I am happy to leave a key with the building manager.\n\nThank you for your help. I look forward to hearing from you.\n\nBest regards,\nTomás Rivera"
+  },
+  {
+   "name": "Test 8",
+   "summary": "Asking for a day off",
+   "category": "Work",
+   "situation": "You work part-time at a bookshop, and your manager is Ms. Lopez. Your younger sister's high school graduation ceremony is on Friday, June 6, in your hometown, which is a three-hour drive away. You are scheduled to work that day.",
+   "task": "Write an email to Ms. Lopez. In your email, do the following:",
+   "points": [
+    "Explain why you need the day off.",
+    "Suggest a way to make sure your shift is covered.",
+    "Offer to work extra at another time."
+   ],
+   "sample": "Dear Ms. Lopez,\n\nI am writing to ask whether I could take Friday, June 6, off work. My younger sister is graduating from high school that day, and the ceremony is in my hometown, which is about three hours away by car. It is a very important day for my family, and I would really like to be there to support her.\n\nI know that Friday is a busy day at the shop, so I have already spoken to Jamie, who said she would be happy to take my shift from ten to four. If you prefer, I can also ask Kevin, who has worked that shift before.\n\nTo make up for the missed day, I would be glad to work extra hours next week. I am free on Tuesday and Wednesday afternoons, and I could also help with the new book delivery on Saturday morning.\n\nThank you for considering my request.\n\nBest wishes,\nElena Novak"
   }
  ]
 }

@@ -223,6 +223,38 @@
      "text": "Both Omar and Julia make good points, but I agree with Julia that a fee is the better approach, at least at first. In my country, supermarkets started charging a small amount for each plastic bag a few years ago, and the change was surprising. Almost overnight, most shoppers started bringing reusable bags, because nobody likes paying for something that used to be free. A fee also gives people flexibility. If someone forgets their bag or needs to carry something unexpected, they can still buy one. A complete ban, on the other hand, can make people angry and may push stores toward thick paper bags, which need a lot of energy to produce. If a fee does not reduce bag use enough after a few years, a city could then consider a ban."
     }
    ]
+  },
+  {
+   "name": "Test 8",
+   "topic": "Education",
+   "directions": {
+    "head": "Your professor is teaching a class on education. Write a post responding to the professor’s question. In your response, you should",
+    "bullets": [
+     "express and support your personal opinion",
+     "make a contribution to the discussion in your own words"
+    ],
+    "note": "An effective response will contain at least 100 words."
+   },
+   "professor": {
+    "name": "Dr. Haddad",
+    "text": "Some primary schools have stopped giving homework to children under the age of eleven. These schools argue that young children learn best in the classroom and need free time to play, rest and spend time with their families. Others believe that homework teaches important habits, such as responsibility and time management. Should primary schools give homework to young children? Why or why not?"
+   },
+   "students": [
+    {
+     "name": "Priya",
+     "text": "I think young children should still get some homework, but only a small amount. When I was in primary school, ten or fifteen minutes of reading or math every evening helped me build a routine, and it made studying much easier when I got to secondary school."
+    },
+    {
+     "name": "Leo",
+     "text": "I'd remove homework for young kids completely. Children already spend six or seven hours a day at school. After that, they need to play outside, do sports and develop other interests. Also, not every child has parents who can help them at home, so homework can make the gap between students bigger."
+    }
+   ],
+   "samples": [
+    {
+     "label": "Sample Answer 1",
+     "text": "Leo makes an important point about fairness, but I agree with Priya that a small amount of homework is useful for young children. In my opinion, the main value of homework at this age is not learning new material but building habits. A child who spends fifteen minutes each evening reading a book or practicing simple math learns to sit down and focus, and this habit becomes very valuable later. To deal with Leo's concern, schools could design homework that children can do completely on their own, without help from parents, such as reading for pleasure. Schools could also offer a quiet homework room after classes for children who do not have a good place to study at home. That way, homework would build good habits without increasing inequality."
+    }
+   ]
   }
  ]
 }

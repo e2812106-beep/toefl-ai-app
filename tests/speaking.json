@@ -342,6 +342,55 @@
      }
     ]
    }
+  },
+  {
+   "name": "Test 8",
+   "repeat": {
+    "situation": "You have just started working at the front desk of a university fitness center. Listen to your supervisor and repeat what he says.",
+    "sentences": [
+     "Thanks for joining us today.",
+     "Every visitor must show a student card.",
+     "Clean towels are kept in the cabinet by the door.",
+     "Please remind people to wipe the machines after use.",
+     "Group classes fill up quickly, so members should book them online.",
+     "If someone feels unwell, call the first aid number on the wall right away.",
+     "Before you close at night, check that the locker rooms are empty and turn off the lights."
+    ],
+    "audio": [
+     "v2/speaking/test8/r1.mp3",
+     "v2/speaking/test8/r2.mp3",
+     "v2/speaking/test8/r3.mp3",
+     "v2/speaking/test8/r4.mp3",
+     "v2/speaking/test8/r5.mp3",
+     "v2/speaking/test8/r6.mp3",
+     "v2/speaking/test8/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a research study about museums and local history. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thanks for taking part. First, tell me about a museum you have visited. What did you see there?",
+      "sample": "A few years ago, I visited a science and technology museum in the capital city with my class. There was a huge hall full of old trains and cars, and you could climb inside some of them. My favorite part was a room about space, with a real piece of a rocket and a show about the planets in a small dome. I remember that I didn't want to leave, because there was so much to try and touch.",
+      "audio": "v2/speaking/test8/q1.mp3"
+     },
+     {
+      "q": "Do you think it is important for young people to learn about the history of their own town or city? Why or why not?",
+      "sample": "Yes, I think it's important. When you know the history of the place where you live, you look at the streets and buildings differently. For example, in my town there is an old factory that most people ignore, but it was once the reason the town grew. Learning about it made me feel more connected to my community. Local history also helps young people understand why their town has its traditions, problems and strengths.",
+      "audio": "v2/speaking/test8/q2.mp3"
+     },
+     {
+      "q": "Some people prefer to visit museums in person, while others like to explore museum collections online. Which do you prefer, and why?",
+      "sample": "I prefer visiting museums in person. Online collections are convenient and free, and they are great for research, but looking at a photo on a screen is not the same as standing in front of the real object. In a museum, you can see the true size of a painting or a dinosaur skeleton, and you notice small details. Visiting with friends is also a social experience, and we usually talk about what we saw for days afterward.",
+      "audio": "v2/speaking/test8/q3.mp3"
+     },
+     {
+      "q": "Finally, what could museums do to attract more young visitors?",
+      "sample": "I think museums should make their exhibits more interactive. Young people are used to technology, so museums could add touch screens, games and virtual reality that let visitors explore history in an active way. They could also organize evening events with music or talks by interesting guests, which would make the museum feel like a place to meet friends. Finally, free entry for students, at least on some days, would encourage many more young people to visit.",
+      "audio": "v2/speaking/test8/q4.mp3"
+     }
+    ]
+   }
   }
  ]
 }
