@@ -24,27 +24,76 @@
     ]
    },
    "interview": {
-    "situation": "You have agreed to take part in a university study about how students spend their free time. A researcher will ask you some questions.",
+    "situation": "You have agreed to take part in a university study about how students use their phones. A researcher will ask you some questions.",
     "questions": [
      {
-      "q": "Thanks for joining the study. To begin, can you tell me about a hobby you started recently? How did you get interested in it?",
-      "sample": "Sure. About six months ago, I started rock climbing at an indoor gym near my apartment. A friend from my chemistry class invited me to try it, and at first I was nervous because I'm not very strong. But the people there were really friendly, and the beginner routes were easier than I expected. Now I go twice a week. What I like most is that it feels like solving a puzzle with your body. You have to plan each move before you make it. It has also helped me relax after long days of studying.",
+      "q": "Thanks for joining the study. To start, can you tell me about a time when your phone was really useful, or when not having it caused a problem?",
+      "sample": "Sure. Last spring I traveled to a city I had never visited, and on the first evening my phone battery died while I was looking for my hostel. I didn't know the street names, and it was getting dark. I had to stop several people and ask for directions, and it took me almost an hour to find the place. It made me realize how much I depend on my phone for maps. Now I always carry a small power bank when I travel.",
       "audio": "v2/speaking/test1/q1.mp3"
      },
      {
-      "q": "Do you prefer to spend your free time with other people or on your own? Why?",
-      "sample": "I usually prefer spending my free time with other people. During the week, I spend many hours studying alone in the library, so when I finally have a break, I want to talk and laugh with friends. For example, on Friday evenings my roommates and I cook dinner together and then play board games. It helps me feel connected and forget about my assignments for a while. That said, I do need some quiet time too, especially before exams, so I sometimes take a long walk by myself on Sunday mornings. But overall, being with friends gives me more energy.",
+      "q": "Do you use your phone more to stay in touch with people or to find information? Why?",
+      "sample": "I think I use it more to stay in touch with people. My family lives in another country, so I send messages and make video calls almost every day. I also have group chats with classmates where we share notes and plan study sessions. Of course, I search for information too, but for that I often prefer my laptop, because the screen is bigger and it is easier to read longer articles.",
       "audio": "v2/speaking/test1/q2.mp3"
      },
      {
-      "q": "Some people say that university students should use their free time to gain work experience. Others think students need free time just to rest and have fun. What's your opinion?",
-      "sample": "Personally, I think students need both, but rest should come first. University is already demanding, and if students fill every free hour with work, they can easily burn out, which hurts their grades and their health. On the other hand, a few hours of work experience each week can be very valuable. For instance, my cousin worked part-time at a design studio during her last year, and that job helped her get a full-time position after graduation. So my view is that students should protect some real free time, and then add work experience only if they still have energy for it.",
+      "q": "Some schools ban phones in class, while others encourage students to use them for learning. Which approach do you think is better?",
+      "sample": "I think the better approach is to allow phones, but only for clear learning tasks. Phones can be very useful in class, for example to look up a word, answer a quick online quiz, or take a photo of the board. A complete ban ignores these benefits. However, teachers should set simple rules, such as keeping phones face down unless there is an activity that needs them. That way students learn to use phones responsibly instead of just being told no.",
       "audio": "v2/speaking/test1/q3.mp3"
      },
      {
-      "q": "Finally, what could universities do to help students make better use of their free time?",
-      "sample": "I think universities could do a lot more to make activities easy to join. Many students would like to try new things, but they don't know where to start or they think clubs are only for experts. Universities could organize short, free taster sessions at the beginning of each semester, where students can try sports, music, or volunteering for just one hour. They could also put all the activities in one simple app with times and locations. Finally, it would help if some activities were scheduled in the evening, because many students work or have classes during the day.",
+      "q": "Finally, do you think young people depend on their phones too much? What effects does this have?",
+      "sample": "Yes, I think many young people depend on their phones too much. One effect is on concentration: when notifications keep arriving, it is hard to focus on studying or even on a conversation with friends. Another effect is on sleep, because many people scroll late at night. On the other hand, phones also help young people learn and stay connected, so the answer is not to give them up but to use them more carefully, for example by turning off unnecessary notifications.",
       "audio": "v2/speaking/test1/q4.mp3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Test 2",
+   "repeat": {
+    "situation": "You are a new member of a community garden. Listen to the garden coordinator and repeat what he says.",
+    "sentences": [
+     "Welcome to the community garden.",
+     "Each member gets one small plot to plant.",
+     "The tool shed is open from eight until sunset every day.",
+     "Please water your plants early in the morning or late in the day.",
+     "Compost bins are behind the shed, next to the rain barrels.",
+     "If you go away for more than a week, ask another member to water your plot.",
+     "At the end of the season, we share any extra vegetables with the local food bank."
+    ],
+    "audio": [
+     "v2/speaking/test2/r1.mp3",
+     "v2/speaking/test2/r2.mp3",
+     "v2/speaking/test2/r3.mp3",
+     "v2/speaking/test2/r4.mp3",
+     "v2/speaking/test2/r5.mp3",
+     "v2/speaking/test2/r6.mp3",
+     "v2/speaking/test2/r7.mp3"
+    ]
+   },
+   "interview": {
+    "situation": "You have agreed to take part in a city survey about how students get around. A researcher will ask you some questions.",
+    "questions": [
+     {
+      "q": "Thanks for helping with our survey. First, can you tell me about a time when a trip to class or work did not go as planned? What happened?",
+      "sample": "Sure. Last winter, I was taking the bus to an important exam, and the bus broke down halfway there. At first I panicked, because the next bus was not coming for twenty minutes. Then I checked a map on my phone and saw that the campus was only about two kilometers away, so I decided to walk fast. I arrived just five minutes before the exam started, completely out of breath. Since then, I always leave much earlier on important days, and I keep a backup route in mind.",
+      "audio": "v2/speaking/test2/q1.mp3"
+     },
+     {
+      "q": "How do you usually get to your classes, and why do you choose that way?",
+      "sample": "Most days I ride my bike. My apartment is about fifteen minutes from campus, and biking is faster than the bus because I don't have to wait or follow a fixed route. It is also free, which matters a lot on a student budget. Another reason is that it gives me some exercise without having to go to the gym. When it rains heavily, though, I take the bus, because arriving in class completely wet is not much fun.",
+      "audio": "v2/speaking/test2/q2.mp3"
+     },
+     {
+      "q": "Some people think buses and trains should be free for all students. Others say students should pay like everyone else. What's your opinion?",
+      "sample": "I think public transportation should be free for students, or at least much cheaper. Students usually have very little money, and the cost of travel can stop some of them from taking part in activities, internships or part-time jobs that are far from home. Free transport would also encourage young people to leave their cars at home, which means less traffic and pollution. Of course, someone has to pay for it, but I believe the city would benefit in the long run.",
+      "audio": "v2/speaking/test2/q3.mp3"
+     },
+     {
+      "q": "Finally, how do you think the way people move around cities will change in the next twenty years?",
+      "sample": "I think cities will become much friendlier for walking and cycling. Many cities are already building bike lanes and closing streets to cars, and I expect this to continue. I also think more vehicles will be electric, and maybe some buses will drive themselves. Another change could be that fewer people own cars, because it will be easier to share them or rent one through an app only when you need it. Overall, I hope cities will be quieter and cleaner.",
+      "audio": "v2/speaking/test2/q4.mp3"
      }
     ]
    }
