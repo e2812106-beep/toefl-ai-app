@@ -823,6 +823,122 @@
      "answer": "Could you put them against the wall?"
     }
    ]
+  },
+  {
+   "name": "Test 8",
+   "items": [
+    {
+     "prompt": "Have you met our new neighbor?",
+     "line": "Yes, ___ ___ ___ yesterday.",
+     "words": [
+      "introduced",
+      "herself",
+      "she",
+      "introduce"
+     ],
+     "answer": "Yes, she introduced herself yesterday."
+    },
+    {
+     "prompt": "Why is the road closed?",
+     "line": "They ___ ___ ___.",
+     "words": [
+      "building",
+      "are",
+      "a new bridge",
+      "build"
+     ],
+     "answer": "They are building a new bridge."
+    },
+    {
+     "prompt": "Can you help me with my essay tonight?",
+     "line": "I'd ___ ___, ___ I have to work.",
+     "words": [
+      "love",
+      "to",
+      "but",
+      "so"
+     ],
+     "answer": "I'd love to, but I have to work."
+    },
+    {
+     "prompt": "What did the manager want?",
+     "line": "He wanted ___ ___ ___ ___ would finish the report.",
+     "words": [
+      "to",
+      "know",
+      "when",
+      "I",
+      "what"
+     ],
+     "answer": "He wanted to know when I would finish the report."
+    },
+    {
+     "prompt": "Is this the bus to the airport?",
+     "line": "No, ___ ___ ___ the next one.",
+     "words": [
+      "need",
+      "you",
+      "to take",
+      "taking"
+     ],
+     "answer": "No, you need to take the next one."
+    },
+    {
+     "prompt": "How was the job interview?",
+     "line": "I ___ ___ ___ well.",
+     "words": [
+      "it",
+      "think",
+      "went",
+      "go"
+     ],
+     "answer": "I think it went well."
+    },
+    {
+     "prompt": "Where did you learn to cook?",
+     "line": "My ___ ___ ___ when I was young.",
+     "words": [
+      "taught",
+      "grandmother",
+      "me",
+      "learned"
+     ],
+     "answer": "My grandmother taught me when I was young."
+    },
+    {
+     "prompt": "Are you coming to the meeting?",
+     "line": "___ ___ ___ I finish this email.",
+     "words": [
+      "as soon as",
+      "I'll",
+      "come",
+      "coming"
+     ],
+     "answer": "I'll come as soon as I finish this email."
+    },
+    {
+     "prompt": "Do you know where Sam is?",
+     "line": "I ___ ___ ___ to the library.",
+     "words": [
+      "he",
+      "went",
+      "think",
+      "go"
+     ],
+     "answer": "I think he went to the library."
+    },
+    {
+     "prompt": "Which restaurant should we choose?",
+     "line": "___ ___ ___ the one near the station?",
+     "words": [
+      "about",
+      "How",
+      "trying",
+      "try"
+     ],
+     "answer": "How about trying the one near the station?"
+    }
+   ]
   }
  ]
 }
