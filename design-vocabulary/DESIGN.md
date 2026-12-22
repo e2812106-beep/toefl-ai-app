@@ -2,7 +2,7 @@
 
 Date: 2026-12-08. Build instructions: `PLAN.md`.
 
-> **Status (2026-12-22):** live since 2026-12-08, and everything in "Later releases" is live too. What changed since this was written: levels 4 and 5 now ask for the student's own sentence, checked by the AI (*Use it*), so the level bar has 5 steps, not 4, and practice does use AI there. The Worker's `vocab` task is removed. The current rules are in `CLAUDE.md`, "Vocabulary practice".
+> **Status (2026-12-22):** live since 2026-12-08, and everything in "Later releases" is live too. What changed since this was written: levels 4 and 5 now ask for the student's own sentence, checked by the AI (*Use it*), so the level bar has 5 steps, not 4, and practice does use AI there. The Worker's `vocab` task is removed. The current rules are in `docs/vocabulary.md`.
 
 ## Why
 Students should end up using their saved words freely and recognising them in speech and reading. This should help general English, not only TOEFL. Eldar likes the Dictionary and the Academic list. He wants the AI vocabulary training redone. Students' words will mostly be ones they save themselves.
