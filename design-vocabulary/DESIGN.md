@@ -1,6 +1,8 @@
 # Vocabulary practice: design (first release)
 
-Date: 2026-12-08. Status: approved by Eldar (he asked for it to be built). Build instructions: `PLAN.md`.
+Date: 2026-12-08. Build instructions: `PLAN.md`.
+
+> **Status (2026-12-22):** live since 2026-12-08, and everything in "Later releases" is live too. What changed since this was written: levels 4 and 5 now ask for the student's own sentence, checked by the AI (*Use it*), so the level bar has 5 steps, not 4, and practice does use AI there. The Worker's `vocab` task is removed. The current rules are in `CLAUDE.md`, "Vocabulary practice".
 
 ## Why
 Students should end up using their saved words freely and recognising them in speech and reading. This should help general English, not only TOEFL. Eldar likes the Dictionary and the Academic list. He wants the AI vocabulary training redone. Students' words will mostly be ones they save themselves.
@@ -112,6 +114,7 @@ Exact screen layout inside the current style, wording of small messages, how the
 - Light and dark mode on a narrow phone. Audio on a real iPhone and Android phone.
 
 ## Later releases
-1. Exercise library (match pairs, fill the gap, hear and choose, dictation, build a sentence), for saved words. Academic word practice is planned separately with Eldar (see ROADMAP.md).
-2. AI sentence checking and level 5.
-3. Topic packs, if wanted.
+All live:
+1. Exercise library (match pairs, fill the gap, hear and choose, dictation, build a sentence), for saved words (2026-12-08). The same exercises work on Academic sublists since 2026-12-12.
+2. AI sentence checking and level 5 (2026-12-12).
+3. Topic packs (2026-12-12).

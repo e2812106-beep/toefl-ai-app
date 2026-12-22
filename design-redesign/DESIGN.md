@@ -1,5 +1,7 @@
 # App redesign: "Exam studio, with a daily coach"
 
+> **Status (2026-12-22):** built (PR 39, then the 6 new features at the end of this file). The colours, type and components below are still the rules for new screens. What changed later: dark mode has its own colours (dark green, in `css/styles.css`), *Train text* became *AI Training*, the Speaking tests are live, and the Words hero is *Today's practice*.
+
 Design handoff for Your English Studio (toefl-ai-app). Made on 2026-12-04.
 Audience: mostly adults. Feel: professional, calm and trustworthy, plus a few motivating touches (streak, daily goals, "continue" card).
 The app will grow beyond TOEFL into Grammar, Vocabulary and general English, so the TOEFL section is one equal tab, not the whole app.

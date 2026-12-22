@@ -1,6 +1,8 @@
 # Inner screens redesign: tests and word lists
 
-Design handoff, 2026-12-05. It follows `docs/design-redesign/` (same colours, fonts, cards and bottom tab bar). Those tokens still apply. Only the new parts are described here.
+> **Status (2026-12-22):** built (Steps 0–8). This is the original handoff. What changed later: there are 10 new tests in each section, every Listening test has both Module 2 versions (so the grid shows one *Adaptive* group instead of Standard / Advanced), and the Practise button on a sublist opens the 5 exercises. `CLAUDE.md` describes the app as it is now.
+
+Design handoff, 2026-12-05. It follows `design-redesign/` (same colours, fonts, cards and bottom tab bar). Those tokens still apply. Only the new parts are described here.
 
 ## What's in this folder
 
