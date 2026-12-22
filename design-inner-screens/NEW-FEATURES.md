@@ -1,5 +1,7 @@
 # New features for the inner screens: how to build them
 
+> **Status (2026-12-22):** Steps 0–8 are live, Step 9 was dropped (academic word practice was built another way on 2026-12-12), Step 10 waits for Eldar's word lists. Kept as a record; test numbers in the steps are about the old tests, and a saved word counts as learned at 16 days, not 21.
+
 Read `DESIGN.md` first. Do these **one step at a time**, in this order. Each step is one small pull request. Follow the rules in CLAUDE.md (small changes, don't break features, explain in simple words, update ROADMAP.md). Check each step on a phone-size window (390 px) in light and dark mode before moving on.
 
 Step 0 builds the shared pieces. Steps 1–7 restyle one screen each and add only the data that screen needs. Steps 8–10 are bigger features; ask Eldar before starting each of them.
@@ -93,7 +95,7 @@ Needed for the "Paused" chip, the amber Listening tile and the Continue card on 
 - The Today screen's "Continue where you left off" (`toefl_last`) can point to a paused test too.
 
 ### Step 9. Practise a sublist (dropped)
-Dropped on 2026-12-08: Eldar will plan academic word practice differently. The Practise button on the sublist page stays hidden.
+Dropped on 2026-12-08. Academic word practice was built differently on 2026-12-12: the Practise button on a sublist page opens the 5 *More practice* exercises with that sublist's words.
 
 ### Step 10. Sublists 4–10 (waiting for Eldar's word lists)
 Content work: add the words to `academic-words.json` in the same format (`id, sublist, word, pos, ru, def, examples, forms`). The screens need no code change. Claude can draft entries for Eldar to check.

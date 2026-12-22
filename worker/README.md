@@ -6,13 +6,13 @@
 1. Edit the code in the Cloudflare dashboard (Workers & Pages → toefl-ai → Edit code) and click Deploy. (Claude can also deploy it from a cloud session with Eldar's API token, through the Cloudflare API: it uploads only the code and keeps the bindings.)
 2. Paste the same code into `worker/worker.js` here and commit it, so this copy stays up to date.
 
-If the two copies ever differ, the one in Cloudflare is what students are really using.
+If the two copies ever differ, the one in Cloudflare is what students are really using. (Last compared on 2026-12-22: the same.)
 
 ## What it does
 
 The website (`callAI()` in `js/ai.js`) sends every request here as `POST` JSON with a `task` and the student's `code`. The Worker:
 - checks the student code against the database. After 10 wrong codes from one internet address in an hour, wrong codes from it get "too many attempts". The code is checked first, so students who already used the app on that network (school or dorm Wi-Fi) keep working (table `known_ips`); unknown codes from a locked address still get "too many attempts", so guessing doesn't work;
-- runs the AI jobs (`lookup`, `define`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`, `email`, `discussion`) with Cloudflare Workers AI;
+- runs the AI jobs (`lookup`, `define`, `ctw`, `daily_short`, `daily_long`, `academic`, `explain`, `grammar`, `email`, `discussion`, `sentence`, `writegen`, `listengen`, `speakgen`, `speakcheck`) with Cloudflare Workers AI;
 - loads and saves each student's progress (`load`, `save`);
 - counts each student's AI use per day and refuses when the daily allowance is used up. An estimate is reserved before each AI call (in one database step), then corrected to the real use, so many requests at once can't go over the limit;
 - sends raw error details (`detail`) only to admin codes.

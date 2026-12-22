@@ -10,16 +10,17 @@ Guide for Claude (and humans) working on **Your English Studio** (`toefl-ai-app`
 2. **Make small changes.** One fix or one feature at a time. Do not rewrite or "clean up" code that you were not asked to touch.
 3. **Don't break existing features.** Before changing something, check what else uses it (search for the function or variable name in every file in `js/`). After changing it, test the parts of the app that use it.
 4. Ask before doing anything big (moving code into new files, renaming things, changing how data is saved).
+5. **Merging and deploying need no permission** (Eldar, 2026-12-12): when the work is done and checked, merge the pull request into `main` and deploy the Worker if it changed.
 
 ## What the app does
 
-A mobile-friendly web app that helps Russian-speaking students prepare for the **TOEFL** exam (mostly the Reading section) and study English. Students sign in with a **5-character code** from their teacher. The look follows `design-redesign/DESIGN.md` (colour tokens at the top of `css/styles.css`; shared pieces: `.hero`, `.lc`/`.lr` list cards, `.tg`/`.tl` tiles, `.sg`/`.sc3` stat cards, `.pb` progress bars, `.seg` switches). The inner list screens follow `design-inner-screens/DESIGN.md` (Steps 0–8 built; Step 9 dropped; Step 10, sublists 4–10, waits for Eldar's word lists; see ROADMAP.md). The app has five tabs: **Today** (`home()` in `js/home.js`: greeting, streak pill, Continue card, TOEFL estimate, Today's goals, Word of the day), **TOEFL** (`examMenu`), **Grammar** (`grMenu`), **Words** (`vocab`) and **Profile** (`profile()` in `js/home.js`). Cards marked "Coming soon" are placeholders (see ROADMAP.md). Older description of the tabs:
+A mobile-friendly web app that helps Russian-speaking students prepare for the **TOEFL** exam (Reading, Listening, Writing and Speaking) and study English. Students sign in with a **5-character code** from their teacher. The look follows `design-redesign/DESIGN.md` (colour tokens at the top of `css/styles.css`; shared pieces: `.hero`, `.lc`/`.lr` list cards, `.tg`/`.tl` tiles, `.sg`/`.sc3` stat cards, `.pb` progress bars, `.seg` switches). The inner list screens follow `design-inner-screens/DESIGN.md` (Steps 0–8 built; Step 9 dropped; Step 10, sublists 4–10, waits for Eldar's word lists; see ROADMAP.md). The app has five tabs: **Today** (`home()` in `js/home.js`: greeting, streak pill, Continue card, TOEFL estimate, Today's goals, Word of the day), **TOEFL** (`examMenu`), **Grammar** (`grMenu`), **Words** (`vocab`) and **Profile** (`profile()` in `js/home.js`). Cards marked "Coming soon" are placeholders (see ROADMAP.md). Older description of the tabs:
 
 | Tab | What's in it |
 |---|---|
 | **TOEFL** | *Exam guide* (how the TOEFL works), *8-week plan* (16 topics with words, reading, listening, speaking, writing and revision), *Mock exam* (`mockMenu`: *Full Exam* shows "Coming soon"; *Speaking Section* opens the saved Speaking tests (`speakTests` in `js/speaking.js`, see "Speaking tests" below); *Reading Section* opens the saved timed reading tests, *Listening Section* opens the timed listening tests with audio, and *Writing Section* opens *Writing practice* (`writingMenu`): *TOEFL Build a Sentence Questions*, *TOEFL Write an E-mail Questions*, *TOEFL Write for an Academic Discussion* (ten new original tests each), and *Writing templates*, which links to *Speaking templates*), *AI Training* on the hub (AI-made tasks for one section: *Reading* opens `textMenu` after the AI warning, `aiReading` in `js/ai-practice.js`; *Writing* opens `aiWriteMenu` (`aiWriting`): the AI writes a new E-mail or Academic Discussion task (Worker task `writegen`) that opens in the normal writing screen, `emRun(0,G)` / `dsRun(0,G)`, with no draft box and no Done mark; *Listening* and *Speaking* open `aiListenMenu` / `aiSpeakMenu` in `js/ai-listen-speak.js`), *Study tools* tiles on the hub: *8-week plan*, *Random exam* (a mix of saved tasks) and *Exam guide*; the old `practiceMenu` screen was removed on 2026-12-12) |
 | **Grammar** | *Grammar library*: topics → mini-lessons with three steps (Learn, Practice, Test), plus midterms and a final exam. The final is locked until the last midterm before it is passed (`grLockBy`). Practise tiles: *Random practice* (`grRandom`), *Check my sentence* (`grCheckPage`, AI) and *Grammar exam* (`grExam`, saved in `GP` as `<topic id>-exam`). |
-| **Vocabulary** | *Today's practice* (app-checked practice of the words due today, harder as each word gets stronger: `wReview` in `js/practice.js`, `srDue` in `js/vocabulary.js`; see "Vocabulary practice" below), *Add my own words* (`addWords` in `js/words.js`), *More practice* (the exercise library: *Match pairs*, `matchPairs`, *Fill the gap*, `fillGap`, *Hear and choose*, `hearChoose`, *Dictation*, `dictation`, and *Build a sentence*, `buildSentence`, in `js/practice.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Academic list* (Academic Word List, sublists 1–3 done so far) |
+| **Words** | *Today's practice* (app-checked practice of the words due today, harder as each word gets stronger: `wReview` in `js/practice.js`, `srDue` in `js/vocabulary.js`; see "Vocabulary practice" below), *Add my own words* (`addWords` in `js/words.js`), *More practice* (the exercise library: *Match pairs*, `matchPairs`, *Fill the gap*, `fillGap`, *Hear and choose*, `hearChoose`, *Dictation*, `dictation`, and *Build a sentence*, `buildSentence`, in `js/practice.js`), *Dictionary* (AI word lookup), *My vocabulary* (saved words, with the next review day and where each word came from, `src`, set by `wSrc()` in `js/words.js`), *Topic packs* (`tpList`: 10 themed lists of 12 words), *Academic list* (Academic Word List, sublists 1–3 done so far) |
 | **Today** | Greeting, streak pill (opens the streak page; a day counts when the student saves a word, finishes Today's practice, and finishes an AI Training reading task), *Continue where you left off* (`contInfo`), TOEFL estimate (`scores`) with target, Today's goals, *Word of the day* |
 | **Profile** | Avatar and code, *My exam* (date, days left, estimate vs target, *Edit goal* → `goalPage`), streak week, stats, "AI requests today" bar, *My progress*, *Appearance* switch (Auto / Light / Dark), *Explanations* switch (EN / RU), *Install the app* (`installPage`, hidden when already installed), bug-report link, sign out |
 
@@ -37,6 +38,8 @@ There is **no build step** and no framework. It is plain HTML, CSS and JavaScrip
 index.html               The page itself: icons, the header, the empty screen area, the tab bar, and the list of files to load
 css/styles.css           All the app's styles (colours are variables on :root, like --teal and --gold; dark colours are on :root[data-theme="dark"])
 js/                      All the JavaScript (see the table below)
+tests/                   The saved tests: reading.json, listening.json, build-sentence.json, write-email.json, academic-discussion.json, speaking.json (10 tests each)
+audio/v2/                All recordings (Kokoro text-to-speech): listening/testN/, speaking/testN/, plan/
 exam-guide.json          Text of the TOEFL Exam guide
 plan.json                Content of the 8-week plan (16 original topics of 12 words, final test of 48). Talks and conversations are in audio/v2/plan/
 academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
@@ -50,6 +53,8 @@ manifest.webmanifest     Lets students install the site on the phone's home scre
 ROADMAP.md               Project status: what's live, waiting, next ideas, known bugs, decisions log
 worker/worker.js         Backup copy of the Cloudflare Worker code (NOT part of the website)
 worker/README.md         How the Worker is set up (bindings, database tables)
+design-redesign/, design-inner-screens/, design-vocabulary/   The designs the screens were built from (mockups, screenshots, notes; NOT part of the website)
+.github/workflows/       Runs the content checker on GitHub for every push and pull request
 tools/check-content.js   Content checker: `node tools/check-content.js` checks every test and content JSON file (NOT part of the website)
 ```
 
@@ -61,7 +66,7 @@ tools/check-content.js   Content checker: `node tools/check-content.js` checks e
 | `js/grammar.js` | Grammar, part 1: the Grammar CSS and two icons, small helpers, the EN/RU language (`GRLANG`, `grS`, `grF`), loading the JSON files (`grIndex`, `grTopicData`) and progress (`grSet`, `grRec`, `grLockBy`) |
 | `js/grammar-screens.js` | Grammar, part 2: the screens (`grMenu`, `grLib`, `grTopic`, `grLesson`, `grAssess`, `grRandom`, `grCheckPage`, `grExam`) |
 | `js/grammar-exercises.js` | Grammar, part 3: the exercise types (`grItem`, `grAskAI`) and the runner for practice sets, tests, midterms and finals (`grRunPage`) |
-| `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and the seconds per question: 30 after an academic talk, 20 for the rest) , `AI_URL` (the Worker address) and `PLAN_ON` (false = the 8-week plan shows "Coming soon"; true since 2026-12-16) |
+| `js/settings.js` | **Settings you may change:** `CFG` (Reading tests file, exam minutes, hard/easy threshold), `LISTEN` (Listening tests file and the seconds per question: 30 after an academic talk, 20 for the rest), `BAS` / `EML` / `DSC` (the three Writing files and their clocks), `SPK` (Speaking tests file), `TED` (the test edition, see "Test edition" below), `AI_URL` (the Worker address) and `PLAN_ON` (false = the 8-week plan shows "Coming soon"; true since 2026-12-16) |
 | `js/sheet.js` | `load()` reads `tests/reading.json`; `getTests()` reads a tests JSON file (also used by Listening) |
 | `js/helpers.js` | Shared helpers: `app` (the screen area), `esc()` (makes text safe to show), `fmt()` (m:ss), `shuffle()` (fair random order), `sentencesOf()` (splits a passage into sentences, used by "click the sentence"), `lsSet()` (saves to localStorage; shows a bar if the device storage is full), `srSay()` (a short message for screen readers, in the hidden `#srl` live region), `mcard()` (menu cards), `comingSoon()`, and the inner-screen list pieces (`listRow`, `chips`/`onChips`, `backHead`, `contRow`, `searchBox`, `secHead`, `testTile`; styles are the `.in-*` classes in `css/styles.css`, rules in `design-inner-screens/DESIGN.md`) |
 | `js/navigation.js` | `go(fn)` opens a new screen, `swap(fn)` replaces the current screen, `goBack()` goes back. Makes the phone/browser Back button work. `guard` stops students leaving a test by accident; during a Reading or Listening test the "Leave this test?" box offers *Save and leave* (and the test is saved by itself if the page is closed) |
@@ -69,7 +74,7 @@ tools/check-content.js   Content checker: `node tools/check-content.js` checks e
 | `js/listening.js` | Listening tests: the tests grid (`listenTests`: Adaptive / Standard / Advanced tiles worked out from the file: both Module 2 versions / easy only / hard only), loads `tests/listening.json`, plays each recording once (`lShow`, `lPlay`) |
 | `js/plan.js` | The 8-week plan: `planMenu`, `planTopic`, `planFinal`, `planCheck`. Progress is saved on the device (`toefl_plan`) and synced to the cloud; `savePL()` calls `xNote("pl")`. The plan of 2026-12-16 uses new progress keys (`dn` done marks, `rq` checked quizzes, `s2_`, `f2_`, `m2_`… answers), so answers saved for the old plan are ignored. Words have `g` (a = Academic, t = TOEFL, s = Topic), `ru`, `col` (word partner) and `fam` (word family); each topic has `review` words and a `conv` (campus conversation, quiz kind `c`). Sources and the build/check scripts are in the project files, `content/plan/` |
 | `js/words.js` | Clickable words: `wrap()` makes words clickable (`wrapHi()` also makes chosen words bold), `lookup()` translates them; My words list (`myVocab`: sort, search, Due / Learned chips, Today / This week / Earlier groups by `t`, the time a word was saved) *Add my words* (`addWords`), Edit word (`editWord`) and the saved-word page (`myWord`, with Edit, Remove and a link to the academic word page when the word is in the Academic list). `LEARNED_DAYS` sets when a saved word counts as learned |
-| `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here. It gives up after a time limit (`AI_WAIT`: 20 s for load/save/login, 90–120 s for AI Training reading tasks and writing checks, 45 s for the rest) with the error `timeout` (`network` when there is no connection) |
+| `js/ai.js` | `callAI()`: **every** request to the Cloudflare Worker goes through here. It gives up after a time limit (`AI_WAIT`: 20 s for load/save/login, 90–120 s for AI Training tasks and writing checks, 60 s for speaking feedback, 45 s for the rest) with the error `timeout` (`network` when there is no connection) |
 | `js/ai-practice.js` | AI Training → Reading (AI reading exercises, once called *Train text*): `aiReading` (warning, then `textMenu`), `readRun`, `ctwQuiz`, `readQuiz`; AI Training → Writing: `aiWriting`, `aiWriteMenu`, `aiWriteRun` |
 | `js/ai-listen-speak.js` | AI Training → Listening (`aiListening`, `aiListenMenu`, `alRun`: Worker task `listengen` writes a script and questions; the phone reads it aloud with `lsSpeak`, speechSynthesis; `alScript` for conversation / announcement / talk, `alResponse` for Listen and Choose a Response) and → Speaking (`aiSpeaking`, `aiSpeakMenu`, `asRun`: Worker task `speakgen`; `asRepeat` = Listen and Repeat, checked on the phone with `lsMatch`; `asInterview` = Take an Interview, 45 s per answer, speech-to-text with the browser's SpeechRecognition (`lsListen`) or typed, feedback from Worker task `speakcheck`) |
 | `js/vocabulary.js` | Words tab hub (`vocab`: Today's practice card, Add my own words), the Dictionary, the review schedule: due words (`srDue`), `srSet`, Learned count, and the topic packs (`tpList`, `tpPage`: save one word or all to My words with source "Topic pack · <title>", `tpPractice`: the 5 exercises on a pack's words via `pgSrc`) |
@@ -151,10 +156,13 @@ The whole saved progress is one object (the "doc") sent with the Worker tasks `l
 Browsers keep old copies of files. The `?v=` number forces them to download a new copy. **When you change a file, increase its number:**
 - A CSS or JS file → its `?v=` number in `index.html` (for example `js/exam.js?v=1` → `js/exam.js?v=2`)
 - A grammar JSON file → `GRV` at the top of `js/grammar.js`
-- `exam-guide.json` → `exam-guide.json?v=1` in `js/exam-guide.js`
-- `academic-words.json` → `academic-words.json?v=3` in `js/academic.js`
-- `plan.json` → `plan.json?v=2` in `js/plan.js`
-- `topic-packs.json` → `topic-packs.json?v=1` in `js/vocabulary.js`
+- A file in `tests/` → its `?v=` number in `js/settings.js` (and then the number of `js/settings.js` in `index.html`)
+- `exam-guide.json` → its `?v=` number in `js/exam-guide.js`
+- `academic-words.json` → its `?v=` number in `js/academic.js`
+- `plan.json` → its `?v=` number in `js/plan.js`
+- `topic-packs.json` → its `?v=` number in `js/vocabulary.js`
+
+When the number is inside a JS file, that JS file changed too, so raise its own number in `index.html` as well.
 
 ## Vocabulary practice (js/practice.js and js/practice-games.js)
 
@@ -220,7 +228,7 @@ The saved Speaking tests are in **`tests/speaking.json`** (path in `SPK.file` in
 
 The app's "backend" is a Cloudflare Worker at `https://toefl-ai.e2812106.workers.dev/` (`AI_URL` in `js/settings.js`). It runs AI with Cloudflare Workers AI and stores accounts and progress in a Cloudflare D1 database.
 
-A **backup copy** of its code is in `worker/worker.js` (details in `worker/README.md`). The live code runs in the Cloudflare dashboard. **Editing `worker/worker.js` does not change the live Worker**: the change must also be pasted into Cloudflare and deployed. When the Worker is changed in Cloudflare, update the copy here too.
+A **backup copy** of its code is in `worker/worker.js` (details in `worker/README.md`). The live code runs in the Cloudflare dashboard. **Editing `worker/worker.js` does not change the live Worker**: the change must also be deployed (Claude can do it through the Cloudflare API, or Eldar pastes the file into the Cloudflare dashboard and presses Deploy). When the Worker is changed in Cloudflare, update the copy here too.
 
 Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... }`, sent by `callAI()` in `js/ai.js`. The app uses these tasks:
 
@@ -237,7 +245,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `writegen` | AI Training → Writing: `kind` `email` (returns `summary`, `category`, `situation`, `task`, `points` ×3, `sample`) or `discussion` (returns `topic`, `professor`, `students` ×2, `samples`) |
 | `listengen` | AI Training → Listening: `kind` `response` (returns `items` ×5: `prompt`, `options`, `answer`) or `conversation` / `announcement` / `talk` (returns `title`, `speakers` [{name, g}], `lines` [{s, t}], `questions`) |
 | `speakgen` | AI Training → Speaking: `kind` `repeat` (returns `situation`, `sentences` ×7) or `interview` (returns `topic`, `questions` ×4 with `q` and `sample`) |
-| `speakcheck` | AI Training → Speaking: feedback on an interview answer (`question`, `answer` = the speech-to-text); returns `score` 0–5, `feedback` (Russian when `lang` is `ru`), `better` |
+| `speakcheck` | AI Training → Speaking and the saved Speaking tests: feedback on an interview answer (`question`, `answer` = the speech-to-text); returns `score` 0–5, `feedback` (Russian when `lang` is `ru`), `better` |
 | `sentence` | Today's practice, top level: is the student's own `sentence` with `word` (Russian `meaning`) right? Returns `ok`, `feedback` (Russian when `lang` is `ru`) and `corrected` |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
@@ -247,9 +255,9 @@ If you change what the app sends or expects from the Worker, the Worker must be 
 
 ## How it is deployed
 
-It is a **static website**: the files in this repo are served as they are, with no build. It is hosted with **GitHub Pages** at `https://e2812106-beep.github.io/...` (this address is also in the Worker's `ALLOWED` setting), most likely from the `main` branch. Pushing to `main` updates the live site after a minute or two. Because file paths are relative (`grammar/…`, `exam-guide.json`), all files must stay in the same folder layout.
+It is a **static website**: the files in this repo are served as they are, with no build. It is hosted with **GitHub Pages** at `https://e2812106-beep.github.io/...` (this address is also in the Worker's `ALLOWED` setting), from the `main` branch. Pushing to `main` updates the live site after a minute or two. Because file paths are relative (`grammar/…`, `exam-guide.json`), all files must stay in the same folder layout.
 
-The Cloudflare Worker is deployed separately, in the Cloudflare dashboard. It only accepts requests from the GitHub Pages address, so if the site ever moves to a new address, `ALLOWED` in the Worker must be changed too.
+The Cloudflare Worker is deployed separately (see the section above). It only accepts requests from the GitHub Pages address, so if the site ever moves to a new address, `ALLOWED` in the Worker must be changed too.
 
 ## How to test a change
 

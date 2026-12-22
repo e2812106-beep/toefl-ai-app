@@ -1,5 +1,7 @@
 # Vocabulary Practice Implementation Plan
 
+> **Status (2026-12-22): done** (PRs 62–67, merged 2026-12-08). Kept as a record; there is nothing left to build here, even though the boxes are not ticked.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (if you have it) to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Replace *Start review* and *Train vocabulary with AI* with one app-checked, adaptive *Today's practice*, and let students add and edit words.
