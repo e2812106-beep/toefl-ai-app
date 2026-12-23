@@ -248,6 +248,23 @@ async function adminJob(env, task, b, who) {
     const r = await env.DB.prepare("SELECT s.id, s.label, s.is_admin, s.active, p.updated_at AS saved, json_extract(p.data, '$.k') AS k FROM students s LEFT JOIN progress p ON p.student_id = s.id ORDER BY s.label COLLATE NOCASE").all();
     return [{ students: r.results.map((x) => ({ id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, saved: x.saved || 0, k: x.k ? JSON.parse(x.k) : {} })) }, 200];
   }
+  // One student. Only numbers, marks, dates and test names are picked out of the saved progress: never the texts
+  // (drafts, exam answers), and of the Full Exams only the bands ("h|..." pieces).
+  if (task === "admin_student") {
+    if (!Number.isInteger(b.id)) return [{ error: "bad input" }, 400];
+    const x = await env.DB.prepare(`SELECT s.id, s.label, s.is_admin, s.active, s.created_at, s.daily_limit, p.updated_at AS saved,
+      json_extract(p.data, '$.k') AS k, json_extract(p.data, '$.p') AS p, json_extract(p.data, '$.g') AS g,
+      json_extract(p.data, '$.x.w') AS w, json_extract(p.data, '$.x.go') AS go,
+      (SELECT json_group_object(key, json(value)) FROM json_each(p.data, '$.x.fx') WHERE key LIKE 'h|%' AND type = 'array') AS fx,
+      (SELECT count(*) FROM json_each(p.data, '$.v')) AS words, (SELECT count(*) FROM json_each(p.data, '$.la')) AS acad
+      FROM students s LEFT JOIN progress p ON p.student_id = s.id WHERE s.id = ?`).bind(b.id).first();
+    if (!x) return [{ error: "no such student" }, 404];
+    const js = (t, d) => { try { return JSON.parse(t) || d; } catch { return d; } };
+    return [{
+      id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
+      words: x.words, acad: x.acad, k: js(x.k, {}), p: js(x.p, []), g: js(x.g, {}), w: js(x.w, {}), go: js(x.go, {}), fx: js(x.fx, {}),
+    }, 200];
+  }
   return [{ error: "bad task" }, 400];
 }
 

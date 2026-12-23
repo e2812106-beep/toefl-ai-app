@@ -86,7 +86,7 @@ tools/check-content.js   Content checker: `node tools/check-content.js` checks e
 | `js/home.js` | Today (`home`) and Profile (`profile`) screens, score estimate (`scores`, `testBand`), exam goal (`goalPage`), *Continue* (`lastNote`, `contInfo`), word of the day, My progress |
 | `js/seen.js` | Remembers which saved exercises a student has seen (`seenTask`, `seenMark`) and tells the last day (`seenTaskDay`, `seenDay`; 0 = never). It also reads older results, drafts and the plan. For the Full Exam |
 | `js/full-exam.js` | Mock exam → Full Exam: the start page (`fullExam`), choosing exercises (`fxPick`, `fxMix`, `fxOld`), running each part (`fxNext`, `fxBegin`, `fxWrite`), AI marking (`fxMark`), bands (`fxBands`, `fxStore`) and results (`fxResults`). Reading and Listening run in `js/exam.js`; Build a Sentence and Speaking run in their normal screens in exam mode |
-| `js/admin.js` | The private Admin screen (Profile → Admin screen): the password form (`admRun`, `admGate`) and the list of students (`adminPage`). See `docs/admin.md` |
+| `js/admin.js` | The private Admin screen (Profile → Admin screen): the password form (`admRun`, `admGate`) and the list of students (`adminPage`) and one student's page (`adminStudent`; `admClean` drops broken data first). See `docs/admin.md` |
 | `js/account.js` | Sign in, sign out, syncing progress with the cloud (`syncNow`), the warning bar when a cloud save fails (`syncBar`), keeping the saved data under the Worker's 200,000-character limit (`slimDoc`), syncing the "boxes" (`XB`, `xNote`, see below), the daily AI allowance bar |
 | `js/main.js` | Tab bar, reopening the last screen after a reload, and starting the app (`load().then(start)`). **Must stay last** |
 
