@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### More natural voices in AI Training (2026-12-23)
+Eldar found the voices in AI Training robotic and wanted a free improvement. Before, the app took the first English voices on the device's list and changed their pitch. Now `lsPick` ranks the voices by name (natural and premium ones first, joke voices never), matches women and men where the device tells them apart, and keeps the normal pitch. It also found a bug: a whole paragraph was sent as one text with stray commas between sentences; now each sentence is read by itself. If an online voice fails, a voice on the device takes over. *Play again* and *Listen to it* in AI Training use the same voices. The names come from the open list of the Readium Speech project. The Words tab still uses the device's standard voice (`sayWord`).
+
 ### New Grammar tab (2026-12-23)
 Eldar didn't like the look of the Grammar library page and wanted all the topics right on the Grammar tab, under the green Continue card. Claude drew three options ([the drawings](https://claude.ai/artifact/NNxpxxZDKy7M6SVHeneSk8)): A grouped list, B word tiles, C by level. Eldar chose A. The separate library page (`grLib`) and its level filter are gone; each row shows the topic's levels instead. The same day Eldar asked for the level filter back (now a small *Level* button next to the search), and for the Continue card to change only when a student starts a lesson, not when they open a topic. The current topic's list of blocks moved off the tab: it is on the topic's own page.
 

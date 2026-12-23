@@ -7,27 +7,57 @@
 // recognition, or typed, and the AI gives a 0–5 estimate and feedback, "speakcheck"). Pronunciation is not scored.
 
 // ===== SPEECH OUT (the phone's voice) =====
-// Reads lines one sentence at a time (long texts can stop halfway on some phones). Two speakers get two voices when the
-// device has more than one English voice, and a different pitch either way. Returns a stop function.
-let LSV=[];
-function lsVoices(){try{LSV=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){LSV=[]}return LSV}
-if(typeof speechSynthesis!="undefined"){try{speechSynthesis.onvoiceschanged=lsVoices}catch(e){}}
+// The device's own voices are free, but some sound much better than others. lsPick chooses the most natural ones, and the
+// pitch stays as it is, because changing it sounds robotic. Checks: node tools/check-voices.js
+// Names of women's and men's voices on Windows, Edge, Chrome, iPhone and Mac. Android gives no names, only the language.
+const LSF=/\b(Emma|Ava|Jenny|Aria|Michelle|Sonia|Libby|Zoe|Allison|Nicky|Samantha|Joelle|Kate|Stephanie|Serena|Martha|Susan|Zira|Hazel|Karen|Catherine|Natasha|Moira|Tessa|Fiona|Female)(Multilingual)?\b|^Google US English$/i,
+ LSM=/\b(Andrew|Brian|Guy|Eric|Steffan|Christopher|Roger|Ryan|Thomas|Evan|Nathan|Tom|Alex|Aaron|Jamie|Oliver|Daniel|Arthur|David|Mark|George|James|William|Lee|Gordon|Male)(Multilingual)?\b/i,
+ // Joke voices, children's voices and very old robotic ones: used only when there is nothing else
+ LSX=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Jacques|Reed|Rocko|Sandy|Shelley|Ana|Maisie|eSpeak)\b/i;
+const lsSex=v=>LSF.test(v.name)?"f":LSM.test(v.name)?"m":"";
+// How natural a voice is likely to sound (4 = best, 0 = avoid); then American, British and other accents, in this order
+const lsRank=v=>{const l=v.lang.replace("_","-"),n=v.name,q=LSX.test(n)?0:/natural|premium/i.test(n)?4:/enhanced|^Google |^Alex$/i.test(n)?3:lsSex(v)?2:1;return q*10+(/^en-US/i.test(l)?3:/^en-GB/i.test(l)?2:/^en-(AU|CA|IE|NZ)/i.test(l)?1:-20)};
+// One {voice, pitch} per speaker ({g: "f" or "m"}). Two speakers get two different voices when there are two. Only when
+// those voices may sound the same (Android, or one voice on the device) the man's is a little lower, to tell them apart.
+function lsPick(voices,speakers){
+ const vs=voices.filter(v=>/^en([-_]|$)/i.test(v.lang)).sort((a,b)=>lsRank(b)-lsRank(a)),used=[];
+ const out=speakers.map(s=>{const left=vs.filter(v=>!used.includes(v)),v=left.find(x=>lsSex(x)==s.g&&lsRank(x)>0)||left[0]||vs[0]||null;used.push(v);return {voice:v,pitch:1}});
+ if(out.length>1){const [a,b]=out.map(o=>o.voice?lsSex(o.voice):"");if(!a||!b||a==b)out[speakers[0].g=="m"&&speakers[1].g!="m"?0:1].pitch=.88}
+ return out;
+}
+// Splits a text into sentences ("Dr. Lane" and "3.5" stay whole). Very long sentences are cut at a comma, because Google's
+// voices in Chrome can stop for good after about 14 seconds of one text.
+function lsSentences(t){
+ const cut=s=>{if(s.length<=180)return [s];const c=[...s.matchAll(/[,;:] /g)].map(m=>m.index+1).sort((a,b)=>Math.abs(a-s.length/2)-Math.abs(b-s.length/2))[0];return c?[...cut(s.slice(0,c)),...cut(s.slice(c+1))]:[s]};
+ return String(t||"").replace(/\s+/g," ").trim().replace(/(\S+) (?=["“‘(]?[A-Z0-9])/g,(m,w)=>/[.!?]["”’')]*$/.test(w)&&!/^["“‘(]*(Dr|Mr|Mrs|Ms|Prof|St|[A-Z](\.[A-Z])*)\.$/.test(w)?w+"\n":m).split("\n").filter(Boolean).flatMap(cut);
+}
+// Browsers give the list of voices a moment after the page opens, so ask for it early.
+const lsVoices=()=>{try{return speechSynthesis.getVoices()}catch(e){return []}};
+if(typeof speechSynthesis!="undefined")lsVoices();
+let LSRUN=0,LSU=null; // the reading that is on now, and its sentence (Chrome can lose a sentence that nothing points to)
+function lsStop(){LSRUN++;try{speechSynthesis.cancel()}catch(e){}}
+// Reads lines one sentence at a time. speakers: [{g}], a line's s is its speaker. A new reading ends the one before.
+// Returns a stop function.
 function lsSpeak(lines,speakers,onDone){
- const vs=LSV.length?LSV:lsVoices(),us=vs.filter(v=>/en[-_]US/i.test(v.lang)),pool=us.length>1?us:vs;
- const parts=[];lines.forEach(l=>sentencesOf(l.t).forEach(t=>parts.push({s:l.s,t})));
- let i=0,stopped=false;const g=GEN;
+ const sp=speakers&&speakers.length?speakers:[{}],parts=[];lines.forEach(l=>lsSentences(l.t).forEach(t=>parts.push({s:l.s,t})));
+ lsStop();
+ let i=0,pick=lsPick(lsVoices(),sp);const g=GEN,run=LSRUN;
  const next=()=>{
-  if(stopped)return;if(g!==GEN){stopped=true;try{speechSynthesis.cancel()}catch(e){}return} // the student left the screen
+  if(run!==LSRUN)return;if(g!==GEN){lsStop();return} // the student left the screen
   if(i>=parts.length){onDone&&onDone();return}
-  const p=parts[i++],sp=(speakers||[])[p.s]||{},u=new SpeechSynthesisUtterance(p.t);
-  u.lang="en-US";u.rate=.95;u.pitch=sp.g=="m"?.85:1.1;
-  if(pool.length)u.voice=pool[Math.min(p.s,pool.length-1)];
-  u.onend=()=>setTimeout(next,p.s!==(parts[i]||{}).s?450:150);u.onerror=u.onend;
+  const p=parts[i++],k=pick[p.s]||pick[0],u=LSU=new SpeechSynthesisUtterance(p.t);
+  u.lang=k.voice?k.voice.lang.replace("_","-"):"en-US";u.rate=.95;u.pitch=k.pitch;if(k.voice)u.voice=k.voice;
+  u.onend=()=>setTimeout(next,p.s!==(parts[i]||{}).s?450:150);
+  u.onerror=e=>{
+   if(run!==LSRUN)return;
+   if(e&&(e.error=="interrupted"||e.error=="canceled"))i=parts.length; // something else stopped the sound
+   else if(k.voice&&k.voice.localService===false){pick=lsPick(lsVoices().filter(v=>v.localService!==false),sp);i--} // an online voice failed: use the device's
+   u.onend();
+  };
   speechSynthesis.speak(u);
  };
- try{speechSynthesis.cancel()}catch(e){}
  next();
- return ()=>{stopped=true;try{speechSynthesis.cancel()}catch(e){}};
+ return ()=>{if(run===LSRUN)lsStop()};
 }
 // Words of a text for comparing (lower case, no punctuation, numbers kept)
 const lsWords=t=>String(t||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(Boolean);
@@ -122,7 +152,7 @@ function alResponse(items,again){
   app.innerHTML=lsShell("AI Training · Listening","Listen and Choose a Response",`<div class="wc pr-sc"><b>${n} / ${items.length}</b><span class="muted">correct</span></div>
   <div class="lc">${items.map((x,j)=>`<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${esc(x.prompt)}</b><span>${got[j]===x.answer?"✓ ":"✗ "}${esc(x.options[x.answer])}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`).join("")}</div>
   <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="alb">Back</button><button class="btn" id="aln">New task</button></div>`);
-  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>sayWord(items[+b.dataset.j].prompt));
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>lsSpeak([{s:0,t:items[+b.dataset.j].prompt}],[{g:+b.dataset.j%2?"m":"f"}]));
   document.getElementById("alb").onclick=goBack;document.getElementById("aln").onclick=again;
  };
  const draw=heard=>{
@@ -175,7 +205,7 @@ function asRepeat(r,again,o){
   app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${cnt} sentences (words only, not pronunciation)${o&&said.length<cnt?". Skipped ones count as 0.":""}</span></div>
   <div class="lc">${S.map((t,j)=>{const x=res[j];return `<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${x?asMarked(t,x.ok):esc(t)}</b><span>${x?x.band+" / 5"+(x.said?" · you said: "+esc(x.said):""):"skipped"}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`}).join("")}</div>
   <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">${o?"Try again":"New task"}</button></div>`);
-  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>o?spPlay(o.clips[+b.dataset.j]):sayWord(S[+b.dataset.j]));
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>o?spPlay(o.clips[+b.dataset.j]):play(+b.dataset.j));
   document.getElementById("asb").onclick=goBack;document.getElementById("asn").onclick=again;
  };
  const draw=(state,said)=>{
@@ -237,7 +267,7 @@ function asInterview(r,again,o){
   const p=document.getElementById("asp");if(p)p.onclick=()=>{if(xm){p.disabled=true;heard[i]=1}q.audio&&o?spPlay(q.audio,ok=>{if(!ok&&tok===GEN){say=false;draw(state,ans,fb)}}):lsSpeak([{s:0,t:q.q}],[{g:"f"}])};
   const w=document.getElementById("asw");if(w)w.onclick=()=>{document.getElementById("asq").textContent=q.q;document.getElementById("asq").classList.remove("muted");w.remove()};
   const rr=document.getElementById("asr");if(rr)rr.onclick=()=>{
-   try{speechSynthesis.cancel()}catch(e){}if(o)spStop();
+   lsStop();if(o)spStop();
    let txt="",left=AS_SECS;draw("rec");const end2=()=>{stopAll();setTimeout(()=>{const e=document.getElementById("ast");const v=(txt||(e?e.textContent:"")).trim();draw("type",v);const a=document.getElementById("asi");if(a)a.value=v},400)};
    mic=lsListen((f,inter)=>{txt=f;const e=document.getElementById("ast");if(e)e.textContent=(f+" "+inter).trim()},()=>{stopAll();draw("type","")});
    timer=setInterval(()=>{if(tok!==GEN){stopAll();return}left--;const t=document.getElementById("astm");if(t)t.textContent=fmt(Math.max(0,left));if(left==10)srSay("10 seconds left");if(left<=0)end2()},1000);
@@ -260,5 +290,5 @@ function asInterview(r,again,o){
 function asFb(ans,f,q){
  return `<div class="wc"><p class="eyebrow" style="margin-top:0">WHAT YOU SAID</p><p style="margin:0">${esc(ans)}</p></div>
  ${f.err?`<div class="pr-fb amb" role="status"><span>${esc(f.err)}</span></div>`:`<div class="wc"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(f.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate from the words only. Pronunciation and fluency are not scored.</p><p style="margin:0">${esc(f.feedback)}</p>${f.better?`<details class="ga" style="margin:10px 0 0"><summary>A stronger version of your answer</summary><p style="margin:6px 0 0">${esc(f.better)}</p></details>`:""}</div>`}
- ${q.sample?`<details class="wc"><summary>Sample answer</summary><p style="margin:8px 0 0">${wrap(q.sample)}</p><button class="lnk" onclick="sayWord(this.dataset.t)" data-t="${esc(q.sample)}">${inIcon("sound")} Listen to it</button></details>`:""}`;
+ ${q.sample?`<details class="wc"><summary>Sample answer</summary><p style="margin:8px 0 0">${wrap(q.sample)}</p><button class="lnk" onclick="lsSpeak([{s:0,t:this.dataset.t}],[{g:'f'}])" data-t="${esc(q.sample)}">${inIcon("sound")} Listen to it</button></details>`:""}`;
 }

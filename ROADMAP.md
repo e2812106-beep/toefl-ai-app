@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **new Grammar tab: all 17 topics in groups under the Continue card**._
+_Last updated: 2026-12-23, **AI Training reads with the most natural free voices**._
 
 ---
 
@@ -20,7 +20,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | Part | What's live |
 |---|---|
 | **Mock exam** | 10 original tests (2026-12-16) in each of Reading, Listening, Writing (Build a Sentence, E-mail, Academic Discussion) and Speaking. Recordings are made with Kokoro. Reading and Listening tests can be paused and continued. **Full Exam** (2026-12-23): all four sections in about 90 minutes, with exercises the student hasn't done, pause and continue, AI marking and an overall band. 3 exam-only tests. |
-| **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud) and Speaking |
+| **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud, with its most natural voice since 2026-12-23) and Speaking |
 | **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
@@ -84,6 +84,9 @@ The big steps from now to selling the app, in this order:
 - **No backup Reading tests.** If `tests/reading.json` can't be loaded, the Reading Section and Random exam show the error with a *Try again* button.
 - **Answers are public** (see the launch plan, step 3).
 
+### AI Training
+- **The voices depend on the student's device.** Microsoft Edge on a computer has the best ones. Many Android phones offer one voice per accent, so in a conversation one speaker is American and the other British, and the man's voice is a little lower.
+
 ### Words
 - **No English voice on the phone:** the listening card then needs "Can't listen now? Show the word".
 - **Words added by hand have no example sentence**, so at the typing level they are asked as "type the English for this Russian".
@@ -102,7 +105,7 @@ The big steps from now to selling the app, in this order:
 - **Two icons share the name `i-check`.** `js/grammar.js` adds its own (a tick inside a circle) next to the plain tick in `index.html`, and the browser uses the Grammar one everywhere. New screens that need a plain tick draw it themselves. Before renaming one, check every place that uses `#i-check`.
 - **Dark mode and fixed colours.** New CSS that uses fixed colours (like `#fff`) instead of the variables (`var(--surface)`) can look wrong in dark mode. Check new screens in dark mode too.
 - **Old copies in the browser.** After an update, a student may need to reload once.
-- **Few automatic tests.** Only the content files and the vocabulary practice rules have automatic checks. The screens are checked by hand on a phone-sized screen.
+- **Few automatic tests.** Only the content files, the vocabulary practice rules and the choice of voices have automatic checks. The screens are checked by hand on a phone-sized screen.
 - **Russian explanations cover Grammar, test mistake explanations and writing, speaking and sentence feedback.** The rest of the app's screens are in English.
 
 ---
@@ -121,7 +124,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 **Content**
 - **Only original content** (2026-12-16). New tests must not be close in topic to the old ones. Exam guide and templates: original words, positive and professional, straight to the point. No links to outside websites.
 - **Old tests are archived** in the private repo `toefl-content-archive`. New audio goes in `audio/v2/`, so no phone can play an old cached clip. Old results never mark the new tests as done, but old scores still count in the estimate (`TED`, see `docs/tests.md`).
-- **Voices: Kokoro** (free, made offline). Cloudflare's paid-by-allowance voices would use up the students' daily AI (2026-12-12). AI Training uses the phone's own voice and speech recognition, for the same reason.
+- **Voices: Kokoro** (free, made offline). Cloudflare's paid-by-allowance voices would use up the students' daily AI (2026-12-12). AI Training uses the phone's own voice and speech recognition, for the same reason. **Nothing paid for now** (Eldar, 2026-12-23): the app picks the most natural free voice on the device; an online voice (Deepgram Aura on Cloudflare) is an idea for later.
 - **Test content lives in JSON files** in this repo (2026-12-01). Listening audio is one clip per recording.
 - **A Reading `sentence` answer must not follow a quote that ends in a period** (`fat."`), because the app's sentence splitter then starts the next sentence with the quote mark.
 - **Check every new Reading test:** every answer word in Complete the Words must really be blanked in the passage, the hidden letters must match the answer, and answers must match the passage.
