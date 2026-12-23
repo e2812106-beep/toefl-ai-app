@@ -21,10 +21,14 @@ function wSrc(){
  return {textMenu:"from AI Training",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen"}[k]||"";
 }
 function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
-function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px"}
+function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px";
+ // On a page with buttons fixed above the tab bar (.in-acts, the academic word page) the popup must not hide behind them:
+ // open it above the word, or scroll the page if there is no room above.
+ const a=document.querySelector(".in-acts"),over=a?r.bottom+16+p.offsetHeight-a.getBoundingClientRect().top:0;
+ if(over>0){if(r.top-p.offsetHeight-16>0)p.style.top=(r.top+scrollY-p.offsetHeight-8)+"px";else scrollBy(0,over)}}
 document.addEventListener("click",e=>{
  const sp=e.target.closest(".w");
- if(sp){const o=sp.closest(".opt,.sn");if(o&&!o.classList.contains("locked")){closePop();return}lookup(sp);return}
+ if(sp){const o=sp.closest(".opt,.sn");if(o&&!o.classList.contains("locked")){closePop();return}if(sp.dataset.aw!=null)awPop(sp);else lookup(sp);return} // awPop: a word of an Academic word family (js/academic.js)
  if(!e.target.closest(".pop"))closePop();
 },true);
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closePop()});
