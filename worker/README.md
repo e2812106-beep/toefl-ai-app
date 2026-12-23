@@ -73,6 +73,6 @@ This is worked out from the code. It is not an exact copy of the real table defi
 | `admin_auth` | `student_id`, `salt`, `hash` (of the admin password's fingerprint), `fails`, `fail_ts` (wrong tries). Created 2026-12-23 |
 | `admin_sessions` | `token_hash`, `student_id`, `expires`. Created 2026-12-23. The exact definitions of both tables are in `tools/check-admin.js` |
 
-To add a student, add a row to `students` in the D1 console in Cloudflare.
+To add a student, use the app: Profile → Admin screen → *Add a student*.
 
 There are no secret keys in this file. Workers AI and D1 are connected through the bindings above.

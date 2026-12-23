@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### Admin screen (2026-12-23)
+Eldar asked for a private screen under Profile. Claude proposed four parts and Eldar agreed to all: the list of students, one student's page, AI use today, managing students (PRs 113–116). It has its own password, checked by the Worker. The texts students write were left out on purpose. How it works: `docs/admin.md`.
+
 ### More natural voices in AI Training (2026-12-23)
 Eldar found the voices in AI Training robotic and wanted a free improvement. Before, the app took the first English voices on the device's list and changed their pitch. Now `lsPick` ranks the voices by name (natural and premium ones first, joke voices never), matches women and men where the device tells them apart, and keeps the normal pitch. It also found a bug: a whole paragraph was sent as one text with stray commas between sentences; now each sentence is read by itself. If an online voice fails, a voice on the device takes over. *Play again* and *Listen to it* in AI Training use the same voices. The names come from the open list of the Readium Speech project. The Words tab still uses the device's standard voice (`sayWord`).
 

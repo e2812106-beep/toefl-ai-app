@@ -44,6 +44,17 @@ const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first
  // AI use: today's units per account and in total
  const today=new Date().toISOString().slice(0,10);db.prepare("INSERT INTO ai_usage VALUES (2,?,120.5),(3,?,30),(2,'2020-01-01',999)").run(today,today);
  const u=(await call("TESTA","admin_usage",{token})).j;assert.equal(u.days.length,7);assert.deepEqual(u.days[6],{day:today,used:150.5});assert.equal(u.students[0].id,2);assert.equal(u.students.length,3);
+ // managing: a new student can sign in; a new code replaces the old one; a paused student can't sign in; the progress stays
+ const good=/^[A-HJKMNP-Z2-9]{5}$/,a1=await call("TESTA","admin_add",{token,label:"  New   One ",limit:500});assert(good.test(a1.j.code));assert.equal(a1.j.label,"New One");
+ const li=await call(a1.j.code,"login");assert.equal(li.s,200);assert.equal(li.j.admin,false);assert.equal(li.j.quota.limit,500);
+ for(const x of [{label:"",limit:1},{label:"x".repeat(41),limit:1},{label:"A",limit:-1},{label:"A",limit:1.5},{label:"A"},{label:5,limit:1}])assert.equal((await call("TESTA","admin_add",{token,...x})).s,400);
+ const nc=(await call("TESTA","admin_newcode",{token,id:3})).j.code;assert(good.test(nc));assert.equal((await call("TESTC","login")).s,401);assert.equal((await call(nc,"login")).s,200);
+ await call("TESTA","admin_update",{token,id:3,active:false});assert.equal((await call(nc,"login")).s,401);
+ await call("TESTA","admin_update",{token,id:3,active:true});assert.equal((await call(nc,"login")).s,200);
+ await call("TESTA","admin_update",{token,id:3,limit:0});assert.equal((await call(nc,"login")).j.quota.limit,0);
+ for(const x of [{active:false},{limit:5},{active:1}])assert.equal((await call("TESTA","admin_update",{token,id:1,...x})).s,400); // never the admin's own account
+ assert.equal((await call("TESTA","admin_newcode",{token,id:1})).s,400);assert.equal((await call("TESTA","admin_update",{token,id:3,active:1})).s,400);
+ assert.equal(db.prepare("SELECT count(*) n FROM progress WHERE student_id=2").get().n,1);
  // a stolen token is useless with a student's code
  assert.equal((await call("TESTB","admin_list",{token})).s,403);
  // wrong passwords lock the sign-in, even for the right one; the open session keeps working

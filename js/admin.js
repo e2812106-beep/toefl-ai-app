@@ -83,11 +83,13 @@ function adminPage(){rs("adminPage");
   <div class="in-stats"><div><b>${all.length}</b><span>Students</span></div><div><b>${act.length}</b><span>Active this week</span></div><div><b>${quiet.length}</b><span>Quiet for a week</span></div></div>
   ${chips("af",[["all","All",all.length],["act","Active",act.length],["quiet","Quiet",quiet.length]],ADMF,"Which students")}
   <div class="lc" id="al"></div>
+  <button class="btn" id="ad">Add a student</button>
   <div class="lc"><button class="in-row" id="au">${inIcon("ai","mi in-ic")}<span class="in-tx"><b>AI use today</b><span>Per student and in total</span></span>${inIcon("go","in-chev")}</button></div>
   <button class="btn alt" id="lk">Lock the admin screen</button></div>`;
   const paint=()=>{const l=ADMF=="act"?act:ADMF=="quiet"?quiet:all;document.getElementById("al").innerHTML=l.map(row).join("")||'<p class="muted" style="margin:0;padding:16px">Nobody here.</p>'};
   document.getElementById("al").onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(()=>adminStudent(+b.dataset.id))};
   paint();onChips("af",k=>{ADMF=k;paint()});
+  document.getElementById("ad").onclick=()=>go(adminAdd);
   document.getElementById("au").onclick=()=>go(adminUsage);
   document.getElementById("lk").onclick=()=>{const t=admTok();admForget();callAI({task:"admin_lock",token:t}).catch(()=>{});goBack()};
  });
@@ -122,7 +124,12 @@ function adminStudent(id){
   <div class="lc">${line("words","Words saved","",rt(admNum(r.words)))}${line("book","Academic words learned","",rt(admNum(r.acad)))}</div>
   <div class="lc" id="ag"><p class="muted" style="margin:0;padding:16px">Loading the grammar topics…</p></div>
   ${secHead("Reading, Listening and Full Exam results")}
-  <div class="lc" id="at"></div></div>`;
+  <div class="lc" id="at"></div>
+  ${r.admin?"":`${secHead("Manage")}
+  <div class="wc"><label class="fl" for="ml">AI units a day</label><div style="display:flex;gap:10px"><input class="fld" type="number" id="ml" min="0" max="10000" step="100" inputmode="numeric" value="${admNum(r.limit)}" style="flex:1;min-width:0"><button class="btn" id="ms" style="flex:none;margin:0">Save</button></div><p class="muted" id="mm" role="status" style="margin:10px 0 0;font-size:14px">Most students have 1,000. 0 turns AI off.</p></div>
+  <div class="lc sl"><button class="lr" id="mc">${ico("lock")}<span class="lab">Make a new code<small class="lsub">If the old one is lost. The progress stays.</small></span>${ico("go","chev")}</button>
+  <button class="lr${r.active?" out":""}" id="mp">${ico(r.active?"out":"play")}<span class="lab">${r.active?"Pause this account":"Switch this account on again"}<small class="lsub">${r.active?"The student can't sign in. Nothing is deleted.":"The student can sign in with the same code."}</small></span></button></div>`}</div>`;
+  if(!r.admin)admManage(id,r);
   const paint=()=>{const l=all?tests:tests.slice(0,5);
    document.getElementById("at").innerHTML=(l.map(x=>line("chart",x.t,admDate(x.d)+" · "+x.s,band(x.b))).join("")||'<p class="muted" style="margin:0;padding:16px">No finished tests yet.</p>')+(tests.length>l.length?`<button class="in-row in-lk" id="am5"><span class="in-tx"><b>Show all ${tests.length}</b></span>${inIcon("go","in-chev")}</button>`:"");
    const b=document.getElementById("am5");if(b)b.onclick=()=>{all=true;paint()}};
@@ -141,10 +148,56 @@ function adminUsage(){
   const pc=(a,b)=>b>0?Math.min(100,Math.round(100*a/b)):0,bar=(a,b)=>`<span class="pb" style="display:block;height:6px"><i style="width:${pc(a,b)}%"></i></span>`;
   const on=(r.students||[]).filter(s=>s.used>0),max=(r.students||[]).filter(s=>s.active).reduce((n,s)=>n+admNum(s.limit),0);
   app.innerHTML=`<div class="pg">${backHead("Admin","AI use today",`Starts again at ${aiReset()} (your time)`)}
-  <div class="wc"><div class="in-pt"><p>${f(tot)} <span>of ${f(free)} free units</span></p><span>${pc(tot,free)}%</span></div><div style="margin:12px 0 0">${bar(tot,free)}</div><p class="muted" style="margin:12px 0 0;font-size:14px">When the free units run out, AI stops for everyone until the next day. Nothing is charged. ${max>free?`If everyone used their full limit, it would be ${f(max)} units, more than the free amount.`:`Even if everyone used their full limit (${f(max)} units), it would fit.`} Other projects on your Cloudflare account share these units and aren't counted here.</p></div>
+  <div class="wc"><div class="in-pt"><p>${f(tot)} <span>of ${f(free)} free units</span></p><span>${pc(tot,free)}%</span></div><div style="margin:12px 0 0">${bar(tot,free)}</div><p class="muted" style="margin:12px 0 0;font-size:14px">When the free units run out, AI stops for everyone until the next day. On the free Cloudflare plan nothing is charged. ${max>free?`If everyone used their full limit, it would be ${f(max)} units, more than the free amount.`:`Even if everyone used their full limit (${f(max)} units), it would fit.`} Other projects on your Cloudflare account share these units and aren't counted here.</p></div>
   ${secHead("Who used AI today")}
   <div class="lc">${on.map(s=>`<div class="in-row" style="cursor:default"><span class="in-tx in-sb"><span class="in-sbt"><b>${esc(s.label)}${s.admin?" (you)":""}</b><span>${f(s.used)} of ${f(s.limit)}</span></span>${bar(admNum(s.used),admNum(s.limit))}</span></div>`).join("")||'<p class="muted" style="margin:0;padding:16px">Nobody has used AI today.</p>'}</div>
   ${secHead("Last 7 days","Total units")}
   <div class="lc">${[...ds].reverse().map((d,i)=>`<div class="in-row" style="cursor:default;min-height:44px;padding:10px 16px"><span class="in-tx"><b style="font-weight:500">${i==0?"Today":esc(new Date(d.day+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"}))}</b></span><span class="in-rt">${f(d.used)}</span></div>`).join("")}</div></div>`;
  });
+}
+// A change on the server. If the 12 hours are over, the page is drawn again and asks for the password.
+async function admDo(task){
+ try{return await callAI({...task,token:admTok()})}
+ catch(e){if(e&&e.detail=="admin locked"){admForget();GEN++;R[idx]()}else alert(e&&e.message=="auth"?"Please sign in again.":"That didn't work. Check your internet and look at the page again before you repeat it.");return null}
+}
+function admManage(id,r){
+ const el=x=>document.getElementById(x),name=String(r.label);
+ el("ms").onclick=async()=>{
+  const v=el("ml").value.trim(),n=+v,m=el("mm"),b=el("ms");
+  if(v===""||!Number.isInteger(n)||n<0||n>10000){m.textContent="Enter a whole number from 0 to 10,000.";return}
+  b.disabled=true;const x=await admDo({task:"admin_update",id,limit:n});b.disabled=false;if(x)m.textContent="Saved. It works from the next AI request.";
+ };
+ el("mc").onclick=async()=>{
+  if(!confirm(`Make a new code for ${name}? The old code stops working at once, on all devices.`))return;
+  const tok=GEN,b=el("mc");b.disabled=true;const x=await admDo({task:"admin_newcode",id});b.disabled=false;
+  if(x&&tok===GEN)swap(()=>admCode(name,x.code,()=>swap(()=>adminStudent(id))));
+ };
+ el("mp").onclick=async()=>{
+  if(r.active&&!confirm(`Pause ${name}'s account? The student is signed out and can't sign in until you switch it on again.`))return;
+  const tok=GEN,b=el("mp");b.disabled=true;const x=await admDo({task:"admin_update",id,active:!r.active});b.disabled=false;
+  if(x&&tok===GEN)swap(()=>adminStudent(id));
+ };
+}
+function adminAdd(){
+ const head=backHead("Admin","Add a student");
+ app.innerHTML=`<div class="pg">${head}<form class="wc" id="nf"><label class="fl" for="nn">Name</label><input class="fld" id="nn" maxlength="40" autocomplete="off"><p class="muted" style="margin:6px 0 0;font-size:14px">The student sees this name in the app. A first name is enough.</p>
+ <label class="fl" for="nl" style="margin-top:16px">AI units a day</label><input class="fld" type="number" id="nl" min="0" max="10000" step="100" inputmode="numeric" value="1000"><p class="warn" id="nm" role="alert" style="margin:10px 0 0" hidden></p>
+ <button class="btn" id="nb" type="submit" style="width:100%;margin-top:16px">Add and make a code</button></form></div>`;
+ const nn=document.getElementById("nn"),m=document.getElementById("nm"),b=document.getElementById("nb"),tok=GEN;
+ document.getElementById("nf").onsubmit=async e=>{
+  e.preventDefault();m.hidden=true;
+  const label=nn.value.trim(),v=document.getElementById("nl").value.trim(),limit=+v;
+  if(!label||v===""||!Number.isInteger(limit)||limit<0||limit>10000){m.textContent=label?"The AI units must be a whole number from 0 to 10,000.":"Enter a name.";m.hidden=false;return}
+  b.disabled=true;const x=await admDo({task:"admin_add",label,limit});b.disabled=false;
+  if(x&&tok===GEN)swap(()=>admCode(x.label,x.code,goBack));
+ };
+ nn.focus();
+}
+// Shows a new code. It is shown only once: the app never gets it again.
+function admCode(name,code,done){
+ app.innerHTML=`<div class="pg">${backHead("Admin","New code",name)}<div class="wc" style="text-align:center"><p class="muted" style="margin:0">Give this code to the student</p><p style="font:800 40px/1.3 var(--hf);letter-spacing:.14em;margin:8px 0;user-select:all">${esc(code)}</p><p class="muted" style="margin:0;font-size:14px">Copy it now: it isn't shown again. If it gets lost, you can make a new one on the student's page.</p></div>
+ <button class="btn" id="cc">Copy the code</button><button class="btn alt" id="cd">Done</button></div>`;
+ const c=document.getElementById("cc");
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(code);c.textContent="Copied ✓"}catch(e){c.textContent="Couldn't copy. Please write it down."}};
+ document.getElementById("cd").onclick=done;
 }
