@@ -18,16 +18,18 @@ function score(){let r=0,t=0;S.items.forEach((it,i)=>{const a=S.ans[i];
  if(it.k=="mc"){t++;if(it.q.kind=="sentence"?(a||"")==it.q.correct.trim():a!=null&&"ABCD"[a]==it.q.correct)r++}
  else it.bl.forEach((b,k)=>{t++;if(a&&(a[k]||"").trim().toLowerCase()==b.ans.toLowerCase())r++})});return{r,t}}
 const done=i=>{const a=S.ans[i],it=S.items[i];return it.k=="mc"?a!=null:!!a&&it.bl.every((b,k)=>(a[k]||"").length==b.ans.length)};
-// Recommended next: a section with no results yet comes first (Reading, Listening, Writing);
+// Recommended next: a section with no results yet comes first (Reading, Listening, Writing, Speaking);
 // otherwise the section with the lowest band. Then the first test in it that isn't done yet.
 function recPick(sc,rn,ln){
  const did=n=>P.some(x=>x.name===n&&pNow(x)),first=(ns,f)=>ns.find(n=>!did(f(n)))||ns[0];
- let k=["R","L","W"].find(x=>sc[x]==null);
- if(!k)k=["R","L","W"].reduce((a,x)=>sc[x]<sc[a]?x:a,"R");
+ let k=["R","L","W","S"].find(x=>sc[x]==null);
+ if(!k)k=["R","L","W","S"].reduce((a,x)=>sc[x]<sc[a]?x:a,"R");
  const why=sc[k]==null?"You haven't tried this section yet.":"Your weakest section right now.";
  if(k=="R"&&rn.length){const n=first(rn,x=>x);return {t:`Reading \u00B7 ${n}`,x:`${why} Two adaptive modules, about 30 minutes.`,go:()=>go(()=>intro(n))}}
  if(k=="L"){if(!ln)return {t:"Listening",x:`${why} Pick a test with audio. Use headphones.`,go:()=>go(listenTests)};const n=first(ln,x=>"Listening \u00B7 "+x);return {t:`Listening \u00B7 ${n}`,x:`${why} Two modules with audio, about 30 minutes. Use headphones.`,go:()=>{go(()=>lIntro(n))}}}
  const W=wDone(),em=(W.em||{}),ds=(W.ds||{});
+ if(k=="S"){const n=SPD?SPD.tests.length:10,i=[...Array(n).keys()].find(i=>spkBand((W.spr||{})[i],(W.spi||{})[i])==null)||0; // a test counts when both parts have a score
+  return {t:`Speaking \u00B7 Test ${i+1}`,x:`${why} Repeat 7 sentences, then answer 4 interview questions.`,go:()=>go(()=>spTest(i))}}
  const ne=EMD&&EMD.tests?EMD.tests.length:16,nd=DSD&&DSD.tests?DSD.tests.length:25; // the loaded files decide (js/writing.js); the numbers are only for before they load
  const ei=[...Array(ne).keys()].find(i=>em[i]==null),di=[...Array(nd).keys()].find(i=>ds[i]==null);
  if(ei!=null)return {t:`Write an E-mail \u00B7 Test ${ei+1}`,x:`${why} One e-mail, 7 minutes, with AI feedback.`,go:()=>go(()=>emRun(ei))};
@@ -50,7 +52,7 @@ function examMenu(){rs("examMenu");
  ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length),b("R"))}
  ${hubRow("ls","head","Listening","Timed listening tests with audio",0,b("L"))}
  ${hubRow("wr","pencil","Writing",`${wd} ${wd==1?"task":"tasks"} done`,0,b("W"))}
- ${hubRow("sp","mic","Speaking",spd?`${spd} ${spd==1?"test":"tests"} done`:"Listen and Repeat, Take an Interview")}
+ ${hubRow("sp","mic","Speaking",spd?`${spd} ${spd==1?"test":"tests"} done`:"Listen and Repeat, Take an Interview",null,b("S"))}
  </div></div>
  <div><div class="sh2"><h2>AI Training</h2><span>New tasks made by AI</span></div><div class="lc">
  ${hubRow("ai","ai","Reading","A new reading task in the exam format")}

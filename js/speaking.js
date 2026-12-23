@@ -37,7 +37,7 @@ function speakTests(){rs("speakTests");
   app.innerHTML=`<div class="pg">${head(`${T.length} tests · ${dn?dn+" done":"none done yet"}`)}
   <div class="in-tip"><svg class="mi" aria-hidden="true"><use href="#i-mic"/></svg><p>Use headphones in a quiet place. Each test: <b>Listen and Repeat</b> (7 sentences) and <b>Take an Interview</b> (4 questions, 45 seconds each).</p></div>
   <div class="in-tiles">${T.map((t,i)=>{const r=R[i],q=I[i],both=r!=null&&q!=null,one=r!=null||q!=null;
-   return testTile({n:spNum(t)||i+1,status:both?"done":one?"paused":"new",chip:"1 of 2",band:"Done",attrs:`data-i="${i}"`})}).join("")}</div>
+   return testTile({n:spNum(t)||i+1,status:both?"done":one?"paused":"new",chip:"1 of 2",band:both?bandTxt(spkBand(r,q))==="–"?"Done":bandTxt(spkBand(r,q)):"",attrs:`data-i="${i}"`})}).join("")}</div>
   <div class="in-leg"><span><i class="ok"></i>Both parts done</span><span><i class="amb"></i>One part done</span><span><i></i>New</span></div></div>`;
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;go(()=>spTest(i))});
  }).catch(()=>{
@@ -54,6 +54,7 @@ function spTest(i){
   const W=wDone(),r=(W.spr||{})[i],q=(W.spi||{})[i],rec=lsRecOK(),ey="Speaking · "+t.name;
   app.innerHTML=`<div class="pg">${backHead("TOEFL · Speaking Section",t.name,"Two tasks, like the 2026 exam")}
   <div class="lc">${listRow({n:"1",title:"Listen and Repeat",sub:"7 sentences to say back",status:r!=null?"done":"new",chip:spSc(r),attrs:'data-p="r"'})}${listRow({n:"2",title:"Take an Interview",sub:"4 questions · 45 seconds each",status:q!=null?"done":"new",chip:spSc(q),attrs:'data-p="i"'})}</div>
+  ${spkBand(r,q)!=null?`<div class="wc"><p class="lb" style="margin:0">Estimated band for this test</p><p style="margin:6px 0 0"><b class="big">${bandTxt(spkBand(r,q))}</b> / 6</p><p class="muted" style="margin:6px 0 0;font-size:14px">Unofficial. It uses the words you said, not your pronunciation.</p></div>`:r!=null&&q===true?`<p class="muted" style="margin:0;font-size:14px">There is no band yet, because the AI hasn\u2019t checked your interview answers. Do the interview again to get one.</p>`:""}
   ${rec?`<p class="muted" style="margin:0;font-size:14px">The first time, your browser asks to use the microphone: tap Allow. Your browser's speech service (Google in Chrome, Apple in Safari) turns your voice into text. Only the words are checked, not pronunciation.</p>`:`<div class="wc warn"><p style="margin:0">This browser can't turn speech into text, so you will say your answers aloud and then type them. Chrome on Android or Safari on iPhone can do it.</p></div>`}`;
   const runR=()=>asRepeat({sentences:t.repeat.sentences},()=>swap(runR),{clips:t.repeat.audio,eyebrow:ey+" · Listen and Repeat",intro:t.repeat.situation,done:v=>wMark("spr",i,v)});
   const runI=()=>asInterview({questions:t.interview.questions},()=>swap(runI),{eyebrow:ey+" · Interview",intro:t.interview.situation,done:v=>wMark("spi",i,v),
