@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **new grammar topics are being added two at a time (14 new topics, 129 mini-topics)**._
+_Last updated: 2026-12-23, **all 14 new grammar topics are live (129 mini-topics)**._
 
 ---
 
@@ -38,6 +38,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
 | **Look at the 3 exam-only tests** (optional) | Claude wrote them and the voices are computer-made (Kokoro). Nobody else has solved them or listened to the recordings yet. Take a Full Exam and report anything that sounds wrong or has two right answers. | Eldar |
 | **Read through sublists 4–10** (optional) | Eldar sent the words; Claude wrote the translations, definitions and examples (2026-12-23). A teacher's eye on the Russian is welcome. | Eldar |
+| **Read through the new grammar topics** (optional) | Eldar sent the list of 129 mini-topics; Claude wrote the lessons, exercises and Russian (2026-12-23). A teacher's eye is welcome, a few lessons at a time. Number 7 was missing in the list and was read as Word Order. | Eldar |
 | **Read the Word Order lessons** | Live since 2026-12-08, built from Eldar's Russian material. The English version is a translation, and exercises were added. Look especially at the fixes listed under "Word Order topic" in the old decisions log (`docs/history.md`). (Optional step 10.4 of the testing list.) | Eldar |
 | **Private repository and new hosting** | See the launch plan in section 3. Not before Eldar says so. | Eldar (say when) |
 
@@ -47,9 +48,8 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 
 ### ⭐ What to build next (Eldar decides which first)
 1. **More exam-only tests for the Full Exam.** There are 3. After those, a student gets saved exercises they haven't done. How to add one: `docs/tests.md`, *Full Exam*.
-2. **The rest of Eldar's grammar list** (under way, 2026-12-23): Inversion and Emphasis. Follow the rules in `docs/grammar.md`.
-3. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
-4. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
+2. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
+3. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
 
 ### Launch plan (Eldar, 2026-12-06)
 The big steps from now to selling the app, in this order:

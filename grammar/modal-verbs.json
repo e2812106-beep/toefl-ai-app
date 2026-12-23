@@ -257,6 +257,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My baby sister *can't* walk yet, but she *can* say my name.",
+        "She *can* open every box in the kitchen!",
+        "*Can* you *help* me, please? She's got the sugar again."
+       ],
+       "tr": [
+        "Моя маленькая сестра ещё не умеет ходить, но может сказать моё имя.",
+        "Она может открыть любую коробку на кухне!",
+        "Можешь мне помочь? У неё опять сахар."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -350,12 +369,12 @@
        "t": "choice",
        "q": "My sister ___ three languages.",
        "options": [
-        "can speak",
-        "cans speak",
+        "can speaks",
         "can to speak",
-        "can speaks"
+        "cans speak",
+        "can speak"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*can* + base verb.",
        "explain_ru": "*can* + начальная форма."
       },
@@ -363,12 +382,12 @@
        "t": "choice",
        "q": "___ play the drums?",
        "options": [
-        "Are you can",
         "Do you can",
         "You can to",
-        "Can you"
+        "Can you",
+        "Are you can"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*Can* before the subject.",
        "explain_ru": "*Can* перед подлежащим."
       },
@@ -410,12 +429,12 @@
        "t": "choice",
        "q": "\"You can't smoke here.\" What does it mean?",
        "options": [
-        "It isn't allowed.",
-        "You don't know how to smoke.",
         "You smoke badly.",
-        "You must smoke here."
+        "It isn't allowed.",
+        "You must smoke here.",
+        "You don't know how to smoke."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Permission: it's not allowed.",
        "explain_ru": "Разрешение: здесь нельзя."
       },
@@ -423,12 +442,12 @@
        "t": "choice",
        "q": "Which sentence is about ability?",
        "options": [
-        "You can't bring dogs in here.",
-        "Tim can run very fast.",
+        "You can sit down now.",
         "Can I go home?",
-        "You can sit down now."
+        "Tim can run very fast.",
+        "You can't bring dogs in here."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Ability = «умеет, способен».",
        "explain_ru": "Умение = «умеет, способен»."
       },
@@ -493,12 +512,12 @@
       "t": "choice",
       "q": "Listen! ___ hear the birds?",
       "options": [
-       "Do you can",
-       "Can you to",
        "Can you",
+       "Can you to",
+       "Do you can",
        "Are you"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "*Can you hear…?*",
       "explain_ru": "*Can you hear…?*"
      },
@@ -506,12 +525,12 @@
       "t": "choice",
       "q": "We ___ go in. The door is locked.",
       "options": [
+       "don't can",
        "can't",
        "can't to",
-       "not can",
-       "don't can"
+       "not can"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Not possible → *can't*.",
       "explain_ru": "Невозможно → *can't*."
      },
@@ -519,12 +538,12 @@
       "t": "choice",
       "q": "He can ___ a car, but he doesn't have one.",
       "options": [
-       "drive",
-       "to drive",
+       "drives",
        "driving",
-       "drives"
+       "to drive",
+       "drive"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Base verb.",
       "explain_ru": "Начальная форма."
      },
@@ -532,12 +551,12 @@
       "t": "choice",
       "q": "Can Mia dance? — Yes, she ___ .",
       "options": [
-       "cans",
-       "does",
        "can",
-       "is"
+       "cans",
+       "is",
+       "does"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Short answer with *can*.",
       "explain_ru": "Краткий ответ с *can*."
      },
@@ -756,6 +775,25 @@
      ]
     },
     {
+     "h": "In a short dialogue",
+     "h_ru": "В коротком диалоге",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“Excuse me, *could I have* a window seat, please?”",
+        "“Of course. *Could you show* me your passport?”",
+        "“Here it is. And *can I take* this bag with me?” “I'm afraid not. It's too big.”"
+       ],
+       "tr": [
+        "«Извините, можно мне место у окна?»",
+        "«Конечно. Не могли бы вы показать паспорт?»",
+        "«Вот он. А можно взять эту сумку с собой?» — «Боюсь, что нет. Она слишком большая»."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -830,12 +868,12 @@
        "t": "choice",
        "q": "You need directions. You ask a stranger: ___",
        "options": [
-        "Could you tell me the way to the station?",
-        "You can tell me the station?",
         "Tell me the way to the station!",
+        "You can tell me the station?",
+        "Could you tell me the way to the station?",
         "Could you to tell me the station?"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*Could you* + base verb = polite.",
        "explain_ru": "*Could you* + начальная форма = вежливо."
       },
@@ -843,9 +881,9 @@
        "t": "choice",
        "q": "___ I use your charger for a minute?",
        "options": [
-        "Am",
-        "Will to",
         "Do",
+        "Will to",
+        "Am",
         "Can"
        ],
        "answer": 3,
@@ -856,12 +894,12 @@
        "t": "choice",
        "q": "You're late for a very formal meeting. You knock and say: ___",
        "options": [
+        "May I come in?",
         "Can you come in?",
         "Must I come?",
-        "I come in?",
-        "May I come in?"
+        "I come in?"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "*May I…?* = formal permission.",
        "explain_ru": "*May I…?* = формальная просьба о разрешении."
       },
@@ -869,12 +907,12 @@
        "t": "choice",
        "q": "Could you ___ the music down, please?",
        "options": [
-        "turned",
+        "turn",
         "to turn",
         "turning",
-        "turn"
+        "turned"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "Base verb after *could*.",
        "explain_ru": "После *could* — начальная форма."
       },
@@ -882,12 +920,12 @@
        "t": "choice",
        "q": "Would you mind ___ the window? It's cold.",
        "options": [
-        "to close",
-        "close",
         "closed",
-        "closing"
+        "closing",
+        "close",
+        "to close"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*mind* + *-ing*.",
        "explain_ru": "*mind* + *-ing*."
       },
@@ -980,12 +1018,12 @@
        "t": "choice",
        "q": "A: Would you mind helping me? B: No, not at all. What does B mean?",
        "options": [
-        "B will help.",
-        "B doesn't understand.",
         "B won't help.",
-        "B is angry."
+        "B doesn't understand.",
+        "B is angry.",
+        "B will help."
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*No* = «я не против».",
        "explain_ru": "*No* = «я не против»."
       },
@@ -1020,12 +1058,12 @@
       "t": "choice",
       "q": "Excuse me, ___ you take a photo of us, please?",
       "options": [
-       "could",
        "are",
        "may",
-       "do"
+       "do",
+       "could"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*Could you…?* A request to a person: not *may you*.",
       "explain_ru": "*Could you…?* Просьба к человеку: не *may you*."
      },
@@ -1033,10 +1071,10 @@
       "t": "choice",
       "q": "___ I speak to Mr Lee, please?",
       "options": [
-       "Do",
+       "Am",
        "Could",
-       "Would you",
-       "Am"
+       "Do",
+       "Would you"
       ],
       "answer": 1,
       "explain": "Permission: *Could I…?*",
@@ -1046,12 +1084,12 @@
       "t": "choice",
       "q": "Could I leave my bag here? — ___",
       "options": [
-       "No, I don't.",
        "Yes, I could.",
        "Yes, of course.",
+       "No, I don't.",
        "Yes, you could to."
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "A natural answer.",
       "explain_ru": "Естественный ответ."
      },
@@ -1059,12 +1097,12 @@
       "t": "choice",
       "q": "Which request is the least polite?",
       "options": [
-       "Bring me a coffee.",
-       "Can I have a coffee, please?",
        "Could I have a coffee, please?",
-       "Could you bring me a coffee, please?"
+       "Could you bring me a coffee, please?",
+       "Bring me a coffee.",
+       "Can I have a coffee, please?"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A command sounds rude.",
       "explain_ru": "Приказ звучит грубо."
      },
@@ -1242,6 +1280,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "You *must* wear a helmet in this cave.",
+        "You *mustn't* touch the walls: they are 10,000 years old.",
+        "And you *must* stay with the guide!"
+       ],
+       "tr": [
+        "В этой пещере обязательно нужна каска.",
+        "Нельзя трогать стены: им 10 000 лет.",
+        "И вы должны держаться рядом с гидом!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1345,12 +1402,12 @@
        "t": "choice",
        "q": "He ___ take this medicine twice a day.",
        "options": [
-        "must",
+        "must to",
         "is must",
         "musts",
-        "must to"
+        "must"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "No *-s*, no *to*.",
        "explain_ru": "Без *-s* и *to*."
       },
@@ -1358,12 +1415,12 @@
        "t": "choice",
        "q": "Candidates ___ use a mobile phone during the exam.",
        "options": [
-        "aren't must",
         "must not to",
         "mustn't",
-        "don't must"
+        "don't must",
+        "aren't must"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "Prohibition: *mustn't*.",
        "explain_ru": "Запрет: *mustn't*."
       },
@@ -1371,12 +1428,12 @@
        "t": "choice",
        "q": "The film finished so late that we ___ take a taxi home.",
        "options": [
-        "must to",
         "must",
+        "had to",
         "musted",
-        "had to"
+        "must to"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "Past → *had to*.",
        "explain_ru": "Прошедшее → *had to*."
       },
@@ -1412,12 +1469,12 @@
        "t": "choice",
        "q": "A sign says NO DOGS. What does it mean?",
        "options": [
-        "You must bring your dog.",
-        "Dogs must come in.",
         "You don't have a dog.",
-        "You mustn't bring your dog."
+        "You mustn't bring your dog.",
+        "You must bring your dog.",
+        "Dogs must come in."
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*NO …* = *mustn't*.",
        "explain_ru": "*NO …* = *mustn't*."
       },
@@ -1425,9 +1482,9 @@
        "t": "choice",
        "q": "A sign says QUIET PLEASE. What does it mean?",
        "options": [
-        "You were quiet.",
         "You can shout.",
         "You mustn't be quiet.",
+        "You were quiet.",
         "You must be quiet."
        ],
        "answer": 3,
@@ -1500,12 +1557,12 @@
       "t": "choice",
       "q": "You ___ use a calculator in this test. It's against the rules.",
       "options": [
-       "mustn't",
-       "must",
        "have",
-       "don't must"
+       "mustn't",
+       "don't must",
+       "must"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Against the rules → *mustn't*.",
       "explain_ru": "Против правил → *mustn't*."
      },
@@ -1514,11 +1571,11 @@
       "q": "Passengers ___ show their passports at the border.",
       "options": [
        "are must",
+       "must to",
        "musts",
-       "must",
-       "must to"
+       "must"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "A rule → *must*.",
       "explain_ru": "Правило → *must*."
      },
@@ -1526,12 +1583,12 @@
       "t": "choice",
       "q": "She ___ be careful with that knife.",
       "options": [
-       "has must",
        "musts",
-       "must to",
-       "must"
+       "must",
+       "has must",
+       "must to"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "*must* + *be*.",
       "explain_ru": "*must* + *be*."
      },
@@ -1539,12 +1596,12 @@
       "t": "choice",
       "q": "Last week I ___ work on Sunday.",
       "options": [
-       "had to",
-       "must",
        "must to",
-       "musted"
+       "musted",
+       "had to",
+       "must"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Past → *had to*.",
       "explain_ru": "Прошедшее → *had to*."
      },
@@ -1739,6 +1796,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Rima is a baker, so she *has to* get up at three.",
+        "She *doesn't have to* wear a uniform, but she *has to* wear a hat.",
+        "Yesterday she *had to* make 300 buns before six!"
+       ],
+       "tr": [
+        "Рима — пекарь, поэтому ей приходится вставать в три.",
+        "Форму носить не обязательно, но шапочку — обязательно.",
+        "Вчера ей пришлось испечь 300 булочек до шести!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1851,12 +1927,12 @@
        "t": "choice",
        "q": "___ she have to work on Saturdays?",
        "options": [
-        "Is",
-        "Has",
         "Do",
-        "Does"
+        "Does",
+        "Is",
+        "Has"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*Does she have to…?*",
        "explain_ru": "*Does she have to…?*"
       },
@@ -1864,12 +1940,12 @@
        "t": "choice",
        "q": "Did you ___ show your passport?",
        "options": [
-        "had to",
-        "have to",
         "has to",
-        "must"
+        "must",
+        "had to",
+        "have to"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "After *did*: *have to*.",
        "explain_ru": "После *did*: *have to*."
       },
@@ -1905,12 +1981,12 @@
        "t": "choice",
        "q": "\"You don't have to finish the soup.\" What does it mean?",
        "options": [
-        "There is no soup.",
+        "You can leave it if you want.",
         "You must finish it.",
         "It's forbidden to finish it.",
-        "You can leave it if you want."
+        "There is no soup."
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "Not necessary, your choice.",
        "explain_ru": "Не обязательно, выбор за вами."
       },
@@ -1919,9 +1995,9 @@
        "q": "School is closed today, so the children ___ get up early.",
        "options": [
         "haven't to",
-        "hasn't to",
+        "has to",
         "don't have to",
-        "has to"
+        "hasn't to"
        ],
        "answer": 2,
        "explain": "Not necessary → *don't have to*.",
@@ -1990,12 +2066,12 @@
       "t": "choice",
       "q": "Nurses often ___ work at night.",
       "options": [
-       "has to",
-       "have to",
+       "must to",
        "are have to",
-       "must to"
+       "has to",
+       "have to"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "*nurses* → *have to*.",
       "explain_ru": "*nurses* → *have to*."
      },
@@ -2003,10 +2079,10 @@
       "t": "choice",
       "q": "It's a holiday tomorrow. I ___ go to work.",
       "options": [
-       "haven't to",
-       "don't have to",
        "mustn't to",
-       "doesn't have to"
+       "don't have to",
+       "doesn't have to",
+       "haven't to"
       ],
       "answer": 1,
       "explain": "Not necessary.",
@@ -2017,11 +2093,11 @@
       "q": "How often ___ he have to travel?",
       "options": [
        "do",
-       "is",
+       "does",
        "has",
-       "does"
+       "is"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "*does he have to*.",
       "explain_ru": "*does he have to*."
      },
@@ -2030,9 +2106,9 @@
       "q": "We ___ sell our house two years ago.",
       "options": [
        "will have to",
-       "must",
+       "have to",
        "had to",
-       "have to"
+       "must"
       ],
       "answer": 2,
       "explain": "Past → *had to*.",
@@ -2239,6 +2315,25 @@
      ]
     },
     {
+     "h": "In a short dialogue",
+     "h_ru": "В коротком диалоге",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“My back hurts.” “You *shouldn't* sit all day.”",
+        "“*Should I see* a doctor?” “I think you *should*.”",
+        "“And maybe you *should* buy a better chair.”"
+       ],
+       "tr": [
+        "«У меня болит спина». — «Тебе не стоит сидеть весь день».",
+        "«Мне сходить к врачу?» — «Думаю, стоит».",
+        "«И, может быть, тебе стоит купить стул получше»."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2332,12 +2427,12 @@
        "t": "choice",
        "q": "He ___ to his parents more often.",
        "options": [
-        "should talk",
-        "shoulds talk",
         "should talks",
-        "should to talk"
+        "should talk",
+        "should to talk",
+        "shoulds talk"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*should* + base verb.",
        "explain_ru": "*should* + начальная форма."
       },
@@ -2345,12 +2440,12 @@
        "t": "choice",
        "q": "What time ___ we arrive?",
        "options": [
+        "should to",
         "do should",
         "should",
-        "should to",
         "are should"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "*should* before the subject.",
        "explain_ru": "*should* перед подлежащим."
       },
@@ -2359,11 +2454,11 @@
        "q": "I've got a headache. — ___",
        "options": [
         "You should to lie down.",
-        "You should lie down.",
+        "You shouldn't rest.",
         "You should lying down.",
-        "You shouldn't rest."
+        "You should lie down."
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "Good advice, right form.",
        "explain_ru": "Хороший совет, верная форма."
       },
@@ -2371,12 +2466,12 @@
        "t": "choice",
        "q": "It's very icy. You'd better ___ slowly.",
        "options": [
-        "walked",
-        "to walk",
         "walking",
-        "walk"
+        "walk",
+        "to walk",
+        "walked"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*had better* + base verb.",
        "explain_ru": "*had better* + начальная форма."
       },
@@ -2456,10 +2551,10 @@
        "options": [
         "I advise the bus to come.",
         "The bus is late and I'm angry.",
-        "The bus must not come.",
-        "I expect it soon."
+        "I expect it soon.",
+        "The bus must not come."
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*Should* = we expect it.",
        "explain_ru": "*Should* = мы этого ожидаем."
       },
@@ -2492,12 +2587,12 @@
       "t": "choice",
       "q": "You ___ smoke. It's bad for you.",
       "options": [
-       "shouldn't",
+       "shouldn't to",
        "should",
        "don't should",
-       "shouldn't to"
+       "shouldn't"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Bad idea → *shouldn't*.",
       "explain_ru": "Плохая идея → *shouldn't*."
      },
@@ -2505,10 +2600,10 @@
       "t": "choice",
       "q": "She ___ apply for that job. She'd be perfect!",
       "options": [
-       "shoulds",
+       "has should",
        "should",
-       "should to",
-       "has should"
+       "shoulds",
+       "should to"
       ],
       "answer": 1,
       "explain": "Advice.",
@@ -2518,12 +2613,12 @@
       "t": "choice",
       "q": "Where ___ I put these flowers?",
       "options": [
+       "do should",
        "should",
        "am",
-       "should to",
-       "do should"
+       "should to"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Asking for advice.",
       "explain_ru": "Просьба о совете."
      },
@@ -2531,12 +2626,12 @@
       "t": "choice",
       "q": "___ you should tell him. It will only hurt him.",
       "options": [
-       "I think not",
-       "Not I think",
+       "I don't think",
        "I not think",
-       "I don't think"
+       "Not I think",
+       "I think not"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "*I don't think you should…*",
       "explain_ru": "*I don't think you should…*"
      },
@@ -2759,6 +2854,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "We *might* go to the lake on Saturday.",
+        "Take a jacket: it *may* be windy there.",
+        "Nadia *might not* come, because she *could* have an exam."
+       ],
+       "tr": [
+        "Возможно, в субботу мы поедем на озеро.",
+        "Возьми куртку: там может быть ветрено.",
+        "Надя, возможно, не придёт: у неё может быть экзамен."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2842,12 +2956,12 @@
        "t": "choice",
        "q": "I'm not sure about tonight. I ___ stay at home.",
        "options": [
-        "will must",
-        "might to",
         "am might",
-        "might"
+        "might to",
+        "might",
+        "will must"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "Not sure → *might*.",
        "explain_ru": "Не уверены → *might*."
       },
@@ -2855,12 +2969,12 @@
        "t": "choice",
        "q": "He isn't answering. He ___ be asleep.",
        "options": [
-        "may to",
-        "maybe",
+        "mays",
         "may",
-        "mays"
+        "may to",
+        "maybe"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*may* + *be*.",
        "explain_ru": "*may* + *be*."
       },
@@ -2868,12 +2982,12 @@
        "t": "choice",
        "q": "___ she forgot about the meeting.",
        "options": [
-        "Maybe",
-        "Might",
         "May be",
-        "May"
+        "May",
+        "Might",
+        "Maybe"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "One word at the start = perhaps.",
        "explain_ru": "Одно слово в начале = возможно."
       },
@@ -2882,11 +2996,11 @@
        "q": "They ___ come. They have a lot of work.",
        "options": [
         "don't might",
-        "might not",
         "not might",
+        "might not",
         "might don't"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Negative: *might not*.",
        "explain_ru": "Отрицание: *might not*."
       },
@@ -2921,12 +3035,12 @@
        "t": "choice",
        "q": "Which speaker is the most certain?",
        "options": [
+        "It may be sunny tomorrow.",
         "It will be sunny tomorrow.",
         "It could be sunny tomorrow.",
-        "It might be sunny tomorrow.",
-        "It may be sunny tomorrow."
+        "It might be sunny tomorrow."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*Will* = almost sure.",
        "explain_ru": "*Will* = почти уверен."
       },
@@ -2935,9 +3049,9 @@
        "q": "\"Ann might not know about it.\" What does it mean?",
        "options": [
         "It's possible that she doesn't know.",
+        "She couldn't know.",
         "She isn't allowed to know.",
-        "She certainly doesn't know.",
-        "She couldn't know."
+        "She certainly doesn't know."
        ],
        "answer": 0,
        "explain": "*might not* = «может быть, не».",
@@ -3018,12 +3132,12 @@
       "t": "choice",
       "q": "Don't eat those berries. They ___ be poisonous.",
       "options": [
-       "will must",
-       "can to",
        "could",
-       "coulds"
+       "coulds",
+       "will must",
+       "can to"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Possible → *could*.",
       "explain_ru": "Возможно → *could*."
      },
@@ -3031,12 +3145,12 @@
       "t": "choice",
       "q": "I ___ go out tonight. I haven't decided.",
       "options": [
-       "am going",
+       "might",
        "might to",
-       "must",
-       "might"
+       "am going",
+       "must"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Not decided → *might*.",
       "explain_ru": "Не решено → *might*."
      },
@@ -3044,8 +3158,8 @@
       "t": "choice",
       "q": "Sam ___ like this present. He's difficult to please.",
       "options": [
-       "maybe not",
        "mays not",
+       "maybe not",
        "may not",
        "don't may"
       ],
@@ -3057,12 +3171,12 @@
       "t": "choice",
       "q": "Where's Leo? — I'm not sure. He ___ in the garden.",
       "options": [
+       "may be",
        "may to be",
        "maybe",
-       "may be",
        "may is"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Two words: modal + *be*.",
       "explain_ru": "Два слова: модальный + *be*."
      },
@@ -3281,6 +3395,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I start my new job tomorrow. I *have to* be there at eight.",
+        "I *must* remember to take my documents!",
+        "My sister says I *should* smile more."
+       ],
+       "tr": [
+        "Завтра я выхожу на новую работу. Мне нужно быть там в восемь.",
+        "Надо не забыть документы!",
+        "Сестра говорит, что мне стоит чаще улыбаться."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3355,9 +3488,9 @@
        "t": "choice",
        "q": "In my country you ___ be 18 to vote. It's the law.",
        "options": [
-        "should",
-        "might",
         "ought",
+        "might",
+        "should",
         "have to"
        ],
        "answer": 3,
@@ -3368,12 +3501,12 @@
        "t": "choice",
        "q": "You look pale. You ___ get some fresh air.",
        "options": [
+        "have",
         "are supposed",
         "should",
-        "have",
         "must to"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Friendly advice → *should*.",
        "explain_ru": "Дружеский совет → *should*."
       },
@@ -3381,12 +3514,12 @@
        "t": "choice",
        "q": "My boss says I ___ finish this report by five.",
        "options": [
+        "have to",
         "may",
-        "should to",
         "might",
-        "have to"
+        "should to"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "Someone else decides → *have to*.",
        "explain_ru": "Решает другой человек → *have to*."
       },
@@ -3394,12 +3527,12 @@
        "t": "choice",
        "q": "NOTICE: All visitors ___ report to reception.",
        "options": [
-        "might",
-        "must",
+        "should to",
         "has to",
-        "should to"
+        "must",
+        "might"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "A written rule → *must*.",
        "explain_ru": "Письменное правило → *must*."
       },
@@ -3407,12 +3540,12 @@
        "t": "choice",
        "q": "When I was a student, I ___ work in the evenings to pay the rent.",
        "options": [
-        "should",
-        "have to",
         "had to",
-        "must"
+        "must",
+        "have to",
+        "should"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "Past → *had to*.",
        "explain_ru": "Прошедшее → *had to*."
       },
@@ -3421,11 +3554,11 @@
        "q": "I can't choose a phone. Which one ___ I get?",
        "options": [
         "must to",
-        "should",
+        "am",
         "have to",
-        "am"
+        "should"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "Asking for advice.",
        "explain_ru": "Просьба о совете."
       },
@@ -3452,12 +3585,12 @@
        "t": "choice",
        "q": "Who says \"You must wear gloves in the laboratory\"?",
        "options": [
-        "someone who gives safety rules",
         "a friend who gives a fashion tip",
         "someone who isn't sure",
+        "someone who gives safety rules",
         "someone who tells an old story"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*Must* = a strong rule.",
        "explain_ru": "*Must* = строгое правило."
       },
@@ -3466,11 +3599,11 @@
        "q": "\"I should do more sport.\" What does the speaker probably mean?",
        "options": [
         "My coach will punish me.",
-        "It's the law.",
         "I do sport every day.",
-        "It's a good idea, but I don't do enough."
+        "It's a good idea, but I don't do enough.",
+        "It's the law."
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*Should* = a good idea.",
        "explain_ru": "*Should* = хорошая идея."
       },
@@ -3540,12 +3673,12 @@
       "t": "choice",
       "q": "You ___ pay taxes. It's the law.",
       "options": [
+       "should",
        "have to",
-       "may",
        "might",
-       "should"
+       "may"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The law.",
       "explain_ru": "Закон."
      },
@@ -3553,12 +3686,12 @@
       "t": "choice",
       "q": "You ___ read more. It's good for your vocabulary.",
       "options": [
+       "have to be",
        "must to",
        "are supposed",
-       "should",
-       "have to be"
+       "should"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Advice.",
       "explain_ru": "Совет."
      },
@@ -3566,12 +3699,12 @@
       "t": "choice",
       "q": "I ___ wear a suit yesterday because we had important guests.",
       "options": [
-       "must",
        "had to",
        "have to",
-       "should"
+       "should",
+       "must"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Past.",
       "explain_ru": "Прошедшее."
      },
@@ -3581,8 +3714,8 @@
       "options": [
        "Do we have",
        "Must we",
-       "Have we to",
-       "Should we"
+       "Should we",
+       "Have we to"
       ],
       "answer": 0,
       "explain": "*Do we have to…?*",
@@ -3773,6 +3906,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The museum is free, so you *don't have to* buy a ticket.",
+        "But you *mustn't* take photos with a flash.",
+        "You *don't have to* see everything in one day!"
+       ],
+       "tr": [
+        "Музей бесплатный, так что покупать билет не нужно.",
+        "Но нельзя фотографировать со вспышкой.",
+        "Не обязательно смотреть всё за один день!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3847,12 +3999,12 @@
        "t": "choice",
        "q": "It's Saturday. I ___ set my alarm.",
        "options": [
-        "don't have to",
         "must",
-        "haven't to",
-        "mustn't"
+        "don't have to",
+        "mustn't",
+        "haven't to"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Not necessary.",
        "explain_ru": "Не нужно."
       },
@@ -3862,8 +4014,8 @@
        "options": [
         "needn't to",
         "mustn't",
-        "have to",
-        "don't have to"
+        "don't have to",
+        "have to"
        ],
        "answer": 1,
        "explain": "Dangerous → *mustn't*.",
@@ -3873,10 +4025,10 @@
        "t": "choice",
        "q": "You ___ bring food, but you can, of course.",
        "options": [
-        "mustn't",
+        "can't",
         "must",
         "don't have to",
-        "can't"
+        "mustn't"
        ],
        "answer": 2,
        "explain": "*But you can* → not necessary.",
@@ -3886,12 +4038,12 @@
        "t": "choice",
        "q": "Pilots ___ drink alcohol before a flight.",
        "options": [
-        "needn't",
-        "mustn't",
+        "don't have to",
         "should",
-        "don't have to"
+        "mustn't",
+        "needn't"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Strictly forbidden.",
        "explain_ru": "Строго запрещено."
       },
@@ -3900,11 +4052,11 @@
        "q": "At my old school we ___ wear a uniform. We could wear jeans.",
        "options": [
         "hadn't to",
-        "didn't have to",
+        "don't have to",
         "mustn't",
-        "don't have to"
+        "didn't have to"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "Past, not necessary.",
        "explain_ru": "Прошедшее, не нужно."
       },
@@ -3945,12 +4097,12 @@
        "t": "choice",
        "q": "\"You don't have to eat it.\" When do we say this?",
        "options": [
-        "It's someone else's food.",
         "The food is bad and dangerous.",
-        "The guest doesn't like the food, and it's OK.",
-        "There is a rule against eating."
+        "There is a rule against eating.",
+        "It's someone else's food.",
+        "The guest doesn't like the food, and it's OK."
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "It's OK not to eat.",
        "explain_ru": "Можно не есть."
       },
@@ -3959,11 +4111,11 @@
        "q": "\"You mustn't open the letter.\" Why?",
        "options": [
         "Someone has already opened it for you.",
+        "It isn't important.",
         "It's not for you.",
-        "You can do it later if you like.",
-        "It isn't important."
+        "You can do it later if you like."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "It's forbidden.",
        "explain_ru": "Это запрещено."
       },
@@ -4044,12 +4196,12 @@
       "t": "choice",
       "q": "You ___ cheat in the exam.",
       "options": [
-       "needn't",
        "don't have to",
        "mustn't",
+       "needn't",
        "must"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Forbidden.",
       "explain_ru": "Нельзя."
      },
@@ -4057,12 +4209,12 @@
       "t": "choice",
       "q": "It's only a five-minute walk. We ___ take a taxi.",
       "options": [
+       "don't have to",
        "must",
        "has to",
-       "don't have to",
        "mustn't"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Not necessary.",
       "explain_ru": "Не нужно."
      },
@@ -4071,9 +4223,9 @@
       "q": "\"You mustn't tell Kate.\" = ___",
       "options": [
        "Don't tell Kate.",
-       "Kate already knows.",
+       "You should tell Kate.",
        "Tell Kate if you want.",
-       "You should tell Kate."
+       "Kate already knows."
       ],
       "answer": 0,
       "explain": "A prohibition.",
@@ -4083,12 +4235,12 @@
       "t": "choice",
       "q": "In the past, women ___ vote in many countries.",
       "options": [
-       "mustn't",
        "don't have to",
        "weren't allowed to",
+       "mustn't",
        "didn't have to"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Forbidden in the past.",
       "explain_ru": "Запрещено в прошлом."
      },
@@ -4286,6 +4438,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "After the accident Yan *wasn't able to* walk for a year.",
+        "He *needed to* do exercises every day.",
+        "Last month he *was able to* climb the stairs alone. Soon he*'ll be able to* run!"
+       ],
+       "tr": [
+        "После аварии Ян год не мог ходить.",
+        "Ему нужно было каждый день делать упражнения.",
+        "В прошлом месяце он смог сам подняться по лестнице. Скоро он сможет бегать!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -4379,12 +4550,12 @@
        "t": "choice",
        "q": "I'd love to ___ play the violin.",
        "options": [
+        "able to",
         "be able to",
         "can",
-        "able to",
         "could"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "After *to*: *be able to*.",
        "explain_ru": "После *to*: *be able to*."
       },
@@ -4392,12 +4563,12 @@
        "t": "choice",
        "q": "The fire was big, but everyone ___ escape.",
        "options": [
-        "is able",
         "can",
-        "could to",
-        "was able to"
+        "is able",
+        "was able to",
+        "could to"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "One successful action.",
        "explain_ru": "Одно успешное действие."
       },
@@ -4418,12 +4589,12 @@
        "t": "choice",
        "q": "You ___ wash your hands before dinner.",
        "options": [
-        "need to",
         "are need to",
         "needs to",
-        "need"
+        "need",
+        "need to"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*need to* + verb.",
        "explain_ru": "*need to* + глагол."
       },
@@ -4534,10 +4705,10 @@
       "t": "choice",
       "q": "Will you ___ come to my wedding?",
       "options": [
+       "can",
        "could",
-       "able to",
        "be able to",
-       "can"
+       "able to"
       ],
       "answer": 2,
       "explain": "*will* + *be able to*.",
@@ -4548,11 +4719,11 @@
       "q": "She lost her key, but luckily she ___ get in through the window.",
       "options": [
        "is able to",
-       "can",
        "was able to",
-       "could to"
+       "could to",
+       "can"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "One success in the past.",
       "explain_ru": "Один успех в прошлом."
      },
@@ -4560,12 +4731,12 @@
       "t": "choice",
       "q": "We ___ need to buy bread. There's plenty.",
       "options": [
+       "haven't",
        "not",
-       "don't",
        "aren't",
-       "haven't"
+       "don't"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "*don't need to*.",
       "explain_ru": "*don't need to*."
      },
@@ -4573,10 +4744,10 @@
       "t": "choice",
       "q": "He has never been able ___ whistle.",
       "options": [
+       "for",
        "–",
-       "at",
        "to",
-       "for"
+       "at"
       ],
       "answer": 2,
       "explain": "*able to*.",
@@ -4787,6 +4958,25 @@
      ]
     },
     {
+     "h": "In a short dialogue",
+     "h_ru": "В коротком диалоге",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“Whose phone is this?” “It *can't be* Alla's: hers is red.”",
+        "“It *might be* Yura's.” “No, he's calling me right now!”",
+        "“Then it *must be* yours!”"
+       ],
+       "tr": [
+        "«Чей это телефон?» — «Это не может быть телефон Аллы: у неё красный».",
+        "«Может, Юрин?» — «Нет, он мне сейчас звонит!»",
+        "«Тогда это наверняка твой!»"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -4861,10 +5051,10 @@
        "t": "choice",
        "q": "She speaks perfect French and has a Paris phone number. She ___ be French.",
        "options": [
-        "should to",
+        "mustn't",
         "can't",
         "must",
-        "mustn't"
+        "should to"
        ],
        "answer": 2,
        "explain": "Strong facts → *must*.",
@@ -4874,12 +5064,12 @@
        "t": "choice",
        "q": "That ___ be the right house. This one is blue, and theirs is white.",
        "options": [
-        "mustn't",
         "can't",
+        "mustn't",
         "must",
         "might"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "Impossible → *can't*.",
        "explain_ru": "Невозможно → *can't*."
       },
@@ -4887,12 +5077,12 @@
        "t": "choice",
        "q": "I'm not sure, but this ___ be his umbrella.",
        "options": [
-        "can't",
+        "might",
         "mustn't",
         "must",
-        "might"
+        "can't"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "*I'm not sure* → *might*.",
        "explain_ru": "*I'm not sure* → *might*."
       },
@@ -4900,12 +5090,12 @@
        "t": "choice",
        "q": "You've worked for twelve hours! You ___ exhausted.",
        "options": [
-        "must",
         "must be",
+        "can't be",
         "must to be",
-        "can't be"
+        "must"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*must be* + adjective.",
        "explain_ru": "*must be* + прилагательное."
       },
@@ -4913,12 +5103,12 @@
        "t": "choice",
        "q": "The neighbours ___ a party. I can hear music and laughter.",
        "options": [
+        "must be having",
         "can't be having",
         "must having",
-        "must be have",
-        "must be having"
+        "must be have"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "In progress: *must be* + *-ing*.",
        "explain_ru": "В процессе: *must be* + *-ing*."
       },
@@ -4965,11 +5155,11 @@
        "q": "You see a man with a camera, a map and a big backpack. What is the best guess?",
        "options": [
         "He must to be a tourist.",
-        "He can't be a tourist.",
         "He must be a tourist.",
-        "He mustn't be a tourist."
+        "He mustn't be a tourist.",
+        "He can't be a tourist."
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "Good evidence → *must*.",
        "explain_ru": "Хорошие признаки → *must*."
       },
@@ -4977,8 +5167,8 @@
        "t": "choice",
        "q": "What is the opposite of \"It must be expensive\"?",
        "options": [
-        "It doesn't must be expensive.",
         "It must not to be expensive.",
+        "It doesn't must be expensive.",
         "It mustn't be expensive.",
         "It can't be expensive."
        ],
@@ -5051,12 +5241,12 @@
       "t": "choice",
       "q": "The restaurant is always full. The food ___ be good.",
       "options": [
+       "mustn't",
        "must",
-       "can't",
        "might not",
-       "mustn't"
+       "can't"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "A logical conclusion.",
       "explain_ru": "Логический вывод."
      },
@@ -5064,10 +5254,10 @@
       "t": "choice",
       "q": "She ___ be at work. I saw her at the beach a minute ago.",
       "options": [
+       "should",
        "must",
-       "might",
        "can't",
-       "should"
+       "might"
       ],
       "answer": 2,
       "explain": "Impossible.",
@@ -5077,10 +5267,10 @@
       "t": "choice",
       "q": "The phone is ringing. It ___ be Mum, or it ___ be Alex. I'm not sure.",
       "options": [
-       "can't / can't",
+       "must / can't",
        "must / must",
        "might / might",
-       "must / can't"
+       "can't / can't"
       ],
       "answer": 2,
       "explain": "Two possible answers.",
@@ -5092,10 +5282,10 @@
       "options": [
        "mustn't have",
        "might having",
-       "might be have",
-       "might be having"
+       "might be having",
+       "might be have"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*might be* + *-ing*.",
       "explain_ru": "*might be* + *-ing*."
      },
@@ -5312,6 +5502,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The cake has disappeared. Somebody *must have eaten* it.",
+        "It *can't have been* Dad: he was at work.",
+        "We *should have put* it in the fridge!"
+       ],
+       "tr": [
+        "Торт исчез. Кто-то наверняка его съел.",
+        "Это не мог быть папа: он был на работе.",
+        "Надо было поставить его в холодильник!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -5416,12 +5625,12 @@
        "t": "choice",
        "q": "The window is broken. Someone ___ a ball at it.",
        "options": [
-        "must have thrown",
-        "must have throw",
         "must has thrown",
-        "must threw"
+        "must have throw",
+        "must threw",
+        "must have thrown"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*must have* + *thrown*.",
        "explain_ru": "*must have* + *thrown*."
       },
@@ -5442,12 +5651,12 @@
        "t": "choice",
        "q": "Why didn't you wear a helmet? You ___ yourself!",
        "options": [
-        "can have hurt",
-        "could hurted",
         "could have hurt",
-        "must have hurt"
+        "could hurted",
+        "must have hurt",
+        "can have hurt"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "It was possible, but it didn't happen.",
        "explain_ru": "Это было возможно, но не случилось."
       },
@@ -5455,12 +5664,12 @@
        "t": "choice",
        "q": "They're not here yet. They ___ lost.",
        "options": [
-        "might got",
         "might have got",
-        "might has got",
-        "mustn't have got"
+        "mustn't have got",
+        "might got",
+        "might has got"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "Perhaps → *might have got*.",
        "explain_ru": "Возможно → *might have got*."
       }
@@ -5477,12 +5686,12 @@
        "t": "choice",
        "q": "\"You should have come to the concert.\" Did the person come?",
        "options": [
-        "It's in the future",
         "No",
+        "Maybe",
         "Yes",
-        "Maybe"
+        "It's in the future"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*should have* = it didn't happen.",
        "explain_ru": "*should have* = этого не случилось."
       },
@@ -5490,12 +5699,12 @@
        "t": "choice",
        "q": "\"She must have been very happy.\" What is the speaker doing?",
        "options": [
-        "giving an order",
         "making a conclusion about the past",
-        "talking about a duty",
-        "making a promise"
+        "making a promise",
+        "giving an order",
+        "talking about a duty"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "A logical conclusion.",
        "explain_ru": "Логический вывод."
       },
@@ -5570,12 +5779,12 @@
       "t": "choice",
       "q": "The grass is wet. It ___ last night.",
       "options": [
-       "must has rained",
-       "must rain",
        "mustn't have rained",
-       "must have rained"
+       "must has rained",
+       "must have rained",
+       "must rain"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "A conclusion about the past.",
       "explain_ru": "Вывод о прошлом."
      },
@@ -5583,12 +5792,12 @@
       "t": "choice",
       "q": "You were rude. You ___ that to her.",
       "options": [
-       "shouldn't have said",
+       "couldn't say",
        "shouldn't said",
        "mustn't say",
-       "couldn't say"
+       "shouldn't have said"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Criticism of the past.",
       "explain_ru": "Критика прошлого."
      },
@@ -5596,12 +5805,12 @@
       "t": "choice",
       "q": "He ___ the exam! He didn't answer half of the questions.",
       "options": [
-       "must have passed",
        "can't passed",
        "should have passed",
-       "can't have passed"
+       "can't have passed",
+       "must have passed"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Impossible.",
       "explain_ru": "Невозможно."
      },
@@ -5610,11 +5819,11 @@
       "q": "\"We could have stayed at a hotel.\" What happened?",
       "options": [
        "They will stay at a hotel.",
-       "They couldn't find a hotel.",
        "They didn't stay at a hotel.",
+       "They couldn't find a hotel.",
        "They stayed at a hotel."
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Possible, but not done.",
       "explain_ru": "Возможно, но не сделано."
      },
@@ -5823,6 +6032,23 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I *needn't have cooked* so much: only two guests came.",
+        "At least I *didn't need to* cook the next day!"
+       ],
+       "tr": [
+        "Зря я столько наготовил: пришли всего два гостя.",
+        "Зато на следующий день готовить было не нужно!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -5897,12 +6123,12 @@
        "t": "choice",
        "q": "\"I needn't have taken a coat.\" Did the speaker take a coat?",
        "options": [
-        "No",
-        "We can't know.",
+        "Yes",
         "Not yet",
-        "Yes"
+        "No",
+        "We can't know."
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "*needn't have* = it happened.",
        "explain_ru": "*needn't have* = действие было."
       },
@@ -5911,9 +6137,9 @@
        "q": "The meeting was cancelled in the morning, so I ___ to the office. I stayed at home.",
        "options": [
         "didn't need to go",
+        "didn't need going",
         "needn't have gone",
-        "needn't go",
-        "didn't need going"
+        "needn't go"
        ],
        "answer": 0,
        "explain": "It didn't happen.",
@@ -5925,8 +6151,8 @@
        "options": [
         "needn't have made",
         "needn't made",
-        "needn't have make",
-        "didn't need make"
+        "didn't need make",
+        "needn't have make"
        ],
        "answer": 0,
        "explain": "They are here → it happened.",
@@ -5937,11 +6163,11 @@
        "q": "I ran to the station, but the train was late. I ___ .",
        "options": [
         "needn't have hurry",
+        "needn't have hurried",
         "needn't hurried",
-        "didn't need hurry",
-        "needn't have hurried"
+        "didn't need hurry"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "I ran for nothing.",
        "explain_ru": "Бежал зря."
       },
@@ -5977,12 +6203,12 @@
        "t": "choice",
        "q": "\"You shouldn't have opened my letter!\" The speaker is ___ .",
        "options": [
+        "not sure who did it",
         "angry: it was wrong",
         "relaxed: it wasn't necessary",
-        "thankful: it was kind",
-        "not sure who did it"
+        "thankful: it was kind"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*shouldn't have* = a mistake.",
        "explain_ru": "*shouldn't have* = ошибка."
       },
@@ -5990,12 +6216,12 @@
        "t": "choice",
        "q": "\"Oh, you needn't have brought a present! Thank you!\" The speaker is ___ .",
        "options": [
-        "thankful",
+        "giving an order",
         "angry",
-        "asking for a present",
-        "giving an order"
+        "thankful",
+        "asking for a present"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "Not necessary, but kind.",
        "explain_ru": "Не нужно было, но приятно."
       },
@@ -6061,12 +6287,12 @@
       "t": "choice",
       "q": "I ___ my umbrella. It didn't rain at all, and I carried it all day!",
       "options": [
-       "needn't have bring",
        "needn't bring",
-       "didn't need bring",
-       "needn't have brought"
+       "needn't have bring",
+       "needn't have brought",
+       "didn't need bring"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "It happened, for nothing.",
       "explain_ru": "Было сделано зря."
      },
@@ -6074,12 +6300,12 @@
       "t": "choice",
       "q": "It was a public holiday, so we ___ early. We slept until ten.",
       "options": [
-       "needn't got up",
+       "didn't need get up",
        "needn't have got up",
-       "didn't need to get up",
-       "didn't need get up"
+       "needn't got up",
+       "didn't need to get up"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "It didn't happen.",
       "explain_ru": "Действия не было."
      },
@@ -6088,11 +6314,11 @@
       "q": "Which sentence means \"You did it, but it wasn't necessary\"?",
       "options": [
        "You must have paid.",
-       "You didn't pay.",
        "You needn't have paid.",
-       "You can't have paid."
+       "You can't have paid.",
+       "You didn't pay."
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*needn't have* + participle.",
       "explain_ru": "*needn't have* + третья форма."
      },
@@ -6100,12 +6326,12 @@
       "t": "choice",
       "q": "You ___ to me like that. It was very rude.",
       "options": [
-       "didn't need to speak",
        "mustn't have spoken",
-       "shouldn't have spoken",
-       "needn't have spoken"
+       "needn't have spoken",
+       "didn't need to speak",
+       "shouldn't have spoken"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "It was wrong → *shouldn't have*.",
       "explain_ru": "Это было неправильно → *shouldn't have*."
      },
@@ -6325,6 +6551,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The bridge *is likely to* close next year.",
+        "The city *might have* told people earlier!",
+        "Buses *can* be slow in winter, so we *might as well* buy bikes."
+       ],
+       "tr": [
+        "Мост, вероятно, закроют в следующем году.",
+        "Город мог бы сообщить людям и раньше!",
+        "Зимой автобусы бывают медленными, так что можно и велосипеды купить."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -6399,12 +6644,12 @@
        "t": "choice",
        "q": "She has trained harder than anyone. She ___ succeed.",
        "options": [
-        "bounds to",
-        "is bound to",
+        "is unlikely to",
         "is bound",
-        "is unlikely to"
+        "bounds to",
+        "is bound to"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "Almost certain.",
        "explain_ru": "Почти наверняка."
       },
@@ -6412,12 +6657,12 @@
        "t": "choice",
        "q": "The factory ___ close next year; the owners have already hinted at it.",
        "options": [
-        "likes to",
         "will likely to",
         "is likely to",
-        "is likely"
+        "is likely",
+        "likes to"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*be likely to*.",
        "explain_ru": "*be likely to*."
       },
@@ -6425,12 +6670,12 @@
        "t": "choice",
        "q": "The museum is shut. We ___ have lunch now.",
        "options": [
-        "might as well",
-        "might as good",
         "might well to",
-        "may as well to"
+        "might as well",
+        "may as well to",
+        "might as good"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "No better option.",
        "explain_ru": "Лучшего варианта нет."
       },
@@ -6438,12 +6683,12 @@
        "t": "choice",
        "q": "Living in a big city ___ be stressful at times.",
        "options": [
+        "must to",
         "can",
-        "could have",
         "is able",
-        "must to"
+        "could have"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Sometimes true → *can*.",
        "explain_ru": "Иногда бывает → *can*."
       },
@@ -6453,10 +6698,10 @@
        "options": [
         "may good",
         "likely",
-        "bound to",
-        "may well"
+        "may well",
+        "bound to"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "Quite probable.",
        "explain_ru": "Вполне возможно."
       },
@@ -6492,12 +6737,12 @@
        "t": "choice",
        "q": "\"You might have told me you were a vegetarian!\" says the cook. How does the cook feel?",
        "options": [
-        "uncertain",
         "sleepy",
-        "proud",
-        "annoyed"
+        "uncertain",
+        "annoyed",
+        "proud"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*might have told* = reproach.",
        "explain_ru": "*might have told* = упрёк."
       },
@@ -6506,11 +6751,11 @@
        "q": "Which sentence is the best for an academic essay?",
        "options": [
         "This explains everything, for sure.",
-        "This may partly explain the results.",
         "This is totally why.",
+        "This may partly explain the results.",
         "This must to explain the results."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Careful language: *may partly*.",
        "explain_ru": "Осторожная формулировка: *may partly*."
       },
@@ -6518,12 +6763,12 @@
        "t": "choice",
        "q": "\"The King is to open the new hospital.\" What is it?",
        "options": [
-        "an old habit",
-        "a criticism",
         "a personal wish",
-        "an official plan"
+        "an official plan",
+        "a criticism",
+        "an old habit"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*be to* = an official arrangement.",
        "explain_ru": "*be to* = официальный план."
       },
@@ -6591,9 +6836,9 @@
       "t": "choice",
       "q": "With so many clouds, it ___ rain.",
       "options": [
+       "is bound",
        "will bound to",
        "bounds to",
-       "is bound",
        "is bound to"
       ],
       "answer": 3,
@@ -6604,10 +6849,10 @@
       "t": "choice",
       "q": "Teenagers ___ be very kind when nobody is watching. It happens more often than you think.",
       "options": [
-       "are to",
+       "could have",
        "can",
-       "must to",
-       "could have"
+       "are to",
+       "must to"
       ],
       "answer": 1,
       "explain": "Sometimes true.",
@@ -6617,12 +6862,12 @@
       "t": "choice",
       "q": "You ___ at least have called! We were worried.",
       "options": [
-       "must",
        "could",
-       "can",
-       "should to"
+       "should to",
+       "must",
+       "can"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Reproach: *could at least have called*.",
       "explain_ru": "Упрёк: *could at least have called*."
      },
@@ -6630,12 +6875,12 @@
       "t": "choice",
       "q": "Which phrase shows the highest probability?",
       "options": [
-       "She might call.",
-       "She is bound to call.",
+       "She may call.",
        "She is unlikely to call.",
-       "She may call."
+       "She might call.",
+       "She is bound to call."
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "*Bound to* = almost certain.",
       "explain_ru": "*Bound to* = почти наверняка."
      },
@@ -6703,12 +6948,12 @@
      "t": "choice",
      "q": "A chameleon ___ change its colour.",
      "options": [
-      "is can",
-      "can to",
       "can",
-      "cans"
+      "can to",
+      "cans",
+      "is can"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "Ability, no *-s*.",
      "explain_ru": "Умение, без *-s*."
     },
@@ -6743,8 +6988,8 @@
      "q": "Speak louder, please. I ___ you.",
      "options": [
       "can't hear",
-      "can't to hear",
       "am not hear",
+      "can't to hear",
       "don't can hear"
      ],
      "answer": 0,
@@ -6755,12 +7000,12 @@
      "t": "choice",
      "q": "Could I try on this jacket? — ___ , go ahead.",
      "options": [
-      "Sure",
       "You're welcome to",
-      "I could",
-      "No"
+      "Sure",
+      "No",
+      "I could"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": "*Sure* = yes.",
      "explain_ru": "*Sure* = да."
     },
@@ -6847,12 +7092,12 @@
      "t": "choice",
      "q": "You ___ park in front of the fire station. It's forbidden.",
      "options": [
-      "don't have to",
-      "should",
+      "must",
       "mustn't",
-      "must"
+      "don't have to",
+      "should"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "Forbidden → *mustn't*.",
      "explain_ru": "Запрещено → *mustn't*."
     },
@@ -6860,12 +7105,12 @@
      "t": "choice",
      "q": "The museum is free on Sundays. You ___ buy a ticket.",
      "options": [
-      "don't have to",
-      "doesn't have to",
+      "must",
       "mustn't to",
-      "must"
+      "doesn't have to",
+      "don't have to"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": "Not necessary.",
      "explain_ru": "Не нужно."
     },
@@ -6873,8 +7118,8 @@
      "t": "choice",
      "q": "You ___ try this cake. It's delicious!",
      "options": [
-      "should to",
       "have",
+      "should to",
       "should",
       "shouldn't"
      ],
@@ -6886,12 +7131,12 @@
      "t": "choice",
      "q": "He ___ wear a uniform at his school.",
      "options": [
-      "having to",
-      "has to",
       "must to",
-      "have to"
+      "having to",
+      "have to",
+      "has to"
      ],
-     "answer": 1,
+     "answer": 3,
      "explain": "*he* → *has to*.",
      "explain_ru": "*he* → *has to*."
     },
@@ -6900,11 +7145,11 @@
      "q": "We missed the bus, so we ___ walk.",
      "options": [
       "must",
-      "have",
       "had to",
-      "should"
+      "should",
+      "have"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "Past necessity.",
      "explain_ru": "Необходимость в прошлом."
     },
@@ -7018,12 +7263,12 @@
      "t": "choice",
      "q": "My grandfather ___ still ride a bike at 85!",
      "options": [
+      "can",
       "cans",
       "is can",
-      "can to",
-      "can"
+      "can to"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "Ability.",
      "explain_ru": "Умение."
     },
@@ -7032,11 +7277,11 @@
      "q": "___ you possibly give me a lift to the station?",
      "options": [
       "Should",
+      "Must",
       "Could",
-      "May",
-      "Must"
+      "May"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "A very polite request.",
      "explain_ru": "Очень вежливая просьба."
     },
@@ -7044,12 +7289,12 @@
      "t": "choice",
      "q": "The shop is open until ten. We ___ hurry.",
      "options": [
-      "doesn't have to",
       "mustn't",
       "don't have to",
-      "must"
+      "must",
+      "doesn't have to"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "Not necessary.",
      "explain_ru": "Не нужно."
     },
@@ -7057,12 +7302,12 @@
      "t": "choice",
      "q": "You ___ feed the monkeys. It's forbidden.",
      "options": [
-      "needn't",
-      "don't have to",
       "mustn't",
+      "don't have to",
+      "needn't",
       "must"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "Forbidden.",
      "explain_ru": "Запрещено."
     },
@@ -7072,8 +7317,8 @@
      "options": [
       "might",
       "will can",
-      "mights",
-      "must to"
+      "must to",
+      "mights"
      ],
      "answer": 0,
      "explain": "Possible.",
@@ -7083,12 +7328,12 @@
      "t": "choice",
      "q": "You ___ visit the old town. You'll love it.",
      "options": [
-      "should to",
       "might to",
-      "should",
-      "have"
+      "should to",
+      "have",
+      "should"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": "A recommendation.",
      "explain_ru": "Рекомендация."
     },
@@ -7096,12 +7341,12 @@
      "t": "choice",
      "q": "When she was a child, she ___ share a room with three sisters.",
      "options": [
-      "had to",
-      "should",
       "must",
-      "has to"
+      "has to",
+      "had to",
+      "should"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "Past.",
      "explain_ru": "Прошедшее."
     },
@@ -7109,12 +7354,12 @@
      "t": "choice",
      "q": "She ___ be free on Friday, but she'll tell us tomorrow.",
      "options": [
-      "may",
-      "maybe",
       "mays",
+      "maybe",
+      "may",
       "may to"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "*may* + *be*.",
      "explain_ru": "*may* + *be*."
     },
@@ -7243,12 +7488,12 @@
      "t": "choice",
      "q": "I hope I'll ___ find a good job.",
      "options": [
-      "could",
-      "able to",
       "can",
-      "be able to"
+      "able to",
+      "be able to",
+      "could"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*will be able to*.",
      "explain_ru": "*will be able to*."
     },
@@ -7256,10 +7501,10 @@
      "t": "choice",
      "q": "That man ___ be a doctor. He's wearing a white coat and everyone calls him \"doctor\".",
      "options": [
-      "need",
       "mustn't",
+      "can't",
       "must",
-      "can't"
+      "need"
      ],
      "answer": 2,
      "explain": "Strong evidence.",
@@ -7269,12 +7514,12 @@
      "t": "choice",
      "q": "We got lost, but in the end we ___ find the hotel.",
      "options": [
+      "were able to",
       "can",
       "must",
-      "could to",
-      "were able to"
+      "could to"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "One success.",
      "explain_ru": "Один успех."
     },
@@ -7282,12 +7527,12 @@
      "t": "choice",
      "q": "It's three in the morning! That ___ be the postman!",
      "options": [
-      "must",
       "can't",
       "should",
+      "must",
       "might"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "Impossible.",
      "explain_ru": "Невозможно."
     },
@@ -7295,12 +7540,12 @@
      "t": "choice",
      "q": "The plants look dry. They ___ watering.",
      "options": [
+      "must",
       "need to",
       "need",
-      "needs",
-      "must"
+      "needs"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "*need* + *-ing*.",
      "explain_ru": "*need* + *-ing*."
     },
@@ -7397,10 +7642,10 @@
      "t": "choice",
      "q": "Owls ___ see very well in the dark.",
      "options": [
-      "cans",
+      "are can",
       "can to",
       "can",
-      "are can"
+      "cans"
      ],
      "answer": 2,
      "explain": "Ability.",
@@ -7410,8 +7655,8 @@
      "t": "choice",
      "q": "___ I have the bill, please?",
      "options": [
-      "Would you",
       "Do",
+      "Would you",
       "Could",
       "Must"
      ],
@@ -7423,12 +7668,12 @@
      "t": "choice",
      "q": "You ___ be late for the exam. They close the doors at nine.",
      "options": [
-      "might",
-      "don't have to",
+      "needn't",
       "mustn't",
-      "needn't"
+      "might",
+      "don't have to"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "It's very important not to.",
      "explain_ru": "Ни в коем случае нельзя."
     },
@@ -7449,12 +7694,12 @@
      "t": "choice",
      "q": "If your tooth hurts, you ___ go to the dentist.",
      "options": [
-      "should to",
-      "may to",
       "should",
-      "are likely"
+      "are likely",
+      "should to",
+      "may to"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "Advice.",
      "explain_ru": "Совет."
     },
@@ -7475,12 +7720,12 @@
      "t": "choice",
      "q": "His car isn't here. He ___ gone out.",
      "options": [
-      "must",
       "must have",
-      "should",
-      "must has"
+      "must has",
+      "must",
+      "should"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "A conclusion about the past.",
      "explain_ru": "Вывод о прошлом."
     },
@@ -7488,12 +7733,12 @@
      "t": "choice",
      "q": "You ___ her birthday! She was so sad.",
      "options": [
-      "couldn't forget",
+      "shouldn't have forgotten",
       "shouldn't forgot",
-      "mustn't have forgotten",
-      "shouldn't have forgotten"
+      "couldn't forget",
+      "mustn't have forgotten"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "Criticism.",
      "explain_ru": "Критика."
     },
@@ -7501,9 +7746,9 @@
      "t": "choice",
      "q": "This ___ be Rita's bag. Hers is red, and this one is green.",
      "options": [
-      "might",
-      "mustn't",
       "must",
+      "mustn't",
+      "might",
       "can't"
      ],
      "answer": 3,
@@ -7515,9 +7760,9 @@
      "q": "We ___ a taxi: Dad was waiting for us at the airport, so we went with him.",
      "options": [
       "didn't need take",
-      "needn't took",
+      "needn't have taken",
       "didn't need to take",
-      "needn't have taken"
+      "needn't took"
      ],
      "answer": 2,
      "explain": "Not done.",
@@ -7527,12 +7772,12 @@
      "t": "choice",
      "q": "In this climate, storms ___ start without any warning.",
      "options": [
-      "are bound",
-      "could have",
       "must to",
-      "can"
+      "could have",
+      "can",
+      "are bound"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "Sometimes true.",
      "explain_ru": "Иногда бывает."
     },

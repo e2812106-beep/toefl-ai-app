@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### 14 new grammar topics (2026-12-23)
+Eldar sent a list of 14 topics with 129 mini-topics (Future Forms to Inversion and Emphasis) and asked for the same structure as before: a short lesson, practice and a mini-test, a test every 2–3 mini-topics, one midterm and a final per topic. Claude wrote everything in English and Russian and put it on the site two topics at a time (PRs 102–108). The older three topics were not changed. Number 7 was missing in the list; Claude read it as Word Order, which was already live. Each exercise was answered with its right answer in a browser before going live. That check also found an old bug, fixed at the same time: in some dialogues a gap was not scored correctly. The text sources and the tool that builds the JSON files are in the project's shared files, folder `grammar-build`, not in this repository.
+
 ### The Full Exam (2026-12-23)
 Eldar wanted one exam with all four sections that is not just a repeat of what the student has practised. Built in steps: a Speaking score (PR 99), a record of every exercise a student has seen (PR 100, `js/seen.js`), then 3 exam-only tests with 147 Kokoro recordings and the exam itself (`js/full-exam.js`). How it works: `docs/tests.md`, *Full Exam*.
 

@@ -204,6 +204,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "This cheese *is made* in a small village.",
+        "The milk *is brought* from the farm every morning.",
+        "The cheese *isn't sold* in shops: you have to go there!"
+       ],
+       "tr": [
+        "Этот сыр делают в маленькой деревне.",
+        "Молоко привозят с фермы каждое утро.",
+        "В магазинах сыр не продаётся: придётся ехать туда!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -307,11 +326,11 @@
        "q": "How ___ this word pronounced?",
        "options": [
         "do",
+        "are",
         "is",
-        "does",
-        "are"
+        "does"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "*this word* → *is*.",
        "explain_ru": "*this word* → *is*."
       },
@@ -319,10 +338,10 @@
        "t": "choice",
        "q": "The letters ___ every morning at eight.",
        "options": [
-        "is delivered",
-        "are delivered",
         "are deliver",
-        "delivered are"
+        "are delivered",
+        "delivered are",
+        "is delivered"
        ],
        "answer": 1,
        "explain": "*are* + *delivered*.",
@@ -332,12 +351,12 @@
        "t": "choice",
        "q": "This magazine is read ___ teenagers.",
        "options": [
-        "with",
-        "by",
         "from",
-        "of"
+        "of",
+        "by",
+        "with"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "The doer → *by*.",
        "explain_ru": "Кто делает → *by*."
       },
@@ -405,10 +424,10 @@
        "t": "choice",
        "q": "Which sentence is passive?",
        "options": [
-        "The guard is locking the gate.",
+        "The gate is very old.",
         "The gate is locked at night.",
         "The guard locks the gate.",
-        "The gate is very old."
+        "The guard is locking the gate."
        ],
        "answer": 1,
        "explain": "*is* + third form.",
@@ -447,12 +466,12 @@
       "t": "choice",
       "q": "Rice ___ in many Asian countries.",
       "options": [
-       "is eating",
-       "eaten",
        "is ate",
-       "is eaten"
+       "eaten",
+       "is eaten",
+       "is eating"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*is* + *eaten*.",
       "explain_ru": "*is* + *eaten*."
      },
@@ -460,12 +479,12 @@
       "t": "choice",
       "q": "Where ___ your eggs kept?",
       "options": [
-       "do",
-       "is",
+       "does",
        "are",
-       "does"
+       "do",
+       "is"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*eggs* → *are*.",
       "explain_ru": "*eggs* → *are*."
      },
@@ -475,10 +494,10 @@
       "options": [
        "is close",
        "are closed",
-       "closed is",
-       "is closed"
+       "is closed",
+       "closed is"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*is* + *closed*.",
       "explain_ru": "*is* + *closed*."
      },
@@ -486,12 +505,12 @@
       "t": "choice",
       "q": "The picture is painted ___ watercolours.",
       "options": [
+       "from",
        "of",
        "with",
-       "from",
        "by"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Material or tool → *with*.",
       "explain_ru": "Материал или инструмент → *with*."
      },
@@ -683,6 +702,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Last night our school *was hit* by lightning.",
+        "Two windows *were broken*, but nobody *was hurt*.",
+        "All the lessons *were cancelled*, and everyone was happy!"
+       ],
+       "tr": [
+        "Вчера вечером в нашу школу ударила молния.",
+        "Два окна разбились, но никто не пострадал.",
+        "Все уроки отменили, и все были счастливы!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -785,12 +823,12 @@
        "t": "choice",
        "q": "When ___ this photo taken?",
        "options": [
-        "is been",
         "was",
         "did",
-        "were"
+        "were",
+        "is been"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*was* + *taken*.",
        "explain_ru": "*was* + *taken*."
       },
@@ -798,12 +836,12 @@
        "t": "choice",
        "q": "The radio was invented ___ the 19th century.",
        "options": [
-        "at",
+        "in",
         "by",
-        "from",
-        "in"
+        "at",
+        "from"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "A century → *in*.",
        "explain_ru": "Век → *in*."
       },
@@ -813,8 +851,8 @@
        "options": [
         "were born",
         "was born",
-        "are born",
-        "born"
+        "born",
+        "are born"
        ],
        "answer": 0,
        "explain": "Plural → *were born*.",
@@ -882,12 +920,12 @@
        "t": "choice",
        "q": "Choose the best next sentence: \"Look at this beautiful church.\"",
        "options": [
-        "My great-grandfather was designed it.",
+        "It was designed by my great-grandfather.",
         "It designed by my great-grandfather.",
-        "It was design by my great-grandfather.",
-        "It was designed by my great-grandfather."
+        "My great-grandfather was designed it.",
+        "It was design by my great-grandfather."
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "*was designed by*.",
        "explain_ru": "*was designed by*."
       },
@@ -946,11 +984,11 @@
       "q": "___ the tickets checked? — Yes, by a tall man.",
       "options": [
        "Was",
+       "Did",
        "Were",
-       "Do",
-       "Did"
+       "Do"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "*tickets* → *were*.",
       "explain_ru": "*tickets* → *were*."
      },
@@ -959,11 +997,11 @@
       "q": "We ___ the wrong address, so we got lost.",
       "options": [
        "were gave",
-       "gave",
        "were given",
-       "was given"
+       "was given",
+       "gave"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*were* + *given*.",
       "explain_ru": "*were* + *given*."
      },
@@ -971,12 +1009,12 @@
       "t": "choice",
       "q": "Something strange ___ last night.",
       "options": [
+       "happened",
        "were happened",
-       "was happened",
        "is happened",
-       "happened"
+       "was happened"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "No passive with *happen*.",
       "explain_ru": "У *happen* нет пассива."
      },
@@ -1207,6 +1245,23 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Our street *is being repaired*.",
+        "The old trees *have been saved*, and new lamps *will be installed*."
+       ],
+       "tr": [
+        "Нашу улицу ремонтируют.",
+        "Старые деревья сохранили, а новые фонари установят."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1309,9 +1364,9 @@
        "q": "You can't use the pool. It ___ at the moment.",
        "options": [
         "is cleaning",
-        "has been cleaned",
+        "will be cleaned",
         "is being cleaned",
-        "will be cleaned"
+        "has been cleaned"
        ],
        "answer": 2,
        "explain": "*at the moment* → *is being*.",
@@ -1321,12 +1376,12 @@
        "t": "choice",
        "q": "All the tickets ___ . There are none left.",
        "options": [
-        "has been sold",
         "have sold",
-        "are being sold",
-        "have been sold"
+        "have been sold",
+        "has been sold",
+        "are being sold"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "Result → *have been*.",
        "explain_ru": "Результат → *have been*."
       },
@@ -1335,11 +1390,11 @@
        "q": "When we arrived, dinner ___ , so we waited in the garden.",
        "options": [
         "was preparing",
-        "was being prepared",
+        "had prepared",
         "is being prepared",
-        "had prepared"
+        "was being prepared"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "In progress in the past.",
        "explain_ru": "В процессе в прошлом."
       },
@@ -1349,10 +1404,10 @@
        "options": [
         "being built",
         "built",
-        "be built",
-        "been built"
+        "been built",
+        "be built"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*going to be* + third form.",
        "explain_ru": "*going to be* + третья форма."
       },
@@ -1378,12 +1433,12 @@
        "t": "choice",
        "q": "Which sentence means the work isn't finished?",
        "options": [
-        "The room was painted.",
         "The room is being painted.",
         "The room has been painted.",
-        "The room had been painted."
+        "The room had been painted.",
+        "The room was painted."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*is being* = now, not finished.",
        "explain_ru": "*is being* = сейчас, не закончено."
       },
@@ -1464,12 +1519,12 @@
       "t": "choice",
       "q": "Your order ___ tomorrow morning.",
       "options": [
+       "will be deliver",
        "will be delivered",
-       "will delivered",
        "is been delivered",
-       "will be deliver"
+       "will delivered"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "*will be* + third form.",
       "explain_ru": "*will be* + третья форма."
      },
@@ -1477,10 +1532,10 @@
       "t": "choice",
       "q": "I can't give you my essay. It ___ yet.",
       "options": [
-       "isn't being check",
+       "wasn't been checked",
        "hasn't been checked",
        "hasn't checked",
-       "wasn't been checked"
+       "isn't being check"
       ],
       "answer": 1,
       "explain": "*yet* → perfect.",
@@ -1491,8 +1546,8 @@
       "q": "Look! That man ___ by a journalist.",
       "options": [
        "is interviewing",
-       "is been interviewed",
        "has interviewed",
+       "is been interviewed",
        "is being interviewed"
       ],
       "answer": 3,
@@ -1503,12 +1558,12 @@
       "t": "choice",
       "q": "By the time the police came, the car ___ .",
       "options": [
-       "had been moved",
-       "was been moved",
        "had moved it",
-       "has been moved"
+       "was been moved",
+       "has been moved",
+       "had been moved"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Before another past action → *had been*.",
       "explain_ru": "Раньше другого события → *had been*."
      },
@@ -1688,6 +1743,23 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "This medicine *must be kept* in the fridge.",
+        "It *can be taken* with water, but it *shouldn't be given* to small children."
+       ],
+       "tr": [
+        "Это лекарство нужно хранить в холодильнике.",
+        "Его можно запивать водой, но нельзя давать маленьким детям."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1789,12 +1861,12 @@
        "t": "choice",
        "q": "This rule ___ by everyone.",
        "options": [
-        "should be followed",
+        "should be follow",
         "should been followed",
-        "should followed",
-        "should be follow"
+        "should be followed",
+        "should followed"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*should be* + third form.",
        "explain_ru": "*should be* + третья форма."
       },
@@ -1802,12 +1874,12 @@
        "t": "choice",
        "q": "___ online? — Yes, on our website.",
        "options": [
-        "Do tables can be booked",
-        "Can tables booked",
+        "Can be tables booked",
         "Can tables be booked",
-        "Can be tables booked"
+        "Do tables can be booked",
+        "Can tables booked"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*Can* + subject + *be*.",
        "explain_ru": "*Can* + подлежащее + *be*."
       },
@@ -1816,11 +1888,11 @@
        "q": "The email isn't here. It ___ by mistake.",
        "options": [
         "might been deleted",
-        "might have deleted",
         "might be delete",
-        "might have been deleted"
+        "might have been deleted",
+        "might have deleted"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "Past: *might have been*.",
        "explain_ru": "Прошлое: *might have been*."
       },
@@ -1856,12 +1928,12 @@
        "t": "choice",
        "q": "A sign says: \"Bags must not be left here.\" What does it mean?",
        "options": [
-        "There are no bags here.",
-        "Your bag was left here.",
         "Don't leave your bag here.",
-        "Leave your bag here."
+        "There are no bags here.",
+        "Leave your bag here.",
+        "Your bag was left here."
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "A prohibition.",
        "explain_ru": "Запрет."
       },
@@ -1935,12 +2007,12 @@
       "t": "choice",
       "q": "Dogs must ___ on a lead in the park.",
       "options": [
-       "be keep",
        "being kept",
-       "kept",
-       "be kept"
+       "be keep",
+       "be kept",
+       "kept"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*must be kept*.",
       "explain_ru": "*must be kept*."
      },
@@ -1948,10 +2020,10 @@
       "t": "choice",
       "q": "The meeting ___ because the boss is ill.",
       "options": [
-       "may being cancelled",
+       "may be cancel",
        "may cancelled",
        "may be cancelled",
-       "may be cancel"
+       "may being cancelled"
       ],
       "answer": 2,
       "explain": "*may be* + third form.",
@@ -1961,12 +2033,12 @@
       "t": "choice",
       "q": "The windows ___ to be cleaned. They're so dirty!",
       "options": [
-       "can",
-       "need",
+       "should",
        "must",
-       "should"
+       "can",
+       "need"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "*need to be done*.",
       "explain_ru": "*need to be done*."
      },
@@ -1974,12 +2046,12 @@
       "t": "choice",
       "q": "The painting is a copy. The real one ___ years ago.",
       "options": [
-       "must been sold",
        "must have been sold",
-       "must have sold",
-       "must be sold"
+       "must been sold",
+       "must be sold",
+       "must have sold"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Past: *must have been*.",
       "explain_ru": "Прошлое: *must have been*."
      },
@@ -2156,6 +2228,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Somebody *stole* my bike, but it *was found* the next day.",
+        "It *had been left* near the police station!",
+        "The thief *had* even *washed* it."
+       ],
+       "tr": [
+        "Кто-то украл мой велосипед, но на следующий день его нашли.",
+        "Его оставили возле полицейского участка!",
+        "Вор его даже помыл."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2230,9 +2321,9 @@
        "t": "choice",
        "q": "Our dog ran away, but luckily he ___ by a neighbour.",
        "options": [
-        "is finding",
-        "has found",
         "found",
+        "has found",
+        "is finding",
         "was found"
        ],
        "answer": 3,
@@ -2243,12 +2334,12 @@
        "t": "choice",
        "q": "My cousin ___ three marathons this year.",
        "options": [
-        "has been run",
         "was run",
-        "has run",
-        "is run"
+        "has been run",
+        "is run",
+        "has run"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "The person is important → active.",
        "explain_ru": "Важен человек → актив."
       },
@@ -2256,12 +2347,12 @@
        "t": "choice",
        "q": "All new students ___ a map on the first day.",
        "options": [
-        "are given",
-        "give",
+        "gave",
         "are giving",
-        "gave"
+        "are given",
+        "give"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "They receive it → passive.",
        "explain_ru": "Они получают → пассив."
       },
@@ -2270,9 +2361,9 @@
        "q": "The guests ___ at seven and sat down to dinner.",
        "options": [
         "arrived",
-        "are arrived",
         "was arriving",
-        "were arrived"
+        "were arrived",
+        "are arrived"
        ],
        "answer": 0,
        "explain": "*arrive* → only active.",
@@ -2318,12 +2409,12 @@
        "t": "choice",
        "q": "You broke your friend's cup and don't want to say who did it. What do you say?",
        "options": [
-        "Your cup is breaking.",
         "I broke your cup.",
-        "Your cup broke me.",
-        "I'm sorry, your cup was broken."
+        "I'm sorry, your cup was broken.",
+        "Your cup is breaking.",
+        "Your cup broke me."
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "The passive hides the doer.",
        "explain_ru": "Пассив скрывает исполнителя."
       },
@@ -2331,12 +2422,12 @@
        "t": "choice",
        "q": "\"This chair is very old.\" Which next sentence is best?",
        "options": [
+        "My grandfather made some things.",
         "By my grandfather was it made.",
-        "It was made by my grandfather.",
         "Somebody made it by hands.",
-        "My grandfather made some things."
+        "It was made by my grandfather."
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "Keep the topic: *It was made…*",
        "explain_ru": "Держим тему: *It was made…*"
       },
@@ -2421,11 +2512,11 @@
       "q": "Help! I ___ by a bee!",
       "options": [
        "have stung",
-       "have been stung",
        "am sting",
+       "have been stung",
        "stung"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "It happened to me → passive.",
       "explain_ru": "Это случилось со мной → пассив."
      },
@@ -2434,11 +2525,11 @@
       "q": "The teacher ___ us a funny story yesterday.",
       "options": [
        "is told",
-       "told",
        "has been told",
+       "told",
        "was told"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The teacher did it → active.",
       "explain_ru": "Это сделал учитель → актив."
      },
@@ -2459,10 +2550,10 @@
       "t": "choice",
       "q": "In the first step, the leaves ___ in cold water.",
       "options": [
-       "wash",
-       "are washed",
        "washes",
-       "are washing"
+       "are washed",
+       "are washing",
+       "wash"
       ],
       "answer": 1,
       "explain": "A process → passive.",
@@ -2682,6 +2773,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "This lake *is said to be* very old.",
+        "*It is believed that* a monster lives in it.",
+        "The monster *is thought to have eaten* a cow in 1890!"
+       ],
+       "tr": [
+        "Говорят, что это озеро очень древнее.",
+        "Считается, что в нём живёт чудовище.",
+        "Полагают, что в 1890 году оно съело корову!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2796,12 +2906,12 @@
        "t": "choice",
        "q": "The thief is thought ___ through the window last night.",
        "options": [
-        "to escape",
-        "escaping",
+        "that he escaped",
         "to have escaped",
-        "that he escaped"
+        "to escape",
+        "escaping"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "Earlier → *to have escaped*.",
        "explain_ru": "Раньше → *to have escaped*."
       },
@@ -2809,12 +2919,12 @@
        "t": "choice",
        "q": "She is known ___ a very private person.",
        "options": [
+        "that she is",
         "be",
         "being",
-        "to be",
-        "that she is"
+        "to be"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*is known to be*.",
        "explain_ru": "*is known to be*."
       },
@@ -2849,12 +2959,12 @@
        "t": "choice",
        "q": "\"The singer is said to be living on an island.\" When?",
        "options": [
-        "now",
-        "last year",
         "never",
-        "next year"
+        "next year",
+        "last year",
+        "now"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*to be living* = now.",
        "explain_ru": "*to be living* = сейчас."
       },
@@ -2928,12 +3038,12 @@
       "t": "choice",
       "q": "___ that the Earth is getting warmer.",
       "options": [
-       "It is known",
        "It knows",
-       "It is know",
-       "Is known"
+       "It is known",
+       "Is known",
+       "It is know"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "*It is known that*.",
       "explain_ru": "*It is known that*."
      },
@@ -2941,9 +3051,9 @@
       "t": "choice",
       "q": "The company is reported ___ thousands of workers last month.",
       "options": [
-       "that lost",
-       "losing",
        "to lose",
+       "losing",
+       "that lost",
        "to have lost"
       ],
       "answer": 3,
@@ -2954,12 +3064,12 @@
       "t": "choice",
       "q": "The new film ___ to be fantastic.",
       "options": [
-       "supposed is",
        "supposes",
-       "is supposed",
-       "is supposing"
+       "supposed is",
+       "is supposing",
+       "is supposed"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "*is supposed to be*.",
       "explain_ru": "*is supposed to be*."
      },
@@ -2967,12 +3077,12 @@
       "t": "choice",
       "q": "Which sentence is correct?",
       "options": [
-       "She thinks to be a genius.",
        "She is thought to be a genius.",
+       "She thinks to be a genius.",
        "She is thought that she is a genius.",
        "It is thought she to be a genius."
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*is thought to be*.",
       "explain_ru": "*is thought to be*."
      },
@@ -3192,6 +3302,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Before the wedding Mum *had her hair done*.",
+        "Dad *had his suit cleaned*, and we *had the car washed*.",
+        "Then it rained all day!"
+       ],
+       "tr": [
+        "Перед свадьбой мама сделала причёску.",
+        "Папа сдал костюм в чистку, а машину мы помыли на мойке.",
+        "А потом весь день шёл дождь!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3284,12 +3413,12 @@
        "t": "choice",
        "q": "Dad isn't washing the car himself. He ___ .",
        "options": [
-        "is having it washed",
-        "is having washed it",
         "is washing it",
+        "is having washed it",
+        "is having it washed",
         "has it washing"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*have it washed*.",
        "explain_ru": "*have it washed*."
       },
@@ -3298,11 +3427,11 @@
        "q": "Where ___ your suits cleaned?",
        "options": [
         "have you",
-        "do you have",
         "you have",
+        "do you have",
         "are you have"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Question with *do*.",
        "explain_ru": "Вопрос с *do*."
       },
@@ -3310,12 +3439,12 @@
        "t": "choice",
        "q": "She went to the dentist and ___ .",
        "options": [
-        "had a tooth take out",
-        "took a tooth out",
+        "had taken out a tooth herself",
         "had a tooth taken out",
-        "had taken out a tooth herself"
+        "took a tooth out",
+        "had a tooth take out"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*had a tooth taken out*.",
        "explain_ru": "*had a tooth taken out*."
       },
@@ -3357,12 +3486,12 @@
        "t": "choice",
        "q": "\"Kim had her dress made.\" Who made the dress?",
        "options": [
-        "another person",
-        "Kim",
         "Kim and her sister",
-        "nobody"
+        "another person",
+        "nobody",
+        "Kim"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Someone did it for her.",
        "explain_ru": "Это сделали для неё."
       },
@@ -3371,11 +3500,11 @@
        "q": "\"He had his passport stolen.\" What does it mean?",
        "options": [
         "He asked someone to steal it.",
-        "Somebody stole his passport.",
+        "He stole a passport.",
         "He lost it himself.",
-        "He stole a passport."
+        "Somebody stole his passport."
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "A bad thing happened.",
        "explain_ru": "Произошла неприятность."
       },
@@ -3444,11 +3573,11 @@
       "q": "I can't fix this computer. I'll ___ .",
       "options": [
        "have it repair",
-       "have repaired it",
        "have it repaired",
+       "have repaired it",
        "repair it have"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*have it repaired*.",
       "explain_ru": "*have it repaired*."
      },
@@ -3456,12 +3585,12 @@
       "t": "choice",
       "q": "They ___ a new kitchen put in at the moment.",
       "options": [
-       "are have",
        "are having",
-       "having",
-       "have had"
+       "have had",
+       "are have",
+       "having"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Now → *are having*.",
       "explain_ru": "Сейчас → *are having*."
      },
@@ -3470,9 +3599,9 @@
       "q": "She doesn't clean her flat. She ___ by a company.",
       "options": [
        "has it cleaned",
+       "is cleaned it",
        "cleans it",
-       "has cleaned it",
-       "is cleaned it"
+       "has cleaned it"
       ],
       "answer": 0,
       "explain": "*has it cleaned*.",
@@ -3482,12 +3611,12 @@
       "t": "choice",
       "q": "___ you have your photo taken for the passport?",
       "options": [
-       "Have",
        "Did",
+       "Have",
        "Were",
        "Had"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Question with *did*.",
       "explain_ru": "Вопрос с *did*."
      },
@@ -3688,6 +3817,23 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I need to *get my phone fixed* today.",
+        "I *got my brother to look* at it first, and now it's even worse!"
+       ],
+       "tr": [
+        "Мне нужно сегодня починить телефон.",
+        "Сначала я попросил брата посмотреть, и теперь всё ещё хуже!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3789,10 +3935,10 @@
        "t": "choice",
        "q": "I can't get my son ___ vegetables.",
        "options": [
+        "eats",
         "eaten",
-        "eat",
         "to eat",
-        "eats"
+        "eat"
        ],
        "answer": 2,
        "explain": "*get* + person + *to eat*.",
@@ -3802,12 +3948,12 @@
        "t": "choice",
        "q": "Let's get this work ___ before lunch.",
        "options": [
-        "finished",
         "to finish",
+        "finish",
         "finishes",
-        "finish"
+        "finished"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*get* + thing + third form.",
        "explain_ru": "*get* + предмет + третья форма."
       },
@@ -3815,12 +3961,12 @@
        "t": "choice",
        "q": "My parents don't let me ___ out after ten.",
        "options": [
-        "gone",
         "going",
         "go",
+        "gone",
         "to go"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*let* without *to*.",
        "explain_ru": "*let* без *to*."
       },
@@ -3829,11 +3975,11 @@
        "q": "Did you hear? Bob and Ann ___ last weekend!",
        "options": [
         "get to marry",
+        "got to married",
         "got marry",
-        "got married",
-        "got to married"
+        "got married"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*get married*.",
        "explain_ru": "*get married*."
       }
@@ -3863,9 +4009,9 @@
        "t": "choice",
        "q": "\"The teacher made us rewrite the test.\" How did the students feel, probably?",
        "options": [
+        "They asked for it.",
         "They persuaded the teacher.",
         "They were allowed to go.",
-        "They asked for it.",
         "They had no choice."
        ],
        "answer": 3,
@@ -3937,10 +4083,10 @@
       "options": [
        "help",
        "helping",
-       "helped",
-       "to help"
+       "to help",
+       "helped"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*get* + person + *to*.",
       "explain_ru": "*get* + человек + *to*."
      },
@@ -3948,12 +4094,12 @@
       "t": "choice",
       "q": "I must get these photos ___ for my visa.",
       "options": [
-       "prints",
        "printed",
+       "prints",
        "print",
        "to print"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Thing → third form.",
       "explain_ru": "Предмет → третья форма."
      },
@@ -3961,12 +4107,12 @@
       "t": "choice",
       "q": "The sad film made everyone ___ .",
       "options": [
-       "crying",
        "to cry",
-       "cry",
-       "cried"
+       "crying",
+       "cried",
+       "cry"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "*make* + base verb.",
       "explain_ru": "*make* + начальная форма."
      },
@@ -3975,8 +4121,8 @@
       "q": "He ___ caught because he left his phone there.",
       "options": [
        "got",
-       "made",
        "let",
+       "made",
        "had"
       ],
       "answer": 0,
@@ -4179,6 +4325,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Our dog hates *being washed*.",
+        "But she loves *to be brushed*, and she enjoys *being looked at*.",
+        "Right now she really *needs washing*!"
+       ],
+       "tr": [
+        "Наша собака терпеть не может, когда её моют.",
+        "Но она любит, когда её расчёсывают, и ей нравится, когда на неё смотрят.",
+        "Прямо сейчас её точно пора помыть!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -4280,12 +4445,12 @@
        "t": "choice",
        "q": "The prisoners were made ___ all day.",
        "options": [
+        "work",
         "to work",
         "working",
-        "work",
         "worked"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*were made to*.",
        "explain_ru": "*were made to*."
       },
@@ -4293,12 +4458,12 @@
        "t": "choice",
        "q": "He seems ___ about the changes last week.",
        "options": [
-        "to have been told",
-        "to be tell",
         "to tell",
-        "being told"
+        "being told",
+        "to be tell",
+        "to have been told"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "Earlier → *to have been told*.",
        "explain_ru": "Раньше → *to have been told*."
       },
@@ -4306,12 +4471,12 @@
        "t": "choice",
        "q": "These animals are well ___ .",
        "options": [
-        "after looked",
         "look after",
+        "looked after",
         "looked",
-        "looked after"
+        "after looked"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "Keep *after*.",
        "explain_ru": "Сохраняем *after*."
       },
@@ -4319,10 +4484,10 @@
        "t": "choice",
        "q": "These curtains need ___ .",
        "options": [
+        "to wash",
         "washed",
-        "being wash",
         "washing",
-        "to wash"
+        "being wash"
        ],
        "answer": 2,
        "explain": "*need washing* = need to be washed.",
@@ -4379,9 +4544,9 @@
        "q": "\"He remembers being taken to the circus.\" What does he remember?",
        "options": [
         "Somebody took him to the circus.",
-        "He forgot the circus.",
         "He must go to the circus.",
-        "He took somebody to the circus."
+        "He took somebody to the circus.",
+        "He forgot the circus."
        ],
        "answer": 0,
        "explain": "Passive gerund.",
@@ -4433,12 +4598,12 @@
       "t": "choice",
       "q": "Nobody enjoys ___ at.",
       "options": [
-       "shouting",
        "to be shout",
-       "being shouted",
-       "be shouted"
+       "shouting",
+       "be shouted",
+       "being shouted"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "*enjoy* + *being*.",
       "explain_ru": "*enjoy* + *being*."
      },
@@ -4446,9 +4611,9 @@
       "t": "choice",
       "q": "The matter will have to be ___ with at once.",
       "options": [
-       "deal",
        "deals",
        "dealing",
+       "deal",
        "dealt"
       ],
       "answer": 3,
@@ -4459,10 +4624,10 @@
       "t": "choice",
       "q": "I'm proud ___ to represent my school.",
       "options": [
-       "to choose",
+       "having choose",
        "to be chose",
        "to have been chosen",
-       "having choose"
+       "to choose"
       ],
       "answer": 2,
       "explain": "Earlier: *to have been chosen*.",
@@ -4472,12 +4637,12 @@
       "t": "choice",
       "q": "As a child he was made ___ the piano.",
       "options": [
-       "practising",
        "practise",
-       "practised",
-       "to practise"
+       "practising",
+       "to practise",
+       "practised"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*was made to*.",
       "explain_ru": "*was made to*."
      },
@@ -4546,10 +4711,10 @@
      "t": "choice",
      "q": "Honey ___ by bees.",
      "options": [
-      "are made",
+      "is making",
       "made",
       "is made",
-      "is making"
+      "are made"
      ],
      "answer": 2,
      "explain": "Present fact.",
@@ -4559,12 +4724,12 @@
      "t": "choice",
      "q": "The first Olympic Games ___ in Greece.",
      "options": [
-      "were held",
-      "were hold",
       "held",
-      "was held"
+      "was held",
+      "were held",
+      "were hold"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "Plural, past.",
      "explain_ru": "Множественное, прошедшее."
     },
@@ -4572,12 +4737,12 @@
      "t": "choice",
      "q": "The bridge ___ next summer.",
      "options": [
-      "will repaired",
+      "will be repairing",
       "is repaired been",
-      "will be repaired",
-      "will be repairing"
+      "will repaired",
+      "will be repaired"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": "Future.",
      "explain_ru": "Будущее."
     },
@@ -4586,11 +4751,11 @@
      "q": "Someone is in the bathroom: the shower ___ .",
      "options": [
       "is using",
-      "has used",
       "is being used",
+      "has used",
       "is been used"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "Now.",
      "explain_ru": "Сейчас."
     },
@@ -4600,8 +4765,8 @@
      "options": [
       "happened",
       "is happened",
-      "has been happened",
-      "was happened"
+      "was happened",
+      "has been happened"
      ],
      "answer": 0,
      "explain": "*happen* has no passive.",
@@ -4706,12 +4871,12 @@
      "t": "choice",
      "q": "Paper ___ from wood.",
      "options": [
-      "is making",
       "is made",
+      "is making",
       "makes",
       "made"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "A fact → *is made*.",
      "explain_ru": "Факт → *is made*."
     },
@@ -4719,12 +4884,12 @@
      "t": "choice",
      "q": "The song ___ by a girl of twelve in 2015.",
      "options": [
+      "has written",
       "was written",
-      "was wrote",
       "wrote",
-      "has written"
+      "was wrote"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": "Past.",
      "explain_ru": "Прошедшее."
     },
@@ -4733,8 +4898,8 @@
      "q": "The kitchen is a mess because it ___ .",
      "options": [
       "is being painted",
-      "will paint",
       "has painted",
+      "will paint",
       "is painting"
      ],
      "answer": 0,
@@ -4745,9 +4910,9 @@
      "t": "choice",
      "q": "This door must ___ locked at all times.",
      "options": [
-      "keep",
       "being kept",
       "kept",
+      "keep",
       "be kept"
      ],
      "answer": 3,
@@ -4759,11 +4924,11 @@
      "q": "We ___ a free dessert because it was my birthday.",
      "options": [
       "was given",
+      "gave",
       "were given",
-      "were giving",
-      "gave"
+      "were giving"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "We received it.",
      "explain_ru": "Мы это получили."
     },
@@ -4771,12 +4936,12 @@
      "t": "choice",
      "q": "He is said ___ in a castle.",
      "options": [
-      "living",
+      "to live",
       "live",
       "that he lives",
-      "to live"
+      "living"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "*is said to*.",
      "explain_ru": "*is said to*."
     },
@@ -4784,10 +4949,10 @@
      "t": "choice",
      "q": "My keys ___ . I can't get in!",
      "options": [
-      "has been stolen",
+      "have stolen",
       "are stealing",
       "have been stolen",
-      "have stolen"
+      "has been stolen"
      ],
      "answer": 2,
      "explain": "Result.",
@@ -4797,12 +4962,12 @@
      "t": "choice",
      "q": "The train ___ twenty minutes late.",
      "options": [
-      "is arrived",
-      "has been arrived",
       "was arrived",
-      "arrived"
+      "has been arrived",
+      "arrived",
+      "is arrived"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "No passive with *arrive*.",
      "explain_ru": "У *arrive* нет пассива."
     },
@@ -4906,10 +5071,10 @@
      "options": [
       "is serving",
       "serves",
-      "is served",
-      "served is"
+      "served is",
+      "is served"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": "Present fact.",
      "explain_ru": "Факт в настоящем."
     },
@@ -4917,12 +5082,12 @@
      "t": "choice",
      "q": "My favourite mug ___ by the cat yesterday.",
      "options": [
+      "broke",
       "is broken been",
       "was broken",
-      "was broke",
-      "broke"
+      "was broke"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "Past.",
      "explain_ru": "Прошедшее."
     },
@@ -4930,12 +5095,12 @@
      "t": "choice",
      "q": "We can't cross: the bridge ___ .",
      "options": [
-      "is repairing",
       "has repaired",
+      "is being repaired",
       "repaired",
-      "is being repaired"
+      "is repairing"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "Now.",
      "explain_ru": "Сейчас."
     },
@@ -4944,11 +5109,11 @@
      "q": "By 2050 many new cities ___ .",
      "options": [
       "will be build",
-      "will have built",
       "have been building",
-      "will have been built"
+      "will have been built",
+      "will have built"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "Before a future time.",
      "explain_ru": "К моменту в будущем."
     },
@@ -4956,12 +5121,12 @@
      "t": "choice",
      "q": "These pills must not ___ by children.",
      "options": [
-      "taken",
       "be took",
-      "being taken",
-      "be taken"
+      "taken",
+      "be taken",
+      "being taken"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "modal + *be*.",
      "explain_ru": "модальный + *be*."
     },
@@ -4969,12 +5134,12 @@
      "t": "choice",
      "q": "The children ___ ice cream after lunch. They were so happy!",
      "options": [
-      "were giving",
-      "gave",
       "were given",
-      "was given"
+      "were giving",
+      "was given",
+      "gave"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "They received it.",
      "explain_ru": "Они получили."
     },
@@ -4982,12 +5147,12 @@
      "t": "choice",
      "q": "It ___ that the president will resign.",
      "options": [
-      "is expecting",
       "expected is",
-      "expects",
-      "is expected"
+      "is expecting",
+      "is expected",
+      "expects"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*It is expected that*.",
      "explain_ru": "*It is expected that*."
     },
@@ -4995,12 +5160,12 @@
      "t": "choice",
      "q": "The old man is believed ___ his money in the garden years ago.",
      "options": [
-      "to have hidden",
-      "to hide",
+      "that he hid",
       "hiding",
-      "that he hid"
+      "to hide",
+      "to have hidden"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": "Earlier → *to have hidden*.",
      "explain_ru": "Раньше → *to have hidden*."
     },
@@ -5008,9 +5173,9 @@
      "t": "choice",
      "q": "I didn't paint the room myself. I ___ .",
      "options": [
+      "had painted it",
       "have it paint",
       "painted it",
-      "had painted it",
       "had it painted"
      ],
      "answer": 3,
@@ -5022,11 +5187,11 @@
      "q": "How can I get my dog ___ jumping on people?",
      "options": [
       "stopped",
-      "stop",
       "stops",
-      "to stop"
+      "to stop",
+      "stop"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*get* + *to stop*.",
      "explain_ru": "*get* + *to stop*."
     },
@@ -5034,12 +5199,12 @@
      "t": "choice",
      "q": "I don't remember ___ about the meeting.",
      "options": [
-      "being told",
-      "telling",
+      "be told",
       "to be tell",
-      "be told"
+      "telling",
+      "being told"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": "*remember being told*.",
      "explain_ru": "*remember being told*."
     },
