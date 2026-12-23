@@ -1,5 +1,11 @@
 {
   "version": 1,
+  "groups": [
+    { "id": "tenses", "title": "Tenses", "title_ru": "Времена", "topics": [["present-tenses", "do"], ["past-tenses", "did"], ["future-forms", "will"]] },
+    { "id": "verbs", "title": "Verb forms", "title_ru": "Формы глагола", "topics": [["modal-verbs", "can"], ["passive-voice", "done"], ["gerunds-infinitives", "-ing"]] },
+    { "id": "words", "title": "Nouns and other words", "title_ru": "Существительные и другие слова", "topics": [["articles", "a, the"], ["nouns-quantifiers", "many"], ["pronouns", "my"], ["adjectives-adverbs", "-er"], ["prepositions", "on"]] },
+    { "id": "sent", "title": "Building sentences", "title_ru": "Построение предложений", "topics": [["word-order", "S V O"], ["linking-words", "but"], ["relative-clauses", "who"], ["conditionals", "if"], ["reported-speech", "said"], ["inversion-emphasis", "never"]] }
+  ],
   "topics": [
     {
       "id": "present-tenses",

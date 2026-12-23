@@ -1,5 +1,5 @@
 // Tabs at the bottom, reopening the last screen after a reload, and starting the app. Loaded last.
-function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}} function grWrap(){typeof grLib=="function"?grLib():grammar()}
+function grammar(){if(typeof grMenu=="function")grMenu();else{rs("grammar");app.innerHTML=`<h1>Grammar</h1><div class="card"><b>Coming soon</b><p class="muted" style="margin:6px 0 0">Grammar practice is coming later.</p></div>`}}
 let TAB="today";
 const TM={home:"today",streakPage:"today",profile:"account",goalPage:"account",installPage:"account",progress:"account",examMenu:"toefl",guide:"toefl",savedTests:"toefl",listenTests:"toefl",speakTests:"toefl",fullExam:"toefl",planMenu:"toefl",mockMenu:"toefl",writingMenu:"toefl",wHow:"toefl",bsMenu:"toefl",emMenu:"toefl",dsMenu:"toefl",wtPage:"toefl",stPage:"toefl",textMenu:"toefl",aiWriteMenu:"toefl",aiListenMenu:"toefl",aiSpeakMenu:"toefl",grammar:"grammar",gLib:"grammar",vocab:"vocab",addWords:"vocab",matchPairs:"vocab",fillGap:"vocab",hearChoose:"vocab",dictation:"vocab",buildSentence:"vocab",myVocab:"vocab",acad:"vocab",acadLists:"vocab",acadAbout:"vocab",tpList:"vocab"};
 function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle("sh",on);document.getElementById("top").hidden=true; // the new design has no top bar
@@ -26,7 +26,7 @@ const CH={
  acadLists:[home,vocab,acad,acadLists],
  acadAbout:[home,vocab,acad,acadLists,acadAbout],
  tpList:[home,vocab,tpList],
- grammar:[home,grammar],gLib:[home,grammar,grWrap],
+ grammar:[home,grammar],gLib:[home,grammar],
  profile:[home,profile],
  progress:[home,profile,progress],
  goalPage:[home,profile,goalPage],
