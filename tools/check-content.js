@@ -30,8 +30,8 @@ const sentencesOf = (t) => String(t).replace(/\{[A-D]\}/g, "").split("\n\n").map
 const bsTok = (s) => String(s).toLowerCase().replace(/’/g, "'").split(/[^a-z0-9']+/).filter(Boolean);
 
 // ===== READING and LISTENING (same shape: tasks + questions, two modules) =====
-function checkTests(f, kind) {
-  const j = readJSON(f); if (!j) return;
+function checkTests(f, kind, data) {
+  const j = data || readJSON(f); if (!j) return;
   const tasks = Array.isArray(j.tasks) ? j.tasks : [], qs = Array.isArray(j.questions) ? j.questions : [];
   if (!tasks.length) err(f, "has no tasks");
   const TF = kind === "reading" ? ["task_id", "test_id", "module", "level", "type", "title", "text"] : ["task_id", "test_id", "module", "level", "type", "title", "audio", "transcript"];
@@ -93,8 +93,8 @@ function checkTests(f, kind) {
 }
 
 // ===== WRITING =====
-function checkBS() {
-  const f = "tests/build-sentence.json", j = readJSON(f); if (!j) return;
+function checkBS(f = "tests/build-sentence.json", data) {
+  const j = data || readJSON(f); if (!j) return;
   (j.tests || []).forEach((t, ti) => (t.items || []).forEach((it, i) => {
     const w = `${t.name || "test " + (ti + 1)}, item ${i + 1}`;
     fields(f, w, it, ["prompt", "line", "words", "answer"]);
@@ -107,8 +107,8 @@ function checkBS() {
   }));
   return (j.tests || []).length;
 }
-function checkEM() {
-  const f = "tests/write-email.json", j = readJSON(f); if (!j) return;
+function checkEM(f = "tests/write-email.json", data) {
+  const j = data || readJSON(f); if (!j) return;
   (j.tests || []).forEach((t, i) => {
     const w = t.name || "test " + (i + 1);
     fields(f, w, t, ["name", "summary", "category", "situation", "task", "points", "sample"]);
@@ -119,8 +119,8 @@ function checkEM() {
   });
   return (j.tests || []).length;
 }
-function checkDS() {
-  const f = "tests/academic-discussion.json", j = readJSON(f); if (!j) return;
+function checkDS(f = "tests/academic-discussion.json", data) {
+  const j = data || readJSON(f); if (!j) return;
   (j.tests || []).forEach((t, i) => {
     const w = t.name || "test " + (i + 1);
     fields(f, w, t, ["name", "topic", "directions", "professor", "students", "samples"]);
@@ -219,8 +219,8 @@ function checkPlan() {
 }
 
 // ===== SPEAKING =====
-function checkSpeaking() {
-  const f = "tests/speaking.json", j = readJSON(f); if (!j) return 0;
+function checkSpeaking(f = "tests/speaking.json", data) {
+  const j = data || readJSON(f); if (!j) return 0;
   const aud = (w, a) => { if (!has(a)) err(f, `${w}: no audio`); else if (!fs.existsSync(path.join(ROOT, "audio", a))) err(f, `${w}: audio file audio/${a} is missing`); };
   (j.tests || []).forEach((t, i) => {
     const w = t.name || `test ${i + 1}`, r = t.repeat || {}, iv = t.interview || {};
@@ -234,12 +234,27 @@ function checkSpeaking() {
   return (j.tests || []).length;
 }
 
+// ===== FULL EXAM (exam-only tests) =====
+// tests/full-exam.json holds whole exams, each with the same pieces as the other test files, so the same checks are used.
+function checkFull() {
+  const f = "tests/full-exam.json", j = readJSON(f); if (!j) return 0;
+  const T = j.tests || [], join = (k) => ({ tasks: T.flatMap((t) => (t[k] || {}).tasks || []), questions: T.flatMap((t) => (t[k] || {}).questions || []) });
+  T.forEach((t, i) => { const w = t.name || `exam ${i + 1}`;
+    fields(f, w, t, ["name", "reading", "listening", "sentences", "email", "discussion", "speaking"]);
+    for (const k of ["reading", "listening", "sentences", "email", "discussion", "speaking"]) if (!t[k]) err(f, `${w}: no ${k}`);
+    if ((t.sentences || []).length !== 10) err(f, `${w}: Build a Sentence needs 10 items`); });
+  checkTests(f, "reading", join("reading")); checkTests(f, "listening", join("listening"));
+  checkBS(f, { tests: T.map((t) => ({ name: t.name, items: t.sentences || [] })) });
+  checkEM(f, { tests: T.map((t) => t.email || {}) }); checkDS(f, { tests: T.map((t) => t.discussion || {}) }); checkSpeaking(f, { tests: T.map((t) => t.speaking || {}) });
+  return T.length;
+}
+
 // ===== RUN =====
 const R = checkTests("tests/reading.json", "reading"), L = checkTests("tests/listening.json", "listening");
 const out = {
   "Reading": R && `${R.tests} tests, ${R.tasks} tasks, ${R.questions} questions`,
   "Listening": L && `${L.tests} tests, ${L.tasks} tasks, ${L.questions} questions`,
-  "Build a Sentence": checkBS() + " tests", "Write an E-mail": checkEM() + " tests", "Academic Discussion": checkDS() + " tests", "Speaking": checkSpeaking() + " tests",
+  "Build a Sentence": checkBS() + " tests", "Write an E-mail": checkEM() + " tests", "Academic Discussion": checkDS() + " tests", "Speaking": checkSpeaking() + " tests", "Full Exam": checkFull() + " exam-only tests",
   "Academic words": checkAcademic() + " words", "Topic packs": checkPacks() + " packs", "Grammar": checkGrammar() + " topics", "8-week plan": checkPlan() + " topics",
 };
 for (const l of [...errors, ...warns]) console.log(l);

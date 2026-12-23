@@ -5,6 +5,7 @@
 // {r / l: {"2:Test 1:1all": [day, bits]}  Reading / Listening: edition : test : module + level. Bit n = the n-th task of that group in its file.
 //  b / e / d: {"2:0": day}                Build a Sentence, E-mail, Discussion: "<edition>:<test index>" (wK in js/writing.js)
 //  sr / si: {"2:0": day}                  Speaking: Listen and Repeat, Interview
+//  fx: {"2:0:r": day}                   Full Exam: a part of an exam-only test was used, "<edition>:<test index>:<part>" (js/full-exam.js)
 //  pt / pc: {"3": day}}                   8-week plan: the talk and the conversation of a topic
 const seenAll=()=>lsObj("toefl_seen"),seenToday=()=>Math.floor(Date.now()/864e5),toDay=ms=>Math.max(1,Math.floor((ms||0)/864e5));
 function seenPut(kind,key,val){const o=seenAll();o[kind]=o[kind]&&typeof o[kind]=="object"?o[kind]:{};

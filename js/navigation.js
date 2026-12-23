@@ -10,8 +10,10 @@ function swap(fn){R[idx]=fn;guard=false;GEN++;closePop();fn()}
 function leaveDialog(target){
  const old=document.getElementById("ov");if(old)old.remove();
  const label=guard||"exercise",o=document.createElement("div");o.id="ov";o.className="ov";
- const can=typeof runCan=="function"&&runCan(),other=can&&runGet(S.sec),rep=other&&other.name!==S.name?other.test:"";
- o.innerHTML=can?`<div class="card" role="dialog" aria-modal="true" aria-labelledby="lvh"><b id="lvh">Leave this test?</b><p style="margin:6px 0 12px">Save it to continue later from this question, with the time you have left.${rep?` This replaces your paused ${esc(rep)}.`:""}</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="save">Save and leave</button><button class="btn alt" id="leave">Leave without saving</button><button class="btn alt" id="stay">Stay</button></div></div>`
+ const fx=typeof fxOn=="function"&&fxOn(); // a Full Exam is always saved (js/full-exam.js)
+ const can=!fx&&typeof runCan=="function"&&runCan(),other=can&&runGet(S.sec),rep=other&&other.name!==S.name?other.test:"";
+ o.innerHTML=fx?`<div class="card" role="dialog" aria-modal="true" aria-labelledby="lvh"><b id="lvh">Pause the Full Exam?</b><p style="margin:6px 0 12px">Your exam is saved. You can continue later from here, with the time you have left.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="save">Save and leave</button><button class="btn alt" id="stay">Stay</button></div></div>`
+  :can?`<div class="card" role="dialog" aria-modal="true" aria-labelledby="lvh"><b id="lvh">Leave this test?</b><p style="margin:6px 0 12px">Save it to continue later from this question, with the time you have left.${rep?` This replaces your paused ${esc(rep)}.`:""}</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="save">Save and leave</button><button class="btn alt" id="leave">Leave without saving</button><button class="btn alt" id="stay">Stay</button></div></div>`
   :`<div class="card" role="dialog" aria-modal="true" aria-labelledby="lvh"><b id="lvh">Leave this ${label}?</b><p style="margin:6px 0 12px">Your progress will be lost.</p><div class="row" style="margin:0"><button class="btn alt" id="stay">Stay</button><button class="btn" id="leave">Leave</button></div></div>`;
  document.body.appendChild(o);
  const out=()=>{o.remove();stopTick();if(S.live&&S.sec=="listening"&&typeof lStop=="function")lStop();S.live=false;guard=false;GEN++;R[idx]=null;history.go(target-idx)};
@@ -19,8 +21,9 @@ function leaveDialog(target){
  // Keyboard and screen readers: start on the first button, keep Tab inside the box, Escape = Stay.
  const bs=[...o.querySelectorAll("button")];bs[0].focus();
  o.addEventListener("keydown",e=>{if(e.key=="Escape"){o.remove();return}if(e.key!="Tab")return;const i=bs.indexOf(document.activeElement),n=e.shiftKey?(i<=0?bs.length-1:i-1):(i+1)%bs.length;e.preventDefault();bs[n].focus()});
- document.getElementById("leave").onclick=()=>{if(can&&other&&other.name===S.name)runPut(S.sec,null);out()};
+ if(!fx)document.getElementById("leave").onclick=()=>{if(can&&other&&other.name===S.name)runPut(S.sec,null);out()};
  if(can)document.getElementById("save").onclick=()=>{runSave();out()};
+ if(fx)document.getElementById("save").onclick=()=>{if(runCan())runSave();else fxSnap();out()};
 }
 // If the page is closed or reloaded during a Reading or Listening test, it is saved as paused, so nothing is lost.
 window.addEventListener("pagehide",()=>{if(typeof runCan=="function"&&runCan())runSave()});

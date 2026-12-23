@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### The Full Exam (2026-12-23)
+Eldar wanted one exam with all four sections that is not just a repeat of what the student has practised. Built in steps: a Speaking score (PR 99), a record of every exercise a student has seen (PR 100, `js/seen.js`), then 3 exam-only tests with 147 Kokoro recordings and the exam itself (`js/full-exam.js`). How it works: `docs/tests.md`, *Full Exam*.
+
 ### Academic Word List sublists 4–10 and tappable family words (2026-12-23)
 Eldar sent the words of sublists 4–10 (390 word families). Claude grouped every word into its family and wrote the Russian translations, definitions and two original example sentences for each family, in the same format as sublists 1–3. Simple forms (accessed, accesses, British spellings) are in a new optional field `f` under the family word they belong to. On the word page, the word, its family and the other forms can now be tapped: `awPop` shows the translation from the file, with *Save to vocabulary*. The words of the definition open the usual AI popup. `place()` opens a popup above the word when the fixed buttons would hide it. The content checker also checks the family words.
 

@@ -48,7 +48,8 @@ function examMenu(){rs("examMenu");
  app.innerHTML=`<div class="pg">
  <div class="ph"><div><p class="eyebrow">Exam preparation</p><h1>TOEFL iBT</h1><p class="sub">2026 format \u00B7 scored 1\u20136</p></div></div>
  <div class="hero" id="rec"></div>
- <div><div class="sh2"><h2>Mock exam by section</h2></div><div class="lc">
+ <div><div class="sh2"><h2>Mock exam</h2></div><div class="lc">
+ ${hubRow("fe","exam","Full Exam",fxOpen()?"Paused. Tap to continue":"All four sections, about 90 minutes",null,"")}
  ${hubRow("st","doc","Reading",rn.length?`${rd} of ${rn.length} tests done`:"Timed reading tests",pc(rd,rn.length),b("R"))}
  ${hubRow("ls","head","Listening","Timed listening tests with audio",0,b("L"))}
  ${hubRow("wr","pencil","Writing",`${wd} ${wd==1?"task":"tasks"} done`,0,b("W"))}
@@ -67,6 +68,7 @@ function examMenu(){rs("examMenu");
  </div></div></div>`;
  const hero=ln=>{const r=recPick(sc,rn,ln),h=document.getElementById("rec");if(!h)return;h.innerHTML=`<div class="hrow2"><span class="hic">${ico("exam")}</span><div class="ht"><p class="hs">Recommended next</p><h2>${esc(r.t)}</h2></div></div><p class="hx">${esc(r.x)}</p><button class="hbtn" id="hx">Start</button>`;document.getElementById("hx").onclick=r.go};
  hero(null);
+ document.getElementById("fe").onclick=()=>go(fullExam);
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);
  document.getElementById("sp").onclick=()=>go(speakTests);
  document.getElementById("pl").onclick=PLAN_ON?()=>go(planMenu):()=>{};document.getElementById("eg").onclick=()=>go(guide);
@@ -80,7 +82,7 @@ function examMenu(){rs("examMenu");
 function mockMenu(){rs("mockMenu");
  app.innerHTML=`<h1>Mock exam</h1>${mcard('id="fe"',"exam","Full Exam","All four sections, like the real test")}${mcard('id="st"',"doc","Reading Section","Timed reading tests")}${mcard('id="ls"',"head","Listening Section","Timed listening tests with audio")}${mcard('id="wr"',"pencil","Writing Section","Timed writing tasks")}${mcard('id="sp"',"mic","Speaking Section","Listen and Repeat, Take an Interview")}<div class="row"><button class="btn alt" id="bk">Back</button></div>`;
  document.getElementById("st").onclick=()=>go(savedTests);document.getElementById("ls").onclick=()=>go(listenTests);document.getElementById("wr").onclick=()=>go(writingMenu);document.getElementById("sp").onclick=()=>go(speakTests);document.getElementById("bk").onclick=goBack;
- ["fe"].forEach(id=>{document.getElementById(id).onclick=e=>comingSoon(e.currentTarget)});
+ document.getElementById("fe").onclick=()=>go(fullExam);
 }
 // Reading tests list (design-inner-screens, screen 01). Status and band of each test come from its latest run in P
 // (testBand in js/home.js); the grey line under each test lists its academic passages from tests/reading.json.
@@ -212,7 +214,7 @@ function endMod(){
   if(!S.items.length&&S.level=="hard"){S.level="easy";S.noHard=true;S.items=build(2,"easy")} // a Listening test may have no hard version yet
   else if(!S.items.length&&S.level=="easy"){S.level="hard";S.noEasy=true;S.items=build(2,"hard")} // ...or no easy version
   modBreak();
- }else{saveRun();results()}
+ }else{saveRun();if(fxRun())fxSection();else results()}
 }
 // The screen between the two modules. S.mid = true while it shows, so "Save and leave" knows Module 2 hasn't started.
 function modBreak(){
@@ -239,8 +241,10 @@ function runSave(){
  if(!runCan())return false;
  if(S.sec=="listening"&&S.audio){const it=S.items[S.i];if(it)S.played[it.t.id]=1;lStop()} // a clip that started counts as heard
  const h1=S.hist&&S.hist[0];
- runPut(S.sec,{e:TED,test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?(S.sec=="listening"?0:mins()[1]*60):Math.max(S.left,0),n:S.mid?0:S.items.length,
-  level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,scores:S.mod==2||S.mid?S.scores:[],h1:h1?h1.ans:null,mid:!!S.mid,played:S.sec=="listening"?Object.keys(S.played||{}):[],d:Date.now()});
+ const run={e:TED,test:runTest(),name:S.name,mod:S.mid?2:S.mod,i:S.mid?0:S.i,ans:S.mid?[]:S.ans,left:S.mid?(S.sec=="listening"?0:mins()[1]*60):Math.max(S.left,0),n:S.mid?0:S.items.length,
+  level:S.level,noHard:!!S.noHard,noEasy:!!S.noEasy,scores:S.mod==2||S.mid?S.scores:[],h1:h1?h1.ans:null,mid:!!S.mid,played:S.sec=="listening"?Object.keys(S.played||{}):[],d:Date.now()};
+ if(fxRun()){fxKeep(run);return true} // a Full Exam keeps its own paused module (js/full-exam.js)
+ runPut(S.sec,run);
  lastNote(["run",S.sec,runTest()]);
  return true;
 }
@@ -254,15 +258,24 @@ async function runResume(sec){
  let src=ALL;
  if(sec=="listening"){src=await loadListening();if(!src){go(listenTests);return}}
  D.tasks=src.tasks.filter(t=>t.test==r.test);D.q=src.q;
+ const items=runSet(sec,r);
+ if(!items){runPut(sec,null);go(()=>runGone(r));return}
+ go(()=>runShow(r,items));
+}
+// Puts a paused run back into S (D must hold the test's tasks). Returns the module's items, or null if the test has changed.
+function runSet(sec,r){
  S.sec=sec;S.name=r.name;S.level=r.level;S.noHard=r.noHard;S.noEasy=r.noEasy;S.scores=r.scores||[];S.played={};(r.played||[]).forEach(k=>S.played[k]=1);
  S.hist=r.mod==2?[{mod:1,items:build(1),ans:r.h1||[]}]:[];
  const items=r.mod==2?build(2,r.level):build(1);
- if(!items.length||(!r.mid&&items.length!==r.n)){runPut(sec,null);go(()=>runGone(r));return}
- S.items=items;
- go(()=>{if(r.mid){S.mod=1;modBreak();return}
-  S.mod=r.mod;S.i=Math.min(r.i||0,items.length-1);S.ans=Array.isArray(r.ans)?r.ans:[];S.left=r.left;S.rev=false;S.mid=false;S.live=true;guard="test";
-  S.paused=false;S.qAt=S.i; // Listening: keep the seconds this question had left (a recording not heard yet resets them in lShow)
-  startTick();show()});
+ if(!items.length||(!r.mid&&items.length!==r.n))return null;
+ return S.items=items;
+}
+// Opens the module (or the page between the modules) where the student stopped
+function runShow(r,items){
+ if(r.mid){S.mod=1;modBreak();return}
+ S.mod=r.mod;S.i=Math.min(r.i||0,items.length-1);S.ans=Array.isArray(r.ans)?r.ans:[];S.left=r.left;S.rev=false;S.mid=false;S.live=true;guard="test";
+ S.paused=false;S.qAt=S.i; // Listening: keep the seconds this question had left (a recording not heard yet resets them in lShow)
+ startTick();show();
 }
 // When a paused test can't be continued because the test itself has changed since.
 function runGone(r){app.innerHTML=`<h1>${esc(r.test)}</h1><div class="card warn"><b>This paused test can't be continued.</b><p style="margin:6px 0 0">The test has changed since you paused it. Please start it again.</p></div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;document.getElementById("bk").onclick=goBack}
@@ -338,7 +351,7 @@ function resultsPage(X){
  <div class="card"><div class="big" style="font-size:32px">${bandTxt(testBand({s:X.scores,level:X.level,nh:X.noHard}))} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">/ 6</span></div><p class="muted" style="margin:6px 0 0">Estimated band for this test. Unofficial: it uses a teacher's rubric (raw score out of 50), because ETS publishes no official conversion chart.</p></div>
  <h2 style="font:700 22px Inter,system-ui,sans-serif;margin:22px 0 10px">Review your mistakes (${mk.length})</h2>
  ${mk.length?mk.join(""):'<div class="card">No mistakes. Every answer was correct.</div>'}
- <button class="btn" id="again">Practice again</button>`;
+ <button class="btn" id="again">${X.fx?"Back to the exam results":"Practice again"}</button>`;
  app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>explain(+b.dataset.ex,b));
- document.getElementById("again").onclick=toExams;
+ document.getElementById("again").onclick=X.fx?goBack:toExams; // X.fx: opened from the results of a Full Exam
 }

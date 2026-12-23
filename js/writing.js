@@ -110,21 +110,23 @@ function bsMenu(){wTab="bs";writingMenu()}
 // ----- One test -----
 // BS.fill[question][gap] = the number of the word put in that gap (or null if the gap is empty)
 let BS={t:0,fill:[],sel:null,checked:false,left:0};
-async function bsRun(ti){rs("bsMenu");
+// X = a Full Exam (js/full-exam.js): {T: the test, fill / left: a paused state, done(right, fill)}. Nothing is checked on the screen.
+async function bsRun(ti,X){if(!X)rs("bsMenu");
  const tok=GEN;
- let d;try{d=await loadBS()}catch(e){if(tok===GEN)swap(bsMenu);return}
+ let d;if(!X)try{d=await loadBS()}catch(e){if(tok===GEN)swap(bsMenu);return}
  if(tok!==GEN)return;
- const T=d.tests[ti];if(!T){swap(bsMenu);return}
- seenMark("b",ti); // js/seen.js
+ const T=X?X.T:d.tests[ti];if(!T){swap(bsMenu);return}
+ if(!X)seenMark("b",ti); // js/seen.js
  BS={t:ti,T,fill:T.items.map(it=>it.line.split("___").slice(1).map(()=>null)),sel:null,checked:false,left:BAS.minutes*60};
- guard="test";scrollTo(0,0);
+ if(X){BS.X=X;if(X.fill)BS.fill=X.fill;if(X.left!=null)BS.left=X.left}
+ guard=X?"full exam":"test";scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Build a Sentence</span><span class="timer" id="t">${fmt(BS.left)}</span></div>
  <div id="bsc"></div><div id="bsl">${T.items.map((_,i)=>`<div class="card bs-it" data-q="${i}"></div>`).join("")}</div>
- <div class="row" id="bsb"><button class="btn alt" id="bk">Back</button><button class="btn" id="ck">Check answers</button></div>`;
+ <div class="row" id="bsb"><button class="btn alt" id="bk">${X?"Pause":"Back"}</button><button class="btn" id="ck">${X?"Hand in":"Check answers"}</button></div>`;
  T.items.forEach((_,i)=>bsItem(i));
  document.getElementById("bk").onclick=goBack;
  document.getElementById("ck").onclick=bsCheck;
- wClock(BS.left,tok,()=>BS.checked,l=>{BS.left=l});
+ wClock(BS.left,tok,()=>BS.checked,l=>{BS.left=l;if(X&&!l)bsCheck()}); // in a Full Exam the time limit is real
  bsDrag();
 }
 // Draws one question: the prompt, the reply with gaps, and the word bank (words not used yet)
@@ -198,9 +200,13 @@ function bsDrag(){
  document.addEventListener("pointermove",mv,{passive:false});document.addEventListener("pointerup",u);document.addEventListener("pointercancel",u);
 }
 // Check answers: green = right word in the right gap, red = wrong (or empty). Shows the correct sentence under each question.
+const bsOk=(it,f)=>!!it.key&&it.key.every((k,g)=>f[g]!=null&&bsTok(it.words[f[g]]).join(" ")==bsTok(it.words[k]).join(" ")); // f = the word number in each gap
 function bsCheck(){
- BS.checked=true;BS.sel=null;guard=false;
- const n=BS.T.items.filter((it,i)=>it.key&&BS.fill[i].every((j,g)=>j!=null&&bsTok(it.words[j]).join(" ")==bsTok(it.words[it.key[g]]).join(" "))).length;
+ if(BS.checked)return;
+ BS.checked=true;BS.sel=null;
+ const n=BS.T.items.filter((it,i)=>bsOk(it,BS.fill[i])).length;
+ if(BS.X){BS.X.done(n,BS.fill);return}
+ guard=false;
  BS.T.items.forEach((_,i)=>bsItem(i));
  wMark("bs",BS.t,n);
  const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(BAS.minutes*60-BS.left);

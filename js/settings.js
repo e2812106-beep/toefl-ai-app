@@ -18,6 +18,8 @@ const pNow=x=>(x&&x.e||1)===TED; // a finished Reading/Listening result of the c
 // 8-week plan: false = the plan is hidden ("Coming soon"). The new original plan went live on 2026-12-16.
 const PLAN_ON=true;
 const SPK={file:"tests/speaking.json?v=11"};
+// Mock exam, Full Exam: file = the 3 exam-only tests (increase ?v= after editing it). They are used only there. Recordings: audio/v2/full/.
+const FXF={file:"tests/full-exam.json?v=1"};
 const BAS={file:"tests/build-sentence.json?v=11",minutes:7};
 // Writing practice, Write an E-mail: file = the e-mail tasks file in this repo (increase ?v= after editing it).
 // minutes = the clock shown at the top. It only turns red at 0:00; it does not stop the student.
