@@ -1,0 +1,5493 @@
+{
+ "version": 1,
+ "id": "gerunds-infinitives",
+ "title": "Gerunds, Infinitives and Verb Patterns",
+ "title_ru": "Герундий, инфинитив и модели глаголов",
+ "desc": "Learn when to say to do and when to say doing, and how the choice can change the meaning.",
+ "desc_ru": "Когда говорить to do, а когда doing, и как выбор формы меняет смысл.",
+ "icon": "words",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "The Two Forms",
+   "title_ru": "Две формы",
+   "desc": "What gerunds and infinitives are and where they stand.",
+   "desc_ru": "Что такое герундий и инфинитив и где они стоят.",
+   "lessons": [
+    "gi-gerund-noun",
+    "gi-infinitive",
+    "gi-verb-gerund"
+   ],
+   "assess": "gerunds-infinitives-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Choosing the Form",
+   "title_ru": "Выбор формы",
+   "desc": "To do, doing or both.",
+   "desc_ru": "To do, doing или обе формы.",
+   "lessons": [
+    "gi-verb-infinitive",
+    "gi-both",
+    "gi-remember-stop"
+   ],
+   "assess": "gerunds-infinitives-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Prepositions, Objects and Complex Forms",
+   "title_ru": "Предлоги, дополнения и сложные формы",
+   "desc": "Doing after prepositions, somebody to do, having done.",
+   "desc_ru": "Doing после предлогов, somebody to do, having done.",
+   "lessons": [
+    "gi-preposition-gerund",
+    "gi-object-infinitive",
+    "gi-perfect-passive"
+   ],
+   "assess": "gerunds-infinitives-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "gi-gerund-noun",
+   "title": "Gerunds as Subjects and Objects",
+   "title_ru": "Герундий как подлежащее и дополнение",
+   "desc": "The -ing form used like a noun.",
+   "desc_ru": "Форма на -ing в роли существительного.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "A verb that becomes a noun",
+     "h_ru": "Глагол становится существительным",
+     "b": [
+      {
+       "t": "p",
+       "x": "A *gerund* is a verb with *-ing* that works like a noun: *swim → swimming*. It names an activity.",
+       "x_ru": "*Герундий* — это глагол с *-ing*, который ведёт себя как существительное: *swim → swimming*. Он называет занятие."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Swimming* is good for you.",
+        "I love *cooking*.",
+        "My favourite hobby is *drawing*."
+       ],
+       "tr": [
+        "Плавать полезно.",
+        "Я люблю готовить.",
+        "Моё любимое хобби — рисование."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Three places",
+     "h_ru": "Три места",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Place",
+        "Example"
+       ],
+       "head_ru": [
+        "Место",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Subject",
+         "*Learning* English takes time."
+        ],
+        [
+         "Object",
+         "She enjoys *dancing*."
+        ],
+        [
+         "After *be*",
+         "His job is *driving* a bus."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Подлежащее",
+         "*Learning* English takes time."
+        ],
+        [
+         "Дополнение",
+         "She enjoys *dancing*."
+        ],
+        [
+         "После *be*",
+         "His job is *driving* a bus."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "A gerund subject is *singular*: *Eating vegetables is healthy* (not *are*).",
+       "x_ru": "Герундий-подлежащее — *единственное число*: *Eating vegetables is healthy* (не *are*)."
+      }
+     ]
+    },
+    {
+     "h": "Longer gerunds",
+     "h_ru": "Длинные группы",
+     "b": [
+      {
+       "t": "p",
+       "x": "A gerund can take other words with it: *Getting up early in winter* is hard. *Playing computer games all night* is a bad idea.",
+       "x_ru": "Герундий может вести за собой другие слова: *Getting up early in winter* is hard. *Playing computer games all night* is a bad idea."
+      },
+      {
+       "t": "p",
+       "x": "Negative: put *not* first: *Not sleeping enough makes you angry.*",
+       "x_ru": "Отрицание: *not* впереди: *Not sleeping enough makes you angry.*"
+      }
+     ]
+    },
+    {
+     "h": "Spelling",
+     "h_ru": "Правописание",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Rule",
+        "Example"
+       ],
+       "head_ru": [
+        "Правило",
+        "Пример"
+       ],
+       "x": [
+        [
+         "most verbs: + *-ing*",
+         "read → *reading*"
+        ],
+        [
+         "*-e* disappears",
+         "write → *writing*"
+        ],
+        [
+         "short vowel + consonant: double it",
+         "run → *running*"
+        ],
+        [
+         "*-ie* → *-y*",
+         "lie → *lying*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "обычно: + *-ing*",
+         "read → *reading*"
+        ],
+        [
+         "*-e* исчезает",
+         "write → *writing*"
+        ],
+        [
+         "краткая гласная + согласная: удваиваем",
+         "run → *running*"
+        ],
+        [
+         "*-ie* → *-y*",
+         "lie → *lying*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Go + -ing",
+     "h_ru": "Go + -ing",
+     "b": [
+      {
+       "t": "p",
+       "x": "For activities use *go + -ing*: *go shopping, go swimming, go skiing, go fishing*.",
+       "x_ru": "О занятиях говорим *go + -ing*: *go shopping, go swimming, go skiing, go fishing*."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian starts with the infinitive: «*Курить* вредно». English prefers the gerund: *Smoking is bad for you.*",
+       "x_ru": "По-русски начинаем с инфинитива: «*Курить* вредно». Английский предпочитает герундий: *Smoking is bad for you.*"
+      }
+     ]
+    },
+    {
+     "h": "Useful phrases",
+     "h_ru": "Полезные фразы",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*It's worth visiting.*",
+        "*It's no use crying.*",
+        "*I'm busy cooking.*",
+        "*No smoking!* (on a sign)",
+        "*Thinking about it makes me happy.*"
+       ],
+       "tr": [
+        "Это стоит посетить.",
+        "Плакать бесполезно.",
+        "Я занят готовкой.",
+        "Курить запрещено!",
+        "Мысли об этом делают меня счастливым."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Moving* to a new city was hard.",
+        "*Finding* friends took a long time.",
+        "My favourite activity was *walking* along the river.",
+        "One day I went *running* there and met Olya."
+       ],
+       "tr": [
+        "Переезд в новый город был трудным.",
+        "Найти друзей заняло много времени.",
+        "Моим любимым занятием были прогулки вдоль реки.",
+        "Однажды я пошёл туда на пробежку и встретил Олю."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Swim is fun.",
+         "Swimming is fun.",
+         "Subject → *-ing*.",
+         "Подлежащее → *-ing*."
+        ],
+        [
+         "Playing cards are boring. (the activity)",
+         "Playing cards is boring.",
+         "Singular verb.",
+         "Глагол в единственном числе."
+        ],
+        [
+         "I go to shopping on Saturdays.",
+         "I go shopping on Saturdays.",
+         "*go* + *-ing*, no *to*.",
+         "*go* + *-ing*, без *to*."
+        ],
+        [
+         "My hobby is write poems.",
+         "My hobby is writing poems.",
+         "After *is* → *-ing*.",
+         "После *is* → *-ing*."
+        ],
+        [
+         "No eating breakfast is bad.",
+         "Not eating breakfast is bad.",
+         "Negative: *not* + *-ing*.",
+         "Отрицание: *not* + *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*-ing* = a noun made from a verb.",
+        "Subject, object or after *be*.",
+        "Gerund subject + singular verb.",
+        "*go swimming, go shopping*."
+       ],
+       "x_ru": [
+        "*-ing* = существительное из глагола.",
+        "Подлежащее, дополнение или после *be*.",
+        "Герундий-подлежащее + глагол в ед. числе.",
+        "*go swimming, go shopping*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-gerund-noun-p1",
+     "title": "Practice 1: Make the gerund",
+     "title_ru": "Практика 1: Образуйте герундий",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "___ (run) in the park is free.",
+       "answers": [
+        "Running"
+       ],
+       "explain": "Double *n*: *running*.",
+       "explain_ru": "Удваиваем *n*: *running*."
+      },
+      {
+       "t": "typed",
+       "q": "My sister hates ___ (iron).",
+       "answers": [
+        "ironing"
+       ],
+       "explain": "Object → *-ing*.",
+       "explain_ru": "Дополнение → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "___ (write) by hand helps your memory.",
+       "answers": [
+        "Writing"
+       ],
+       "explain": "*-e* disappears.",
+       "explain_ru": "*-e* исчезает."
+      },
+      {
+       "t": "typed",
+       "q": "Let's go ___ (swim) after school!",
+       "answers": [
+        "swimming"
+       ],
+       "explain": "*go* + *-ing*.",
+       "explain_ru": "*go* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Learning new words ___ easier with pictures.",
+       "options": [
+        "are",
+        "is",
+        "be",
+        "were"
+       ],
+       "answer": 1,
+       "explain": "Gerund subject → *is*.",
+       "explain_ru": "Герундий-подлежащее → *is*."
+      },
+      {
+       "t": "choice",
+       "q": "___ enough water can give you a headache.",
+       "options": [
+        "Not drink",
+        "Don't drink",
+        "No drink",
+        "Not drinking"
+       ],
+       "answer": 3,
+       "explain": "*Not* + *-ing*.",
+       "explain_ru": "*Not* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "His favourite activity is ___ old bikes.",
+       "options": [
+        "repairing",
+        "repair",
+        "repairs",
+        "repaired"
+       ],
+       "answer": 0,
+       "explain": "After *is* → *-ing*.",
+       "explain_ru": "После *is* → *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "Travelling by train is cheaper than flying.",
+       "explain": "Two gerunds.",
+       "explain_ru": "Два герундия."
+      }
+     ]
+    },
+    {
+     "id": "gi-gerund-noun-p2",
+     "title": "Practice 2: Hobbies and habits",
+     "title_ru": "Практика 2: Хобби и привычки",
+     "intro_ru": "Исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Cook for ten people is hard work.",
+       "answers": [
+        "Cooking for ten people is hard work."
+       ],
+       "explain": "Subject → *-ing*.",
+       "explain_ru": "Подлежащее → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Reading comics are fun.",
+       "answers": [
+        "Reading comics is fun."
+       ],
+       "explain": "Gerund subject → *is*.",
+       "explain_ru": "Герундий-подлежащее → *is*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We went to fishing last Sunday.",
+       "answers": [
+        "We went fishing last Sunday."
+       ],
+       "explain": "*go fishing*.",
+       "explain_ru": "*go fishing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nMy grandfather is eighty, and he's never bored. ___ (garden) is his passion. In summer he goes ___ (fish), and in winter he enjoys ___ (make) wooden toys. ___ (sit) in front of the TV all day is not for him!",
+       "a": [
+        "Gardening",
+        "fishing",
+        "making",
+        "Sitting"
+       ],
+       "explain": "Activities → *-ing*.",
+       "explain_ru": "Занятия → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Учить английский весело.»",
+       "answers": [
+        "Learning English is fun.",
+        "Studying English is fun.",
+        "It's fun to learn English."
+       ],
+       "ai": true,
+       "explain": "Subject → *Learning*.",
+       "explain_ru": "Подлежащее → *Learning*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Моё хобби — фотографировать птиц.»",
+       "answers": [
+        "My hobby is photographing birds.",
+        "My hobby is taking photos of birds.",
+        "My hobby is taking pictures of birds."
+       ],
+       "ai": true,
+       "explain": "After *is* → *-ing*.",
+       "explain_ru": "После *is* → *-ing*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about things that are fun, difficult, healthy or boring. Start each sentence with a gerund.",
+       "model": "Dancing in the kitchen is fun. Getting up at six is very difficult. Riding a bike to school is healthy and free. Waiting for a bus in the rain is boring. Not having homework on Friday is wonderful!",
+       "explain": "Check: *-ing* + singular verb.",
+       "explain_ru": "Проверьте: *-ing* + глагол в единственном числе."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ too fast is dangerous.",
+      "options": [
+       "Drives",
+       "Driving",
+       "Driven",
+       "Drive"
+      ],
+      "answer": 1,
+      "explain": "Subject → *-ing*.",
+      "explain_ru": "Подлежащее → *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Dad enjoys ___ the drums.",
+      "options": [
+       "playing",
+       "to played",
+       "play",
+       "plays"
+      ],
+      "answer": 0,
+      "explain": "Object → *-ing*.",
+      "explain_ru": "Дополнение → *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Making friends ___ easy for her.",
+      "options": [
+       "have",
+       "do",
+       "is",
+       "are"
+      ],
+      "answer": 2,
+      "explain": "Gerund subject → *is*.",
+      "explain_ru": "Герундий-подлежащее → *is*."
+     },
+     {
+      "t": "choice",
+      "q": "Would you like to go ___ in the mountains?",
+      "options": [
+       "to ski in",
+       "skiing",
+       "to skiing",
+       "ski"
+      ],
+      "answer": 1,
+      "explain": "*go* + *-ing*.",
+      "explain_ru": "*go* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "___ (lie) in the sun for hours is bad for your skin.",
+      "answers": [
+       "Lying"
+      ],
+      "explain": "*lie* → *lying*.",
+      "explain_ru": "*lie* → *lying*."
+     },
+     {
+      "t": "typed",
+      "q": "Her job is ___ (teach) small children.",
+      "answers": [
+       "teaching"
+      ],
+      "explain": "After *is* → *-ing*.",
+      "explain_ru": "После *is* → *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Eat late at night is not a good idea.",
+      "answers": [
+       "Eating late at night is not a good idea."
+      ],
+      "explain": "Subject → *-ing*.",
+      "explain_ru": "Подлежащее → *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I love danceing.",
+      "answers": [
+       "I love dancing.",
+       "I love to dance."
+      ],
+      "explain": "*-e* disappears.",
+      "explain_ru": "*-e* исчезает."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-infinitive",
+   "title": "Infinitives with To",
+   "title_ru": "Инфинитив с to",
+   "desc": "The infinitive after common verbs and adjectives and to express purpose.",
+   "desc_ru": "Инфинитив после частых глаголов, прилагательных и для выражения цели.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "To + verb",
+     "h_ru": "To + глагол",
+     "b": [
+      {
+       "t": "p",
+       "x": "The infinitive is *to* + base verb: *to go, to be, to learn*. It has three main jobs.",
+       "x_ru": "Инфинитив — это *to* + начальная форма: *to go, to be, to learn*. У него три основные работы."
+      }
+     ]
+    },
+    {
+     "h": "1. After some verbs",
+     "h_ru": "1. После некоторых глаголов",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I *want to sleep*.",
+        "She *needs to buy* a coat.",
+        "We *hope to see* you soon."
+       ],
+       "tr": [
+        "Я хочу спать.",
+        "Ей нужно купить пальто.",
+        "Надеемся скоро увидеть тебя."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "2. After adjectives",
+     "h_ru": "2. После прилагательных",
+     "b": [
+      {
+       "t": "p",
+       "x": "*It is* + adjective + *to do*: *It's easy to say. It's nice to meet you.*",
+       "x_ru": "*It is* + прилагательное + *to do*: *It's easy to say. It's nice to meet you.*"
+      },
+      {
+       "t": "p",
+       "x": "Also with people: *I'm happy to help. She was surprised to see me.*",
+       "x_ru": "И о людях: *I'm happy to help. She was surprised to see me.*"
+      },
+      {
+       "t": "note",
+       "x": "Say for whom with *for*: *It's difficult for me to get up early.*",
+       "x_ru": "Для кого — с *for*: *It's difficult for me to get up early.*"
+      }
+     ]
+    },
+    {
+     "h": "3. Purpose: why?",
+     "h_ru": "3. Цель: зачем?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*To* + verb answers the question «зачем?». Russian «чтобы» is just *to* here.",
+       "x_ru": "*To* + глагол отвечает на вопрос «зачем?». Русское «чтобы» здесь — просто *to*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I went to the shop *to buy* milk.",
+        "She's learning Korean *to watch* films."
+       ],
+       "tr": [
+        "Я пошёл в магазин, чтобы купить молоко.",
+        "Она учит корейский, чтобы смотреть фильмы."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Never *for to buy* or *for buy*. With a noun use *for*: *I went to the shop for milk.*",
+       "x_ru": "Никогда *for to buy* или *for buy*. С существительным — *for*: *I went to the shop for milk.*"
+      }
+     ]
+    },
+    {
+     "h": "Negative",
+     "h_ru": "Отрицание",
+     "b": [
+      {
+       "t": "p",
+       "x": "*not* + *to* + verb: *Try not to be late. I decided not to go.*",
+       "x_ru": "*not* + *to* + глагол: *Try not to be late. I decided not to go.*"
+      }
+     ]
+    },
+    {
+     "h": "Kind of you",
+     "h_ru": "Kind of you",
+     "b": [
+      {
+       "t": "p",
+       "x": "When the adjective describes the *person's character*, use *of*: *It was kind of you to help. It's silly of him to be angry.*",
+       "x_ru": "Если прилагательное описывает *характер человека*, используйте *of*: *It was kind of you to help. It's silly of him to be angry.*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I went to Paris *to visit* my aunt.",
+        "I wanted *to speak* French, but it wasn't easy *to understand* people.",
+        "I was happy *to find* a small café near her house.",
+        "I go there every morning *to practise*."
+       ],
+       "tr": [
+        "Я поехал в Париж, чтобы навестить тётю.",
+        "Я хотел говорить по-французски, но понимать людей было нелегко.",
+        "Я обрадовался, когда нашёл маленькое кафе рядом с её домом.",
+        "Я хожу туда каждое утро, чтобы практиковаться."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I want go home.",
+         "I want to go home.",
+         "*want* + *to*.",
+         "*want* + *to*."
+        ],
+        [
+         "I came here for study.",
+         "I came here to study.",
+         "Purpose → *to* + verb.",
+         "Цель → *to* + глагол."
+        ],
+        [
+         "It's important learn languages.",
+         "It's important to learn languages.",
+         "Adjective + *to*.",
+         "Прилагательное + *to*."
+        ],
+        [
+         "She decided to not come. (test English)",
+         "She decided not to come.",
+         "*not to*.",
+         "*not to*."
+        ],
+        [
+         "It's hard to me to wait.",
+         "It's hard for me to wait.",
+         "*for me*.",
+         "*for me*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*want, need, hope* + *to do*.",
+        "*It's easy / nice / important to do*.",
+        "Purpose («чтобы») = *to do*.",
+        "Negative: *not to do*."
+       ],
+       "x_ru": [
+        "*want, need, hope* + *to do*.",
+        "*It's easy / nice / important to do*.",
+        "Цель («чтобы») = *to do*.",
+        "Отрицание: *not to do*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-infinitive-p1",
+     "title": "Practice 1: Why and what",
+     "title_ru": "Практика 1: Зачем и что",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "He wants ___ (be) a pilot.",
+       "answers": [
+        "to be"
+       ],
+       "explain": "*want* + *to*.",
+       "explain_ru": "*want* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "It's nice ___ (hear) your voice!",
+       "answers": [
+        "to hear"
+       ],
+       "explain": "Adjective + *to*.",
+       "explain_ru": "Прилагательное + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm saving money ___ (buy) a guitar.",
+       "answers": [
+        "to buy"
+       ],
+       "explain": "Purpose → *to*.",
+       "explain_ru": "Цель → *to*."
+      },
+      {
+       "t": "choice",
+       "q": "She turned on the light ___ better.",
+       "options": [
+        "for see",
+        "see",
+        "for to see",
+        "to see"
+       ],
+       "answer": 3,
+       "explain": "Purpose → *to see*.",
+       "explain_ru": "Цель → *to see*."
+      },
+      {
+       "t": "choice",
+       "q": "It's dangerous ___ here at night.",
+       "options": [
+        "walk",
+        "to walk",
+        "walked",
+        "for walk"
+       ],
+       "answer": 1,
+       "explain": "Adjective + *to*.",
+       "explain_ru": "Прилагательное + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "They decided ___ a taxi.",
+       "options": [
+        "not to take",
+        "to don't take",
+        "no take",
+        "don't take"
+       ],
+       "answer": 0,
+       "explain": "*not to* + verb.",
+       "explain_ru": "*not to* + глагол."
+      },
+      {
+       "t": "choice",
+       "q": "It was easy ___ him to find the way.",
+       "options": [
+        "of",
+        "to",
+        "for",
+        "with"
+       ],
+       "answer": 2,
+       "explain": "*for* + person + *to do*.",
+       "explain_ru": "*for* + человек + *to do*."
+      },
+      {
+       "t": "order",
+       "answer": "I was happy to see my old friends.",
+       "explain": "*happy* + *to see*.",
+       "explain_ru": "*happy* + *to see*."
+      }
+     ]
+    },
+    {
+     "id": "gi-infinitive-p2",
+     "title": "Practice 2: Purpose, errors and translation",
+     "title_ru": "Практика 2: Цель, ошибки и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I need speak to you.",
+       "answers": [
+        "I need to speak to you."
+       ],
+       "explain": "*need* + *to*.",
+       "explain_ru": "*need* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We stopped for buy some water.",
+       "answers": [
+        "We stopped to buy some water."
+       ],
+       "explain": "Purpose → *to buy*.",
+       "explain_ru": "Цель → *to buy*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "I went to the bakery buy bread.",
+        "I went to the bakery for to buy bread.",
+        "I went to the bakery for bread.",
+        "I went to the bakery for buy bread."
+       ],
+       "answer": 2,
+       "explain": "*for* + noun.",
+       "explain_ru": "*for* + существительное."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use to and the verb.\nA: Why are you going to Italy?\nB: ___ (visit) my aunt and ___ (learn) some Italian.\nA: Is it hard ___ (understand) people there?\nB: A little. But they're always happy ___ (help)!",
+       "a": [
+        "To visit",
+        [
+         "to learn",
+         "learn"
+        ],
+        "to understand",
+        "to help"
+       ],
+       "dlg": true,
+       "explain": "Purpose and adjective + *to*.",
+       "explain_ru": "Цель и прилагательное + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я пришёл, чтобы помочь тебе.»",
+       "answers": [
+        "I came to help you.",
+        "I've come to help you.",
+        "I have come to help you.",
+        "I'm here to help you."
+       ],
+       "ai": true,
+       "explain": "«Чтобы» → *to help*.",
+       "explain_ru": "«Чтобы» → *to help*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мне трудно рано вставать.»",
+       "answers": [
+        "It's difficult for me to get up early.",
+        "It's hard for me to get up early.",
+        "It is hard for me to get up early.",
+        "It is difficult for me to get up early.",
+        "It's hard for me to wake up early.",
+        "It's difficult for me to wake up early."
+       ],
+       "ai": true,
+       "explain": "*It's hard for me to…*",
+       "explain_ru": "*It's hard for me to…*"
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: what do you want, need and hope to do this year? Why? What is easy or difficult for you?",
+       "model": "This year I want to run ten kilometres. I need to train three times a week to do it. I hope to visit my cousin in summer. It's easy for me to make plans, but it's hard to follow them. I'm keeping a diary to remember everything.",
+       "explain": "Check: *to* + base verb.",
+       "explain_ru": "Проверьте: *to* + начальная форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I hope ___ you again soon.",
+      "options": [
+       "see",
+       "for see",
+       "to see",
+       "seen"
+      ],
+      "answer": 2,
+      "explain": "*hope* + *to*.",
+      "explain_ru": "*hope* + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "She called me ___ sorry.",
+      "options": [
+       "say",
+       "to say",
+       "for say",
+       "for to say"
+      ],
+      "answer": 1,
+      "explain": "Purpose.",
+      "explain_ru": "Цель."
+     },
+     {
+      "t": "choice",
+      "q": "It isn't polite ___ with your mouth full.",
+      "options": [
+       "talked",
+       "talk",
+       "to talk",
+       "for talk"
+      ],
+      "answer": 2,
+      "explain": "Adjective + *to*.",
+      "explain_ru": "Прилагательное + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "Is it possible ___ you to come earlier?",
+      "options": [
+       "of",
+       "to",
+       "for",
+       "with"
+      ],
+      "answer": 2,
+      "explain": "*for* + person.",
+      "explain_ru": "*for* + человек."
+     },
+     {
+      "t": "typed",
+      "q": "Try ___ (not / laugh)! This is serious.",
+      "answers": [
+       "not to laugh"
+      ],
+      "explain": "*not to* + verb.",
+      "explain_ru": "*not to* + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "We were sad ___ (leave) the island.",
+      "answers": [
+       "to leave"
+      ],
+      "explain": "Adjective + *to*.",
+      "explain_ru": "Прилагательное + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He went to London for to study.",
+      "answers": [
+       "He went to London to study."
+      ],
+      "explain": "Only *to*.",
+      "explain_ru": "Только *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: It's good know that.",
+      "answers": [
+       "It's good to know that."
+      ],
+      "explain": "Adjective + *to*.",
+      "explain_ru": "Прилагательное + *to*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-verb-gerund",
+   "title": "Verb + Gerund",
+   "title_ru": "Глагол + герундий",
+   "desc": "Common verbs followed by the -ing form, such as enjoy, avoid and suggest.",
+   "desc_ru": "Частые глаголы с формой на -ing: enjoy, avoid, suggest.",
+   "level": "A2–B1",
+   "sections": [
+    {
+     "h": "Some verbs choose -ing",
+     "h_ru": "Некоторые глаголы выбирают -ing",
+     "b": [
+      {
+       "t": "p",
+       "x": "When two verbs stand together, the *first* verb decides the form of the second. This group always takes *-ing*.",
+       "x_ru": "Когда два глагола стоят рядом, форму второго определяет *первый*. Эта группа всегда требует *-ing*."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "enjoy",
+        "finish",
+        "avoid",
+        "mind",
+        "suggest",
+        "keep",
+        "practise",
+        "imagine",
+        "give up",
+        "miss",
+        "risk",
+        "can't stand"
+       ],
+       "tr": [
+        "получать удовольствие",
+        "закончить",
+        "избегать",
+        "возражать",
+        "предлагать",
+        "продолжать, постоянно делать",
+        "практиковать",
+        "представлять",
+        "бросить",
+        "скучать по",
+        "рисковать",
+        "не выносить"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Have you *finished reading*?",
+        "He *avoids talking* about money.",
+        "I *don't mind waiting*.",
+        "She *gave up eating* sugar."
+       ],
+       "tr": [
+        "Ты закончил читать?",
+        "Он избегает разговоров о деньгах.",
+        "Я не против подождать.",
+        "Она перестала есть сахар."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to remember them",
+     "h_ru": "Как запомнить",
+     "b": [
+      {
+       "t": "p",
+       "x": "Many of these verbs are about something that is *already happening* or is *real*: you can only enjoy, finish or give up an activity that exists.",
+       "x_ru": "Многие из этих глаголов — о том, что *уже происходит* или *реально*: наслаждаться, закончить или бросить можно только то, что уже есть."
+      }
+     ]
+    },
+    {
+     "h": "Keep, mind, can't help",
+     "h_ru": "Keep, mind, can't help",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Значение"
+       ],
+       "x": [
+        [
+         "She *keeps losing* her keys.",
+         "again and again"
+        ],
+        [
+         "*Do you mind opening* the window?",
+         "a polite request"
+        ],
+        [
+         "I *can't help laughing*.",
+         "I can't stop myself"
+        ]
+       ],
+       "x_ru": [
+        [
+         "She *keeps losing* her keys.",
+         "снова и снова"
+        ],
+        [
+         "*Do you mind opening* the window?",
+         "вежливая просьба"
+        ],
+        [
+         "I *can't help laughing*.",
+         "не могу удержаться"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "With not",
+     "h_ru": "С not",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Not* stands before the *-ing* form: *I enjoy not having to get up early. He suggested not telling her.*",
+       "x_ru": "*Not* стоит перед формой на *-ing*: *I enjoy not having to get up early. He suggested not telling her.*"
+      },
+      {
+       "t": "note",
+       "x": "Learn each new verb together with a small example: not just *avoid*, but *avoid doing*.",
+       "x_ru": "Учите каждый новый глагол с маленьким примером: не просто *avoid*, а *avoid doing*."
+      }
+     ]
+    },
+    {
+     "h": "Questions and tenses",
+     "h_ru": "Вопросы и времена",
+     "b": [
+      {
+       "t": "p",
+       "x": "Only the first verb changes. The *-ing* form always stays the same:",
+       "x_ru": "Меняется только первый глагол. Форма на *-ing* всегда остаётся такой же:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Did you enjoy watching* the show?",
+        "He *will finish cooking* at six.",
+        "They *have never considered moving*.",
+        "*Do you feel like going* out?",
+        "*It involves working* at night."
+       ],
+       "tr": [
+        "Тебе понравилось смотреть это шоу?",
+        "Он закончит готовить в шесть.",
+        "Они никогда не думали о переезде.",
+        "Хочешь куда-нибудь сходить?",
+        "Это предполагает работу по ночам."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My neighbour *keeps playing* loud music at night.",
+        "I *don't mind listening* to jazz, but not at 2 a.m.!",
+        "My mum *suggested talking* to him.",
+        "He was very kind and *stopped playing* it."
+       ],
+       "tr": [
+        "Мой сосед постоянно включает громкую музыку по ночам.",
+        "Я не против джаза, но не в два часа ночи!",
+        "Мама предложила поговорить с ним.",
+        "Он оказался очень любезным и перестал."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I enjoy to read.",
+         "I enjoy reading.",
+         "*enjoy* + *-ing*.",
+         "*enjoy* + *-ing*."
+        ],
+        [
+         "She finished to eat.",
+         "She finished eating.",
+         "*finish* + *-ing*.",
+         "*finish* + *-ing*."
+        ],
+        [
+         "Do you mind to wait?",
+         "Do you mind waiting?",
+         "*mind* + *-ing*.",
+         "*mind* + *-ing*."
+        ],
+        [
+         "He keeps to ask the same question.",
+         "He keeps asking the same question.",
+         "*keep* + *-ing*.",
+         "*keep* + *-ing*."
+        ],
+        [
+         "I can't imagine to live there.",
+         "I can't imagine living there.",
+         "*imagine* + *-ing*.",
+         "*imagine* + *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "The first verb decides the form.",
+        "*enjoy, finish, avoid, mind, suggest, keep, practise, imagine, give up* + *-ing*.",
+        "*keep doing* = again and again.",
+        "*Do you mind doing…?* = a request."
+       ],
+       "x_ru": [
+        "Форму определяет первый глагол.",
+        "*enjoy, finish, avoid, mind, suggest, keep, practise, imagine, give up* + *-ing*.",
+        "*keep doing* = снова и снова.",
+        "*Do you mind doing…?* = просьба."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-verb-gerund-p1",
+     "title": "Practice 1: Verb + -ing",
+     "title_ru": "Практика 1: Глагол + -ing",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I've finished ___ (paint) the fence.",
+       "answers": [
+        "painting"
+       ],
+       "explain": "*finish* + *-ing*.",
+       "explain_ru": "*finish* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "You should practise ___ (speak) every day.",
+       "answers": [
+        "speaking"
+       ],
+       "explain": "*practise* + *-ing*.",
+       "explain_ru": "*practise* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "My phone keeps ___ (switch) off.",
+       "answers": [
+        "switching"
+       ],
+       "explain": "*keep* + *-ing*.",
+       "explain_ru": "*keep* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "She avoids ___ in the dark.",
+       "options": [
+        "to drive",
+        "driving",
+        "drive",
+        "drives"
+       ],
+       "answer": 1,
+       "explain": "*avoid* + *-ing*.",
+       "explain_ru": "*avoid* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Can you imagine ___ without electricity?",
+       "options": [
+        "living",
+        "to live",
+        "lived",
+        "live"
+       ],
+       "answer": 0,
+       "explain": "*imagine* + *-ing*.",
+       "explain_ru": "*imagine* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "He's given up ___ coffee.",
+       "options": [
+        "drink",
+        "to drink",
+        "drinking",
+        "drank"
+       ],
+       "answer": 2,
+       "explain": "*give up* + *-ing*.",
+       "explain_ru": "*give up* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "I miss ___ to my old school.",
+       "options": [
+        "go",
+        "gone",
+        "going",
+        "to go"
+       ],
+       "answer": 2,
+       "explain": "*miss* + *-ing*.",
+       "explain_ru": "*miss* + *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "Would you mind closing the door?",
+       "explain": "*mind* + *-ing*.",
+       "explain_ru": "*mind* + *-ing*."
+      }
+     ]
+    },
+    {
+     "id": "gi-verb-gerund-p2",
+     "title": "Practice 2: Meaning, errors and translation",
+     "title_ru": "Практика 2: Значение, ошибки и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"He keeps calling me.\" What does it mean?",
+       "options": [
+        "He never calls.",
+        "He called once.",
+        "He wants to call.",
+        "He calls again and again."
+       ],
+       "answer": 3,
+       "explain": "*keep doing* = again and again.",
+       "explain_ru": "*keep doing* = снова и снова."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I really enjoy to be with you.",
+       "answers": [
+        "I really enjoy being with you."
+       ],
+       "explain": "*enjoy* + *-ing*.",
+       "explain_ru": "*enjoy* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you go by car, you risk to be late.",
+       "answers": [
+        "If you go by car, you risk being late."
+       ],
+       "explain": "*risk* + *-ing*.",
+       "explain_ru": "*risk* + *-ing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nMax can't stand ___ (get) up early, but he enjoys ___ (run). His coach suggested ___ (train) in the evening. Now Max never misses a lesson, and he can't help ___ (smile) when he crosses the finish line.",
+       "a": [
+        "getting",
+        "running",
+        "training",
+        "smiling"
+       ],
+       "explain": "All these verbs + *-ing*.",
+       "explain_ru": "Все эти глаголы + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я закончил делать домашнее задание.»",
+       "answers": [
+        "I finished doing my homework.",
+        "I've finished doing my homework.",
+        "I have finished doing my homework.",
+        "I finished doing homework.",
+        "I've finished doing homework."
+       ],
+       "ai": true,
+       "explain": "*finish doing*.",
+       "explain_ru": "*finish doing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она всё время жалуется. (keep)»",
+       "answers": [
+        "She keeps complaining.",
+        "She keeps on complaining."
+       ],
+       "ai": true,
+       "explain": "*keep* + *-ing*.",
+       "explain_ru": "*keep* + *-ing*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about yourself with enjoy, avoid, can't stand, keep and don't mind.",
+       "model": "I enjoy reading in bed. I avoid eating sweets in the evening. I can't stand waiting in long queues. I keep forgetting my umbrella on the bus. I don't mind helping my parents in the garden.",
+       "explain": "Check: all these verbs + *-ing*.",
+       "explain_ru": "Проверьте: все эти глаголы + *-ing*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "We enjoyed ___ your photos.",
+      "options": [
+       "to look at",
+       "look at",
+       "looking at",
+       "looked at"
+      ],
+      "answer": 2,
+      "explain": "*enjoy* + *-ing*.",
+      "explain_ru": "*enjoy* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Do you mind ___ me your pencil?",
+      "options": [
+       "lend",
+       "lending",
+       "lent",
+       "to lend"
+      ],
+      "answer": 1,
+      "explain": "*mind* + *-ing*.",
+      "explain_ru": "*mind* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Keep ___ ! You're nearly there.",
+      "options": [
+       "to go",
+       "go",
+       "going",
+       "gone"
+      ],
+      "answer": 2,
+      "explain": "*keep* + *-ing*.",
+      "explain_ru": "*keep* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Kate suggested ___ in a tent.",
+      "options": [
+       "us to sleep",
+       "sleep",
+       "sleeping",
+       "to sleep"
+      ],
+      "answer": 2,
+      "explain": "*suggest* + *-ing*.",
+      "explain_ru": "*suggest* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "I can't stand ___ (listen) to that noise.",
+      "answers": [
+       "listening"
+      ],
+      "explain": "*can't stand* + *-ing*.",
+      "explain_ru": "*can't stand* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "He gave up ___ (play) football because of his knee.",
+      "answers": [
+       "playing"
+      ],
+      "explain": "*give up* + *-ing*.",
+      "explain_ru": "*give up* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She avoided to answer my question.",
+      "answers": [
+       "She avoided answering my question."
+      ],
+      "explain": "*avoid* + *-ing*.",
+      "explain_ru": "*avoid* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Have you finished to use the printer?",
+      "answers": [
+       "Have you finished using the printer?"
+      ],
+      "explain": "*finish* + *-ing*.",
+      "explain_ru": "*finish* + *-ing*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-verb-infinitive",
+   "title": "Verb + Infinitive",
+   "title_ru": "Глагол + инфинитив",
+   "desc": "Common verbs followed by the infinitive, such as decide, hope and plan.",
+   "desc_ru": "Частые глаголы с инфинитивом: decide, hope, plan.",
+   "level": "A2–B1",
+   "sections": [
+    {
+     "h": "Looking forward in time",
+     "h_ru": "Взгляд в будущее",
+     "b": [
+      {
+       "t": "p",
+       "x": "Many verbs with *to* look at the *future*: first you decide, hope or plan, and the action comes later.",
+       "x_ru": "Многие глаголы с *to* смотрят в *будущее*: сначала вы решаете, надеетесь или планируете, а действие будет потом."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "decide",
+        "hope",
+        "plan",
+        "agree",
+        "promise",
+        "offer",
+        "refuse",
+        "learn",
+        "manage",
+        "afford",
+        "seem",
+        "expect"
+       ],
+       "tr": [
+        "решить",
+        "надеяться",
+        "планировать",
+        "согласиться",
+        "обещать",
+        "предложить",
+        "отказаться",
+        "учиться",
+        "суметь",
+        "позволить себе",
+        "казаться",
+        "ожидать"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "We *decided to stay*.",
+        "I *can't afford to buy* it.",
+        "He *managed to open* the door.",
+        "She *seems to be* tired."
+       ],
+       "tr": [
+        "Мы решили остаться.",
+        "Я не могу позволить себе купить это.",
+        "Ему удалось открыть дверь.",
+        "Кажется, она устала."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "-ing or to? A simple idea",
+     "h_ru": "-ing или to? Простая идея",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "-ing: the activity exists",
+        "to: the action comes later"
+       ],
+       "head_ru": [
+        "-ing: действие уже есть",
+        "to: действие ещё впереди"
+       ],
+       "x": [
+        [
+         "I *enjoy reading*.",
+         "I *hope to read* it."
+        ],
+        [
+         "She *finished working*.",
+         "She *plans to work*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *enjoy reading*.",
+         "I *hope to read* it."
+        ],
+        [
+         "She *finished working*.",
+         "She *plans to work*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "It isn't a perfect rule, but it helps with many verbs.",
+       "x_ru": "Это не идеальное правило, но со многими глаголами оно помогает."
+      }
+     ]
+    },
+    {
+     "h": "Learn how to",
+     "h_ru": "Learn how to",
+     "b": [
+      {
+       "t": "p",
+       "x": "With question words also use *to*: *I don't know what to say. Can you show me how to do it? We can't decide where to go.*",
+       "x_ru": "С вопросительными словами тоже нужен *to*: *I don't know what to say. Can you show me how to do it? We can't decide where to go.*"
+      },
+      {
+       "t": "note",
+       "x": "In Russian it is the same idea: «Не знаю, *что сказать*» = *I don't know what to say*.",
+       "x_ru": "В русском так же: «Не знаю, *что сказать*» = *I don't know what to say*."
+      }
+     ]
+    },
+    {
+     "h": "Negatives",
+     "h_ru": "Отрицания",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Значение"
+       ],
+       "x": [
+        [
+         "She *didn't promise to come*.",
+         "there was no promise"
+        ],
+        [
+         "She *promised not to come*.",
+         "the promise was «no»"
+        ]
+       ],
+       "x_ru": [
+        [
+         "She *didn't promise to come*.",
+         "не обещала прийти"
+        ],
+        [
+         "She *promised not to come*.",
+         "обещала не приходить"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Tell somebody how",
+     "h_ru": "Как объяснить",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I'll *show you how to use* it.",
+        "Ask her *when to come*.",
+        "Nobody *knew what to do*."
+       ],
+       "tr": [
+        "Я покажу тебе, как этим пользоваться.",
+        "Спроси её, когда приходить.",
+        "Никто не знал, что делать."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Last year Lev *decided to learn* to cook.",
+        "He *didn't know how to boil* an egg!",
+        "His sister *agreed to teach* him.",
+        "Now he *hopes to open* a café."
+       ],
+       "tr": [
+        "В прошлом году Лев решил научиться готовить.",
+        "Он не знал, как сварить яйцо!",
+        "Его сестра согласилась его научить.",
+        "Теперь он надеется открыть кафе."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He decided buying a bike.",
+         "He decided to buy a bike.",
+         "*decide* + *to*.",
+         "*decide* + *to*."
+        ],
+        [
+         "I hope seeing you soon.",
+         "I hope to see you soon.",
+         "*hope* + *to*.",
+         "*hope* + *to*."
+        ],
+        [
+         "I don't know how use it.",
+         "I don't know how to use it.",
+         "*how* + *to*.",
+         "*how* + *to*."
+        ],
+        [
+         "She can't afford travel.",
+         "She can't afford to travel.",
+         "*afford* + *to*.",
+         "*afford* + *to*."
+        ],
+        [
+         "He managed solving the problem.",
+         "He managed to solve the problem.",
+         "*manage* + *to*.",
+         "*manage* + *to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*decide, hope, plan, agree, promise, offer, refuse, manage, afford, learn, seem* + *to*.",
+        "*what / how / where to do*.",
+        "*not to do* changes the meaning.",
+        "*to* often looks to the future."
+       ],
+       "x_ru": [
+        "*decide, hope, plan, agree, promise, offer, refuse, manage, afford, learn, seem* + *to*.",
+        "*what / how / where to do*.",
+        "*not to do* меняет смысл.",
+        "*to* часто смотрит в будущее."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-verb-infinitive-p1",
+     "title": "Practice 1: Plans and decisions",
+     "title_ru": "Практика 1: Планы и решения",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "They agreed ___ (sell) us the house.",
+       "answers": [
+        "to sell"
+       ],
+       "explain": "*agree* + *to*.",
+       "explain_ru": "*agree* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "I learned ___ (ride) a horse last summer.",
+       "answers": [
+        "to ride",
+        "how to ride"
+       ],
+       "explain": "*learn* + *to*.",
+       "explain_ru": "*learn* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "We can't afford ___ (eat) out every day.",
+       "answers": [
+        "to eat"
+       ],
+       "explain": "*afford* + *to*.",
+       "explain_ru": "*afford* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "The cat refuses ___ this food.",
+       "options": [
+        "eaten",
+        "to eat",
+        "eating",
+        "eat"
+       ],
+       "answer": 1,
+       "explain": "*refuse* + *to*.",
+       "explain_ru": "*refuse* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "Can you tell me ___ to turn left?",
+       "options": [
+        "if when",
+        "who",
+        "that",
+        "where"
+       ],
+       "answer": 3,
+       "explain": "*where to do*.",
+       "explain_ru": "*where to do*."
+      },
+      {
+       "t": "choice",
+       "q": "He seems ___ the answer.",
+       "options": [
+        "know",
+        "knowing",
+        "knows",
+        "to know"
+       ],
+       "answer": 3,
+       "explain": "*seem* + *to*.",
+       "explain_ru": "*seem* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "How did you manage ___ tickets?",
+       "options": [
+        "get",
+        "getting",
+        "to get",
+        "got"
+       ],
+       "answer": 2,
+       "explain": "*manage* + *to*.",
+       "explain_ru": "*manage* + *to*."
+      },
+      {
+       "t": "order",
+       "answer": "I don't know what to wear tonight.",
+       "explain": "*what to wear*.",
+       "explain_ru": "*what to wear*."
+      }
+     ]
+    },
+    {
+     "id": "gi-verb-infinitive-p2",
+     "title": "Practice 2: To or -ing?",
+     "title_ru": "Практика 2: To или -ing?",
+     "intro_ru": "Пропуски, выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I promised ___ (help) Dad in the garage.",
+       "answers": [
+        "to help"
+       ],
+       "explain": "*promise* + *to*.",
+       "explain_ru": "*promise* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "\"He promised not to call her.\" What did he say?",
+       "options": [
+        "\"I didn't promise anything.\"",
+        "\"I won't call her.\"",
+        "\"I'll call her.\"",
+        "\"She won't call me.\""
+       ],
+       "answer": 1,
+       "explain": "The promise was «no».",
+       "explain_ru": "Обещал не звонить."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'm planning visiting Japan next spring.",
+       "answers": [
+        "I'm planning to visit Japan next spring.",
+        "I am planning to visit Japan next spring."
+       ],
+       "explain": "*plan* + *to*.",
+       "explain_ru": "*plan* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Show me how open this box.",
+       "answers": [
+        "Show me how to open this box."
+       ],
+       "explain": "*how to*.",
+       "explain_ru": "*how to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete with to do or doing.\nLast year Rita decided ___ (learn) to surf. First she practised ___ (stand) on the board on the beach. She managed ___ (stay) on it for two seconds! She doesn't plan ___ (give) up, because she really enjoys ___ (fall) into the water.",
+       "a": [
+        "to learn",
+        "standing",
+        "to stay",
+        "to give",
+        "falling"
+       ],
+       "explain": "The first verb decides.",
+       "explain_ru": "Решает первый глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мы решили не ехать.»",
+       "answers": [
+        "We decided not to go.",
+        "We've decided not to go.",
+        "We have decided not to go."
+       ],
+       "ai": true,
+       "explain": "*decide not to*.",
+       "explain_ru": "*decide not to*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about your future with decide, hope, plan, can't afford and want to learn.",
+       "model": "I have decided to study medicine. I hope to get good marks this year. My friends and I plan to travel around Spain. We can't afford to stay in hotels, so we'll take tents. I also want to learn how to cook over a fire.",
+       "explain": "Check: *to* + base verb.",
+       "explain_ru": "Проверьте: *to* + начальная форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "She offered ___ me with my bags.",
+      "options": [
+       "helped",
+       "help",
+       "helping",
+       "to help"
+      ],
+      "answer": 3,
+      "explain": "*offer* + *to*.",
+      "explain_ru": "*offer* + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "I don't know ___ start.",
+      "options": [
+       "to how",
+       "how",
+       "what",
+       "how to"
+      ],
+      "answer": 3,
+      "explain": "*how to*.",
+      "explain_ru": "*how to*."
+     },
+     {
+      "t": "choice",
+      "q": "They expect ___ before midnight.",
+      "options": [
+       "arrived",
+       "arriving",
+       "arrive",
+       "to arrive"
+      ],
+      "answer": 3,
+      "explain": "*expect* + *to*.",
+      "explain_ru": "*expect* + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "She promised ___ late again.",
+      "options": [
+       "not to be",
+       "don't be",
+       "to not being",
+       "not being"
+      ],
+      "answer": 0,
+      "explain": "*promise not to*.",
+      "explain_ru": "*promise not to*."
+     },
+     {
+      "t": "typed",
+      "q": "My little brother is learning ___ (read).",
+      "answers": [
+       "to read",
+       "how to read"
+      ],
+      "explain": "*learn* + *to*.",
+      "explain_ru": "*learn* + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "You don't seem ___ (be) very happy.",
+      "answers": [
+       "to be"
+      ],
+      "explain": "*seem* + *to*.",
+      "explain_ru": "*seem* + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He agreed coming with us.",
+      "answers": [
+       "He agreed to come with us."
+      ],
+      "explain": "*agree* + *to*.",
+      "explain_ru": "*agree* + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We hope that to win the match.",
+      "answers": [
+       "We hope to win the match.",
+       "We hope that we win the match.",
+       "We hope that we will win the match.",
+       "We hope we'll win the match."
+      ],
+      "explain": "*hope to do*.",
+      "explain_ru": "*hope to do*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-both",
+   "title": "Verbs Followed by Both Forms",
+   "title_ru": "Глаголы с обеими формами",
+   "desc": "Verbs such as like, love, hate and prefer, and small changes in meaning.",
+   "desc_ru": "Like, love, hate, prefer и небольшие различия в значении.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Both are possible",
+     "h_ru": "Можно и так, и так",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *like, love, hate, prefer* both forms are correct. The difference is small.",
+       "x_ru": "После *like, love, hate, prefer* верны обе формы. Разница небольшая."
+      },
+      {
+       "t": "table",
+       "head": [
+        "-ing",
+        "to"
+       ],
+       "head_ru": [
+        "-ing",
+        "to"
+       ],
+       "x": [
+        [
+         "I *like cooking*. (I enjoy it)",
+         "I *like to cook* on Sundays. (a habit, a choice)"
+        ],
+        [
+         "I *hate being* late.",
+         "I *hate to be* late."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *like cooking*. (мне нравится процесс)",
+         "I *like to cook* on Sundays. (привычка, выбор)"
+        ],
+        [
+         "I *hate being* late.",
+         "I *hate to be* late."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In American English *like to do* is very common. British speakers often prefer *like doing*.",
+       "x_ru": "В американском английском очень часто говорят *like to do*, британцы чаще выбирают *like doing*."
+      }
+     ]
+    },
+    {
+     "h": "Would like: only to",
+     "h_ru": "Would like: только to",
+     "b": [
+      {
+       "t": "p",
+       "x": "With *would* there is no choice: *would like / love / prefer / hate* + *to do*.",
+       "x_ru": "С *would* выбора нет: *would like / love / prefer / hate* + *to do*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "In general",
+        "Now, one time"
+       ],
+       "head_ru": [
+        "Вообще",
+        "Сейчас, один раз"
+       ],
+       "x": [
+        [
+         "I *like swimming*.",
+         "I*'d like to swim* today."
+        ],
+        [
+         "Do you *like dancing*?",
+         "*Would* you *like to dance*?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *like swimming*.",
+         "I*'d like to swim* today."
+        ],
+        [
+         "Do you *like dancing*?",
+         "*Would* you *like to dance*?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Prefer",
+     "h_ru": "Prefer",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*prefer* doing *to* doing",
+         "I *prefer reading to watching* TV."
+        ],
+        [
+         "*would prefer to* do",
+         "I*'d prefer to stay* at home tonight."
+        ],
+        [
+         "*would rather* do *than* do",
+         "I*'d rather walk than drive*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*prefer* doing *to* doing",
+         "I *prefer reading to watching* TV."
+        ],
+        [
+         "*would prefer to* do",
+         "I*'d prefer to stay* at home tonight."
+        ],
+        [
+         "*would rather* do *than* do",
+         "I*'d rather walk than drive*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*Would rather* takes the verb *without to*!",
+       "x_ru": "*Would rather* требует глагол *без to*!"
+      }
+     ]
+    },
+    {
+     "h": "Begin, start, continue",
+     "h_ru": "Begin, start, continue",
+     "b": [
+      {
+       "t": "p",
+       "x": "There is no real difference: *It started raining = It started to rain.* But don't put two *-ing* forms together: *It's starting to rain* (not *starting raining*).",
+       "x_ru": "Настоящей разницы нет: *It started raining = It started to rain.* Но не ставьте две формы на *-ing* рядом: *It's starting to rain* (не *starting raining*)."
+      }
+     ]
+    },
+    {
+     "h": "Questions about taste and invitations",
+     "h_ru": "Вкусы и приглашения",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Do you like cooking?* (your taste)",
+        "*Would you like to cook with me?* (an invitation)"
+       ],
+       "tr": [
+        "Ты любишь готовить?",
+        "Хочешь приготовить что-нибудь вместе?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I *love travelling*, but I *hate flying*.",
+        "This summer I*'d like to see* Lake Baikal.",
+        "I*'d rather go* by train *than fly*."
+       ],
+       "tr": [
+        "Я люблю путешествовать, но ненавижу летать.",
+        "Этим летом я хотел бы увидеть Байкал.",
+        "Я лучше поеду на поезде, чем полечу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I'd like going home now.",
+         "I'd like to go home now.",
+         "*would like* + *to*.",
+         "*would like* + *to*."
+        ],
+        [
+         "I'd rather to stay.",
+         "I'd rather stay.",
+         "No *to*.",
+         "Без *to*."
+        ],
+        [
+         "I prefer tea than coffee.",
+         "I prefer tea to coffee.",
+         "*prefer … to*.",
+         "*prefer … to*."
+        ],
+        [
+         "I like swim.",
+         "I like swimming. / I like to swim.",
+         "*-ing* or *to*.",
+         "*-ing* или *to*."
+        ],
+        [
+         "It's beginning snowing.",
+         "It's beginning to snow.",
+         "Not two *-ing* forms.",
+         "Не две формы на *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*like, love, hate, prefer, start, begin* + both.",
+        "*would like / love / prefer* + only *to*.",
+        "*prefer doing to doing*.",
+        "*would rather do than do*."
+       ],
+       "x_ru": [
+        "*like, love, hate, prefer, start, begin* + обе формы.",
+        "*would like / love / prefer* + только *to*.",
+        "*prefer doing to doing*.",
+        "*would rather do than do*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-both-p1",
+     "title": "Practice 1: Like or would like?",
+     "title_ru": "Практика 1: Like или would like?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ you like to come to dinner tonight?",
+       "options": [
+        "Will be",
+        "Do",
+        "Would",
+        "Are"
+       ],
+       "answer": 2,
+       "explain": "One time → *Would you like to*.",
+       "explain_ru": "Один раз → *Would you like to*."
+      },
+      {
+       "t": "choice",
+       "q": "I'd love ___ your new flat.",
+       "options": [
+        "to see",
+        "seen",
+        "seeing",
+        "see"
+       ],
+       "answer": 0,
+       "explain": "*would love* + *to*.",
+       "explain_ru": "*would love* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "I'd rather ___ a book than play cards.",
+       "options": [
+        "to read",
+        "reading",
+        "reads",
+        "read"
+       ],
+       "answer": 3,
+       "explain": "*would rather* + base verb.",
+       "explain_ru": "*would rather* + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "She prefers cycling ___ driving.",
+       "options": [
+        "than",
+        "from",
+        "to",
+        "of"
+       ],
+       "answer": 2,
+       "explain": "*prefer … to*.",
+       "explain_ru": "*prefer … to*."
+      },
+      {
+       "t": "typed",
+       "q": "It's starting ___ (get) dark.",
+       "answers": [
+        "to get"
+       ],
+       "explain": "Not two *-ing* forms.",
+       "explain_ru": "Не две формы на *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm tired. I'd prefer ___ (stay) in tonight.",
+       "answers": [
+        "to stay"
+       ],
+       "explain": "*would prefer* + *to*.",
+       "explain_ru": "*would prefer* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Would you like ___ (try) this cheese?",
+       "answers": [
+        "to try"
+       ],
+       "explain": "*would like* + *to*.",
+       "explain_ru": "*would like* + *to*."
+      }
+     ]
+    },
+    {
+     "id": "gi-both-p2",
+     "title": "Practice 2: Preferences",
+     "title_ru": "Практика 2: Предпочтения",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, пропуски, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Do you like dancing?\" What does the speaker ask about?",
+       "options": [
+        "your last party",
+        "your plans for tonight",
+        "an invitation to dance now",
+        "your tastes in general"
+       ],
+       "answer": 3,
+       "explain": "*like doing* = in general.",
+       "explain_ru": "*like doing* = вообще."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I would like speaking to the manager.",
+       "answers": [
+        "I would like to speak to the manager.",
+        "I'd like to speak to the manager."
+       ],
+       "explain": "*would like to*.",
+       "explain_ru": "*would like to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'd rather to have soup than salad.",
+       "answers": [
+        "I'd rather have soup than salad.",
+        "I would rather have soup than salad."
+       ],
+       "explain": "*would rather* without *to*.",
+       "explain_ru": "*would rather* без *to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: Would you like ___ (go) to a concert on Friday?\nB: I'd love ___ (come), but I hate ___ (stand) for three hours.\nA: We could go to the theatre. Or would you rather ___ (see) a film?\nB: The theatre, please!",
+       "a": [
+        "to go",
+        "to come",
+        [
+         "standing",
+         "to stand"
+        ],
+        "see"
+       ],
+       "dlg": true,
+       "explain": "*would like / love to*; *would rather* + base verb.",
+       "explain_ru": "*would like / love to*; *would rather* + начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"prefer … to\": I like walking more than running. → I prefer walking ___ running.",
+       "answers": [
+        "to"
+       ],
+       "explain": "*prefer doing to doing*.",
+       "explain_ru": "*prefer doing to doing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я бы хотел жить у моря.»",
+       "answers": [
+        "I'd like to live by the sea.",
+        "I would like to live by the sea.",
+        "I'd like to live near the sea.",
+        "I would like to live near the sea.",
+        "I'd love to live by the sea.",
+        "I'd like to live at the seaside."
+       ],
+       "ai": true,
+       "explain": "*would like to*.",
+       "explain_ru": "*would like to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я предпочитаю готовить дома, а не есть в ресторанах. (prefer … to)»",
+       "answers": [
+        "I prefer cooking at home to eating in restaurants.",
+        "I prefer cooking at home to eating at restaurants.",
+        "I prefer cooking at home to eating out."
+       ],
+       "ai": true,
+       "explain": "*prefer doing to doing*.",
+       "explain_ru": "*prefer doing to doing*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about free time: what do you like doing? What would you like to do this weekend? What do you prefer, and what would you rather not do?",
+       "model": "I like playing table tennis with my dad. This weekend I'd like to visit the zoo. I prefer going there in the morning to waiting in long queues. I'd rather walk than take the bus. I hate being in a crowd.",
+       "explain": "Check: *would like to*, *would rather do*.",
+       "explain_ru": "Проверьте: *would like to*, *would rather do*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I'd hate ___ my job.",
+      "options": [
+       "lose",
+       "lost",
+       "losing it",
+       "to lose"
+      ],
+      "answer": 3,
+      "explain": "*would hate* + *to*.",
+      "explain_ru": "*would hate* + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "He'd rather ___ alone.",
+      "options": [
+       "is",
+       "be",
+       "to be",
+       "being"
+      ],
+      "answer": 1,
+      "explain": "*would rather* + base verb.",
+      "explain_ru": "*would rather* + начальная форма."
+     },
+     {
+      "t": "choice",
+      "q": "Which is an invitation?",
+      "options": [
+       "Would you like to play chess?",
+       "Did you like the chess game?",
+       "Do you like playing chess?",
+       "You like chess, don't you?"
+      ],
+      "answer": 0,
+      "explain": "*Would you like to…?*",
+      "explain_ru": "*Would you like to…?*"
+     },
+     {
+      "t": "choice",
+      "q": "The leaves are beginning ___ .",
+      "options": [
+       "fallen",
+       "to fall",
+       "falling to",
+       "fall"
+      ],
+      "answer": 1,
+      "explain": "Not two *-ing* forms.",
+      "explain_ru": "Не две формы на *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "My cat prefers sleeping ___ playing.",
+      "answers": [
+       "to"
+      ],
+      "explain": "*prefer … to*.",
+      "explain_ru": "*prefer … to*."
+     },
+     {
+      "t": "typed",
+      "q": "We'd rather go by train ___ fly.",
+      "answers": [
+       "than"
+      ],
+      "explain": "*would rather … than*.",
+      "explain_ru": "*would rather … than*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Would you like drink something?",
+      "answers": [
+       "Would you like to drink something?",
+       "Would you like something to drink?"
+      ],
+      "explain": "*would like to*.",
+      "explain_ru": "*would like to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She loves draw animals.",
+      "answers": [
+       "She loves drawing animals.",
+       "She loves to draw animals."
+      ],
+      "explain": "*-ing* or *to*.",
+      "explain_ru": "*-ing* или *to*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-remember-stop",
+   "title": "Remember, Forget, Stop, Try and Regret",
+   "title_ru": "Remember, forget, stop, try и regret",
+   "desc": "How the gerund and the infinitive change the meaning of these verbs.",
+   "desc_ru": "Как герундий и инфинитив меняют смысл этих глаголов.",
+   "level": "B1–B2",
+   "sections": [
+    {
+     "h": "One verb, two meanings",
+     "h_ru": "Один глагол, два смысла",
+     "b": [
+      {
+       "t": "p",
+       "x": "With these verbs the form is very important: it changes the *meaning*.",
+       "x_ru": "С этими глаголами форма очень важна: она меняет *смысл*."
+      }
+     ]
+    },
+    {
+     "h": "Remember and forget",
+     "h_ru": "Remember и forget",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "-ing: a memory of the past",
+        "to: a duty, don't forget"
+       ],
+       "head_ru": [
+        "-ing: воспоминание о прошлом",
+        "to: дело, которое надо сделать"
+       ],
+       "x": [
+        [
+         "I *remember locking* the door.",
+         "I *remembered to lock* the door."
+        ],
+        [
+         "«помню, как запирал»",
+         "«не забыл запереть»"
+        ],
+        [
+         "I'll never *forget seeing* the sea.",
+         "Don't *forget to call* me!"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *remember locking* the door.",
+         "I *remembered to lock* the door."
+        ],
+        [
+         "«помню, как запирал»",
+         "«не забыл запереть»"
+        ],
+        [
+         "I'll never *forget seeing* the sea.",
+         "Don't *forget to call* me!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Stop",
+     "h_ru": "Stop",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "-ing: finish it",
+        "to: pause for something"
+       ],
+       "head_ru": [
+        "-ing: прекратить",
+        "to: остановиться, чтобы…"
+       ],
+       "x": [
+        [
+         "He *stopped smoking*.",
+         "He *stopped to smoke*."
+        ],
+        [
+         "«бросил курить»",
+         "«остановился, чтобы покурить»"
+        ]
+       ],
+       "x_ru": [
+        [
+         "He *stopped smoking*.",
+         "He *stopped to smoke*."
+        ],
+        [
+         "«бросил курить»",
+         "«остановился, чтобы покурить»"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Try",
+     "h_ru": "Try",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "-ing: an experiment",
+        "to: an effort"
+       ],
+       "head_ru": [
+        "-ing: попробовать способ",
+        "to: постараться"
+       ],
+       "x": [
+        [
+         "*Try adding* some salt.",
+         "I *tried to lift* it, but it was too heavy."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*Try adding* some salt.",
+         "I *tried to lift* it, but it was too heavy."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Regret",
+     "h_ru": "Regret",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "-ing: sorry about the past",
+        "to: formal bad news"
+       ],
+       "head_ru": [
+        "-ing: жалеть о прошлом",
+        "to: официальная плохая новость"
+       ],
+       "x": [
+        [
+         "I *regret saying* that.",
+         "We *regret to inform* you that the flight is cancelled."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *regret saying* that.",
+         "We *regret to inform* you that the flight is cancelled."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "A trick: *-ing* looks *back* (it already happened), *to* looks *forward* (it comes next).",
+       "x_ru": "Подсказка: *-ing* смотрит *назад* (уже было), *to* смотрит *вперёд* (будет дальше)."
+      }
+     ]
+    },
+    {
+     "h": "Two more: go on and mean",
+     "h_ru": "Ещё два: go on и mean",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "She *went on talking*. (the same action)",
+        "She *went on to talk* about her trip. (the next topic)",
+        "I didn't *mean to hurt* you. (plan)",
+        "It *means getting* up at five. (result)"
+       ],
+       "tr": [
+        "Она продолжала говорить.",
+        "Затем она перешла к рассказу о поездке.",
+        "Я не хотел тебя обидеть.",
+        "Это значит, что придётся встать в пять."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "On the way to work I *stopped to buy* a coffee.",
+        "Then I couldn't find my phone. I *remembered putting* it in my bag.",
+        "I had *forgotten to close* the bag!"
+       ],
+       "tr": [
+        "По дороге на работу я остановился купить кофе.",
+        "Потом я не мог найти телефон. Я помнил, что клал его в сумку.",
+        "Я забыл закрыть сумку!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Stop to talk! I can't hear the film.",
+         "Stop talking! I can't hear the film.",
+         "Finish it → *-ing*.",
+         "Прекратить → *-ing*."
+        ],
+        [
+         "Remember buying milk on your way home!",
+         "Remember to buy milk on your way home!",
+         "A duty → *to*.",
+         "Дело → *to*."
+        ],
+        [
+         "I don't remember to meet him before.",
+         "I don't remember meeting him before.",
+         "A memory → *-ing*.",
+         "Воспоминание → *-ing*."
+        ],
+        [
+         "I regret to tell her my secret last year.",
+         "I regret telling her my secret last year.",
+         "The past → *-ing*.",
+         "Прошлое → *-ing*."
+        ],
+        [
+         "Don't forget taking your keys!",
+         "Don't forget to take your keys!",
+         "A duty → *to*.",
+         "Дело → *to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*remember / forget doing* = a memory; *to do* = a duty.",
+        "*stop doing* = finish; *stop to do* = pause in order to.",
+        "*try doing* = experiment; *try to do* = effort.",
+        "*-ing* looks back, *to* looks forward."
+       ],
+       "x_ru": [
+        "*remember / forget doing* = воспоминание; *to do* = дело.",
+        "*stop doing* = прекратить; *stop to do* = остановиться, чтобы.",
+        "*try doing* = эксперимент; *try to do* = усилие.",
+        "*-ing* — назад, *to* — вперёд."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-remember-stop-p1",
+     "title": "Practice 1: Which meaning?",
+     "title_ru": "Практика 1: Какой смысл?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "We were tired, so we stopped ___ a rest.",
+       "options": [
+        "to have",
+        "having",
+        "have",
+        "had"
+       ],
+       "answer": 0,
+       "explain": "Pause in order to.",
+       "explain_ru": "Остановились, чтобы."
+      },
+      {
+       "t": "choice",
+       "q": "Please stop ___ that noise!",
+       "options": [
+        "to make",
+        "making",
+        "made",
+        "make"
+       ],
+       "answer": 1,
+       "explain": "Finish it.",
+       "explain_ru": "Прекрати."
+      },
+      {
+       "t": "choice",
+       "q": "Remember ___ the plants while I'm away.",
+       "options": [
+        "water",
+        "watering",
+        "watered",
+        "to water"
+       ],
+       "answer": 3,
+       "explain": "A duty → *to*.",
+       "explain_ru": "Дело → *to*."
+      },
+      {
+       "t": "choice",
+       "q": "I'll never forget ___ on stage for the first time.",
+       "options": [
+        "stand",
+        "stood",
+        "standing",
+        "to stand"
+       ],
+       "answer": 2,
+       "explain": "A memory → *-ing*.",
+       "explain_ru": "Воспоминание → *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "If the printer doesn't work, try ___ it off and on again.",
+       "options": [
+        "switch",
+        "switched",
+        "switching",
+        "to switched"
+       ],
+       "answer": 2,
+       "explain": "An experiment → *-ing*.",
+       "explain_ru": "Эксперимент → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "I regret ___ (not / learn) French at school.",
+       "answers": [
+        "not learning",
+        "not having learned",
+        "not having learnt"
+       ],
+       "explain": "Sorry about the past → *-ing*.",
+       "explain_ru": "Сожаление о прошлом → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "I tried ___ (catch) the bus, but I was too slow.",
+       "answers": [
+        "to catch"
+       ],
+       "explain": "An effort → *to*.",
+       "explain_ru": "Усилие → *to*."
+      }
+     ]
+    },
+    {
+     "id": "gi-remember-stop-p2",
+     "title": "Practice 2: Meaning in context",
+     "title_ru": "Практика 2: Смысл в контексте",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Anna stopped to talk to Boris.\" What happened?",
+       "options": [
+        "She doesn't talk to Boris any more.",
+        "Boris stopped her talking.",
+        "She refused to talk.",
+        "She paused and talked to Boris."
+       ],
+       "answer": 3,
+       "explain": "*stop to do* = pause in order to.",
+       "explain_ru": "*stop to do* = остановиться, чтобы."
+      },
+      {
+       "t": "choice",
+       "q": "\"I remembered to send the letter.\" What happened first?",
+       "options": [
+        "I never sent it.",
+        "I remembered, then I sent it.",
+        "I forgot it.",
+        "I sent it, then I remembered."
+       ],
+       "answer": 1,
+       "explain": "*remember to do*: first the thought.",
+       "explain_ru": "*remember to do*: сначала мысль."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We regret informing you that your application was unsuccessful. (formal letter)",
+       "answers": [
+        "We regret to inform you that your application was unsuccessful."
+       ],
+       "explain": "Bad news: *regret to inform*.",
+       "explain_ru": "Плохая новость: *regret to inform*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Did you remember closing the windows before you left?",
+       "answers": [
+        "Did you remember to close the windows before you left?"
+       ],
+       "explain": "A duty → *to*.",
+       "explain_ru": "Дело → *to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: Where are my glasses? I remember ___ (put) them on the table.\nB: Try ___ (look) in the fridge. Last time they were there!\nA: Very funny. And did you remember ___ (feed) the cat?\nB: Oh no! I forgot ___ (buy) cat food!",
+       "a": [
+        "putting",
+        "looking",
+        "to feed",
+        "to buy"
+       ],
+       "dlg": true,
+       "explain": "Memory, experiment, two duties.",
+       "explain_ru": "Воспоминание, эксперимент, два дела."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Не забудь закрыть дверь.»",
+       "answers": [
+        "Don't forget to close the door.",
+        "Don't forget to lock the door.",
+        "Don't forget to shut the door."
+       ],
+       "ai": true,
+       "explain": "A duty → *to*.",
+       "explain_ru": "Дело → *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он бросил курить.»",
+       "answers": [
+        "He stopped smoking.",
+        "He has stopped smoking.",
+        "He gave up smoking.",
+        "He's stopped smoking.",
+        "He quit smoking.",
+        "He has given up smoking."
+       ],
+       "ai": true,
+       "explain": "*stop doing*.",
+       "explain_ru": "*stop doing*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: something you remember doing as a child, something you often forget to do, a habit you want to stop, something you regret, and something you tried to do.",
+       "model": "I remember building a snow house with my grandfather. I often forget to charge my phone. I want to stop biting my nails. I regret giving away my old bike. Yesterday I tried to cook soup, but it was awful.",
+       "explain": "Check: *-ing* looks back, *to* looks forward.",
+       "explain_ru": "Проверьте: *-ing* — назад, *to* — вперёд."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Don't forget ___ your umbrella. It's raining.",
+      "options": [
+       "taking",
+       "to take",
+       "take",
+       "took"
+      ],
+      "answer": 1,
+      "explain": "A duty.",
+      "explain_ru": "Дело."
+     },
+     {
+      "t": "choice",
+      "q": "I don't remember ___ this email. Are you sure I wrote it?",
+      "options": [
+       "writing",
+       "to write",
+       "written",
+       "write"
+      ],
+      "answer": 0,
+      "explain": "A memory.",
+      "explain_ru": "Воспоминание."
+     },
+     {
+      "t": "choice",
+      "q": "It has stopped ___ . We can go out now.",
+      "options": [
+       "to rain",
+       "rain",
+       "rained",
+       "raining"
+      ],
+      "answer": 3,
+      "explain": "Finished.",
+      "explain_ru": "Прекратилось."
+     },
+     {
+      "t": "choice",
+      "q": "I regret ___ so much money on that phone.",
+      "options": [
+       "spent",
+       "spend",
+       "spending",
+       "to spend"
+      ],
+      "answer": 2,
+      "explain": "Sorry about the past.",
+      "explain_ru": "Сожаление о прошлом."
+     },
+     {
+      "t": "typed",
+      "q": "On the way home we stopped ___ (buy) some flowers.",
+      "answers": [
+       "to buy"
+      ],
+      "explain": "Pause in order to.",
+      "explain_ru": "Остановились, чтобы."
+     },
+     {
+      "t": "typed",
+      "q": "I tried ___ (open) the jar with all my strength.",
+      "answers": [
+       "to open"
+      ],
+      "explain": "An effort.",
+      "explain_ru": "Усилие."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'm sorry, I didn't mean waking you up.",
+      "answers": [
+       "I'm sorry, I didn't mean to wake you up.",
+       "I'm sorry. I didn't mean to wake you up."
+      ],
+      "explain": "A plan: *mean to do*.",
+      "explain_ru": "Намерение: *mean to do*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Stop to worry! Everything will be fine.",
+      "answers": [
+       "Stop worrying! Everything will be fine."
+      ],
+      "explain": "Finish it → *-ing*.",
+      "explain_ru": "Прекратить → *-ing*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-preposition-gerund",
+   "title": "Preposition + Gerund",
+   "title_ru": "Предлог + герундий",
+   "desc": "The -ing form after prepositions and in common expressions.",
+   "desc_ru": "Форма на -ing после предлогов и в частых выражениях.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "One simple rule",
+     "h_ru": "Одно простое правило",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *any preposition* the verb takes *-ing*. There are no exceptions!",
+       "x_ru": "После *любого предлога* глагол стоит в форме на *-ing*. Исключений нет!"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'm good *at drawing*.",
+        "Thank you *for coming*.",
+        "He left *without saying* goodbye.",
+        "*Before going* to bed, she reads."
+       ],
+       "tr": [
+        "Я хорошо рисую.",
+        "Спасибо, что пришёл.",
+        "Он ушёл, не попрощавшись.",
+        "Перед тем как лечь спать, она читает."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Adjective + preposition",
+     "h_ru": "Прилагательное + предлог",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "good at",
+        "interested in",
+        "afraid of",
+        "tired of",
+        "proud of",
+        "responsible for",
+        "excited about"
+       ],
+       "tr": [
+        "хорошо умеющий",
+        "интересующийся",
+        "боящийся",
+        "уставший от",
+        "гордящийся",
+        "ответственный за",
+        "в восторге от"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Verb + preposition",
+     "h_ru": "Глагол + предлог",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "think of",
+        "dream of",
+        "succeed in",
+        "insist on",
+        "apologise for",
+        "thank … for",
+        "prevent … from"
+       ],
+       "tr": [
+        "думать о",
+        "мечтать о",
+        "преуспеть в",
+        "настаивать на",
+        "извиняться за",
+        "благодарить за",
+        "помешать"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How? By doing",
+     "h_ru": "Как? By doing",
+     "b": [
+      {
+       "t": "p",
+       "x": "*By + -ing* answers the question «как, каким способом?»: *You can learn words by reading.* *Without + -ing* = «не делая». *Instead of + -ing* = «вместо того чтобы».",
+       "x_ru": "*By + -ing* отвечает на вопрос «как, каким способом?»: *You can learn words by reading.* *Without + -ing* = «не делая». *Instead of + -ing* = «вместо того чтобы»."
+      }
+     ]
+    },
+    {
+     "h": "The trap: to",
+     "h_ru": "Ловушка: to",
+     "b": [
+      {
+       "t": "p",
+       "x": "Sometimes *to* is a *preposition*, and then it takes *-ing*!",
+       "x_ru": "Иногда *to* — это *предлог*, и тогда после него нужно *-ing*!"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Expression",
+        "Example"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*look forward to*",
+         "I'm *looking forward to seeing* you."
+        ],
+        [
+         "*be used to*",
+         "He*'s used to getting* up early."
+        ],
+        [
+         "*object to*",
+         "She *objects to paying*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*look forward to*",
+         "I'm *looking forward to seeing* you."
+        ],
+        [
+         "*be used to*",
+         "He*'s used to getting* up early."
+        ],
+        [
+         "*object to*",
+         "She *objects to paying*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Test: can you say *to it*? *I look forward to it* → yes, so it's a preposition → *-ing*. *I want to it* → no → infinitive.",
+       "x_ru": "Проверка: можно сказать *to it*? *I look forward to it* → да, это предлог → *-ing*. *I want to it* → нет → инфинитив."
+      }
+     ]
+    },
+    {
+     "h": "Phrasal verbs too",
+     "h_ru": "И фразовые глаголы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Phrasal verbs often end in a preposition-like word, so they also take *-ing*: *give up smoking, carry on working, feel like dancing*.",
+       "x_ru": "Фразовые глаголы часто заканчиваются словом, похожим на предлог, поэтому после них тоже *-ing*: *give up smoking, carry on working, feel like dancing*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Mila is good *at playing* the violin.",
+        "She was afraid *of performing*, but she got over it *by singing* in a choir.",
+        "Now she's looking forward *to giving* her first concert."
+       ],
+       "tr": [
+        "Мила хорошо играет на скрипке.",
+        "Она боялась выступать, но справилась с этим, запев в хоре.",
+        "Теперь она с нетерпением ждёт своего первого концерта."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Thank you for help me.",
+         "Thank you for helping me.",
+         "Preposition + *-ing*.",
+         "Предлог + *-ing*."
+        ],
+        [
+         "I look forward to hear from you.",
+         "I look forward to hearing from you.",
+         "*to* is a preposition here.",
+         "*to* здесь предлог."
+        ],
+        [
+         "She is interested to learn Greek.",
+         "She is interested in learning Greek.",
+         "*interested in* + *-ing*.",
+         "*interested in* + *-ing*."
+        ],
+        [
+         "Instead of go home, we danced.",
+         "Instead of going home, we danced.",
+         "*instead of* + *-ing*.",
+         "*instead of* + *-ing*."
+        ],
+        [
+         "I'm not used to live alone.",
+         "I'm not used to living alone.",
+         "*be used to* + *-ing*.",
+         "*be used to* + *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Preposition + *-ing*, always.",
+        "*by doing* = how; *without doing* = not doing.",
+        "*look forward to doing, be used to doing*.",
+        "Test: *to it*?"
+       ],
+       "x_ru": [
+        "Предлог + *-ing*, всегда.",
+        "*by doing* = как; *without doing* = не делая.",
+        "*look forward to doing, be used to doing*.",
+        "Проверка: *to it*?"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-preposition-gerund-p1",
+     "title": "Practice 1: After a preposition",
+     "title_ru": "Практика 1: После предлога",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "She's afraid of ___ (fly).",
+       "answers": [
+        "flying"
+       ],
+       "explain": "*of* + *-ing*.",
+       "explain_ru": "*of* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "He makes money by ___ (sell) old books.",
+       "answers": [
+        "selling"
+       ],
+       "explain": "*by* + *-ing*.",
+       "explain_ru": "*by* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm looking forward to ___ (meet) your family.",
+       "answers": [
+        "meeting"
+       ],
+       "explain": "*look forward to* + *-ing*.",
+       "explain_ru": "*look forward to* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "You can't make an omelette without ___ eggs.",
+       "options": [
+        "broke",
+        "breaking",
+        "to break",
+        "break"
+       ],
+       "answer": 1,
+       "explain": "*without* + *-ing*.",
+       "explain_ru": "*without* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Are you interested ___ our club?",
+       "options": [
+        "to join",
+        "for joining",
+        "in joining",
+        "in join"
+       ],
+       "answer": 2,
+       "explain": "*interested in* + *-ing*.",
+       "explain_ru": "*interested in* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "After ___ dinner, we went for a walk.",
+       "options": [
+        "have",
+        "to have",
+        "had",
+        "having"
+       ],
+       "answer": 3,
+       "explain": "*after* + *-ing*.",
+       "explain_ru": "*after* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Doctors are used to ___ long hours.",
+       "options": [
+        "work",
+        "working",
+        "worked",
+        "be working"
+       ],
+       "answer": 1,
+       "explain": "*be used to* + *-ing*.",
+       "explain_ru": "*be used to* + *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "She left the room without closing the door.",
+       "explain": "*without closing*.",
+       "explain_ru": "*without closing*."
+      }
+     ]
+    },
+    {
+     "id": "gi-preposition-gerund-p2",
+     "title": "Practice 2: Errors, meaning and translation",
+     "title_ru": "Практика 2: Ошибки, значение и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "In which sentence is \"to\" a preposition?",
+       "options": [
+        "I'm used to driving on the left.",
+        "I want to drive.",
+        "I used to drive a bus.",
+        "I learned to drive last year."
+       ],
+       "answer": 0,
+       "explain": "*used to* + *-ing* → preposition.",
+       "explain_ru": "*used to* + *-ing* → предлог."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He's very good at tell jokes.",
+       "answers": [
+        "He's very good at telling jokes.",
+        "He is very good at telling jokes."
+       ],
+       "explain": "*at* + *-ing*.",
+       "explain_ru": "*at* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'm tired of to wait.",
+       "answers": [
+        "I'm tired of waiting.",
+        "I am tired of waiting."
+       ],
+       "explain": "*of* + *-ing*.",
+       "explain_ru": "*of* + *-ing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text about a healthy life.\nHow can you feel better without ___ (spend) money? Start by ___ (drink) more water. Take the stairs instead of ___ (use) the lift. And turn off your phone before ___ (go) to bed.",
+       "a": [
+        "spending",
+        "drinking",
+        "using",
+        "going"
+       ],
+       "explain": "Preposition + *-ing*.",
+       "explain_ru": "Предлог + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Спасибо, что помог мне.»",
+       "answers": [
+        "Thank you for helping me.",
+        "Thanks for helping me.",
+        "Thank you for having helped me."
+       ],
+       "ai": true,
+       "explain": "*thank you for* + *-ing*.",
+       "explain_ru": "*thank you for* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она ушла, не заплатив.»",
+       "answers": [
+        "She left without paying.",
+        "She went away without paying.",
+        "She has left without paying."
+       ],
+       "ai": true,
+       "explain": "*without paying*.",
+       "explain_ru": "*without paying*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about yourself: what are you good at doing, interested in, tired of, afraid of and looking forward to?",
+       "model": "I'm good at solving puzzles. I'm interested in learning about space. I'm tired of doing the same homework every week. I'm a little afraid of speaking in public. I'm really looking forward to visiting my friends in July.",
+       "explain": "Check: preposition + *-ing*.",
+       "explain_ru": "Проверьте: предлог + *-ing*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Thanks for ___ me.",
+      "options": [
+       "inviting",
+       "invite",
+       "to invite",
+       "invited"
+      ],
+      "answer": 0,
+      "explain": "*for* + *-ing*.",
+      "explain_ru": "*for* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "He succeeded ___ the exam at the third attempt.",
+      "options": [
+       "passing",
+       "in passing",
+       "to pass",
+       "at pass"
+      ],
+      "answer": 1,
+      "explain": "*succeed in* + *-ing*.",
+      "explain_ru": "*succeed in* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Instead of ___ , try to help.",
+      "options": [
+       "complain",
+       "complained",
+       "to complain",
+       "complaining"
+      ],
+      "answer": 3,
+      "explain": "*instead of* + *-ing*.",
+      "explain_ru": "*instead of* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "We're looking forward to ___ the summer in Italy.",
+      "options": [
+       "spend",
+       "spent",
+       "be spend",
+       "spending"
+      ],
+      "answer": 3,
+      "explain": "*look forward to* + *-ing*.",
+      "explain_ru": "*look forward to* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "She dreams of ___ (become) an actress.",
+      "answers": [
+       "becoming"
+      ],
+      "explain": "*of* + *-ing*.",
+      "explain_ru": "*of* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Wash your hands before ___ (eat).",
+      "answers": [
+       "eating"
+      ],
+      "explain": "*before* + *-ing*.",
+      "explain_ru": "*before* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'm sorry for be late.",
+      "answers": [
+       "I'm sorry for being late.",
+       "I'm sorry I'm late."
+      ],
+      "explain": "*for* + *-ing*.",
+      "explain_ru": "*for* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: My granny isn't used to use a computer.",
+      "answers": [
+       "My granny isn't used to using a computer.",
+       "My granny is not used to using a computer."
+      ],
+      "explain": "*be used to* + *-ing*.",
+      "explain_ru": "*be used to* + *-ing*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-object-infinitive",
+   "title": "Object + Infinitive",
+   "title_ru": "Дополнение + инфинитив",
+   "desc": "Structures such as want someone to do something and expect someone to do something.",
+   "desc_ru": "Конструкции want someone to do something и expect someone to do something.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "I want you to help",
+     "h_ru": "I want you to help",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian says «Я хочу, *чтобы ты помог*». English has a different structure: *want + person + to do*. There is no *that*!",
+       "x_ru": "По-русски: «Я хочу, *чтобы ты помог*». В английском другая модель: *want + человек + to do*. Никакого *that*!"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I *want you to listen*.",
+        "She*'d like us to come* earlier.",
+        "We *expect him to win*."
+       ],
+       "tr": [
+        "Я хочу, чтобы ты послушал.",
+        "Она хотела бы, чтобы мы пришли пораньше.",
+        "Мы ожидаем, что он победит."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After the verb use *object pronouns*: *me, him, her, us, them*: *They want me to stay.*",
+       "x_ru": "После глагола нужны *объектные местоимения*: *me, him, her, us, them*: *They want me to stay.*"
+      }
+     ]
+    },
+    {
+     "h": "Verbs with this pattern",
+     "h_ru": "Глаголы с этой моделью",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "want",
+        "would like",
+        "expect",
+        "need",
+        "allow",
+        "teach",
+        "encourage",
+        "force",
+        "help",
+        "enable"
+       ],
+       "tr": [
+        "хотеть",
+        "хотел бы",
+        "ожидать",
+        "нуждаться",
+        "разрешать",
+        "учить",
+        "поощрять, вдохновлять",
+        "заставлять",
+        "помогать",
+        "давать возможность"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Positive",
+        "Negative"
+       ],
+       "head_ru": [
+        "Утверждение",
+        "Отрицание"
+       ],
+       "x": [
+        [
+         "They *allowed us to go*.",
+         "They *didn't allow us to go*."
+        ],
+        [
+         "He *wants me to call*.",
+         "He *wants me not to call*. / He *doesn't want me to call*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "They *allowed us to go*.",
+         "They *didn't allow us to go*."
+        ],
+        [
+         "He *wants me to call*.",
+         "He *wants me not to call*. / He *doesn't want me to call*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Without to: make, let, see, hear",
+     "h_ru": "Без to: make, let, see, hear",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Verb",
+        "Example"
+       ],
+       "head_ru": [
+        "Глагол",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*make, let* + person + *do*",
+         "Dad *let me drive*."
+        ],
+        [
+         "*see, hear, watch* + person + *do / doing*",
+         "I *saw him leave*. I *heard her singing*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*make, let* + человек + *do*",
+         "Dad *let me drive*."
+        ],
+        [
+         "*see, hear, watch* + человек + *do / doing*",
+         "I *saw him leave*. I *heard her singing*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "After *see* and *hear*: *do* = I saw the whole action; *doing* = I saw a part of it.",
+       "x_ru": "После *see* и *hear*: *do* — видел действие целиком; *doing* — видел его часть."
+      },
+      {
+       "t": "p",
+       "x": "*Help* can be with or without *to*: *She helped me (to) find it.*",
+       "x_ru": "*Help* — с *to* или без него: *She helped me (to) find it.*"
+      }
+     ]
+    },
+    {
+     "h": "Allow or allow to?",
+     "h_ru": "Allow",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "With a person",
+        "Without a person"
+       ],
+       "head_ru": [
+        "С человеком",
+        "Без человека"
+       ],
+       "x": [
+        [
+         "They don't *allow us to eat* here.",
+         "They don't *allow eating* here."
+        ]
+       ],
+       "x_ru": [
+        [
+         "They don't *allow us to eat* here.",
+         "They don't *allow eating* here."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My parents *wanted me to be* a lawyer.",
+        "My teacher *encouraged me to draw*.",
+        "In the end my parents *let me choose*."
+       ],
+       "tr": [
+        "Мои родители хотели, чтобы я стал юристом.",
+        "Мой учитель поддерживал меня в рисовании.",
+        "В конце концов родители позволили мне выбрать."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I want that you come.",
+         "I want you to come.",
+         "*want* + person + *to*.",
+         "*want* + человек + *to*."
+        ],
+        [
+         "She wants he to help.",
+         "She wants him to help.",
+         "*him*, not *he*.",
+         "*him*, а не *he*."
+        ],
+        [
+         "My parents let me to go.",
+         "My parents let me go.",
+         "*let* without *to*.",
+         "*let* без *to*."
+        ],
+        [
+         "They don't allow to smoke here.",
+         "They don't allow smoking here.",
+         "No person → *-ing*.",
+         "Нет человека → *-ing*."
+        ],
+        [
+         "I saw him to cross the road.",
+         "I saw him cross the road.",
+         "*see* without *to*.",
+         "*see* без *to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*want / would like / expect* + person + *to do*.",
+        "Object pronouns: *me, him, them*.",
+        "*make, let, see, hear* + person + *do*.",
+        "*allow somebody to do*, but *allow doing*."
+       ],
+       "x_ru": [
+        "*want / would like / expect* + человек + *to do*.",
+        "Объектные местоимения: *me, him, them*.",
+        "*make, let, see, hear* + человек + *do*.",
+        "*allow somebody to do*, но *allow doing*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-object-infinitive-p1",
+     "title": "Practice 1: Somebody to do",
+     "title_ru": "Практика 1: Somebody to do",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "My parents want me ___ (study) law.",
+       "answers": [
+        "to study"
+       ],
+       "explain": "*want* + person + *to*.",
+       "explain_ru": "*want* + человек + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "The loud music made us ___ (leave).",
+       "answers": [
+        "leave"
+       ],
+       "explain": "*make* + person + base verb.",
+       "explain_ru": "*make* + человек + начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "Who taught you ___ (swim)?",
+       "answers": [
+        "to swim",
+        "how to swim"
+       ],
+       "explain": "*teach* + person + *to*.",
+       "explain_ru": "*teach* + человек + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "I'd like ___ me the truth.",
+       "options": [
+        "you to tell",
+        "you telling",
+        "you tell",
+        "that you tell"
+       ],
+       "answer": 0,
+       "explain": "*would like* + person + *to*.",
+       "explain_ru": "*would like* + человек + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "We didn't expect ___ so early.",
+       "options": [
+        "that they to arrive",
+        "them arrive",
+        "them to arrive",
+        "they arrive"
+       ],
+       "answer": 2,
+       "explain": "*expect* + *them* + *to*.",
+       "explain_ru": "*expect* + *them* + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "I heard someone ___ my name.",
+       "options": [
+        "call",
+        "calls",
+        "to call",
+        "called"
+       ],
+       "answer": 0,
+       "explain": "*hear* + person + base verb.",
+       "explain_ru": "*hear* + человек + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "The hotel doesn't allow ___ in the rooms.",
+       "options": [
+        "cooking",
+        "to cook",
+        "cook",
+        "cooked"
+       ],
+       "answer": 0,
+       "explain": "No person → *-ing*.",
+       "explain_ru": "Нет человека → *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "She doesn't want him to know about it.",
+       "explain": "*want* + *him* + *to know*.",
+       "explain_ru": "*want* + *him* + *to know*."
+      }
+     ]
+    },
+    {
+     "id": "gi-object-infinitive-p2",
+     "title": "Practice 2: Wishes and orders",
+     "title_ru": "Практика 2: Желания и требования",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My mum wants that I clean my room.",
+       "answers": [
+        "My mum wants me to clean my room."
+       ],
+       "explain": "*wants me to*.",
+       "explain_ru": "*wants me to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The coach made them to run in the rain.",
+       "answers": [
+        "The coach made them run in the rain."
+       ],
+       "explain": "*make* without *to*.",
+       "explain_ru": "*make* без *to*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I saw her crossing the street.\" What did I see?",
+       "options": [
+        "the action before it began",
+        "a part of the action",
+        "nothing",
+        "the whole action"
+       ],
+       "answer": 1,
+       "explain": "*doing* = in progress.",
+       "explain_ru": "*doing* = в процессе."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: What does the boss want us ___ (do)?\nB: He wants ___ (I) to finish the report, and he expects ___ (you / call) the client.\nA: And will he let us ___ (go) home early?\nB: Ha! No chance.",
+       "a": [
+        "to do",
+        "me",
+        "you to call",
+        "go"
+       ],
+       "dlg": true,
+       "explain": "*want, expect* + person + *to*; *let* without *to*.",
+       "explain_ru": "*want, expect* + человек + *to*; *let* без *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я хочу, чтобы ты был счастлив.»",
+       "answers": [
+        "I want you to be happy."
+       ],
+       "ai": true,
+       "explain": "*want you to be*.",
+       "explain_ru": "*want you to be*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Они разрешили нам войти.»",
+       "answers": [
+        "They allowed us to come in.",
+        "They allowed us to enter.",
+        "They let us come in.",
+        "They let us in.",
+        "They let us enter.",
+        "They allowed us to go in.",
+        "They let us go in."
+       ],
+       "ai": true,
+       "explain": "*allow us to* / *let us do*.",
+       "explain_ru": "*allow us to* / *let us do*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: what do your parents, teachers or friends want, expect, allow or encourage you to do? What do they let you or make you do?",
+       "model": "My parents want me to become a doctor. My teacher expects us to read one book a month. My sister encourages me to sing. My mum lets me use her laptop in the evening. My dad makes me wash the car every Saturday.",
+       "explain": "Check: person + *to do*; *let, make* + person + *do*.",
+       "explain_ru": "Проверьте: человек + *to do*; *let, make* + человек + *do*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "They want ___ dinner.",
+      "options": [
+       "us to stay for",
+       "us stay for",
+       "we to stay for",
+       "that we stay for"
+      ],
+      "answer": 0,
+      "explain": "*want us to*.",
+      "explain_ru": "*want us to*."
+     },
+     {
+      "t": "choice",
+      "q": "Will your boss let you ___ a day off?",
+      "options": [
+       "took",
+       "to take",
+       "take",
+       "taking"
+      ],
+      "answer": 2,
+      "explain": "*let* without *to*.",
+      "explain_ru": "*let* без *to*."
+     },
+     {
+      "t": "choice",
+      "q": "This app enables people ___ languages for free.",
+      "options": [
+       "learned",
+       "learning",
+       "to learn",
+       "learn"
+      ],
+      "answer": 2,
+      "explain": "*enable* + person + *to*.",
+      "explain_ru": "*enable* + человек + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "I've never seen him ___ .",
+      "options": [
+       "to cry",
+       "cries",
+       "cried",
+       "cry"
+      ],
+      "answer": 3,
+      "explain": "*see* + person + base verb.",
+      "explain_ru": "*see* + человек + начальная форма."
+     },
+     {
+      "t": "typed",
+      "q": "My sister would like ___ (I) to be at her wedding.",
+      "answers": [
+       "me"
+      ],
+      "explain": "Object pronoun.",
+      "explain_ru": "Объектное местоимение."
+     },
+     {
+      "t": "typed",
+      "q": "The police forced the driver ___ (get) out of the car.",
+      "answers": [
+       "to get"
+      ],
+      "explain": "*force* + person + *to*.",
+      "explain_ru": "*force* + человек + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I don't want that you worry.",
+      "answers": [
+       "I don't want you to worry.",
+       "I do not want you to worry."
+      ],
+      "explain": "*want you to*.",
+      "explain_ru": "*want you to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They don't allow to take dogs on the beach.",
+      "answers": [
+       "They don't allow taking dogs on the beach.",
+       "They don't allow you to take dogs on the beach.",
+       "They don't allow dogs on the beach.",
+       "They don't allow people to take dogs on the beach."
+      ],
+      "explain": "*allow doing* or *allow you to do*.",
+      "explain_ru": "*allow doing* или *allow you to do*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gi-perfect-passive",
+   "title": "Perfect and Passive Gerunds and Infinitives",
+   "title_ru": "Перфектные и пассивные формы",
+   "desc": "Forms such as having done and to have been invited.",
+   "desc_ru": "Формы having done и to have been invited.",
+   "level": "B2–C1",
+   "sections": [
+    {
+     "h": "Four pairs of forms",
+     "h_ru": "Четыре пары форм",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Type",
+        "Gerund",
+        "Infinitive"
+       ],
+       "head_ru": [
+        "Тип",
+        "Герундий",
+        "Инфинитив"
+       ],
+       "x": [
+        [
+         "Simple",
+         "*doing*",
+         "*to do*"
+        ],
+        [
+         "Perfect: earlier",
+         "*having done*",
+         "*to have done*"
+        ],
+        [
+         "Passive",
+         "*being done*",
+         "*to be done*"
+        ],
+        [
+         "Perfect passive",
+         "*having been done*",
+         "*to have been done*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Простой",
+         "*doing*",
+         "*to do*"
+        ],
+        [
+         "Перфектный: раньше",
+         "*having done*",
+         "*to have done*"
+        ],
+        [
+         "Пассивный",
+         "*being done*",
+         "*to be done*"
+        ],
+        [
+         "Перфектный пассивный",
+         "*having been done*",
+         "*to have been done*"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "There is also a continuous infinitive for now: *to be doing*.",
+       "x_ru": "Есть и длительный инфинитив — о том, что происходит сейчас: *to be doing*."
+      }
+     ]
+    },
+    {
+     "h": "Perfect: it happened before",
+     "h_ru": "Перфектные: это было раньше",
+     "b": [
+      {
+       "t": "p",
+       "x": "Compare the time of the two verbs.",
+       "x_ru": "Сравните время двух глаголов."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "He seems *to work* hard. (now)",
+        "He seems *to have worked* hard. (before now)",
+        "She was proud of *having won*.",
+        "I'm sorry *to have kept* you waiting."
+       ],
+       "tr": [
+        "Кажется, он много работает.",
+        "Кажется, он много поработал.",
+        "Она гордилась тем, что победила.",
+        "Простите, что заставил вас ждать."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After words such as *remember, regret, admit, deny, after* the simple form is usually enough: *I remember meeting him.* The perfect form is more formal and stresses «раньше».",
+       "x_ru": "После слов *remember, regret, admit, deny, after* обычно хватает простой формы: *I remember meeting him.* Перфектная форма формальнее и подчёркивает «раньше»."
+      }
+     ]
+    },
+    {
+     "h": "Passive: something is done to me",
+     "h_ru": "Пассивные: это делают со мной",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Active",
+        "Passive"
+       ],
+       "head_ru": [
+        "Актив",
+        "Пассив"
+       ],
+       "x": [
+        [
+         "I like *helping* people.",
+         "I like *being helped*."
+        ],
+        [
+         "I want *to choose*.",
+         "I want *to be chosen*."
+        ],
+        [
+         "She was happy *to have invited* them.",
+         "She was happy *to have been invited*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I like *helping* people.",
+         "I like *being helped*."
+        ],
+        [
+         "I want *to choose*.",
+         "I want *to be chosen*."
+        ],
+        [
+         "She was happy *to have invited* them.",
+         "She was happy *to have been invited*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Useful with would and claim",
+     "h_ru": "Полезно с would и claim",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*I'd like to have seen his face!* (I didn't see it)",
+        "*He claims to have met the president.*",
+        "*The company appears to be losing money.*"
+       ],
+       "x_ru": [
+        "*I'd like to have seen his face!* («Хотел бы я видеть его лицо!» — не видел)",
+        "*He claims to have met the president.* («Утверждает, что встречал президента».)",
+        "*The company appears to be losing money.* («Похоже, компания теряет деньги».)"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to choose",
+     "h_ru": "Как выбрать",
+     "b": [
+      {
+       "t": "p",
+       "x": "Ask two questions. *1. Is it earlier?* Yes → *have*. *2. Is it done to the person?* Yes → *been* or *be*.",
+       "x_ru": "Задайте два вопроса. *1. Это раньше?* Да → *have*. *2. Это делают с человеком?* Да → *been* или *be*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Rita was proud *to have been invited* to the festival.",
+        "She doesn't like *being photographed*.",
+        "But she seems *to have enjoyed* every minute."
+       ],
+       "tr": [
+        "Рита гордилась тем, что её пригласили на фестиваль.",
+        "Она не любит, когда её фотографируют.",
+        "Но, кажется, ей понравилась каждая минута."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He seems to left already.",
+         "He seems to have left already.",
+         "Earlier → *to have left*.",
+         "Раньше → *to have left*."
+        ],
+        [
+         "I hate to be telling what to do.",
+         "I hate being told what to do.",
+         "Passive: *being told*.",
+         "Пассив: *being told*."
+        ],
+        [
+         "She claims to has seen it.",
+         "She claims to have seen it.",
+         "Always *have*.",
+         "Всегда *have*."
+        ],
+        [
+         "He is proud of have been chosen.",
+         "He is proud of having been chosen.",
+         "After *of* → *having*.",
+         "После *of* → *having*."
+        ],
+        [
+         "I hope to be invite.",
+         "I hope to be invited.",
+         "Third form.",
+         "Третья форма."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Earlier: *having done, to have done*.",
+        "Passive: *being done, to be done*.",
+        "Both: *having been done, to have been done*.",
+        "In progress now: *to be doing*."
+       ],
+       "x_ru": [
+        "Раньше: *having done, to have done*.",
+        "Пассив: *being done, to be done*.",
+        "И то и другое: *having been done, to have been done*.",
+        "Сейчас, в процессе: *to be doing*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "gi-perfect-passive-p1",
+     "title": "Practice 1: Earlier or passive?",
+     "title_ru": "Практика 1: Раньше или пассив?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The baby seems ___ now. Let's be quiet.",
+       "options": [
+        "to be sleeping",
+        "being asleep to",
+        "to sleeping",
+        "to have slept"
+       ],
+       "answer": 0,
+       "explain": "Now, in progress → *to be sleeping*.",
+       "explain_ru": "Сейчас, в процессе → *to be sleeping*."
+      },
+      {
+       "t": "choice",
+       "q": "She claims ___ the Queen when she was young.",
+       "options": [
+        "to has met",
+        "meeting",
+        "to have met",
+        "to meet"
+       ],
+       "answer": 2,
+       "explain": "Earlier → *to have met*.",
+       "explain_ru": "Раньше → *to have met*."
+      },
+      {
+       "t": "choice",
+       "q": "Nobody likes ___ .",
+       "options": [
+        "be criticised",
+        "to criticised",
+        "being criticised",
+        "criticising by others"
+       ],
+       "answer": 2,
+       "explain": "Passive gerund.",
+       "explain_ru": "Пассивный герундий."
+      },
+      {
+       "t": "choice",
+       "q": "He was accused of ___ the documents the year before.",
+       "options": [
+        "having stolen",
+        "stole",
+        "have stolen",
+        "to have stolen"
+       ],
+       "answer": 0,
+       "explain": "After *of* → *having stolen*.",
+       "explain_ru": "После *of* → *having stolen*."
+      },
+      {
+       "t": "typed",
+       "q": "I'd like to be ___ (give) more time.",
+       "answers": [
+        "given"
+       ],
+       "explain": "Passive: *to be given*.",
+       "explain_ru": "Пассив: *to be given*."
+      },
+      {
+       "t": "typed",
+       "q": "You seem to ___ (lose) weight since our last meeting.",
+       "answers": [
+        "have lost"
+       ],
+       "explain": "Earlier → *to have lost*.",
+       "explain_ru": "Раньше → *to have lost*."
+      },
+      {
+       "t": "typed",
+       "q": "They were lucky to have ___ (rescue) so quickly. (somebody rescued them)",
+       "answers": [
+        "been rescued"
+       ],
+       "explain": "Perfect passive.",
+       "explain_ru": "Перфектный пассив."
+      }
+     ]
+    },
+    {
+     "id": "gi-perfect-passive-p2",
+     "title": "Practice 2: Transform and correct",
+     "title_ru": "Практика 2: Преобразуйте и исправьте",
+     "intro_ru": "Пропуски, выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Rewrite: It seems that he forgot my name. → He seems to ___ my name.",
+       "answers": [
+        "have forgotten"
+       ],
+       "explain": "Earlier → *to have forgotten*.",
+       "explain_ru": "Раньше → *to have forgotten*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: I'm happy that I was chosen. → I'm happy to ___ chosen.",
+       "answers": [
+        "have been"
+       ],
+       "explain": "*to have been chosen*.",
+       "explain_ru": "*to have been chosen*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'd love to have been there!\" What does it mean?",
+       "options": [
+        "I don't want to go there.",
+        "I wasn't there, and I'm sorry.",
+        "I'm going there soon.",
+        "I was there, and I loved it."
+       ],
+       "answer": 1,
+       "explain": "*would love to have done* = I didn't.",
+       "explain_ru": "*would love to have done* = этого не было."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He denied to have broken the window.",
+       "answers": [
+        "He denied having broken the window.",
+        "He denied breaking the window."
+       ],
+       "explain": "*deny* + *having done*.",
+       "explain_ru": "*deny* + *having done*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She expects to be promote soon.",
+       "answers": [
+        "She expects to be promoted soon."
+       ],
+       "explain": "*to be promoted*.",
+       "explain_ru": "*to be promoted*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Choose the right form.\nThe actor claims ___ (never / read) bad reviews: he simply doesn't open them. Still, he admits to ___ (hurt) by one of them long ago. He hopes ___ (remember) for his kind heart, not for his films.",
+       "a": [
+        [
+         "never to read",
+         "to never read"
+        ],
+        [
+         "having been hurt",
+         "being hurt"
+        ],
+        "to be remembered"
+       ],
+       "explain": "Present habit; earlier + passive; future passive.",
+       "explain_ru": "Привычка; раньше + пассив; будущий пассив."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Кажется, она забыла о встрече. (seems)»",
+       "answers": [
+        "She seems to have forgotten about the meeting.",
+        "She seems to have forgotten the meeting."
+       ],
+       "ai": true,
+       "explain": "*seems to have forgotten*.",
+       "explain_ru": "*seems to have forgotten*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about your experience: something you are proud of having done, something you'd like to have seen, how you feel about being praised or corrected, and what you hope to be offered.",
+       "model": "I'm proud of having finished a half marathon. I'd like to have seen the first concert of my favourite band. I enjoy being praised, of course, but I don't mind being corrected. I hope to be offered a summer job at the zoo. My friends seem to have found jobs already.",
+       "explain": "Ask: earlier? passive?",
+       "explain_ru": "Спросите: раньше? пассив?"
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I'm sorry ___ you waiting.",
+      "options": [
+       "have kept",
+       "to have kept",
+       "to be kept",
+       "to kept"
+      ],
+      "answer": 1,
+      "explain": "Earlier → *to have kept*.",
+      "explain_ru": "Раньше → *to have kept*."
+     },
+     {
+      "t": "choice",
+      "q": "He hates ___ at.",
+      "options": [
+       "laughing",
+       "having laugh",
+       "being laughed",
+       "to laugh"
+      ],
+      "answer": 2,
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "choice",
+      "q": "They appear ___ a new shop opposite us. I can see workers.",
+      "options": [
+       "to be building",
+       "to have build",
+       "building to",
+       "to be built"
+      ],
+      "answer": 0,
+      "explain": "Now, in progress.",
+      "explain_ru": "Сейчас, в процессе."
+     },
+     {
+      "t": "choice",
+      "q": "She mentioned ___ to the wedding. She has the card.",
+      "options": [
+       "to have invited",
+       "having been invited",
+       "having invite",
+       "being invite"
+      ],
+      "answer": 1,
+      "explain": "Earlier + passive.",
+      "explain_ru": "Раньше + пассив."
+     },
+     {
+      "t": "typed",
+      "q": "The keys seem to have ___ (disappear).",
+      "answers": [
+       "disappeared"
+      ],
+      "explain": "Third form.",
+      "explain_ru": "Третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "The new library is going to ___ (open) by a famous writer. (passive)",
+      "answers": [
+       "be opened"
+      ],
+      "explain": "Passive infinitive.",
+      "explain_ru": "Пассивный инфинитив."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: After having ate lunch, we went back to work.",
+      "answers": [
+       "After having eaten lunch, we went back to work.",
+       "After eating lunch, we went back to work."
+      ],
+      "explain": "Third form: *eaten*.",
+      "explain_ru": "Третья форма: *eaten*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He's afraid of been forgotten.",
+      "answers": [
+       "He's afraid of being forgotten.",
+       "He is afraid of being forgotten."
+      ],
+      "explain": "*of* + *being*.",
+      "explain_ru": "*of* + *being*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "gerunds-infinitives-test-1",
+   "kind": "test",
+   "title": "Test 1: The Two Forms",
+   "title_ru": "Тест 1: две формы",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "gi-gerund-noun",
+    "gi-infinitive",
+    "gi-verb-gerund"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "___ in cold water makes you stronger.",
+     "options": [
+      "Swim",
+      "To swimming",
+      "Swam",
+      "Swimming"
+     ],
+     "answer": 3,
+     "explain": "Subject → *-ing*.",
+     "explain_ru": "Подлежащее → *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "I'd like ___ an appointment with the dentist.",
+     "options": [
+      "made",
+      "to make",
+      "make",
+      "for make"
+     ],
+     "answer": 1,
+     "explain": "*would like* + *to*.",
+     "explain_ru": "*would like* + *to*."
+    },
+    {
+     "t": "choice",
+     "q": "He practises ___ in front of a mirror.",
+     "options": [
+      "sing",
+      "singing",
+      "to sing",
+      "sang"
+     ],
+     "answer": 1,
+     "explain": "*practise* + *-ing*.",
+     "explain_ru": "*practise* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "They came ___ the match with us.",
+     "options": [
+      "for to watch",
+      "to watch",
+      "watched",
+      "for watch"
+     ],
+     "answer": 1,
+     "explain": "Purpose → *to*.",
+     "explain_ru": "Цель → *to*."
+    },
+    {
+     "t": "choice",
+     "q": "It's important for children ___ outside.",
+     "options": [
+      "plays",
+      "to play",
+      "for playing",
+      "play"
+     ],
+     "answer": 1,
+     "explain": "Adjective + *for* + person + *to*.",
+     "explain_ru": "Прилагательное + *for* + человек + *to*."
+    },
+    {
+     "t": "typed",
+     "q": "My grandmother goes ___ (dance) every Friday.",
+     "answers": [
+      "dancing"
+     ],
+     "explain": "*go* + *-ing*.",
+     "explain_ru": "*go* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "I was surprised ___ (find) a frog in my shoe.",
+     "answers": [
+      "to find"
+     ],
+     "explain": "Adjective + *to*.",
+     "explain_ru": "Прилагательное + *to*."
+    },
+    {
+     "t": "typed",
+     "q": "The baby finally stopped screaming, but then the dog kept ___ (bark).",
+     "answers": [
+      "barking"
+     ],
+     "explain": "*keep* + *-ing*.",
+     "explain_ru": "*keep* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Speaking two languages are useful.",
+     "answers": [
+      "Speaking two languages is useful."
+     ],
+     "explain": "Gerund subject → *is*.",
+     "explain_ru": "Герундий-подлежащее → *is*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He opened the window for get some air.",
+     "answers": [
+      "He opened the window to get some air."
+     ],
+     "explain": "Purpose → *to*.",
+     "explain_ru": "Цель → *to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I don't mind to share a room.",
+     "answers": [
+      "I don't mind sharing a room."
+     ],
+     "explain": "*mind* + *-ing*.",
+     "explain_ru": "*mind* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Приятно познакомиться. (It's nice…)»",
+     "answers": [
+      "It's nice to meet you.",
+      "It is nice to meet you."
+     ],
+     "ai": true,
+     "explain": "*It's nice to…*",
+     "explain_ru": "*It's nice to…*"
+    }
+   ]
+  },
+  {
+   "id": "gerunds-infinitives-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Verb Patterns So Far",
+   "title_ru": "Промежуточный экзамен: модели глаголов, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "gi-gerund-noun",
+    "gi-infinitive",
+    "gi-verb-gerund",
+    "gi-verb-infinitive",
+    "gi-both",
+    "gi-remember-stop"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "___ a foreign language opens many doors.",
+     "options": [
+      "Learning",
+      "To learning",
+      "Learned",
+      "Learn"
+     ],
+     "answer": 0,
+     "explain": "Subject → *-ing*.",
+     "explain_ru": "Подлежащее → *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "The thief managed ___ through the window.",
+     "options": [
+      "escaping",
+      "to escape",
+      "escape",
+      "escaped"
+     ],
+     "answer": 1,
+     "explain": "*manage* + *to*.",
+     "explain_ru": "*manage* + *to*."
+    },
+    {
+     "t": "choice",
+     "q": "My uncle avoids ___ by plane.",
+     "options": [
+      "travels",
+      "travel",
+      "to travel",
+      "travelling"
+     ],
+     "answer": 3,
+     "explain": "*avoid* + *-ing*.",
+     "explain_ru": "*avoid* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "I'd rather ___ at home tonight.",
+     "options": [
+      "stay",
+      "staying",
+      "to stay",
+      "stayed"
+     ],
+     "answer": 0,
+     "explain": "*would rather* + base verb.",
+     "explain_ru": "*would rather* + начальная форма."
+    },
+    {
+     "t": "choice",
+     "q": "She called the hotel ___ a room.",
+     "options": [
+      "for book",
+      "booking for",
+      "to book",
+      "for to book"
+     ],
+     "answer": 2,
+     "explain": "Purpose → *to*.",
+     "explain_ru": "Цель → *to*."
+    },
+    {
+     "t": "choice",
+     "q": "Could you stop ___ , please? I'm trying to work.",
+     "options": [
+      "whistle",
+      "whistled",
+      "whistling",
+      "to whistle"
+     ],
+     "answer": 2,
+     "explain": "Finish it.",
+     "explain_ru": "Прекрати."
+    },
+    {
+     "t": "choice",
+     "q": "He doesn't know what ___ her for her birthday.",
+     "options": [
+      "give",
+      "giving",
+      "he give",
+      "to give"
+     ],
+     "answer": 3,
+     "explain": "*what to do*.",
+     "explain_ru": "*what to do*."
+    },
+    {
+     "t": "choice",
+     "q": "Would you mind ___ my seat?",
+     "options": [
+      "don't kick",
+      "not to kick",
+      "no kick",
+      "not kicking"
+     ],
+     "answer": 3,
+     "explain": "*mind* + *not* + *-ing*.",
+     "explain_ru": "*mind* + *not* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "It was kind of you ___ (carry) my suitcase.",
+     "answers": [
+      "to carry"
+     ],
+     "explain": "Adjective + *to*.",
+     "explain_ru": "Прилагательное + *to*."
+    },
+    {
+     "t": "typed",
+     "q": "I'll always remember ___ (meet) you on that rainy day.",
+     "answers": [
+      "meeting"
+     ],
+     "explain": "A memory → *-ing*.",
+     "explain_ru": "Воспоминание → *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "We would love ___ (hear) your story.",
+     "answers": [
+      "to hear"
+     ],
+     "explain": "*would love* + *to*.",
+     "explain_ru": "*would love* + *to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Dogs enjoy to run after balls.",
+     "answers": [
+      "Dogs enjoy running after balls."
+     ],
+     "explain": "*enjoy* + *-ing*.",
+     "explain_ru": "*enjoy* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: They decided don't buy the car.",
+     "answers": [
+      "They decided not to buy the car."
+     ],
+     "explain": "*decide not to*.",
+     "explain_ru": "*decide not to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I prefer sleeping than studying.",
+     "answers": [
+      "I prefer sleeping to studying."
+     ],
+     "explain": "*prefer … to*.",
+     "explain_ru": "*prefer … to*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nTwo years ago Igor gave up ___ (work) in an office. He wanted ___ (open) a bakery. At first he couldn't afford ___ (rent) a shop, so he started at home. Now he gets up at four and doesn't mind ___ (bake) all day. He never regrets ___ (leave) his old job.",
+     "a": [
+      "working",
+      "to open",
+      "to rent",
+      "baking",
+      "leaving"
+     ],
+     "explain": "The first verb decides.",
+     "explain_ru": "Решает первый глагол."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Я забыл позвонить тебе.»",
+     "answers": [
+      "I forgot to call you.",
+      "I forgot to phone you.",
+      "I forgot to ring you.",
+      "I've forgotten to call you."
+     ],
+     "ai": true,
+     "explain": "A duty → *forget to do*.",
+     "explain_ru": "Дело → *forget to do*."
+    }
+   ]
+  },
+  {
+   "id": "gerunds-infinitives-final",
+   "kind": "final",
+   "title": "Final Exam: Gerunds and Infinitives",
+   "title_ru": "Итоговый экзамен: герундий и инфинитив",
+   "desc": "24 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (24) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 9",
+   "afterLabel_ru": "После мини-темы 9",
+   "note": "Recommended after all 9 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (9). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "___ alone in the forest at night was scary.",
+     "options": [
+      "Walking",
+      "Walks",
+      "Walk",
+      "Walked"
+     ],
+     "answer": 0,
+     "explain": "Subject → *-ing*.",
+     "explain_ru": "Подлежащее → *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "I'm saving up ___ a new laptop.",
+     "options": [
+      "for buy",
+      "for to buy",
+      "to buy",
+      "buying"
+     ],
+     "answer": 2,
+     "explain": "Purpose → *to*.",
+     "explain_ru": "Цель → *to*."
+    },
+    {
+     "t": "choice",
+     "q": "Have you ever considered ___ your job?",
+     "options": [
+      "change",
+      "changed",
+      "changing",
+      "to change"
+     ],
+     "answer": 2,
+     "explain": "*consider* + *-ing*.",
+     "explain_ru": "*consider* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "She refused ___ the paper.",
+     "options": [
+      "signed",
+      "signing",
+      "to sign",
+      "sign"
+     ],
+     "answer": 2,
+     "explain": "*refuse* + *to*.",
+     "explain_ru": "*refuse* + *to*."
+    },
+    {
+     "t": "choice",
+     "q": "I'd prefer ___ by myself, thanks.",
+     "options": [
+      "go",
+      "going to",
+      "gone",
+      "to go"
+     ],
+     "answer": 3,
+     "explain": "*would prefer* + *to*.",
+     "explain_ru": "*would prefer* + *to*."
+    },
+    {
+     "t": "choice",
+     "q": "Did you remember ___ the oven before we left?",
+     "options": [
+      "turned off",
+      "turn off",
+      "turning off",
+      "to turn off"
+     ],
+     "answer": 3,
+     "explain": "A duty → *to*.",
+     "explain_ru": "Дело → *to*."
+    },
+    {
+     "t": "choice",
+     "q": "He fell asleep while he was trying ___ awake.",
+     "options": [
+      "stayed",
+      "stay",
+      "to stay",
+      "staying"
+     ],
+     "answer": 2,
+     "explain": "An effort → *to*.",
+     "explain_ru": "Усилие → *to*."
+    },
+    {
+     "t": "choice",
+     "q": "You can save energy by ___ off the lights.",
+     "options": [
+      "switched",
+      "to switch",
+      "switch",
+      "switching"
+     ],
+     "answer": 3,
+     "explain": "*by* + *-ing*.",
+     "explain_ru": "*by* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "I'm not used to ___ on the left.",
+     "options": [
+      "be driving",
+      "drive",
+      "drove",
+      "driving"
+     ],
+     "answer": 3,
+     "explain": "*be used to* + *-ing*.",
+     "explain_ru": "*be used to* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "Our teacher wants ___ more at home.",
+     "options": [
+      "us to read",
+      "we to read",
+      "that we read",
+      "us reading to"
+     ],
+     "answer": 0,
+     "explain": "*want us to*.",
+     "explain_ru": "*want us to*."
+    },
+    {
+     "t": "choice",
+     "q": "The witness claims ___ the car the night before.",
+     "options": [
+      "seeing",
+      "to have saw",
+      "to have seen",
+      "to see"
+     ],
+     "answer": 2,
+     "explain": "Earlier.",
+     "explain_ru": "Раньше."
+    },
+    {
+     "t": "typed",
+     "q": "My neighbour goes ___ (jog) every morning.",
+     "answers": [
+      "jogging"
+     ],
+     "explain": "*go* + *-ing*.",
+     "explain_ru": "*go* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "It was brave of her ___ (tell) the truth.",
+     "answers": [
+      "to tell"
+     ],
+     "explain": "Adjective + *to*.",
+     "explain_ru": "Прилагательное + *to*."
+    },
+    {
+     "t": "typed",
+     "q": "I can't imagine ___ (eat) the same food every day.",
+     "answers": [
+      "eating"
+     ],
+     "explain": "*imagine* + *-ing*.",
+     "explain_ru": "*imagine* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "I'd rather ___ (not / talk) about it.",
+     "answers": [
+      "not talk"
+     ],
+     "explain": "*would rather not* + base verb.",
+     "explain_ru": "*would rather not* + начальная форма."
+    },
+    {
+     "t": "typed",
+     "q": "They let the children ___ (sleep) in the living room.",
+     "answers": [
+      "sleep"
+     ],
+     "explain": "*let* without *to*.",
+     "explain_ru": "*let* без *to*."
+    },
+    {
+     "t": "typed",
+     "q": "She's proud of having ___ (choose) for the national team. (someone chose her)",
+     "answers": [
+      "been chosen"
+     ],
+     "explain": "Perfect passive.",
+     "explain_ru": "Перфектный пассив."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I look forward to see you at the party.",
+     "answers": [
+      "I look forward to seeing you at the party.",
+      "I'm looking forward to seeing you at the party."
+     ],
+     "explain": "*look forward to* + *-ing*.",
+     "explain_ru": "*look forward to* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She made me to promise.",
+     "answers": [
+      "She made me promise."
+     ],
+     "explain": "*make* without *to*.",
+     "explain_ru": "*make* без *to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He can't afford buying new shoes.",
+     "answers": [
+      "He can't afford to buy new shoes."
+     ],
+     "explain": "*afford* + *to*.",
+     "explain_ru": "*afford* + *to*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the letter.\nDear Sara, thank you for ___ (write) to me! I'm sorry for not ___ (answer) earlier. I've finally decided ___ (move) to the mountains! I gave up ___ (look) for a flat in the city. My parents don't want me ___ (live) so far away, but I can't wait ___ (start) my new life.",
+     "a": [
+      "writing",
+      "answering",
+      "to move",
+      "looking",
+      "to live",
+      "to start"
+     ],
+     "explain": "Preposition → *-ing*; *decide, want, can't wait* → *to*.",
+     "explain_ru": "Предлог → *-ing*; *decide, want, can't wait* → *to*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Она перестала разговаривать со мной.»",
+     "answers": [
+      "She stopped talking to me.",
+      "She has stopped talking to me.",
+      "She's stopped talking to me.",
+      "She stopped speaking to me.",
+      "She has stopped speaking to me."
+     ],
+     "ai": true,
+     "explain": "*stop doing*.",
+     "explain_ru": "*stop doing*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Мои друзья хотят, чтобы я поехал с ними.»",
+     "answers": [
+      "My friends want me to go with them.",
+      "My friends want me to come with them."
+     ],
+     "ai": true,
+     "explain": "*want me to go*.",
+     "explain_ru": "*want me to go*."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about learning something new: a sport, a language, a musical instrument. What did you decide, enjoy, try, stop and hope to do? Use at least four gerunds and four infinitives.",
+     "model": "Last year I decided to learn to play the ukulele. I enjoy practising in the evening, but my neighbours don't enjoy listening! At first I tried to play difficult songs and failed. Then my friend suggested starting with three chords. I stopped worrying about mistakes. Now I want to play at a school concert. My teacher encourages me to sing at the same time. I'm looking forward to surprising my family.",
+     "explain": "Check: which form does the first verb need?",
+     "explain_ru": "Проверьте: какую форму требует первый глагол?"
+    }
+   ]
+  }
+ ]
+}
