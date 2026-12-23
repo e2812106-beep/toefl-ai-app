@@ -173,7 +173,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)clockTick(
 function xHead(){const n=S.items.length,a=S.items.filter((_,i)=>S.sec=="listening"?S.ans[i]!=null:done(i)).length,sec=S.sec=="listening"?"Listening":"Reading";
  return `<div class="xt"><div class="r1"><button class="x" id="xc" aria-label="Leave the test">${ico("x")}</button><div class="c"><b>${sec} \u00B7 Module ${S.mod}</b><span>${esc(String(S.name||"").replace(/^Listening \u00B7 /,""))}</span></div><span class="tm${clockLow()?" low":""}" role="timer">${ico("clock")}<span id="t">${fmt(Math.max(S.left,0))}</span></span></div><div class="r2"><span>Question ${S.i+1} of ${n}</span><span>${a} answered</span></div><div class="hbar"><i style="width:${n?100*(S.i+1)/n:0}%"></i></div></div>`}
 function show(){if(S.sec=="listening"){lShow();return}
- const it=S.items[S.i],last=S.i==S.items.length-1;let body;
+ const it=S.items[S.i],last=S.i==S.items.length-1;let body;seenTask(it.t); // js/seen.js
  if(S.rev){
   body=`<div class="card"><b>Review</b><p class="muted">${S.items.filter((_,i)=>!done(i)).length} item(s) unanswered.${S.mod==1?" Once you finish this module you can't return to it.":""}</p>
   <div class="grid">${S.items.map((_,i)=>`<button data-j="${i}" class="${done(i)?"done":""} ${i==S.i?"cur":""}" aria-label="Item ${i+1}">${i+1}</button>`).join("")}</div></div>`;

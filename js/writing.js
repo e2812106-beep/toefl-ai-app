@@ -115,6 +115,7 @@ async function bsRun(ti){rs("bsMenu");
  let d;try{d=await loadBS()}catch(e){if(tok===GEN)swap(bsMenu);return}
  if(tok!==GEN)return;
  const T=d.tests[ti];if(!T){swap(bsMenu);return}
+ seenMark("b",ti); // js/seen.js
  BS={t:ti,T,fill:T.items.map(it=>it.line.split("___").slice(1).map(()=>null)),sel:null,checked:false,left:BAS.minutes*60};
  guard="test";scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Build a Sentence</span><span class="timer" id="t">${fmt(BS.left)}</span></div>
@@ -237,6 +238,7 @@ async function emRun(ti,G){rs(G?"aiWriteMenu":"emMenu");
  if(tok!==GEN)return;
  if(d.tests[ti])lastNote(["em",ti,"Write an E-mail \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(emMenu);return}
+ if(!G)seenMark("e",ti); // js/seen.js
  const wMk=G?()=>{}:wMark,save=G?()=>{}:emSave;
  let left=EML.minutes*60,stop=false;scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
@@ -309,6 +311,7 @@ async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
  if(tok!==GEN)return;
  if(d.tests[ti])lastNote(["ds",ti,"Academic Discussion \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(dsMenu);return}
+ if(!G)seenMark("d",ti); // js/seen.js
  const wMk=G?()=>{}:wMark,save=G?()=>{}:dsSave;
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
  const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;

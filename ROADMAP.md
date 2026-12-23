@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **Speaking has its own 1–6 score, and it counts in the TOEFL estimate (step 1 of the Full Exam)**._
+_Last updated: 2026-12-23, **the app remembers every saved exercise a student has seen (step 2 of the Full Exam)**._
 
 ---
 
@@ -45,7 +45,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 ## 3. Next ideas
 
 ### ⭐ What to build next (Eldar decides which first)
-1. **Full Exam** (agreed with Eldar 2026-12-23, being built in steps): ~~1. a Speaking score~~ (done); 2. remember every exercise a student has seen; 3. three exam-only tests with recordings; 4. the Full Exam itself. How exercises are chosen: see *Exam* in section 5.
+1. **Full Exam** (agreed with Eldar 2026-12-23, being built in steps): ~~1. a Speaking score~~ (done); ~~2. remember every exercise a student has seen~~ (done, `js/seen.js`); 3. three exam-only tests with recordings; 4. the Full Exam itself. How exercises are chosen: see *Exam* in section 5.
 2. **More grammar topics** (Future forms, Articles, Conditionals; the *More topics* chips say "soon"). Follow the rules in `docs/grammar.md`, with Russian for everything.
 3. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
 4. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
