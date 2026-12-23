@@ -1,0 +1,5742 @@
+{
+ "version": 1,
+ "id": "conditionals",
+ "title": "Conditionals and Hypothetical Language",
+ "title_ru": "Условные предложения и гипотетическая речь",
+ "desc": "Learn to talk about facts, real plans, dreams and regrets with if, unless, when and other expressions.",
+ "desc_ru": "Как говорить о фактах, реальных планах, мечтах и сожалениях с if, unless, when и другими выражениями.",
+ "icon": "branch",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Real Conditions",
+   "title_ru": "Реальные условия",
+   "desc": "Facts, plans and the difference between if and when.",
+   "desc_ru": "Факты, планы и разница между if и when.",
+   "lessons": [
+    "cond-zero",
+    "cond-first",
+    "cond-when-if"
+   ],
+   "assess": "conditionals-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Limits and Imagination",
+   "title_ru": "Ограничения и воображение",
+   "desc": "Unless, as long as, provided that and the second conditional.",
+   "desc_ru": "Unless, as long as, provided that и второй тип.",
+   "lessons": [
+    "cond-unless",
+    "cond-second",
+    "cond-first-second"
+   ],
+   "assess": "conditionals-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Unreal Past",
+   "title_ru": "Нереальное прошлое",
+   "desc": "Regrets, other outcomes and links between past and present.",
+   "desc_ru": "Сожаления, другой исход и связь прошлого с настоящим.",
+   "lessons": [
+    "cond-third",
+    "cond-mixed"
+   ],
+   "assess": "conditionals-test-2"
+  },
+  {
+   "id": "block-4",
+   "title": "Advanced Conditionals",
+   "title_ru": "Сложные условные конструкции",
+   "desc": "Alternatives to if and formal inversion.",
+   "desc_ru": "Альтернативы if и формальная инверсия.",
+   "lessons": [
+    "cond-but-for",
+    "cond-inverted"
+   ],
+   "assess": "conditionals-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "cond-zero",
+   "title": "Zero Conditional",
+   "title_ru": "Нулевой тип условных предложений",
+   "desc": "Facts, rules and situations where one thing always leads to another.",
+   "desc_ru": "Факты, правила и ситуации, где одно всегда ведёт к другому.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "Always true",
+     "h_ru": "Всегда верно",
+     "b": [
+      {
+       "t": "p",
+       "x": "A conditional sentence has two parts: a *condition* (the *if* part) and a *result*. In the *zero conditional* the result is *always* true: it's a fact, a rule or a habit.",
+       "x_ru": "В условном предложении две части: *условие* (часть с *if*) и *результат*. В *нулевом типе* результат верен *всегда*: это факт, правило или привычка."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "If you *heat* ice, it *melts*.",
+        "If I *drink* coffee at night, I *don't sleep*.",
+        "Plants *die* if they *don't get* water."
+       ],
+       "tr": [
+        "Если нагреть лёд, он тает.",
+        "Если я пью кофе на ночь, я не сплю.",
+        "Растения погибают, если не получают воды."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "If part",
+        "Result"
+       ],
+       "head_ru": [
+        "Часть с if",
+        "Результат"
+       ],
+       "x": [
+        [
+         "*If* + Present Simple",
+         "Present Simple"
+        ],
+        [
+         "If it *rains*,",
+         "the grass *gets* wet."
+        ],
+        [
+         "If she*'s* tired,",
+         "she *doesn't cook*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + Present Simple",
+         "Present Simple"
+        ],
+        [
+         "If it *rains*,",
+         "the grass *gets* wet."
+        ],
+        [
+         "If she*'s* tired,",
+         "she *doesn't cook*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Both verbs are in the *Present Simple*. Remember *-s* with *he, she, it*!",
+       "x_ru": "Оба глагола стоят в *Present Simple*. Помните об *-s* с *he, she, it*!"
+      },
+      {
+       "t": "note",
+       "x": "You can start with either part. If the *if* part comes first, put a comma after it. If the result comes first, no comma: *I don't sleep if I drink coffee.*",
+       "x_ru": "Начать можно с любой части. Если *if* стоит первым, после этой части нужна запятая. Если первым идёт результат, запятая не нужна: *I don't sleep if I drink coffee.*"
+      }
+     ]
+    },
+    {
+     "h": "If or when?",
+     "h_ru": "If или when?",
+     "b": [
+      {
+       "t": "p",
+       "x": "In the zero conditional *if* and *when* are almost the same, because the result is always true: *If / When you press this button, the light goes on.*",
+       "x_ru": "В нулевом типе *if* и *when* почти одинаковы, потому что результат верен всегда: *If / When you press this button, the light goes on.*"
+      }
+     ]
+    },
+    {
+     "h": "With commands",
+     "h_ru": "С указаниями",
+     "b": [
+      {
+       "t": "p",
+       "x": "The result can also be an instruction: *If you feel ill, stay at home. If the phone rings, don't answer.*",
+       "x_ru": "Результатом может быть и указание: *If you feel ill, stay at home. If the phone rings, don't answer.*"
+      }
+     ]
+    },
+    {
+     "h": "Questions",
+     "h_ru": "Вопросы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Only the result part changes: *What do you do if you can't sleep? What happens if I press this?*",
+       "x_ru": "Меняется только часть с результатом: *What do you do if you can't sleep? What happens if I press this?*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian often says «Если нагреть…» without a person. English needs a subject: *If you heat…* Here *you* means «любой человек».",
+       "x_ru": "По-русски часто говорят «Если нагреть…» без лица. В английском нужно подлежащее: *If you heat…* Здесь *you* — это «любой человек»."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If you will heat ice, it melts.",
+         "If you heat ice, it melts.",
+         "No *will* after *if*.",
+         "После *if* нет *will*."
+        ],
+        [
+         "If she drink milk, she feels ill.",
+         "If she drinks milk, she feels ill.",
+         "*she* + *-s*.",
+         "*she* + *-s*."
+        ],
+        [
+         "If heat water, it boils.",
+         "If you heat water, it boils.",
+         "You need a subject.",
+         "Нужно подлежащее."
+        ],
+        [
+         "What does happen if I click here?",
+         "What happens if I click here?",
+         "*What* is the subject: no *does*.",
+         "*What* — подлежащее: без *does*."
+        ],
+        [
+         "If I don't sleep well, I am have a headache.",
+         "If I don't sleep well, I have a headache.",
+         "Present Simple without *be*.",
+         "Present Simple без *be*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Fact, rule, habit → zero conditional.",
+        "*If* + Present Simple, Present Simple.",
+        "*If* ≈ *when* here.",
+        "Comma only when *if* comes first."
+       ],
+       "x_ru": [
+        "Факт, правило, привычка → нулевой тип.",
+        "*If* + Present Simple, Present Simple.",
+        "Здесь *if* ≈ *when*.",
+        "Запятая только если *if* стоит первым."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-zero-p1",
+     "title": "Practice 1: Facts and forms",
+     "title_ru": "Практика 1: Факты и формы",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "If you ___ (mix) blue and yellow, you get green.",
+       "answers": [
+        "mix"
+       ],
+       "explain": "Present Simple.",
+       "explain_ru": "Present Simple."
+      },
+      {
+       "t": "typed",
+       "q": "If my cat ___ (see) a dog, it hides under the sofa.",
+       "answers": [
+        "sees"
+       ],
+       "explain": "*my cat* → *sees*.",
+       "explain_ru": "*my cat* → *sees*."
+      },
+      {
+       "t": "typed",
+       "q": "Water ___ (freeze) if the temperature falls below zero.",
+       "answers": [
+        "freezes"
+       ],
+       "explain": "*water* → *freezes*.",
+       "explain_ru": "*water* → *freezes*."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (not / eat) breakfast, I feel weak.",
+       "answers": [
+        "don't eat",
+        "do not eat"
+       ],
+       "explain": "Present Simple negative.",
+       "explain_ru": "Отрицание в Present Simple."
+      },
+      {
+       "t": "choice",
+       "q": "What ___ if you mix oil and water?",
+       "options": [
+        "does happen",
+        "is happen",
+        "happens",
+        "will happens"
+       ],
+       "answer": 2,
+       "explain": "*What happens…?*",
+       "explain_ru": "*What happens…?*"
+      },
+      {
+       "t": "choice",
+       "q": "If a baby is hungry, it ___ .",
+       "options": [
+        "cry",
+        "crying",
+        "is cry",
+        "cries"
+       ],
+       "answer": 3,
+       "explain": "*it* → *cries*.",
+       "explain_ru": "*it* → *cries*."
+      },
+      {
+       "t": "choice",
+       "q": "If you have a fever, ___ a doctor.",
+       "options": [
+        "calling",
+        "you calls",
+        "call",
+        "to call"
+       ],
+       "answer": 2,
+       "explain": "An instruction: base verb.",
+       "explain_ru": "Указание: начальная форма."
+      },
+      {
+       "t": "order",
+       "answer": "Metal gets bigger if you heat it.",
+       "explain": "The result comes first here.",
+       "explain_ru": "Здесь результат стоит первым."
+      }
+     ]
+    },
+    {
+     "id": "cond-zero-p2",
+     "title": "Practice 2: Errors, dialogue and translation",
+     "title_ru": "Практика 2: Ошибки, диалог и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you will press this button, the machine stops.",
+       "answers": [
+        "If you press this button, the machine stops."
+       ],
+       "explain": "No *will* after *if*.",
+       "explain_ru": "После *if* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If my dad is late, he always call us.",
+       "answers": [
+        "If my dad is late, he always calls us."
+       ],
+       "explain": "*he* → *calls*.",
+       "explain_ru": "*he* → *calls*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is a zero conditional?",
+       "options": [
+        "If I had known, I'd have come.",
+        "If I were rich, I'd travel.",
+        "If I eat nuts, I get ill.",
+        "If I see Tom, I'll tell him."
+       ],
+       "answer": 2,
+       "explain": "Present + present = always true.",
+       "explain_ru": "Present + Present = верно всегда."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use the right form of the verb.\nA: What do you do if you ___ (not / understand) a word?\nB: If I ___ (have) time, I look it up. If I don't, I just ___ (keep) reading.\nA: And your teacher?\nB: She gets angry if somebody ___ (use) a phone!",
+       "a": [
+        [
+         "don't understand",
+         "do not understand"
+        ],
+        "have",
+        "keep",
+        "uses"
+       ],
+       "dlg": true,
+       "explain": "Habits → Present Simple.",
+       "explain_ru": "Привычки → Present Simple."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nIf you ___ (put) an egg in fresh water, it sinks. But if you ___ (add) a lot of salt, the egg ___ (float). The same happens to people if they ___ (swim) in the Dead Sea.",
+       "a": [
+        "put",
+        "add",
+        "floats",
+        "swim"
+       ],
+       "explain": "Science facts → Present Simple.",
+       "explain_ru": "Научные факты → Present Simple."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если я мало сплю, я злюсь.»",
+       "answers": [
+        "If I don't sleep much, I get angry.",
+        "If I sleep little, I get angry.",
+        "If I don't sleep enough, I get angry.",
+        "I get angry if I don't sleep enough.",
+        "I get angry if I don't sleep much.",
+        "If I sleep too little, I get angry."
+       ],
+       "ai": true,
+       "explain": "A habit → zero conditional.",
+       "explain_ru": "Привычка → нулевой тип."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five true sentences about yourself. What happens if you don't sleep, if you eat too much, if you are nervous, if it's your day off?",
+       "model": "If I don't sleep enough, I can't think. If I eat too much, I feel lazy. If I'm nervous, I talk a lot. If it's my day off, I usually meet my friends. I get a headache if I don't drink water.",
+       "explain": "Check: Present Simple in both parts.",
+       "explain_ru": "Проверьте: Present Simple в обеих частях."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If you ___ red and white, you get pink.",
+      "options": [
+       "mixing",
+       "mix",
+       "will mix",
+       "mixed"
+      ],
+      "answer": 1,
+      "explain": "Present Simple.",
+      "explain_ru": "Present Simple."
+     },
+     {
+      "t": "choice",
+      "q": "My phone switches off if it ___ too hot.",
+      "options": [
+       "got",
+       "get",
+       "will get",
+       "gets"
+      ],
+      "answer": 3,
+      "explain": "*it* → *gets*.",
+      "explain_ru": "*it* → *gets*."
+     },
+     {
+      "t": "choice",
+      "q": "If he ___ time, he walks to work.",
+      "options": [
+       "has",
+       "having",
+       "will have",
+       "have"
+      ],
+      "answer": 0,
+      "explain": "*he* → *has*.",
+      "explain_ru": "*he* → *has*."
+     },
+     {
+      "t": "choice",
+      "q": "If there's a fire, ___ the lift.",
+      "options": [
+       "don't use",
+       "you no use",
+       "not use",
+       "doesn't use"
+      ],
+      "answer": 0,
+      "explain": "A negative instruction.",
+      "explain_ru": "Отрицательное указание."
+     },
+     {
+      "t": "typed",
+      "q": "Bees ___ (not / attack) if you don't move.",
+      "answers": [
+       "don't attack",
+       "do not attack"
+      ],
+      "explain": "Present Simple negative.",
+      "explain_ru": "Отрицание в Present Simple."
+     },
+     {
+      "t": "typed",
+      "q": "What do you do if your train ___ (be) late?",
+      "answers": [
+       "is"
+      ],
+      "explain": "*your train* → *is*.",
+      "explain_ru": "*your train* → *is*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If you will not water flowers, they die.",
+      "answers": [
+       "If you don't water flowers, they die.",
+       "If you do not water flowers, they die."
+      ],
+      "explain": "*don't*, not *won't*.",
+      "explain_ru": "*don't*, а не *won't*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She get red if she eats strawberries.",
+      "answers": [
+       "She gets red if she eats strawberries."
+      ],
+      "explain": "*she* → *gets*.",
+      "explain_ru": "*she* → *gets*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-first",
+   "title": "First Conditional",
+   "title_ru": "Первый тип условных предложений",
+   "desc": "Real and possible future situations and their consequences.",
+   "desc_ru": "Реальные и возможные ситуации в будущем и их последствия.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "A real possibility",
+     "h_ru": "Реальная возможность",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *first conditional* for something that *can really happen* in the future and its result.",
+       "x_ru": "*Первый тип* — о том, что *действительно может случиться* в будущем, и о результате."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "If it *rains* tomorrow, we*'ll stay* at home.",
+        "If you *don't hurry*, you*'ll miss* the bus.",
+        "I*'ll help* you if I *have* time."
+       ],
+       "tr": [
+        "Если завтра пойдёт дождь, мы останемся дома.",
+        "Если не поторопишься, опоздаешь на автобус.",
+        "Я помогу тебе, если у меня будет время."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "If part",
+        "Result"
+       ],
+       "head_ru": [
+        "Часть с if",
+        "Результат"
+       ],
+       "x": [
+        [
+         "*If* + Present Simple",
+         "*will* + base verb"
+        ],
+        [
+         "If she *calls*,",
+         "I*'ll tell* her."
+        ],
+        [
+         "If they *don't come*,",
+         "we *won't wait*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + Present Simple",
+         "*will* + начальная форма"
+        ],
+        [
+         "If she *calls*,",
+         "I*'ll tell* her."
+        ],
+        [
+         "If they *don't come*,",
+         "we *won't wait*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The rule number one: *no will after if*! Russian uses the future in both parts («если *будет* дождь»), English uses the present after *if*: *if it rains*.",
+       "x_ru": "Правило номер один: *после if нет will*! В русском будущее стоит в обеих частях («если *будет* дождь»), а в английском после *if* — настоящее: *if it rains*."
+      }
+     ]
+    },
+    {
+     "h": "Not only will",
+     "h_ru": "Не только will",
+     "b": [
+      {
+       "t": "p",
+       "x": "In the result you can use another modal or an instruction.",
+       "x_ru": "В результате может стоять другой модальный глагол или указание."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Result",
+        "Example"
+       ],
+       "head_ru": [
+        "Результат",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*can / may / might / should*",
+         "If we leave now, we *might catch* the train."
+        ],
+        [
+         "*be going to*",
+         "If he does it again, I*'m going to* complain."
+        ],
+        [
+         "instruction",
+         "If you see Kate, *say* hello!"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*can / may / might / should*",
+         "If we leave now, we *might catch* the train."
+        ],
+        [
+         "*be going to*",
+         "If he does it again, I*'m going to* complain."
+        ],
+        [
+         "указание",
+         "If you see Kate, *say* hello!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Questions",
+     "h_ru": "Вопросы",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "What *will you do* if you *don't pass*?",
+        "*Will* you *be* angry if I *don't come*?"
+       ],
+       "tr": [
+        "Что ты будешь делать, если не сдашь?",
+        "Ты рассердишься, если я не приду?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Zero or first?",
+     "h_ru": "Нулевой или первый?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Zero: always. *If I eat fish, I feel ill* (every time). First: one future situation. *If I eat this fish, I'll feel ill* (this time).",
+       "x_ru": "Нулевой: всегда. *If I eat fish, I feel ill* (каждый раз). Первый: один случай в будущем. *If I eat this fish, I'll feel ill* (в этот раз)."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If it will rain, we'll stay in.",
+         "If it rains, we'll stay in.",
+         "No *will* after *if*.",
+         "После *if* нет *will*."
+        ],
+        [
+         "If you come late, we start without you tomorrow.",
+         "If you come late, we'll start without you tomorrow.",
+         "A future result → *will*.",
+         "Будущий результат → *will*."
+        ],
+        [
+         "If he won't call, I'll go home.",
+         "If he doesn't call, I'll go home.",
+         "*doesn't*, not *won't*.",
+         "*doesn't*, а не *won't*."
+        ],
+        [
+         "What you will do if you lose?",
+         "What will you do if you lose?",
+         "*will* before the subject.",
+         "*will* перед подлежащим."
+        ],
+        [
+         "I'll to help if you ask.",
+         "I'll help if you ask.",
+         "No *to* after *will*.",
+         "После *will* нет *to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*If* + Present Simple, *will* + verb.",
+        "Never *will* after this *if*.",
+        "Real future possibility.",
+        "Result: also *can, might, should* or an instruction."
+       ],
+       "x_ru": [
+        "*If* + Present Simple, *will* + глагол.",
+        "После такого *if* никогда нет *will*.",
+        "Реальная возможность в будущем.",
+        "В результате также *can, might, should* или указание."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-first-p1",
+     "title": "Practice 1: Present or will?",
+     "title_ru": "Практика 1: Present или will?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "If you ___ (study) hard, you'll pass.",
+       "answers": [
+        "study"
+       ],
+       "explain": "After *if*: present.",
+       "explain_ru": "После *if* — настоящее."
+      },
+      {
+       "t": "typed",
+       "q": "If we take a taxi, we ___ (be) there in ten minutes. (use will)",
+       "answers": [
+        "will be",
+        "'ll be"
+       ],
+       "explain": "Result: *will be*.",
+       "explain_ru": "Результат: *will be*."
+      },
+      {
+       "t": "typed",
+       "q": "She won't come if you ___ (not / invite) her.",
+       "answers": [
+        "don't invite",
+        "do not invite"
+       ],
+       "explain": "After *if*: *don't invite*.",
+       "explain_ru": "После *if*: *don't invite*."
+      },
+      {
+       "t": "typed",
+       "q": "If the shop ___ (be) closed, I'll order online.",
+       "answers": [
+        "is"
+       ],
+       "explain": "After *if*: present.",
+       "explain_ru": "После *if* — настоящее."
+      },
+      {
+       "t": "choice",
+       "q": "If you touch the oven, you ___ yourself.",
+       "options": [
+        "burned",
+        "will burn",
+        "would to burn",
+        "will burning"
+       ],
+       "answer": 1,
+       "explain": "*will* + base verb.",
+       "explain_ru": "*will* + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "What ___ if we miss the last train?",
+       "options": [
+        "we do",
+        "do we did",
+        "will we do",
+        "we will do"
+       ],
+       "answer": 2,
+       "explain": "Question: *will* + subject.",
+       "explain_ru": "Вопрос: *will* + подлежащее."
+      },
+      {
+       "t": "choice",
+       "q": "If you ___ hungry later, there's pizza in the fridge.",
+       "options": [
+        "will get",
+        "getting",
+        "got",
+        "get"
+       ],
+       "answer": 3,
+       "explain": "After *if*: present.",
+       "explain_ru": "После *if* — настоящее."
+      },
+      {
+       "t": "order",
+       "answer": "We might go to the beach if the weather is good.",
+       "explain": "*might* in the result.",
+       "explain_ru": "*might* в результате."
+      }
+     ]
+    },
+    {
+     "id": "cond-first-p2",
+     "title": "Practice 2: Plans and warnings",
+     "title_ru": "Практика 2: Планы и предупреждения",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If I will see him, I'll give him the book.",
+       "answers": [
+        "If I see him, I'll give him the book.",
+        "If I see him, I will give him the book."
+       ],
+       "explain": "No *will* after *if*.",
+       "explain_ru": "После *if* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you don't wear a coat, you be cold.",
+       "answers": [
+        "If you don't wear a coat, you'll be cold.",
+        "If you don't wear a coat, you will be cold."
+       ],
+       "explain": "Result: *will be*.",
+       "explain_ru": "Результат: *will be*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is about one future situation?",
+       "options": [
+        "If water boils, it turns into steam.",
+        "If I miss the bus, I'll call you.",
+        "If people miss a bus, they get angry.",
+        "If I miss the bus, I always walk."
+       ],
+       "answer": 1,
+       "explain": "*will* = one future situation.",
+       "explain_ru": "*will* = один случай в будущем."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nMum: If you ___ (go) out without a hat, you ___ (catch) a cold!\nTim: I'm fine, Mum. What ___ (you / cook) if I ___ (buy) some fish?\nMum: Fish soup, of course.",
+       "a": [
+        "go",
+        [
+         "will catch",
+         "'ll catch"
+        ],
+        "will you cook",
+        "buy"
+       ],
+       "dlg": true,
+       "explain": "*If* + present, *will* in the result.",
+       "explain_ru": "*If* + Present, *will* в результате."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если ты придёшь, я приготовлю ужин.»",
+       "answers": [
+        "If you come, I'll cook dinner.",
+        "If you come, I will cook dinner.",
+        "If you come, I'll make dinner.",
+        "If you come, I will make dinner.",
+        "I'll cook dinner if you come.",
+        "I'll make dinner if you come."
+       ],
+       "ai": true,
+       "explain": "«Если придёшь» → *if you come*.",
+       "explain_ru": "«Если придёшь» → *if you come*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Что ты будешь делать, если пойдёт дождь?»",
+       "answers": [
+        "What will you do if it rains?",
+        "What are you going to do if it rains?"
+       ],
+       "ai": true,
+       "explain": "*What will you do if it rains?*",
+       "explain_ru": "*What will you do if it rains?*"
+      },
+      {
+       "t": "write",
+       "q": "Write about your next weekend in four or five sentences: what will you do if the weather is good, if it rains, if your friends are busy, if you get a surprise visit?",
+       "model": "If the weather is good, I'll go for a long walk. If it rains, I'll stay at home and watch a series. If my friends are busy, I might visit my grandparents. If somebody comes without calling, I'll make tea and sandwiches.",
+       "explain": "Check: no *will* after *if*.",
+       "explain_ru": "Проверьте: после *if* нет *will*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If you ___ your phone in the rain, it won't work any more.",
+      "options": [
+       "will leave",
+       "leaves",
+       "left",
+       "leave"
+      ],
+      "answer": 3,
+      "explain": "After *if*: present.",
+      "explain_ru": "После *if* — настоящее."
+     },
+     {
+      "t": "choice",
+      "q": "I ___ you a postcard if I go to Rome.",
+      "options": [
+       "sending",
+       "sent",
+       "will sending",
+       "'ll send"
+      ],
+      "answer": 3,
+      "explain": "Result: *will send*.",
+      "explain_ru": "Результат: *will send*."
+     },
+     {
+      "t": "choice",
+      "q": "If he ___ , I won't speak to him again.",
+      "options": [
+       "doesn't apologise",
+       "won't apologise",
+       "didn't to apologise",
+       "don't apologise"
+      ],
+      "answer": 0,
+      "explain": "*doesn't*, not *won't*.",
+      "explain_ru": "*doesn't*, а не *won't*."
+     },
+     {
+      "t": "choice",
+      "q": "If you need help, ___ me.",
+      "options": [
+       "to call",
+       "call",
+       "will calling",
+       "you calls"
+      ],
+      "answer": 1,
+      "explain": "An instruction.",
+      "explain_ru": "Указание."
+     },
+     {
+      "t": "typed",
+      "q": "Will you be sad if they ___ (lose) the match?",
+      "answers": [
+       "lose"
+      ],
+      "explain": "After *if*: present.",
+      "explain_ru": "После *if* — настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "If I pass the exam, my parents ___ (be) so happy! (use will)",
+      "answers": [
+       "will be",
+       "'ll be"
+      ],
+      "explain": "*will be*.",
+      "explain_ru": "*will be*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If she'll have time, she'll join us.",
+      "answers": [
+       "If she has time, she'll join us.",
+       "If she has time, she will join us."
+      ],
+      "explain": "*If she has*.",
+      "explain_ru": "*If she has*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: What will happen if I'll press it?",
+      "answers": [
+       "What will happen if I press it?"
+      ],
+      "explain": "No *will* after *if*.",
+      "explain_ru": "После *if* нет *will*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-when-if",
+   "title": "When vs If",
+   "title_ru": "When или if",
+   "desc": "Certain future events and possible conditions.",
+   "desc_ru": "События, которые точно произойдут, и возможные условия.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "Will it happen?",
+     "h_ru": "Это случится?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Ask one question: *is it certain?*",
+       "x_ru": "Задайте один вопрос: *это точно произойдёт?*"
+      },
+      {
+       "t": "table",
+       "head": [
+        "if",
+        "when"
+       ],
+       "head_ru": [
+        "if",
+        "when"
+       ],
+       "x": [
+        [
+         "*Maybe* it will happen.",
+         "It *will* happen. The only question is the time."
+        ],
+        [
+         "*If* I see Ann, I'll tell her. (maybe I won't see her)",
+         "*When* I see Ann, I'll tell her. (we meet tomorrow)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*Может быть*, случится.",
+         "Точно случится. Вопрос только в том, когда."
+        ],
+        [
+         "*If* I see Ann, I'll tell her. (может, и не увижу)",
+         "*When* I see Ann, I'll tell her. (завтра встречаемся)"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*When* I get home, I'll have a shower.",
+        "*If* I get home before six, I'll cook.",
+        "*When* you're eighteen, you'll be able to drive.",
+        "*If* I win the race, I'll cry."
+       ],
+       "tr": [
+        "Когда приду домой, приму душ.",
+        "Если приду домой до шести, приготовлю еду.",
+        "Когда тебе будет восемнадцать, ты сможешь водить.",
+        "Если я выиграю гонку, я заплачу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The same grammar",
+     "h_ru": "Та же грамматика",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *when* we also use the *present* for the future. No *will*!",
+       "x_ru": "После *when* о будущем тоже говорим в *настоящем* времени. Без *will*!"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Wrong",
+        "Right"
+       ],
+       "head_ru": [
+        "Неверно",
+        "Верно"
+       ],
+       "x": [
+        [
+         "When I *will arrive*, I'll call.",
+         "When I *arrive*, I'll call."
+        ]
+       ],
+       "x_ru": [
+        [
+         "When I *will arrive*, I'll call.",
+         "When I *arrive*, I'll call."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The same rule works with *as soon as, before, after, until*: *I'll call you as soon as I land. Wait here until I come back.*",
+       "x_ru": "То же правило работает с *as soon as, before, after, until*: *I'll call you as soon as I land. Wait here until I come back.*"
+      },
+      {
+       "t": "note",
+       "x": "Careful: in *questions* and after *I don't know* the word *when* can have *will*: *When will you arrive? I don't know when he'll come.* It isn't a condition there.",
+       "x_ru": "Осторожно: в *вопросах* и после *I don't know* слово *when* может стоять с *will*: *When will you arrive? I don't know when he'll come.* Там это не условие."
+      }
+     ]
+    },
+    {
+     "h": "Always true? Both!",
+     "h_ru": "Верно всегда? Можно оба!",
+     "b": [
+      {
+       "t": "p",
+       "x": "For facts and habits there is little difference: *When / If I'm tired, I go to bed early.*",
+       "x_ru": "Для фактов и привычек разницы почти нет: *When / If I'm tired, I go to bed early.*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian: «Когда я *приеду*, я позвоню» has two futures. English has *one will*: in the main part only.",
+       "x_ru": "По-русски «Когда я *приеду*, я *позвоню*» — два будущих. В английском *will один*: только в главной части."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "When I will see him, I'll ask.",
+         "When I see him, I'll ask.",
+         "No *will* after *when*.",
+         "После *when* нет *will*."
+        ],
+        [
+         "If it gets dark tonight, we'll light a fire.",
+         "When it gets dark tonight, we'll light a fire.",
+         "It will certainly get dark.",
+         "Стемнеет точно."
+        ],
+        [
+         "When I win the lottery, I'll buy a boat.",
+         "If I win the lottery, I'll buy a boat.",
+         "It isn't certain.",
+         "Это не точно."
+        ],
+        [
+         "I'll wait until you will finish.",
+         "I'll wait until you finish.",
+         "No *will* after *until*.",
+         "После *until* нет *will*."
+        ],
+        [
+         "Call me as soon as you'll arrive.",
+         "Call me as soon as you arrive.",
+         "Present after *as soon as*.",
+         "После *as soon as* — настоящее."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*when* = it will happen; *if* = maybe.",
+        "Present after both.",
+        "Also after *as soon as, before, after, until*.",
+        "For habits both are possible."
+       ],
+       "x_ru": [
+        "*when* = точно случится; *if* = может быть.",
+        "После обоих — настоящее время.",
+        "Также после *as soon as, before, after, until*.",
+        "Для привычек возможны оба."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-when-if-p1",
+     "title": "Practice 1: If or when?",
+     "title_ru": "Практика 1: If или when?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I'm not sure about the weather. ___ it's sunny, we'll have a picnic.",
+       "options": [
+        "When",
+        "Until",
+        "As soon",
+        "If"
+       ],
+       "answer": 3,
+       "explain": "Not certain → *if*.",
+       "explain_ru": "Не точно → *if*."
+      },
+      {
+       "t": "choice",
+       "q": "___ the film finishes, we'll go for a pizza. It ends at nine.",
+       "options": [
+        "If",
+        "When",
+        "Until",
+        "Unless"
+       ],
+       "answer": 1,
+       "explain": "Certain → *when*.",
+       "explain_ru": "Точно → *when*."
+      },
+      {
+       "t": "choice",
+       "q": "___ I grow up, I want to be a vet, says little Mia.",
+       "options": [
+        "Unless",
+        "When",
+        "If",
+        "Until"
+       ],
+       "answer": 1,
+       "explain": "Children certainly grow up.",
+       "explain_ru": "Дети точно вырастают."
+      },
+      {
+       "t": "choice",
+       "q": "___ somebody steals your card, call the bank at once.",
+       "options": [
+        "Until",
+        "When",
+        "If",
+        "Before"
+       ],
+       "answer": 2,
+       "explain": "We hope it won't happen → *if*.",
+       "explain_ru": "Надеемся, что не случится → *if*."
+      },
+      {
+       "t": "typed",
+       "q": "I'll text you when I ___ (get) to the hotel.",
+       "answers": [
+        "get"
+       ],
+       "explain": "Present after *when*.",
+       "explain_ru": "После *when* — настоящее."
+      },
+      {
+       "t": "typed",
+       "q": "We won't start until everybody ___ (be) here.",
+       "answers": [
+        "is"
+       ],
+       "explain": "Present after *until*.",
+       "explain_ru": "После *until* — настоящее."
+      },
+      {
+       "t": "typed",
+       "q": "As soon as the rain ___ (stop), we'll go out.",
+       "answers": [
+        "stops"
+       ],
+       "explain": "*the rain* → *stops*.",
+       "explain_ru": "*the rain* → *stops*."
+      }
+     ]
+    },
+    {
+     "id": "cond-when-if-p2",
+     "title": "Practice 2: Certain or not?",
+     "title_ru": "Практика 2: Точно или нет?",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод, порядок слов и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation, word order and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"When she comes, we'll eat.\" What does the speaker think?",
+       "options": [
+        "She will certainly come.",
+        "She came earlier.",
+        "She may not come.",
+        "She never comes."
+       ],
+       "answer": 0,
+       "explain": "*when* = certain.",
+       "explain_ru": "*when* = точно."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: When I'll be thirty, I'll have my own company.",
+       "answers": [
+        "When I'm thirty, I'll have my own company.",
+        "When I am thirty, I'll have my own company.",
+        "When I'm thirty, I will have my own company."
+       ],
+       "explain": "No *will* after *when*.",
+       "explain_ru": "После *when* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Wait here until I will come back.",
+       "answers": [
+        "Wait here until I come back."
+       ],
+       "explain": "Present after *until*.",
+       "explain_ru": "После *until* — настоящее."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with if or when.\nA: What time does your plane land?\nB: At ten. I'll call you ___ I get off the plane.\nA: And ___ your suitcase gets lost again?\nB: ___ that happens, I'll buy new clothes!\nA: OK. ___ you're back on Monday, we'll celebrate your birthday.",
+       "a": [
+        "when",
+        "if",
+        "If",
+        "When"
+       ],
+       "dlg": true,
+       "explain": "Certain → *when*; maybe → *if*.",
+       "explain_ru": "Точно → *when*; может быть → *if*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Когда я приеду, я тебе позвоню.»",
+       "answers": [
+        "When I arrive, I'll call you.",
+        "When I get there, I'll call you.",
+        "When I come, I'll call you.",
+        "When I arrive, I will call you.",
+        "I'll call you when I arrive.",
+        "I'll call you when I get there.",
+        "When I arrive, I'll phone you."
+       ],
+       "ai": true,
+       "explain": "*When I arrive* (no *will*).",
+       "explain_ru": "*When I arrive* (без *will*)."
+      },
+      {
+       "t": "order",
+       "answer": "I'll tell you as soon as I know the results.",
+       "explain": "*as soon as* + present.",
+       "explain_ru": "*as soon as* + настоящее."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about your future: three things that will certainly happen (when, as soon as) and two that may happen (if).",
+       "model": "When I finish school, I'll go to university. As soon as summer starts, I'll learn to swim. When I'm twenty, I'll live on my own. If I get a scholarship, I'll study abroad. If I meet a famous actor, I'll ask for a photo.",
+       "explain": "Check: present after *when, as soon as, if*.",
+       "explain_ru": "Проверьте: настоящее после *when, as soon as, if*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ I'm late tomorrow, start without me. But I'll try to be on time.",
+      "options": [
+       "Until",
+       "When",
+       "As soon as",
+       "If"
+      ],
+      "answer": 3,
+      "explain": "Not certain.",
+      "explain_ru": "Не точно."
+     },
+     {
+      "t": "choice",
+      "q": "It's 11.50. ___ the clock strikes twelve, we'll open the presents.",
+      "options": [
+       "Unless",
+       "If",
+       "Until",
+       "When"
+      ],
+      "answer": 3,
+      "explain": "It will certainly happen.",
+      "explain_ru": "Точно произойдёт."
+     },
+     {
+      "t": "choice",
+      "q": "I'll wash the dishes after we ___ .",
+      "options": [
+       "will eat",
+       "eat",
+       "to eat",
+       "eating"
+      ],
+      "answer": 1,
+      "explain": "Present after *after*.",
+      "explain_ru": "После *after* — настоящее."
+     },
+     {
+      "t": "choice",
+      "q": "Do you know when the shop ___ tomorrow?",
+      "options": [
+       "to open",
+       "open",
+       "will open",
+       "opening"
+      ],
+      "answer": 2,
+      "explain": "Not a condition: an indirect question.",
+      "explain_ru": "Это не условие, а косвенный вопрос."
+     },
+     {
+      "t": "typed",
+      "q": "Don't open the door before the train ___ (stop).",
+      "answers": [
+       "stops"
+      ],
+      "explain": "Present after *before*.",
+      "explain_ru": "После *before* — настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "When spring ___ (come), we'll plant roses.",
+      "answers": [
+       "comes"
+      ],
+      "explain": "Present after *when*.",
+      "explain_ru": "После *when* — настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'll help you as soon as I'll finish my lunch.",
+      "answers": [
+       "I'll help you as soon as I finish my lunch.",
+       "I will help you as soon as I finish my lunch."
+      ],
+      "explain": "Present after *as soon as*.",
+      "explain_ru": "После *as soon as* — настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: When my grandma will visit us, she'll bring cakes.",
+      "answers": [
+       "When my grandma visits us, she'll bring cakes.",
+       "When my grandma visits us, she will bring cakes."
+      ],
+      "explain": "*When she visits*.",
+      "explain_ru": "*When she visits*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-unless",
+   "title": "Unless, As Long As and Provided That",
+   "title_ru": "Unless, as long as и provided that",
+   "desc": "Conditions and restrictions with alternatives to if.",
+   "desc_ru": "Условия и ограничения без слова if.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Unless = if not",
+     "h_ru": "Unless = если не",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Unless* means «если не». The *not* is already inside the word, so the verb after it is *positive*.",
+       "x_ru": "*Unless* значит «если не». Отрицание *уже внутри* слова, поэтому глагол после него *без not*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "With if",
+        "With unless"
+       ],
+       "head_ru": [
+        "С if",
+        "С unless"
+       ],
+       "x": [
+        [
+         "*If* you *don't* hurry, you'll be late.",
+         "*Unless* you hurry, you'll be late."
+        ],
+        [
+         "I won't go *if* you *don't* go.",
+         "I won't go *unless* you go."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* you *don't* hurry, you'll be late.",
+         "*Unless* you hurry, you'll be late."
+        ],
+        [
+         "I won't go *if* you *don't* go.",
+         "I won't go *unless* you go."
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Unless* it stops raining, we'll cancel the match.",
+        "Don't call me *unless* it's urgent."
+       ],
+       "tr": [
+        "Если дождь не прекратится, мы отменим матч.",
+        "Не звони мне, если только это не срочно."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "As long as = on this condition",
+     "h_ru": "As long as = при условии",
+     "b": [
+      {
+       "t": "p",
+       "x": "*As long as* means «при условии что, если только»: I say yes, but there is *one condition*.",
+       "x_ru": "*As long as* значит «при условии что, если только»: я говорю «да», но есть *одно условие*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "You can borrow my car *as long as* you drive carefully.",
+        "I don't mind *as long as* you're happy."
+       ],
+       "tr": [
+        "Можешь взять мою машину, если будешь ездить осторожно.",
+        "Я не против, лишь бы ты был счастлив."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Provided that and providing",
+     "h_ru": "Provided that и providing",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Provided (that)* and *providing (that)* mean the same but sound more formal. You'll meet them in rules and contracts. *On condition that* is the most formal.",
+       "x_ru": "*Provided (that)* и *providing (that)* значат то же, но звучат формальнее. Они встречаются в правилах и договорах. *On condition that* — самый формальный вариант."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Style",
+        "Example"
+       ],
+       "head_ru": [
+        "Стиль",
+        "Пример"
+       ],
+       "x": [
+        [
+         "everyday",
+         "You can stay *as long as* you're quiet."
+        ],
+        [
+         "formal",
+         "You may use the photo *provided that* you name the author."
+        ]
+       ],
+       "x_ru": [
+        [
+         "повседневный",
+         "You can stay *as long as* you're quiet."
+        ],
+        [
+         "формальный",
+         "You may use the photo *provided that* you name the author."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In case",
+     "h_ru": "In case",
+     "b": [
+      {
+       "t": "p",
+       "x": "*In case* means «на случай если». We do something *before*, to be ready: *Take an umbrella in case it rains* (take it now, it may rain later).",
+       "x_ru": "*In case* значит «на случай если». Мы делаем что-то *заранее*: *Take an umbrella in case it rains* (возьми сейчас, вдруг пойдёт дождь)."
+      },
+      {
+       "t": "note",
+       "x": "After all these words we use the *present* for the future, as after *if*: *unless he calls, as long as you promise, in case it rains*.",
+       "x_ru": "После всех этих слов о будущем говорим в *настоящем*, как после *if*: *unless he calls, as long as you promise, in case it rains*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Unless you don't study, you'll fail.",
+         "Unless you study, you'll fail.",
+         "*Unless* already has *not*.",
+         "В *unless* уже есть «не»."
+        ],
+        [
+         "I'll come unless I will be ill.",
+         "I'll come unless I'm ill.",
+         "Present after *unless*.",
+         "После *unless* — настоящее."
+        ],
+        [
+         "You can go out as long you're home by ten.",
+         "You can go out as long as you're home by ten.",
+         "*as long as*.",
+         "*as long as*."
+        ],
+        [
+         "Take some water if you get thirsty later. (be ready!)",
+         "Take some water in case you get thirsty later.",
+         "«На случай если» → *in case*.",
+         "«На случай если» → *in case*."
+        ],
+        [
+         "You can join provided you will pay.",
+         "You can join provided you pay.",
+         "Present after *provided*.",
+         "После *provided* — настоящее."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*unless* = if not; the verb is positive.",
+        "*as long as* = only if.",
+        "*provided that* = the same, formal.",
+        "*in case* = to be ready."
+       ],
+       "x_ru": [
+        "*unless* = если не; глагол без *not*.",
+        "*as long as* = только если.",
+        "*provided that* = то же, формально.",
+        "*in case* = на всякий случай."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-unless-p1",
+     "title": "Practice 1: Choose the connector",
+     "title_ru": "Практика 1: Выберите связку",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "You won't get better ___ you take the medicine.",
+       "options": [
+        "if",
+        "in case",
+        "unless",
+        "as long as"
+       ],
+       "answer": 2,
+       "explain": "= if you don't take it.",
+       "explain_ru": "= если не будешь принимать."
+      },
+      {
+       "t": "choice",
+       "q": "You can use my laptop ___ you don't eat near it.",
+       "options": [
+        "in case",
+        "unless",
+        "until",
+        "as long as"
+       ],
+       "answer": 3,
+       "explain": "One condition.",
+       "explain_ru": "Одно условие."
+      },
+      {
+       "t": "choice",
+       "q": "Write the address down ___ you forget it.",
+       "options": [
+        "in case",
+        "provided",
+        "unless",
+        "as long as"
+       ],
+       "answer": 0,
+       "explain": "To be ready → *in case*.",
+       "explain_ru": "На всякий случай → *in case*."
+      },
+      {
+       "t": "choice",
+       "q": "The company will pay for the course ___ that employees attend every lesson.",
+       "options": [
+        "provided",
+        "in case",
+        "unless",
+        "as long"
+       ],
+       "answer": 0,
+       "explain": "*provided that* = formal condition.",
+       "explain_ru": "*provided that* = формальное условие."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"unless\": If you don't leave now, you'll miss the train. → ___ now, you'll miss the train.",
+       "answers": [
+        "Unless you leave"
+       ],
+       "explain": "*Unless* + positive verb.",
+       "explain_ru": "*Unless* + глагол без отрицания."
+      },
+      {
+       "t": "typed",
+       "q": "I'll wait for you unless it ___ (get) too cold.",
+       "answers": [
+        "gets"
+       ],
+       "explain": "Present after *unless*.",
+       "explain_ru": "После *unless* — настоящее."
+      },
+      {
+       "t": "typed",
+       "q": "You can stay up late as ___ as you get up on time.",
+       "answers": [
+        "long"
+       ],
+       "explain": "*as long as*.",
+       "explain_ru": "*as long as*."
+      }
+     ]
+    },
+    {
+     "id": "cond-unless-p2",
+     "title": "Practice 2: Conditions in real life",
+     "title_ru": "Практика 2: Условия в жизни",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"I won't tell him unless he asks.\" When will the speaker tell him?",
+       "options": [
+        "never",
+        "only if he asks",
+        "before he asks",
+        "only if he doesn't ask"
+       ],
+       "answer": 1,
+       "explain": "*unless he asks* = if he doesn't ask.",
+       "explain_ru": "*unless he asks* = если не спросит."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Unless you don't call me, I'll worry.",
+       "answers": [
+        "Unless you call me, I'll worry.",
+        "If you don't call me, I'll worry."
+       ],
+       "explain": "No double *not*.",
+       "explain_ru": "Без двойного «не»."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: You can keep the dog as long as you will walk it every day.",
+       "answers": [
+        "You can keep the dog as long as you walk it every day."
+       ],
+       "explain": "Present after *as long as*.",
+       "explain_ru": "После *as long as* — настоящее."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with unless, as long as or in case.\nYou can rent this boat ___ you have a licence. Always wear a life jacket ___ you fall into the water. Don't go far from the shore ___ you are an experienced sailor.",
+       "a": [
+        [
+         "as long as",
+         "provided",
+         "providing",
+         "provided that",
+         "if"
+        ],
+        "in case",
+        "unless"
+       ],
+       "explain": "Condition; be ready; if not.",
+       "explain_ru": "Условие; на всякий случай; если не."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я не пойду, если ты не пойдёшь. (unless)»",
+       "answers": [
+        "I won't go unless you go.",
+        "I will not go unless you go.",
+        "Unless you go, I won't go.",
+        "I'm not going unless you go.",
+        "I won't go unless you do."
+       ],
+       "ai": true,
+       "explain": "*unless you go*.",
+       "explain_ru": "*unless you go*."
+      },
+      {
+       "t": "write",
+       "q": "You are going away for a week, and a friend will stay in your flat. Write five sentences with unless, as long as, provided and in case.",
+       "model": "You can use everything as long as you keep it clean. Don't open the balcony unless it's really hot, because the cat may run away. I'll leave you a spare key in case you lose yours. You can invite friends provided they leave before eleven. Call me in case something breaks.",
+       "explain": "Check: present after these words.",
+       "explain_ru": "Проверьте: настоящее время после этих слов."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ you apologise, I won't speak to you.",
+      "options": [
+       "Unless",
+       "As long as",
+       "If",
+       "In case"
+      ],
+      "answer": 0,
+      "explain": "= if you don't apologise.",
+      "explain_ru": "= если не извинишься."
+     },
+     {
+      "t": "choice",
+      "q": "Children may swim here ___ an adult is with them.",
+      "options": [
+       "unless",
+       "in case",
+       "until",
+       "as long as"
+      ],
+      "answer": 3,
+      "explain": "On this condition.",
+      "explain_ru": "При этом условии."
+     },
+     {
+      "t": "choice",
+      "q": "I'll take a sandwich ___ there's no food on the train.",
+      "options": [
+       "unless",
+       "as long as",
+       "provided",
+       "in case"
+      ],
+      "answer": 3,
+      "explain": "To be ready.",
+      "explain_ru": "На всякий случай."
+     },
+     {
+      "t": "choice",
+      "q": "Which one is the most formal?",
+      "options": [
+       "as long as",
+       "when",
+       "if",
+       "on condition that"
+      ],
+      "answer": 3,
+      "explain": "*On condition that* = very formal.",
+      "explain_ru": "*On condition that* = очень формально."
+     },
+     {
+      "t": "typed",
+      "q": "Unless you ___ (water) this plant, it will die.",
+      "answers": [
+       "water"
+      ],
+      "explain": "Positive verb after *unless*.",
+      "explain_ru": "После *unless* глагол без отрицания."
+     },
+     {
+      "t": "typed",
+      "q": "You may leave early provided ___ your work is finished. (one word)",
+      "answers": [
+       "that"
+      ],
+      "explain": "*provided that*.",
+      "explain_ru": "*provided that*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Unless he won't come, we'll have to cancel the show.",
+      "answers": [
+       "Unless he comes, we'll have to cancel the show.",
+       "If he doesn't come, we'll have to cancel the show."
+      ],
+      "explain": "*unless he comes*.",
+      "explain_ru": "*unless he comes*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'll lend you the money as long you give it back.",
+      "answers": [
+       "I'll lend you the money as long as you give it back."
+      ],
+      "explain": "*as long as*.",
+      "explain_ru": "*as long as*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-second",
+   "title": "Second Conditional",
+   "title_ru": "Второй тип условных предложений",
+   "desc": "Imaginary, unlikely or hypothetical situations in the present and future.",
+   "desc_ru": "Воображаемые и маловероятные ситуации в настоящем и будущем.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Let's imagine",
+     "h_ru": "Представим себе",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *second conditional* when the situation is *not real* now, or very unlikely in the future. We imagine it.",
+       "x_ru": "*Второй тип* — о ситуации, которая сейчас *нереальна* или очень маловероятна в будущем. Мы её представляем."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "If I *had* a million dollars, I*'d buy* an island.",
+        "If she *lived* nearby, we*'d see* her more often.",
+        "What *would* you *do* if you *met* a bear?"
+       ],
+       "tr": [
+        "Если бы у меня был миллион долларов, я бы купил остров.",
+        "Если бы она жила рядом, мы бы виделись чаще.",
+        "Что бы ты сделал, если бы встретил медведя?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "If part",
+        "Result"
+       ],
+       "head_ru": [
+        "Часть с if",
+        "Результат"
+       ],
+       "x": [
+        [
+         "*If* + Past Simple",
+         "*would* + base verb"
+        ],
+        [
+         "If I *knew* the answer,",
+         "I*'d tell* you."
+        ],
+        [
+         "If he *didn't work* so much,",
+         "he *wouldn't be* tired."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + Past Simple",
+         "*would* + начальная форма"
+        ],
+        [
+         "If I *knew* the answer,",
+         "I*'d tell* you."
+        ],
+        [
+         "If he *didn't work* so much,",
+         "he *wouldn't be* tired."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The past form does *not* mean past time! *If I had a car now…* The past shows «это не так на самом деле».",
+       "x_ru": "Прошедшая форма *не* означает прошлое! *If I had a car now…* Она показывает: «это не так на самом деле»."
+      }
+     ]
+    },
+    {
+     "h": "If I were you",
+     "h_ru": "If I were you",
+     "b": [
+      {
+       "t": "p",
+       "x": "With *be* we often use *were* for all persons, especially in careful English: *If I were taller…, If he were here…* In conversation you'll also hear *was*.",
+       "x_ru": "С глаголом *be* часто используют *were* для всех лиц, особенно в грамотной речи: *If I were taller…, If he were here…* В разговоре встречается и *was*."
+      },
+      {
+       "t": "p",
+       "x": "*If I were you, I'd…* is the classic way to give advice: *If I were you, I'd take the job.*",
+       "x_ru": "*If I were you, I'd…* («На твоём месте я бы…») — классический способ дать совет: *If I were you, I'd take the job.*"
+      }
+     ]
+    },
+    {
+     "h": "Would, could, might",
+     "h_ru": "Would, could, might",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Result",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Результат",
+        "Значение"
+       ],
+       "x": [
+        [
+         "I *would* travel.",
+         "the certain result"
+        ],
+        [
+         "I *could* travel.",
+         "I would be able to"
+        ],
+        [
+         "I *might* travel.",
+         "maybe I would"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *would* travel.",
+         "точный результат"
+        ],
+        [
+         "I *could* travel.",
+         "я смог бы"
+        ],
+        [
+         "I *might* travel.",
+         "может быть, я бы…"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "I wish",
+     "h_ru": "I wish",
+     "b": [
+      {
+       "t": "p",
+       "x": "*I wish* + past says that you want the present to be different: *I wish I had a dog* («Жаль, что у меня нет собаки»).",
+       "x_ru": "*I wish* + прошедшее: хотелось бы, чтобы настоящее было другим: *I wish I had a dog* («Жаль, что у меня нет собаки»)."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian puts «бы» in both parts. English has *would* only in *one*: the result.",
+       "x_ru": "По-русски «бы» стоит в обеих частях. В английском *would* только в *одной* — в результате."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If I would have time, I'd help.",
+         "If I had time, I'd help.",
+         "No *would* after *if*.",
+         "После *if* нет *would*."
+        ],
+        [
+         "If I was you, I will go.",
+         "If I were you, I would go.",
+         "*were* + *would*.",
+         "*were* + *would*."
+        ],
+        [
+         "If I know his number, I'd call him.",
+         "If I knew his number, I'd call him.",
+         "Past after *if*.",
+         "После *if* — прошедшее."
+        ],
+        [
+         "I would bought it if it were cheaper.",
+         "I would buy it if it were cheaper.",
+         "*would* + base verb.",
+         "*would* + начальная форма."
+        ],
+        [
+         "I wish I have more time.",
+         "I wish I had more time.",
+         "*I wish* + past.",
+         "*I wish* + прошедшее."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*If* + Past Simple, *would* + verb.",
+        "It's about now or the future, not the past.",
+        "*If I were you, I'd…* = advice.",
+        "No *would* after *if*."
+       ],
+       "x_ru": [
+        "*If* + Past Simple, *would* + глагол.",
+        "Речь о настоящем или будущем, не о прошлом.",
+        "*If I were you, I'd…* = совет.",
+        "После *if* нет *would*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-second-p1",
+     "title": "Practice 1: Forms",
+     "title_ru": "Практика 1: Формы",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "If I ___ (speak) Japanese, I'd work in Tokyo.",
+       "answers": [
+        "spoke"
+       ],
+       "explain": "Past Simple after *if*.",
+       "explain_ru": "После *if* — Past Simple."
+      },
+      {
+       "t": "typed",
+       "q": "If we had a garden, we ___ (grow) tomatoes. (use would)",
+       "answers": [
+        "would grow",
+        "'d grow"
+       ],
+       "explain": "*would* + verb.",
+       "explain_ru": "*would* + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (be) you, I'd talk to a lawyer.",
+       "answers": [
+        "were",
+        "was"
+       ],
+       "explain": "*If I were you*.",
+       "explain_ru": "*If I were you*."
+      },
+      {
+       "t": "typed",
+       "q": "She wouldn't be so nervous if she ___ (not / drink) so much coffee.",
+       "answers": [
+        "didn't drink",
+        "did not drink"
+       ],
+       "explain": "Past negative after *if*.",
+       "explain_ru": "После *if* — отрицание в прошедшем."
+      },
+      {
+       "t": "choice",
+       "q": "What ___ if you lost your passport abroad?",
+       "options": [
+        "you would do",
+        "would you do",
+        "will you did",
+        "did you would do"
+       ],
+       "answer": 1,
+       "explain": "*would* before the subject.",
+       "explain_ru": "*would* перед подлежащим."
+      },
+      {
+       "t": "choice",
+       "q": "If elephants ___ fly, airports would need bigger windows.",
+       "options": [
+        "will",
+        "can",
+        "could",
+        "would"
+       ],
+       "answer": 2,
+       "explain": "*could* = were able to.",
+       "explain_ru": "*could* = умели бы."
+      },
+      {
+       "t": "choice",
+       "q": "I wish I ___ in a warmer country.",
+       "options": [
+        "live",
+        "will live",
+        "lived",
+        "would lived"
+       ],
+       "answer": 2,
+       "explain": "*I wish* + past.",
+       "explain_ru": "*I wish* + прошедшее."
+      },
+      {
+       "t": "order",
+       "answer": "I would call her if I had her number.",
+       "explain": "The result comes first.",
+       "explain_ru": "Сначала результат."
+      }
+     ]
+    },
+    {
+     "id": "cond-second-p2",
+     "title": "Practice 2: Dreams and advice",
+     "title_ru": "Практика 2: Мечты и советы",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"If I had a sister, I'd share everything with her.\" What is true?",
+       "options": [
+        "The speaker has a sister.",
+        "The speaker had a sister long ago.",
+        "The sister shares everything.",
+        "The speaker has no sister."
+       ],
+       "answer": 3,
+       "explain": "The past form = not real.",
+       "explain_ru": "Прошедшая форма = нереально."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If I would be rich, I'd stop working.",
+       "answers": [
+        "If I were rich, I'd stop working.",
+        "If I was rich, I'd stop working.",
+        "If I were rich, I would stop working."
+       ],
+       "explain": "*If I were*.",
+       "explain_ru": "*If I were*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If he had more money, he would travels.",
+       "answers": [
+        "If he had more money, he would travel.",
+        "If he had more money, he'd travel."
+       ],
+       "explain": "*would* + base verb.",
+       "explain_ru": "*would* + начальная форма."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: What would you do if you ___ (find) a wallet in the street?\nB: I ___ (take) it to the police. And you?\nA: If it ___ (have) a name inside, I ___ (call) the owner.",
+       "a": [
+        "found",
+        [
+         "would take",
+         "'d take"
+        ],
+        "had",
+        [
+         "would call",
+         "'d call"
+        ]
+       ],
+       "dlg": true,
+       "explain": "*If* + past, *would* in the result.",
+       "explain_ru": "*If* + прошедшее, *would* в результате."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «На твоём месте я бы подождал.»",
+       "answers": [
+        "If I were you, I'd wait.",
+        "If I were you, I would wait.",
+        "If I was you, I'd wait.",
+        "I'd wait if I were you.",
+        "I would wait if I were you."
+       ],
+       "ai": true,
+       "explain": "*If I were you, I'd…*",
+       "explain_ru": "*If I were you, I'd…*"
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если бы я знал ответ, я бы сказал тебе.»",
+       "answers": [
+        "If I knew the answer, I'd tell you.",
+        "If I knew the answer, I would tell you.",
+        "I'd tell you if I knew the answer.",
+        "I would tell you if I knew the answer."
+       ],
+       "ai": true,
+       "explain": "*If I knew…, I'd tell…*",
+       "explain_ru": "*If I knew…, I'd tell…*"
+      },
+      {
+       "t": "write",
+       "q": "Imagine you could be invisible for one day. What would you do? Where would you go? Write four or five sentences.",
+       "model": "If I were invisible for a day, I would go to the airport and fly to New York. I'd walk into a theatre and watch the best show. If I got hungry, I'd eat in a famous restaurant. I might scare my brother a little. But I wouldn't steal anything!",
+       "explain": "Check: past after *if*, *would* in the result.",
+       "explain_ru": "Проверьте: прошедшее после *if*, *would* в результате."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If I ___ more free time, I'd learn to paint.",
+      "options": [
+       "had",
+       "have",
+       "will have",
+       "would have"
+      ],
+      "answer": 0,
+      "explain": "Past after *if*.",
+      "explain_ru": "После *if* — прошедшее."
+     },
+     {
+      "t": "choice",
+      "q": "He ___ happier if he changed his job.",
+      "options": [
+       "was be",
+       "will be",
+       "would is",
+       "would be"
+      ],
+      "answer": 3,
+      "explain": "*would* + *be*.",
+      "explain_ru": "*would* + *be*."
+     },
+     {
+      "t": "choice",
+      "q": "If I ___ you, I wouldn't trust him.",
+      "options": [
+       "were",
+       "be",
+       "would be",
+       "am"
+      ],
+      "answer": 0,
+      "explain": "*If I were you*.",
+      "explain_ru": "*If I were you*."
+     },
+     {
+      "t": "choice",
+      "q": "If you could have dinner with anyone, who ___ ?",
+      "options": [
+       "do you chose",
+       "would you choose",
+       "will you chose",
+       "you would choose"
+      ],
+      "answer": 1,
+      "explain": "Question with *would*.",
+      "explain_ru": "Вопрос с *would*."
+     },
+     {
+      "t": "typed",
+      "q": "If the hotel ___ (not / be) so expensive, we'd stay there.",
+      "answers": [
+       "weren't",
+       "wasn't",
+       "were not",
+       "was not"
+      ],
+      "explain": "*weren't / wasn't*.",
+      "explain_ru": "*weren't / wasn't*."
+     },
+     {
+      "t": "typed",
+      "q": "I wish I ___ (can) sing like you.",
+      "answers": [
+       "could"
+      ],
+      "explain": "*I wish I could*.",
+      "explain_ru": "*I wish I could*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If she would live here, I'd visit her every day.",
+      "answers": [
+       "If she lived here, I'd visit her every day.",
+       "If she lived here, I would visit her every day."
+      ],
+      "explain": "No *would* after *if*.",
+      "explain_ru": "После *if* нет *would*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: What would you did if you were me?",
+      "answers": [
+       "What would you do if you were me?"
+      ],
+      "explain": "*would* + base verb.",
+      "explain_ru": "*would* + начальная форма."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-first-second",
+   "title": "First vs Second Conditional",
+   "title_ru": "Первый или второй тип",
+   "desc": "Realistic and hypothetical possibilities.",
+   "desc_ru": "Реальные и гипотетические возможности.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Real or not?",
+     "h_ru": "Реально или нет?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Both types can talk about the future. The difference is in the *speaker's head*: how possible is it?",
+       "x_ru": "Оба типа могут говорить о будущем. Разница — *в голове говорящего*: насколько это возможно?"
+      },
+      {
+       "t": "table",
+       "head": [
+        "First: it's possible",
+        "Second: I'm only imagining"
+       ],
+       "head_ru": [
+        "Первый: это возможно",
+        "Второй: я лишь представляю"
+       ],
+       "x": [
+        [
+         "*If* + present, *will*",
+         "*If* + past, *would*"
+        ],
+        [
+         "If I *get* the job, I*'ll move* to Berlin. (I had a good interview.)",
+         "If I *got* the job, I*'d move* to Berlin. (I don't really expect it.)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + present, *will*",
+         "*If* + past, *would*"
+        ],
+        [
+         "If I *get* the job, I*'ll move* to Berlin. (собеседование прошло хорошо)",
+         "If I *got* the job, I*'d move* to Berlin. (я не особо надеюсь)"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "If it *snows* tomorrow, we*'ll ski*. (January in the mountains)",
+        "If it *snowed* here, everyone *would be* shocked. (Dubai)"
+       ],
+       "tr": [
+        "Если завтра пойдёт снег, мы покатаемся на лыжах.",
+        "Если бы здесь пошёл снег, все были бы в шоке."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Present facts",
+     "h_ru": "Факты настоящего",
+     "b": [
+      {
+       "t": "p",
+       "x": "If something is *clearly not true now*, only the second conditional works: *If I were a bird, I'd fly to you.* Never *If I am a bird…*",
+       "x_ru": "Если что-то *явно не так сейчас*, подходит только второй тип: *If I were a bird, I'd fly to you.* Никогда *If I am a bird…*"
+      }
+     ]
+    },
+    {
+     "h": "A useful trick",
+     "h_ru": "Полезный приём",
+     "b": [
+      {
+       "t": "p",
+       "x": "Translate into Russian. If you hear «*бы*», choose the second type. If you hear only «если», choose the first type.",
+       "x_ru": "Переведите на русский. Слышите «*бы*» — выбирайте второй тип. Слышите просто «если» — первый."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Russian",
+        "English"
+       ],
+       "head_ru": [
+        "По-русски",
+        "По-английски"
+       ],
+       "x": [
+        [
+         "Если увижу его, скажу.",
+         "If I *see* him, I*'ll tell* him."
+        ],
+        [
+         "Если *бы* увидел его, сказал *бы*.",
+         "If I *saw* him, I*'d tell* him."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Если увижу его, скажу.",
+         "If I *see* him, I*'ll tell* him."
+        ],
+        [
+         "Если *бы* увидел его, сказал *бы*.",
+         "If I *saw* him, I*'d tell* him."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The second type is polite",
+     "h_ru": "Второй тип вежливее",
+     "b": [
+      {
+       "t": "p",
+       "x": "In business and requests the second type sounds softer: *Would it be OK if I left early? It would be great if you could help.*",
+       "x_ru": "В деловой речи и просьбах второй тип звучит мягче: *Would it be OK if I left early? It would be great if you could help.*"
+      },
+      {
+       "t": "note",
+       "x": "Don't mix the two! *will* goes with the *present*, *would* goes with the *past*.",
+       "x_ru": "Не смешивайте! *will* идёт с *настоящим*, *would* — с *прошедшим*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If I will win, I would be happy.",
+         "If I win, I'll be happy.",
+         "Present + *will*.",
+         "Настоящее + *will*."
+        ],
+        [
+         "If I am a bird, I'll fly away.",
+         "If I were a bird, I'd fly away.",
+         "Impossible → second.",
+         "Невозможно → второй тип."
+        ],
+        [
+         "If you come tomorrow, I would show you the city.",
+         "If you come tomorrow, I'll show you the city.",
+         "Don't mix.",
+         "Не смешивайте."
+        ],
+        [
+         "If he asked me, I'll say yes.",
+         "If he asked me, I'd say yes.",
+         "Past + *would*.",
+         "Прошедшее + *would*."
+        ],
+        [
+         "Would it be OK if I open the window?",
+         "Would it be OK if I opened the window?",
+         "Polite: *would* + past.",
+         "Вежливо: *would* + прошедшее."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Possible → present + *will*.",
+        "Imagined → past + *would*.",
+        "«Бы» in Russian → second type.",
+        "Never mix *will* and the past, *would* and the present."
+       ],
+       "x_ru": [
+        "Возможно → настоящее + *will*.",
+        "Воображаемо → прошедшее + *would*.",
+        "«Бы» по-русски → второй тип.",
+        "Не смешивайте *will* с прошедшим и *would* с настоящим."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-first-second-p1",
+     "title": "Practice 1: First or second?",
+     "title_ru": "Практика 1: Первый или второй?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The sky is dark. If it ___ , we'll go inside.",
+       "options": [
+        "rains",
+        "rained",
+        "will rain",
+        "would rain"
+       ],
+       "answer": 0,
+       "explain": "Possible + *will* → present.",
+       "explain_ru": "Возможно + *will* → настоящее."
+      },
+      {
+       "t": "choice",
+       "q": "If I ___ on the moon, I'd miss trees.",
+       "options": [
+        "will live",
+        "would live",
+        "lived",
+        "live"
+       ],
+       "answer": 2,
+       "explain": "Imaginary → past.",
+       "explain_ru": "Воображаемо → прошедшее."
+      },
+      {
+       "t": "choice",
+       "q": "If you finish your homework, we ___ a film. Hurry up!",
+       "options": [
+        "'d watch",
+        "watched",
+        "'ll watch",
+        "would watched"
+       ],
+       "answer": 2,
+       "explain": "Real promise → *will*.",
+       "explain_ru": "Реальное обещание → *will*."
+      },
+      {
+       "t": "choice",
+       "q": "If dogs could talk, they ___ a lot about us.",
+       "options": [
+        "said",
+        "say",
+        "would say",
+        "will say"
+       ],
+       "answer": 2,
+       "explain": "Imaginary → *would*.",
+       "explain_ru": "Воображаемо → *would*."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (see) Mark at school tomorrow, I'll ask him.",
+       "answers": [
+        "see"
+       ],
+       "explain": "*will* in the result → present.",
+       "explain_ru": "*will* в результате → настоящее."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (be) the president, I'd build more parks.",
+       "answers": [
+        "were",
+        "was"
+       ],
+       "explain": "Imaginary → *were*.",
+       "explain_ru": "Воображаемо → *were*."
+      },
+      {
+       "t": "typed",
+       "q": "Would you mind if I ___ (sit) here?",
+       "answers": [
+        "sat"
+       ],
+       "explain": "Polite: *would* + past.",
+       "explain_ru": "Вежливо: *would* + прошедшее."
+      }
+     ]
+    },
+    {
+     "id": "cond-first-second-p2",
+     "title": "Practice 2: Meaning and errors",
+     "title_ru": "Практика 2: Значение и ошибки",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"If I won the competition, I'd be amazed.\" What does the speaker think?",
+       "options": [
+        "I won last year.",
+        "I'll surely win.",
+        "I probably won't win.",
+        "I don't want to win."
+       ],
+       "answer": 2,
+       "explain": "Second type = unlikely.",
+       "explain_ru": "Второй тип = маловероятно."
+      },
+      {
+       "t": "choice",
+       "q": "Who has a better chance? A: If I pass the exam, I'll celebrate. B: If I passed the exam, I'd celebrate.",
+       "options": [
+        "Neither: the exam is over.",
+        "B",
+        "A",
+        "They have the same chance."
+       ],
+       "answer": 2,
+       "explain": "First type = a real chance.",
+       "explain_ru": "Первый тип = реальный шанс."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If I have wings, I'd fly to work.",
+       "answers": [
+        "If I had wings, I'd fly to work.",
+        "If I had wings, I would fly to work."
+       ],
+       "explain": "Imaginary → *had*.",
+       "explain_ru": "Воображаемо → *had*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you help me now, I would help you later.",
+       "answers": [
+        "If you help me now, I'll help you later.",
+        "If you help me now, I will help you later."
+       ],
+       "explain": "Present + *will*.",
+       "explain_ru": "Настоящее + *will*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nI have an interview on Monday. If I ___ (get) the job, I'll earn more, and we ___ (buy) a new car. My brother wants to be an astronaut. He's afraid of heights! If he ___ (go) into space, he ___ (cry) all the way.",
+       "a": [
+        "get",
+        [
+         "will buy",
+         "'ll buy"
+        ],
+        "went",
+        [
+         "would cry",
+         "'d cry"
+        ]
+       ],
+       "explain": "The job is possible; space is imaginary.",
+       "explain_ru": "Работа возможна; космос — воображение."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если у меня будет время, я приду.»",
+       "answers": [
+        "If I have time, I'll come.",
+        "If I have time, I will come.",
+        "I'll come if I have time.",
+        "I will come if I have time."
+       ],
+       "ai": true,
+       "explain": "No «бы» → first type.",
+       "explain_ru": "Нет «бы» → первый тип."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если бы у меня было время, я бы пришёл. (сейчас времени нет)»",
+       "answers": [
+        "If I had time, I'd come.",
+        "If I had time, I would come.",
+        "I'd come if I had time.",
+        "I would come if I had time."
+       ],
+       "ai": true,
+       "explain": "«Бы» → second type.",
+       "explain_ru": "«Бы» → второй тип."
+      },
+      {
+       "t": "write",
+       "q": "Write two real possibilities for this week (first conditional) and three imaginary situations (second conditional).",
+       "model": "If I finish early on Friday, I'll go to the gym. If my friend calls, we'll play tennis. If I were a cat, I'd sleep all day. If I had a time machine, I'd visit Ancient Rome. If people could read thoughts, life would be very noisy.",
+       "explain": "Check the pairs: present + *will*, past + *would*.",
+       "explain_ru": "Проверьте пары: настоящее + *will*, прошедшее + *would*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If you ___ late again tonight, Dad will be furious.",
+      "options": [
+       "are",
+       "would be",
+       "were",
+       "will be"
+      ],
+      "answer": 0,
+      "explain": "*will* → present.",
+      "explain_ru": "*will* → настоящее."
+     },
+     {
+      "t": "choice",
+      "q": "If I ___ a famous singer, I'd wear sunglasses all day.",
+      "options": [
+       "would be",
+       "were",
+       "am",
+       "will be"
+      ],
+      "answer": 1,
+      "explain": "Imaginary.",
+      "explain_ru": "Воображаемо."
+     },
+     {
+      "t": "choice",
+      "q": "I'd buy that coat if it ___ so much.",
+      "options": [
+       "wouldn't cost",
+       "won't cost",
+       "didn't cost",
+       "doesn't cost"
+      ],
+      "answer": 2,
+      "explain": "*would* → past.",
+      "explain_ru": "*would* → прошедшее."
+     },
+     {
+      "t": "choice",
+      "q": "The shop is still open. If we run, we ___ some bread.",
+      "options": [
+       "'d get",
+       "would got",
+       "got",
+       "'ll get"
+      ],
+      "answer": 3,
+      "explain": "Real → *will*.",
+      "explain_ru": "Реально → *will*."
+     },
+     {
+      "t": "typed",
+      "q": "It would be great if you ___ (can) join us.",
+      "answers": [
+       "could"
+      ],
+      "explain": "Polite: *would* + *could*.",
+      "explain_ru": "Вежливо: *would* + *could*."
+     },
+     {
+      "t": "typed",
+      "q": "If she ___ (call) this evening, I'll tell her the news.",
+      "answers": [
+       "calls"
+      ],
+      "explain": "*will* → present.",
+      "explain_ru": "*will* → настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If I were rich, I will buy a castle.",
+      "answers": [
+       "If I were rich, I'd buy a castle.",
+       "If I were rich, I would buy a castle."
+      ],
+      "explain": "*were* + *would*.",
+      "explain_ru": "*were* + *would*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If there would be no internet, people would talk more.",
+      "answers": [
+       "If there were no internet, people would talk more.",
+       "If there was no internet, people would talk more."
+      ],
+      "explain": "No *would* after *if*.",
+      "explain_ru": "После *if* нет *would*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-third",
+   "title": "Third Conditional",
+   "title_ru": "Третий тип условных предложений",
+   "desc": "Different outcomes for situations that did not happen in the past.",
+   "desc_ru": "Другой исход событий, которых в прошлом не было.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "You can't change the past",
+     "h_ru": "Прошлое не изменить",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *third conditional* to imagine a *different past*. The real past is finished, and we can't change it.",
+       "x_ru": "*Третий тип* нужен, чтобы представить *другое прошлое*. Настоящее прошлое закончилось, и изменить его нельзя."
+      },
+      {
+       "t": "table",
+       "head": [
+        "What really happened",
+        "Imagined past"
+       ],
+       "head_ru": [
+        "Что было на самом деле",
+        "Воображаемое прошлое"
+       ],
+       "x": [
+        [
+         "I didn't study. I failed.",
+         "If I *had studied*, I *would have passed*."
+        ],
+        [
+         "She took a taxi. She wasn't late.",
+         "If she *hadn't taken* a taxi, she *would have been* late."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I didn't study. I failed.",
+         "If I *had studied*, I *would have passed*."
+        ],
+        [
+         "She took a taxi. She wasn't late.",
+         "If she *hadn't taken* a taxi, she *would have been* late."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Look: everything is the opposite. A real «no» becomes «yes», a real «yes» becomes «no».",
+       "x_ru": "Обратите внимание: всё наоборот. Реальное «нет» становится «да», а реальное «да» — «нет»."
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "If part",
+        "Result"
+       ],
+       "head_ru": [
+        "Часть с if",
+        "Результат"
+       ],
+       "x": [
+        [
+         "*If* + Past Perfect (*had* + participle)",
+         "*would have* + participle"
+        ],
+        [
+         "If we *had left* earlier,",
+         "we *wouldn't have missed* the plane."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + Past Perfect (*had* + третья форма)",
+         "*would have* + третья форма"
+        ],
+        [
+         "If we *had left* earlier,",
+         "we *wouldn't have missed* the plane."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Questions: *What would you have done if you had lost your ticket?*",
+       "x_ru": "Вопросы: *What would you have done if you had lost your ticket?*"
+      }
+     ]
+    },
+    {
+     "h": "Short forms",
+     "h_ru": "Краткие формы",
+     "b": [
+      {
+       "t": "p",
+       "x": "*'d* can be *had* or *would*! *If I'd known (= had), I'd have come (= would).* The word after it helps: a participle → *had*, *have* → *would*.",
+       "x_ru": "*'d* — это и *had*, и *would*! *If I'd known (= had), I'd have come (= would).* Поможет следующее слово: третья форма → *had*, *have* → *would*."
+      }
+     ]
+    },
+    {
+     "h": "Could have and might have",
+     "h_ru": "Could have и might have",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "If you had asked, I *could have helped*. (I would have been able to)",
+        "If they had played better, they *might have won*. (maybe)"
+       ],
+       "tr": [
+        "Если бы ты попросил, я смог бы помочь.",
+        "Если бы они играли лучше, они, может быть, выиграли бы."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "I wish I had",
+     "h_ru": "I wish I had",
+     "b": [
+      {
+       "t": "p",
+       "x": "For regrets about the past use *I wish* + Past Perfect: *I wish I had listened to you* («Жаль, что я тебя не послушал»). *If only* is stronger: *If only I hadn't said that!*",
+       "x_ru": "О сожалении о прошлом: *I wish* + Past Perfect: *I wish I had listened to you* («Жаль, что я тебя не послушал»). *If only* сильнее: *If only I hadn't said that!*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If I would have known, I would have come.",
+         "If I had known, I would have come.",
+         "No *would* after *if*.",
+         "После *if* нет *would*."
+        ],
+        [
+         "If she had came, we would have met.",
+         "If she had come, we would have met.",
+         "Participle: *come*.",
+         "Третья форма: *come*."
+        ],
+        [
+         "If I had seen you, I would said hello.",
+         "If I had seen you, I would have said hello.",
+         "*would have* + participle.",
+         "*would have* + третья форма."
+        ],
+        [
+         "If we didn't get lost yesterday, we would have arrived on time.",
+         "If we hadn't got lost yesterday, we would have arrived on time.",
+         "Past → *hadn't got*.",
+         "Прошлое → *hadn't got*."
+        ],
+        [
+         "I wish I didn't buy it last week.",
+         "I wish I hadn't bought it last week.",
+         "Regret about the past.",
+         "Сожаление о прошлом."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*If* + *had done*, *would have done*.",
+        "It never happened: a different past.",
+        "*could have, might have* are possible in the result.",
+        "*I wish I had done* = regret."
+       ],
+       "x_ru": [
+        "*If* + *had done*, *would have done*.",
+        "Этого не было: другое прошлое.",
+        "В результате возможны *could have, might have*.",
+        "*I wish I had done* = сожаление."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-third-p1",
+     "title": "Practice 1: Forms",
+     "title_ru": "Практика 1: Формы",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "If I ___ (hear) the alarm, I would have got up.",
+       "answers": [
+        "had heard",
+        "'d heard"
+       ],
+       "explain": "Past Perfect after *if*.",
+       "explain_ru": "После *if* — Past Perfect."
+      },
+      {
+       "t": "typed",
+       "q": "If you had told me, I ___ (help) you. (use would)",
+       "answers": [
+        "would have helped",
+        "'d have helped",
+        "would've helped"
+       ],
+       "explain": "*would have* + participle.",
+       "explain_ru": "*would have* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "We would have won if our best player ___ (not / break) his leg.",
+       "answers": [
+        "hadn't broken",
+        "had not broken"
+       ],
+       "explain": "*hadn't* + participle.",
+       "explain_ru": "*hadn't* + третья форма."
+      },
+      {
+       "t": "choice",
+       "q": "If they ___ a map, they wouldn't have got lost.",
+       "options": [
+        "had taken",
+        "would have taken",
+        "took",
+        "had took"
+       ],
+       "answer": 0,
+       "explain": "*had taken*.",
+       "explain_ru": "*had taken*."
+      },
+      {
+       "t": "choice",
+       "q": "What would you ___ if the plane had been cancelled?",
+       "options": [
+        "did",
+        "had done",
+        "done",
+        "have done"
+       ],
+       "answer": 3,
+       "explain": "*would have done*.",
+       "explain_ru": "*would have done*."
+      },
+      {
+       "t": "choice",
+       "q": "I wish I ___ that text message last night.",
+       "options": [
+        "wouldn't send",
+        "hadn't sent",
+        "didn't send",
+        "haven't sent"
+       ],
+       "answer": 1,
+       "explain": "Regret about the past.",
+       "explain_ru": "Сожаление о прошлом."
+      },
+      {
+       "t": "choice",
+       "q": "If I'd had more money, I'd have bought it. Here the first 'd means ___ .",
+       "options": [
+        "should",
+        "did",
+        "had",
+        "would"
+       ],
+       "answer": 2,
+       "explain": "*If I had had…, I would have bought…*",
+       "explain_ru": "*If I had had…, I would have bought…*"
+      }
+     ]
+    },
+    {
+     "id": "cond-third-p2",
+     "title": "Practice 2: What really happened?",
+     "title_ru": "Практика 2: Что было на самом деле?",
+     "intro_ru": "Выбор ответа, пропуски, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, gap-fill, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"If he hadn't called, I would have forgotten.\" What happened?",
+       "options": [
+        "He didn't call, but I remembered.",
+        "He didn't call, and I forgot.",
+        "He called, and I remembered.",
+        "He called, but I forgot."
+       ],
+       "answer": 2,
+       "explain": "Everything is the opposite.",
+       "explain_ru": "Всё наоборот."
+      },
+      {
+       "t": "typed",
+       "q": "Make a third conditional: I didn't see the sign, so I didn't stop. → If I ___ the sign, I would have stopped.",
+       "answers": [
+        "had seen",
+        "'d seen"
+       ],
+       "explain": "*didn't see* → *had seen*.",
+       "explain_ru": "*didn't see* → *had seen*."
+      },
+      {
+       "t": "typed",
+       "q": "Make a third conditional: She was ill, so she missed the concert. → If she hadn't been ill, she ___ the concert.",
+       "answers": [
+        "wouldn't have missed",
+        "would not have missed"
+       ],
+       "explain": "*missed* → *wouldn't have missed*.",
+       "explain_ru": "*missed* → *wouldn't have missed*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If I would have seen her, I would have told her.",
+       "answers": [
+        "If I had seen her, I would have told her.",
+        "If I'd seen her, I would have told her.",
+        "If I'd seen her, I'd have told her."
+       ],
+       "explain": "*If I had seen*.",
+       "explain_ru": "*If I had seen*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you had asked me, I would helped.",
+       "answers": [
+        "If you had asked me, I would have helped.",
+        "If you had asked me, I'd have helped.",
+        "If you'd asked me, I would have helped."
+       ],
+       "explain": "*would have helped*.",
+       "explain_ru": "*would have helped*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если бы я знал, я бы пришёл. (вчера)»",
+       "answers": [
+        "If I had known, I would have come.",
+        "If I'd known, I'd have come.",
+        "If I'd known, I would have come.",
+        "If I had known, I'd have come.",
+        "I would have come if I had known.",
+        "I'd have come if I'd known.",
+        "I would have come if I'd known."
+       ],
+       "ai": true,
+       "explain": "*If I had known, I would have come.*",
+       "explain_ru": "*If I had known, I would have come.*"
+      },
+      {
+       "t": "write",
+       "q": "Think of an important day in your life. How would your life have been different? Write four or five sentences.",
+       "model": "If I hadn't gone to that summer camp, I wouldn't have met my best friend. If we hadn't met, I would never have started playing the guitar. If my teacher hadn't helped me, I might have stopped after a month. I wish I had started earlier!",
+       "explain": "Check: *had done* and *would have done*.",
+       "explain_ru": "Проверьте: *had done* и *would have done*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If you ___ your umbrella, you wouldn't have got wet.",
+      "options": [
+       "took",
+       "would take",
+       "had taken",
+       "have taken"
+      ],
+      "answer": 2,
+      "explain": "*had taken*.",
+      "explain_ru": "*had taken*."
+     },
+     {
+      "t": "choice",
+      "q": "They ___ the prize if they had finished first.",
+      "options": [
+       "will have won",
+       "would won",
+       "had won",
+       "would have won"
+      ],
+      "answer": 3,
+      "explain": "*would have won*.",
+      "explain_ru": "*would have won*."
+     },
+     {
+      "t": "choice",
+      "q": "\"If it hadn't rained, we would have gone out.\" Did they go out?",
+      "options": [
+       "Maybe",
+       "No",
+       "Yes",
+       "Not yet"
+      ],
+      "answer": 1,
+      "explain": "It rained, and they stayed in.",
+      "explain_ru": "Шёл дождь, они остались дома."
+     },
+     {
+      "t": "choice",
+      "q": "If only I ___ more careful with your camera! It's broken now.",
+      "options": [
+       "would be",
+       "had been",
+       "have been",
+       "was"
+      ],
+      "answer": 1,
+      "explain": "Regret about the past.",
+      "explain_ru": "Сожаление о прошлом."
+     },
+     {
+      "t": "typed",
+      "q": "If I ___ (not / lose) my phone, I would have called you.",
+      "answers": [
+       "hadn't lost",
+       "had not lost"
+      ],
+      "explain": "*hadn't lost*.",
+      "explain_ru": "*hadn't lost*."
+     },
+     {
+      "t": "typed",
+      "q": "If the driver had been faster, he might ___ (win).",
+      "answers": [
+       "have won"
+      ],
+      "explain": "*might have won*.",
+      "explain_ru": "*might have won*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If we had went by train, we would have arrived earlier.",
+      "answers": [
+       "If we had gone by train, we would have arrived earlier.",
+       "If we'd gone by train, we would have arrived earlier."
+      ],
+      "explain": "Participle: *gone*.",
+      "explain_ru": "Третья форма: *gone*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I wish I would have studied harder at school.",
+      "answers": [
+       "I wish I had studied harder at school.",
+       "I wish I'd studied harder at school."
+      ],
+      "explain": "*I wish I had*.",
+      "explain_ru": "*I wish I had*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-mixed",
+   "title": "Mixed Conditionals",
+   "title_ru": "Смешанные условные предложения",
+   "desc": "Past conditions with present results, and present conditions with past results.",
+   "desc_ru": "Условие в прошлом с результатом сейчас и условие в настоящем с результатом в прошлом.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Two times in one sentence",
+     "h_ru": "Два времени в одном предложении",
+     "b": [
+      {
+       "t": "p",
+       "x": "Sometimes the condition and the result happen at *different times*. Then we mix the second and the third conditional.",
+       "x_ru": "Иногда условие и результат относятся к *разному времени*. Тогда мы смешиваем второй и третий тип."
+      }
+     ]
+    },
+    {
+     "h": "Type A: past → now",
+     "h_ru": "Тип A: прошлое → сейчас",
+     "b": [
+      {
+       "t": "p",
+       "x": "Something in the *past* has a result *now*.",
+       "x_ru": "Событие в *прошлом* даёт результат *сейчас*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "If part (past)",
+        "Result (now)"
+       ],
+       "head_ru": [
+        "Условие (прошлое)",
+        "Результат (сейчас)"
+       ],
+       "x": [
+        [
+         "*If* + *had* + participle",
+         "*would* + base verb"
+        ],
+        [
+         "If I *had slept* last night,",
+         "I *wouldn't be* tired now."
+        ],
+        [
+         "If she *had taken* that job,",
+         "she*'d live* in London now."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + *had* + третья форма",
+         "*would* + начальная форма"
+        ],
+        [
+         "If I *had slept* last night,",
+         "I *wouldn't be* tired now."
+        ],
+        [
+         "If she *had taken* that job,",
+         "she*'d live* in London now."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Type B: always → past",
+     "h_ru": "Тип B: всегда → прошлое",
+     "b": [
+      {
+       "t": "p",
+       "x": "Something *generally true* about a person had a result in the *past*.",
+       "x_ru": "Что-то, что верно о человеке *вообще*, дало результат в *прошлом*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "If part (general)",
+        "Result (past)"
+       ],
+       "head_ru": [
+        "Условие (вообще)",
+        "Результат (прошлое)"
+       ],
+       "x": [
+        [
+         "*If* + Past Simple",
+         "*would have* + participle"
+        ],
+        [
+         "If I *weren't* afraid of flying,",
+         "I *would have gone* with you last year."
+        ],
+        [
+         "If he *spoke* Spanish,",
+         "he *would have understood* the joke."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If* + Past Simple",
+         "*would have* + третья форма"
+        ],
+        [
+         "If I *weren't* afraid of flying,",
+         "I *would have gone* with you last year."
+        ],
+        [
+         "If he *spoke* Spanish,",
+         "he *would have understood* the joke."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Look for time words. *Now, today, at the moment* → *would do*. *Yesterday, last year, then* → *would have done*.",
+       "x_ru": "Ищите слова времени. *Now, today, at the moment* → *would do*. *Yesterday, last year, then* → *would have done*."
+      }
+     ]
+    },
+    {
+     "h": "From facts to a mixed conditional",
+     "h_ru": "От фактов к смешанному типу",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Fact",
+        "Mixed conditional"
+       ],
+       "head_ru": [
+        "Факт",
+        "Смешанный тип"
+       ],
+       "x": [
+        [
+         "I didn't bring a coat. I'm cold.",
+         "If I *had brought* a coat, I *wouldn't be* cold."
+        ],
+        [
+         "He isn't careful. He broke the vase.",
+         "If he *were* careful, he *wouldn't have broken* the vase."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I didn't bring a coat. I'm cold.",
+         "If I *had brought* a coat, I *wouldn't be* cold."
+        ],
+        [
+         "He isn't careful. He broke the vase.",
+         "If he *were* careful, he *wouldn't have broken* the vase."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Ask two questions: When was the condition? When is the result? Then choose each form *separately*.",
+       "x_ru": "Задайте два вопроса: когда условие? когда результат? И выберите каждую форму *отдельно*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If I had eaten breakfast, I wouldn't have been hungry now.",
+         "If I had eaten breakfast, I wouldn't be hungry now.",
+         "*now* → *would be*.",
+         "*now* → *would be*."
+        ],
+        [
+         "If she was born in Spain, she would speak Spanish now.",
+         "If she had been born in Spain, she would speak Spanish now.",
+         "Birth is in the past → *had been*.",
+         "Рождение в прошлом → *had been*."
+        ],
+        [
+         "If I am taller, I would have become a pilot.",
+         "If I were taller, I would have become a pilot.",
+         "Generally not true → *were*.",
+         "Вообще не так → *were*."
+        ],
+        [
+         "If he hadn't lost his job, he would still working there.",
+         "If he hadn't lost his job, he would still be working there.",
+         "*would be* + *-ing*.",
+         "*would be* + *-ing*."
+        ],
+        [
+         "If I would have saved money, I'd be rich now.",
+         "If I had saved money, I'd be rich now.",
+         "No *would* after *if*.",
+         "После *if* нет *would*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Past → now: *If I had done…, I would do…*",
+        "General → past: *If I did…, I would have done…*",
+        "Time words show the right form.",
+        "Choose the form for each part separately."
+       ],
+       "x_ru": [
+        "Прошлое → сейчас: *If I had done…, I would do…*",
+        "Вообще → прошлое: *If I did…, I would have done…*",
+        "Слова времени подсказывают форму.",
+        "Выбирайте форму для каждой части отдельно."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-mixed-p1",
+     "title": "Practice 1: Now or then?",
+     "title_ru": "Практика 1: Сейчас или тогда?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "If I hadn't missed the bus, I ___ at work now.",
+       "options": [
+        "had been",
+        "would have been",
+        "will be",
+        "would be"
+       ],
+       "answer": 3,
+       "explain": "*now* → *would be*.",
+       "explain_ru": "*now* → *would be*."
+      },
+      {
+       "t": "choice",
+       "q": "If he ___ so shy, he would have spoken to her at the party.",
+       "options": [
+        "weren't",
+        "hadn't",
+        "wouldn't be",
+        "isn't"
+       ],
+       "answer": 0,
+       "explain": "He is shy in general → *weren't*.",
+       "explain_ru": "Он вообще застенчив → *weren't*."
+      },
+      {
+       "t": "choice",
+       "q": "If you ___ that sandwich yesterday, you wouldn't feel ill today.",
+       "options": [
+        "wouldn't eat",
+        "hadn't eaten",
+        "didn't eat",
+        "haven't eaten"
+       ],
+       "answer": 1,
+       "explain": "Yesterday → *hadn't eaten*.",
+       "explain_ru": "Вчера → *hadn't eaten*."
+      },
+      {
+       "t": "choice",
+       "q": "If we liked cold weather, we ___ to Norway last winter.",
+       "options": [
+        "had gone",
+        "would have gone",
+        "will go",
+        "would go"
+       ],
+       "answer": 1,
+       "explain": "*last winter* → *would have gone*.",
+       "explain_ru": "*last winter* → *would have gone*."
+      },
+      {
+       "t": "typed",
+       "q": "If they had bought that house, they ___ (live) next to us now. (use would)",
+       "answers": [
+        "would live",
+        "'d live",
+        "would be living",
+        "'d be living"
+       ],
+       "explain": "Result now.",
+       "explain_ru": "Результат сейчас."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (have) a car, I would have driven you to the airport yesterday.",
+       "answers": [
+        "had"
+       ],
+       "explain": "I don't have a car in general.",
+       "explain_ru": "Машины у меня вообще нет."
+      },
+      {
+       "t": "typed",
+       "q": "If I ___ (learn) to swim as a child, I wouldn't be afraid of water now.",
+       "answers": [
+        "had learned",
+        "had learnt",
+        "'d learned",
+        "'d learnt"
+       ],
+       "explain": "Childhood = past → *had learned*.",
+       "explain_ru": "Детство = прошлое → *had learned*."
+      }
+     ]
+    },
+    {
+     "id": "cond-mixed-p2",
+     "title": "Practice 2: Facts and errors",
+     "title_ru": "Практика 2: Факты и ошибки",
+     "intro_ru": "Выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"If I had saved the file, I wouldn't be so angry.\" What is true?",
+       "options": [
+        "I saved the file, and I'm calm.",
+        "I'm saving the file now.",
+        "I was angry last year.",
+        "I didn't save the file, and I'm angry now."
+       ],
+       "answer": 3,
+       "explain": "Past condition, present result.",
+       "explain_ru": "Условие в прошлом, результат сейчас."
+      },
+      {
+       "t": "typed",
+       "q": "Make a mixed conditional: She didn't study medicine. She isn't a doctor now. → If she had studied medicine, she ___ a doctor now.",
+       "answers": [
+        "would be",
+        "'d be",
+        "might be",
+        "could be"
+       ],
+       "explain": "Now → *would be*.",
+       "explain_ru": "Сейчас → *would be*."
+      },
+      {
+       "t": "typed",
+       "q": "Make a mixed conditional: I'm not good at maths. I didn't become an engineer. → If I ___ good at maths, I would have become an engineer.",
+       "answers": [
+        "were",
+        "was"
+       ],
+       "explain": "General fact → *were*.",
+       "explain_ru": "Общий факт → *were*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If you had listened to me, you wouldn't have been in trouble now.",
+       "answers": [
+        "If you had listened to me, you wouldn't be in trouble now.",
+        "If you'd listened to me, you wouldn't be in trouble now."
+       ],
+       "explain": "*now* → *wouldn't be*.",
+       "explain_ru": "*now* → *wouldn't be*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If I wasn't forgotten my keys this morning, I'd be at home now.",
+       "answers": [
+        "If I hadn't forgotten my keys this morning, I'd be at home now.",
+        "If I hadn't forgotten my keys this morning, I would be at home now."
+       ],
+       "explain": "*hadn't forgotten*.",
+       "explain_ru": "*hadn't forgotten*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nMy parents moved to Canada in 2005. If they ___ (stay) in Kazan, I ___ (not / speak) English so well now. And if my English ___ (not / be) so good, I wouldn't have got my job last month.",
+       "a": [
+        [
+         "had stayed",
+         "'d stayed"
+        ],
+        [
+         "wouldn't speak",
+         "would not speak"
+        ],
+        [
+         "weren't",
+         "wasn't",
+         "were not",
+         "was not"
+        ]
+       ],
+       "explain": "Past condition → now; general fact → past result.",
+       "explain_ru": "Условие в прошлом → сейчас; общий факт → результат в прошлом."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если бы я вчера лёг спать раньше, я бы не был таким уставшим сейчас.»",
+       "answers": [
+        "If I had gone to bed earlier yesterday, I wouldn't be so tired now.",
+        "If I'd gone to bed earlier yesterday, I wouldn't be so tired now.",
+        "If I had gone to bed earlier last night, I wouldn't be so tired now.",
+        "I wouldn't be so tired now if I had gone to bed earlier yesterday."
+       ],
+       "ai": true,
+       "explain": "*had gone* + *wouldn't be*.",
+       "explain_ru": "*had gone* + *wouldn't be*."
+      },
+      {
+       "t": "write",
+       "q": "How did past events make your life what it is now? And how did your character change past events? Write four or five mixed conditionals.",
+       "model": "If my mum hadn't bought me a piano, I wouldn't be a music student now. If we hadn't moved, I would still live by the sea. If I were braver, I would have joined the theatre club last year. If I weren't so stubborn, I would have given up long ago.",
+       "explain": "Choose the form for each time.",
+       "explain_ru": "Выберите форму для каждого времени."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "If I had brought my glasses, I ___ the screen now.",
+      "options": [
+       "had seen",
+       "can see",
+       "could have seen",
+       "could see"
+      ],
+      "answer": 3,
+      "explain": "Now → *could see*.",
+      "explain_ru": "Сейчас → *could see*."
+     },
+     {
+      "t": "choice",
+      "q": "If Olga weren't so kind, she ___ us last weekend.",
+      "options": [
+       "won't help",
+       "hadn't helped",
+       "wouldn't help",
+       "wouldn't have helped"
+      ],
+      "answer": 3,
+      "explain": "*last weekend* → *would have*.",
+      "explain_ru": "*last weekend* → *would have*."
+     },
+     {
+      "t": "choice",
+      "q": "We'd be on the beach now if the flight ___ cancelled.",
+      "options": [
+       "wouldn't be",
+       "isn't",
+       "hadn't been",
+       "wasn't being"
+      ],
+      "answer": 2,
+      "explain": "Past event → *hadn't been*.",
+      "explain_ru": "Событие в прошлом → *hadn't been*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence links the past with the present?",
+      "options": [
+       "If I had won, I'd have cried.",
+       "If I won, I'd be famous.",
+       "If I had won, I'd be famous now.",
+       "If I win, I'll be famous."
+      ],
+      "answer": 2,
+      "explain": "*had won* + *would be now*.",
+      "explain_ru": "*had won* + *would be now*."
+     },
+     {
+      "t": "typed",
+      "q": "If he ___ (not / break) his leg last week, he would be playing today.",
+      "answers": [
+       "hadn't broken",
+       "had not broken"
+      ],
+      "explain": "Past → *hadn't broken*.",
+      "explain_ru": "Прошлое → *hadn't broken*."
+     },
+     {
+      "t": "typed",
+      "q": "If I ___ (know) how to cook, I would have made dinner last night.",
+      "answers": [
+       "knew"
+      ],
+      "explain": "General fact → *knew*.",
+      "explain_ru": "Общий факт → *knew*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If you had charged your phone, it would have worked now.",
+      "answers": [
+       "If you had charged your phone, it would work now.",
+       "If you'd charged your phone, it would work now.",
+       "If you had charged your phone, it would be working now."
+      ],
+      "explain": "*now* → *would work*.",
+      "explain_ru": "*now* → *would work*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: If she would be more organised, she wouldn't have lost the tickets.",
+      "answers": [
+       "If she were more organised, she wouldn't have lost the tickets.",
+       "If she was more organised, she wouldn't have lost the tickets."
+      ],
+      "explain": "*If she were*.",
+      "explain_ru": "*If she were*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-but-for",
+   "title": "But For, Even If and Other Alternatives",
+   "title_ru": "But for, even if и другие альтернативы",
+   "desc": "More advanced ways to express conditions and exceptions.",
+   "desc_ru": "Более сложные способы выразить условия и исключения.",
+   "level": "B2–C1",
+   "sections": [
+    {
+     "h": "Beyond if",
+     "h_ru": "Не только if",
+     "b": [
+      {
+       "t": "p",
+       "x": "Good writers don't start every condition with *if*. Here are the most useful alternatives.",
+       "x_ru": "Хорошие авторы не начинают каждое условие с *if*. Вот самые полезные альтернативы."
+      }
+     ]
+    },
+    {
+     "h": "But for",
+     "h_ru": "But for",
+     "b": [
+      {
+       "t": "p",
+       "x": "*But for* + noun = «если бы не». It's formal and goes with *would (have)*.",
+       "x_ru": "*But for* + существительное = «если бы не». Это формально и сочетается с *would (have)*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*But for* your help, I would have failed.",
+        "*But for* the traffic, we'd be there now."
+       ],
+       "tr": [
+        "Если бы не твоя помощь, я бы провалился.",
+        "Если бы не пробки, мы были бы уже там."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "In conversation people say *if it weren't for* (now) or *if it hadn't been for* (past): *If it hadn't been for you, I would have got lost.*",
+       "x_ru": "В разговоре говорят *if it weren't for* (сейчас) или *if it hadn't been for* (в прошлом): *If it hadn't been for you, I would have got lost.*"
+      }
+     ]
+    },
+    {
+     "h": "Even if and even though",
+     "h_ru": "Even if и even though",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "even if",
+        "even though"
+       ],
+       "head_ru": [
+        "even if",
+        "even though"
+       ],
+       "x": [
+        [
+         "a condition: maybe it's true, maybe not",
+         "a fact: it *is* true"
+        ],
+        [
+         "I'll go *even if* it rains. (nobody knows)",
+         "I went *even though* it was raining. (it was)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "условие: может, так, а может, нет",
+         "факт: это *действительно* так"
+        ],
+        [
+         "I'll go *even if* it rains. (даже если)",
+         "I went *even though* it was raining. (хотя)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Otherwise",
+     "h_ru": "Otherwise",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Otherwise* means «иначе, в противном случае». It starts a new part after the condition: *Leave now. Otherwise, you'll miss the train.*",
+       "x_ru": "*Otherwise* значит «иначе, в противном случае». Слово начинает новую часть после условия: *Leave now. Otherwise, you'll miss the train.*"
+      }
+     ]
+    },
+    {
+     "h": "Suppose, what if, whether",
+     "h_ru": "Suppose, what if, whether",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Expression",
+        "Use",
+        "Example"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Употребление",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*Suppose / Supposing*",
+         "let's imagine",
+         "*Suppose* you lost your job. What would you do?"
+        ],
+        [
+         "*What if*",
+         "a question or a worry",
+         "*What if* nobody comes?"
+        ],
+        [
+         "*whether … or not*",
+         "the result is the same",
+         "We're leaving *whether* you're ready *or not*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*Suppose / Supposing*",
+         "представим",
+         "*Suppose* you lost your job. What would you do?"
+        ],
+        [
+         "*What if*",
+         "вопрос или опасение",
+         "*What if* nobody comes?"
+        ],
+        [
+         "*whether … or not*",
+         "результат один и тот же",
+         "We're leaving *whether* you're ready *or not*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After *suppose* the past makes the idea less real, as in the second conditional: *Suppose you won a million…*",
+       "x_ru": "После *suppose* прошедшее время делает идею менее реальной, как во втором типе: *Suppose you won a million…*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "But for you helped me, I would have failed.",
+         "But for your help, I would have failed.",
+         "*But for* + noun.",
+         "*But for* + существительное."
+        ],
+        [
+         "Even it rains, we'll play.",
+         "Even if it rains, we'll play.",
+         "*even if*.",
+         "*even if*."
+        ],
+        [
+         "I'll go even though it rains tomorrow. (maybe it won't)",
+         "I'll go even if it rains tomorrow.",
+         "Not a fact → *even if*.",
+         "Не факт → *even if*."
+        ],
+        [
+         "Hurry up, otherwise we would be late.",
+         "Hurry up, otherwise we'll be late.",
+         "A real future → *will*.",
+         "Реальное будущее → *will*."
+        ],
+        [
+         "If it weren't for the doctor last year, he would have died.",
+         "If it hadn't been for the doctor last year, he would have died.",
+         "Past → *hadn't been for*.",
+         "Прошлое → *hadn't been for*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*But for* + noun, *would (have)*.",
+        "*even if* = a condition; *even though* = a fact.",
+        "*otherwise* = if not.",
+        "*Suppose…? What if…?* = let's imagine."
+       ],
+       "x_ru": [
+        "*But for* + существительное, *would (have)*.",
+        "*even if* = условие; *even though* = факт.",
+        "*otherwise* = иначе.",
+        "*Suppose…? What if…?* = представим."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-but-for-p1",
+     "title": "Practice 1: Choose the expression",
+     "title_ru": "Практика 1: Выберите выражение",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ the rope, he would have fallen.",
+       "options": [
+        "Even if",
+        "But for",
+        "Otherwise",
+        "Unless"
+       ],
+       "answer": 1,
+       "explain": "*But for* + noun.",
+       "explain_ru": "*But for* + существительное."
+      },
+      {
+       "t": "choice",
+       "q": "She won't change her mind ___ you beg her.",
+       "options": [
+        "even if",
+        "otherwise",
+        "even though",
+        "but for"
+       ],
+       "answer": 0,
+       "explain": "Maybe you'll beg → *even if*.",
+       "explain_ru": "Может, будешь умолять → *even if*."
+      },
+      {
+       "t": "choice",
+       "q": "He passed ___ he hadn't studied at all.",
+       "options": [
+        "even if",
+        "but for",
+        "even though",
+        "whether"
+       ],
+       "answer": 2,
+       "explain": "A fact → *even though*.",
+       "explain_ru": "Факт → *even though*."
+      },
+      {
+       "t": "choice",
+       "q": "Put the milk in the fridge; ___ , it will go bad.",
+       "options": [
+        "but for",
+        "otherwise",
+        "unless",
+        "even if"
+       ],
+       "answer": 1,
+       "explain": "= if you don't.",
+       "explain_ru": "= иначе."
+      },
+      {
+       "t": "choice",
+       "q": "___ you could live anywhere. Where would you go?",
+       "options": [
+        "But for",
+        "Whether",
+        "Suppose",
+        "Otherwise"
+       ],
+       "answer": 2,
+       "explain": "Let's imagine.",
+       "explain_ru": "Представим."
+      },
+      {
+       "t": "choice",
+       "q": "The show will go on ___ the star is well or not.",
+       "options": [
+        "whether",
+        "even",
+        "if",
+        "unless"
+       ],
+       "answer": 0,
+       "explain": "*whether … or not*.",
+       "explain_ru": "*whether … or not*."
+      },
+      {
+       "t": "typed",
+       "q": "If it ___ (not / be) for my grandmother, I would never have learned to knit.",
+       "answers": [
+        "hadn't been",
+        "had not been"
+       ],
+       "explain": "Past: *hadn't been for*.",
+       "explain_ru": "Прошлое: *hadn't been for*."
+      }
+     ]
+    },
+    {
+     "id": "cond-but-for-p2",
+     "title": "Practice 2: Transform and correct",
+     "title_ru": "Практика 2: Преобразуйте и исправьте",
+     "intro_ru": "Пропуски, выбор ответа, исправление ошибок, перевод и письменное задание.",
+     "intro": "Gap-fill, multiple choice, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Rewrite with \"but for\": If the storm hadn't come, we would have arrived on time. → ___ the storm, we would have arrived on time.",
+       "answers": [
+        "But for"
+       ],
+       "explain": "*But for* + noun.",
+       "explain_ru": "*But for* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: Take a map. If you don't, you'll get lost. → Take a map; ___ , you'll get lost. (one word, o…)",
+       "answers": [
+        "otherwise"
+       ],
+       "explain": "*otherwise* = if not.",
+       "explain_ru": "*otherwise* = иначе."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'll marry him even if my parents are against it.\" What do we know?",
+       "options": [
+        "The parents are against it.",
+        "The wedding was last year.",
+        "The parents may or may not agree.",
+        "The parents are happy."
+       ],
+       "answer": 2,
+       "explain": "*even if* = maybe.",
+       "explain_ru": "*even if* = возможно."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: But for he was brave, the child would have drowned.",
+       "answers": [
+        "But for his bravery, the child would have drowned.",
+        "But for his courage, the child would have drowned."
+       ],
+       "explain": "*But for* + noun.",
+       "explain_ru": "*But for* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Even I had a ticket, I wouldn't go.",
+       "answers": [
+        "Even if I had a ticket, I wouldn't go.",
+        "Even if I had a ticket, I would not go."
+       ],
+       "explain": "*even if*.",
+       "explain_ru": "*even if*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если бы не ты, я бы опоздал.»",
+       "answers": [
+        "But for you, I would have been late.",
+        "If it hadn't been for you, I would have been late.",
+        "If it hadn't been for you, I'd have been late.",
+        "If it weren't for you, I would have been late.",
+        "But for you, I'd have been late.",
+        "If not for you, I would have been late."
+       ],
+       "ai": true,
+       "explain": "*But for you* / *If it hadn't been for you*.",
+       "explain_ru": "*But for you* / *If it hadn't been for you*."
+      },
+      {
+       "t": "write",
+       "q": "Who or what has helped you most in your studies? Write five sentences with but for, if it hadn't been for, even if, otherwise and suppose.",
+       "model": "But for my older sister, I would never have started learning English. If it hadn't been for her old books, I would have been bored every summer. I study every day; otherwise, I forget words quickly. I'll take the exam this year even if I don't feel ready. Suppose I failed. I would simply try again.",
+       "explain": "Check: *but for* + noun.",
+       "explain_ru": "Проверьте: *but for* + существительное."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ his seat belt, he would have been badly hurt.",
+      "options": [
+       "Unless",
+       "But for",
+       "Even though",
+       "What if"
+      ],
+      "answer": 1,
+      "explain": "*But for* + noun.",
+      "explain_ru": "*But for* + существительное."
+     },
+     {
+      "t": "choice",
+      "q": "I wouldn't eat snails ___ you paid me.",
+      "options": [
+       "even though",
+       "but for",
+       "otherwise",
+       "even if"
+      ],
+      "answer": 3,
+      "explain": "Imaginary condition.",
+      "explain_ru": "Воображаемое условие."
+     },
+     {
+      "t": "choice",
+      "q": "We must save water; ___ , there won't be enough for everyone.",
+      "options": [
+       "unless",
+       "suppose",
+       "otherwise",
+       "even if"
+      ],
+      "answer": 2,
+      "explain": "= if we don't.",
+      "explain_ru": "= иначе."
+     },
+     {
+      "t": "choice",
+      "q": "___ the lift stops? — Press the red button.",
+      "options": [
+       "Otherwise",
+       "But for",
+       "What if",
+       "Even though"
+      ],
+      "answer": 2,
+      "explain": "A worry.",
+      "explain_ru": "Опасение."
+     },
+     {
+      "t": "typed",
+      "q": "If it ___ (not / be) for your phone call last night, I would have forgotten.",
+      "answers": [
+       "hadn't been",
+       "had not been"
+      ],
+      "explain": "Past.",
+      "explain_ru": "Прошлое."
+     },
+     {
+      "t": "typed",
+      "q": "I'm going to tell her ___ you like it or not.",
+      "answers": [
+       "whether"
+      ],
+      "explain": "*whether … or not*.",
+      "explain_ru": "*whether … or not*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She went to work even if she was very ill yesterday.",
+      "answers": [
+       "She went to work even though she was very ill yesterday."
+      ],
+      "explain": "A fact → *even though*.",
+      "explain_ru": "Факт → *even though*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: But for you called, I would have slept all day.",
+      "answers": [
+       "But for your call, I would have slept all day.",
+       "If you hadn't called, I would have slept all day."
+      ],
+      "explain": "*But for* + noun.",
+      "explain_ru": "*But for* + существительное."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond-inverted",
+   "title": "Inverted Conditionals",
+   "title_ru": "Условные предложения с инверсией",
+   "desc": "Formal conditional sentences without if, such as Had I known.",
+   "desc_ru": "Формальные условные предложения без if, например Had I known.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "If disappears",
+     "h_ru": "If исчезает",
+     "b": [
+      {
+       "t": "p",
+       "x": "In formal English we can remove *if* and put the auxiliary verb *before the subject*. The meaning doesn't change, only the style.",
+       "x_ru": "В формальном английском можно убрать *if* и поставить вспомогательный глагол *перед подлежащим*. Смысл не меняется, меняется только стиль."
+      },
+      {
+       "t": "table",
+       "head": [
+        "With if",
+        "Without if"
+       ],
+       "head_ru": [
+        "С if",
+        "Без if"
+       ],
+       "x": [
+        [
+         "*If I had known*, I would have come.",
+         "*Had I known*, I would have come."
+        ],
+        [
+         "*If I were* you, I would accept.",
+         "*Were I* you, I would accept."
+        ],
+        [
+         "*If you should need* help, call us.",
+         "*Should you need* help, call us."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*If I had known*, I would have come.",
+         "*Had I known*, I would have come."
+        ],
+        [
+         "*If I were* you, I would accept.",
+         "*Were I* you, I would accept."
+        ],
+        [
+         "*If you should need* help, call us.",
+         "*Should you need* help, call us."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Had: the third conditional",
+     "h_ru": "Had: третий тип",
+     "b": [
+      {
+       "t": "p",
+       "x": "This is the most common one. The verb after the subject is a *participle*.",
+       "x_ru": "Это самый частый вариант. После подлежащего стоит *третья форма*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Had we left* earlier, we would have caught the train.",
+        "*Had she not told* me, I would never have guessed."
+       ],
+       "tr": [
+        "Выйди мы раньше, мы бы успели на поезд.",
+        "Не скажи она мне, я бы никогда не догадался."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In the negative *not* stands alone after the subject: *Had I not seen it…* (never *Hadn't I seen it…*).",
+       "x_ru": "В отрицании *not* стоит отдельно после подлежащего: *Had I not seen it…* (никогда *Hadn't I seen it…*)."
+      }
+     ]
+    },
+    {
+     "h": "Were: the second conditional",
+     "h_ru": "Were: второй тип",
+     "b": [
+      {
+       "t": "p",
+       "x": "Use *were* for all persons. With other verbs use *were + subject + to*.",
+       "x_ru": "*Were* — для всех лиц. С другими глаголами: *were + подлежащее + to*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Were he* here, he would agree.",
+        "*Were the company to close*, 500 people would lose their jobs."
+       ],
+       "tr": [
+        "Будь он здесь, он бы согласился.",
+        "Закройся компания, 500 человек потеряли бы работу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Should: the first conditional",
+     "h_ru": "Should: первый тип",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Should* here means «если вдруг», not «следует». It is polite and very common in letters.",
+       "x_ru": "*Should* здесь значит «если вдруг», а не «следует». Это вежливо и очень часто встречается в письмах."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Should you have* any questions, please contact me.",
+        "*Should anything change*, we will inform you."
+       ],
+       "tr": [
+        "Если у вас возникнут вопросы, свяжитесь со мной.",
+        "Если что-либо изменится, мы вам сообщим."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian has the same idea: «*Знай* я об этом…», «*Будь* я на твоём месте…». The verb comes first, and «если» disappears!",
+       "x_ru": "В русском есть та же идея: «*Знай* я об этом…», «*Будь* я на твоём месте…». Глагол выходит вперёд, а «если» исчезает!"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If had I known, I would have helped.",
+         "Had I known, I would have helped.",
+         "No *if* with inversion.",
+         "С инверсией *if* не нужен."
+        ],
+        [
+         "Hadn't she called, we would have left.",
+         "Had she not called, we would have left.",
+         "*not* after the subject.",
+         "*not* после подлежащего."
+        ],
+        [
+         "Should you to need anything, ask me.",
+         "Should you need anything, ask me.",
+         "*Should* + subject + base verb.",
+         "*Should* + подлежащее + начальная форма."
+        ],
+        [
+         "Was I you, I would refuse.",
+         "Were I you, I would refuse.",
+         "Only *were*.",
+         "Только *were*."
+        ],
+        [
+         "Had I knew, I would have come.",
+         "Had I known, I would have come.",
+         "Participle: *known*.",
+         "Третья форма: *known*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*Had I done…* = If I had done…",
+        "*Were I… / Were he to do…* = If I were… / If he did…",
+        "*Should you need…* = If you need…",
+        "Formal style; *not* after the subject."
+       ],
+       "x_ru": [
+        "*Had I done…* = If I had done…",
+        "*Were I… / Were he to do…* = If I were… / If he did…",
+        "*Should you need…* = If you need…",
+        "Формальный стиль; *not* после подлежащего."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "cond-inverted-p1",
+     "title": "Practice 1: Rewrite without if",
+     "title_ru": "Практика 1: Перепишите без if",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "If I had seen the email, I would have replied. → ___ the email, I would have replied.",
+       "answers": [
+        "Had I seen"
+       ],
+       "explain": "*Had* + subject + participle.",
+       "explain_ru": "*Had* + подлежащее + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "If you should change your mind, let us know. → ___ your mind, let us know.",
+       "answers": [
+        "Should you change"
+       ],
+       "explain": "*Should you change*.",
+       "explain_ru": "*Should you change*."
+      },
+      {
+       "t": "typed",
+       "q": "If she were here, she would help. → ___ here, she would help.",
+       "answers": [
+        "Were she"
+       ],
+       "explain": "*Were she here*.",
+       "explain_ru": "*Were she here*."
+      },
+      {
+       "t": "typed",
+       "q": "If they had not arrived in time, the ship would have left. → ___ in time, the ship would have left.",
+       "answers": [
+        "Had they not arrived"
+       ],
+       "explain": "*not* after the subject.",
+       "explain_ru": "*not* после подлежащего."
+      },
+      {
+       "t": "choice",
+       "q": "___ the prices to rise, fewer people would buy houses.",
+       "options": [
+        "Were",
+        "Would",
+        "Had",
+        "Should"
+       ],
+       "answer": 0,
+       "explain": "*Were … to rise*.",
+       "explain_ru": "*Were … to rise*."
+      },
+      {
+       "t": "choice",
+       "q": "___ you require further information, please write to us.",
+       "options": [
+        "Should",
+        "Would",
+        "Had",
+        "Were"
+       ],
+       "answer": 0,
+       "explain": "Polite: *Should you require*.",
+       "explain_ru": "Вежливо: *Should you require*."
+      },
+      {
+       "t": "choice",
+       "q": "___ he studied law, he would have become a judge.",
+       "options": [
+        "Had",
+        "If",
+        "Were",
+        "Should"
+       ],
+       "answer": 0,
+       "explain": "*studied* is a participle → *Had*.",
+       "explain_ru": "*studied* — третья форма → *Had*."
+      }
+     ]
+    },
+    {
+     "id": "cond-inverted-p2",
+     "title": "Practice 2: Style, errors and letters",
+     "title_ru": "Практика 2: Стиль, ошибки и письма",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, порядок слов, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, word order, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Where would you most probably read \"Should you wish to cancel, please call us\"?",
+       "options": [
+        "in a comic book",
+        "in a chat about football",
+        "in a message from a little brother",
+        "in an e-mail from a hotel"
+       ],
+       "answer": 3,
+       "explain": "Polite and formal.",
+       "explain_ru": "Вежливо и формально."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If had we known about the strike, we would have stayed at home.",
+       "answers": [
+        "Had we known about the strike, we would have stayed at home.",
+        "If we had known about the strike, we would have stayed at home."
+       ],
+       "explain": "No *if* with inversion.",
+       "explain_ru": "С инверсией *if* не нужен."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Hadn't it rained, the fire would have spread.",
+       "answers": [
+        "Had it not rained, the fire would have spread.",
+        "If it hadn't rained, the fire would have spread."
+       ],
+       "explain": "*Had it not rained*.",
+       "explain_ru": "*Had it not rained*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the formal letter with had, were or should.\nDear Mr Brown, thank you for your order. ___ we known about the date earlier, we would have sent the goods last week. ___ you have any questions, please call our office. ___ there to be another delay, we would return your money at once.",
+       "a": [
+        "Had",
+        "Should",
+        "Were"
+       ],
+       "explain": "Third, first and second type.",
+       "explain_ru": "Третий, первый и второй тип."
+      },
+      {
+       "t": "order",
+       "answer": "Had I known the truth, I would never have agreed.",
+       "explain": "*Had I known*.",
+       "explain_ru": "*Had I known*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Если вам понадобится помощь, позвоните нам. (Should…)»",
+       "answers": [
+        "Should you need help, call us.",
+        "Should you need help, please call us.",
+        "Should you need any help, call us.",
+        "Should you need any help, please call us.",
+        "Should you need help, phone us.",
+        "Should you require help, call us."
+       ],
+       "ai": true,
+       "explain": "*Should you need*.",
+       "explain_ru": "*Should you need*."
+      },
+      {
+       "t": "write",
+       "q": "You work for a language school. Write a short formal letter (4–6 sentences) to a student who missed the beginning of a course. Use had, were and should without if.",
+       "model": "Dear Ms Orlova, we are sorry that you could not attend the first lesson. Had you informed us earlier, we would have offered you another group. Were you to miss more than three classes, you would not receive a certificate. Should you need any materials, please write to our office. We look forward to seeing you on Monday.",
+       "explain": "Check: auxiliary + subject, no *if*.",
+       "explain_ru": "Проверьте: вспомогательный глагол + подлежащее, без *if*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ I been more careful, this wouldn't have happened.",
+      "options": [
+       "Should",
+       "Had",
+       "Were",
+       "If"
+      ],
+      "answer": 1,
+      "explain": "*been* → *Had*.",
+      "explain_ru": "*been* → *Had*."
+     },
+     {
+      "t": "choice",
+      "q": "___ I in your position, I would sign the contract.",
+      "options": [
+       "Were",
+       "Should",
+       "Had",
+       "Was"
+      ],
+      "answer": 0,
+      "explain": "*Were I*.",
+      "explain_ru": "*Were I*."
+     },
+     {
+      "t": "choice",
+      "q": "___ you see anything unusual, inform the guard.",
+      "options": [
+       "Should",
+       "Had",
+       "Were",
+       "Would"
+      ],
+      "answer": 0,
+      "explain": "*Should you see*.",
+      "explain_ru": "*Should you see*."
+     },
+     {
+      "t": "choice",
+      "q": "Had they ___ us, we would have prepared a room.",
+      "options": [
+       "told",
+       "tells",
+       "telling",
+       "tell"
+      ],
+      "answer": 0,
+      "explain": "Participle after *Had they*.",
+      "explain_ru": "После *Had they* — третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "Rewrite without \"if\": If I had not met you, I would be lonely. → ___ you, I would be lonely.",
+      "answers": [
+       "Had I not met"
+      ],
+      "explain": "*Had I not met*.",
+      "explain_ru": "*Had I not met*."
+     },
+     {
+      "t": "typed",
+      "q": "Were the bridge ___ (collapse), the village would be cut off.",
+      "answers": [
+       "to collapse"
+      ],
+      "explain": "*Were* + subject + *to*.",
+      "explain_ru": "*Were* + подлежащее + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Should you will have any problems, call me.",
+      "answers": [
+       "Should you have any problems, call me.",
+       "If you have any problems, call me."
+      ],
+      "explain": "*Should you have*.",
+      "explain_ru": "*Should you have*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Had she took the medicine, she would feel better now.",
+      "answers": [
+       "Had she taken the medicine, she would feel better now."
+      ],
+      "explain": "Participle: *taken*.",
+      "explain_ru": "Третья форма: *taken*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "conditionals-test-1",
+   "kind": "test",
+   "title": "Test 1: Real Conditions",
+   "title_ru": "Тест 1: реальные условия",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, word order and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, порядок слов и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "cond-zero",
+    "cond-first",
+    "cond-when-if"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "If you ___ onions, your eyes water.",
+     "options": [
+      "will cut",
+      "cutting",
+      "cut",
+      "to cut"
+     ],
+     "answer": 2,
+     "explain": "A fact → present.",
+     "explain_ru": "Факт → настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "If we don't leave now, we ___ the beginning.",
+     "options": [
+      "missing",
+      "'ll to miss",
+      "'ll miss",
+      "missed"
+     ],
+     "answer": 2,
+     "explain": "Future result.",
+     "explain_ru": "Будущий результат."
+    },
+    {
+     "t": "choice",
+     "q": "___ I'm eighteen next month, I'll have a big party.",
+     "options": [
+      "When",
+      "If",
+      "Until",
+      "Unless"
+     ],
+     "answer": 0,
+     "explain": "Certain.",
+     "explain_ru": "Точно."
+    },
+    {
+     "t": "choice",
+     "q": "She'll be angry if you ___ her birthday.",
+     "options": [
+      "forgets",
+      "forget",
+      "forgot to",
+      "will forget"
+     ],
+     "answer": 1,
+     "explain": "After *if*: present.",
+     "explain_ru": "После *if* — настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "If anyone ___ , say I'm busy.",
+     "options": [
+      "calling",
+      "will call",
+      "call",
+      "calls"
+     ],
+     "answer": 3,
+     "explain": "*anyone* → *calls*.",
+     "explain_ru": "*anyone* → *calls*."
+    },
+    {
+     "t": "typed",
+     "q": "What ___ (you / do) if nobody comes to your party? (future)",
+     "answers": [
+      "will you do",
+      "are you going to do"
+     ],
+     "explain": "*What will you do…?*",
+     "explain_ru": "*What will you do…?*"
+    },
+    {
+     "t": "typed",
+     "q": "I always feel better if I ___ (go) for a run.",
+     "answers": [
+      "go"
+     ],
+     "explain": "A habit.",
+     "explain_ru": "Привычка."
+    },
+    {
+     "t": "typed",
+     "q": "Stay in bed until you ___ (feel) better.",
+     "answers": [
+      "feel"
+     ],
+     "explain": "Present after *until*.",
+     "explain_ru": "После *until* — настоящее."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If the bus won't come, we'll walk.",
+     "answers": [
+      "If the bus doesn't come, we'll walk.",
+      "If the bus doesn't come, we will walk."
+     ],
+     "explain": "*doesn't*, not *won't*.",
+     "explain_ru": "*doesn't*, а не *won't*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Butter melt if you leave it in the sun.",
+     "answers": [
+      "Butter melts if you leave it in the sun."
+     ],
+     "explain": "*butter* → *melts*.",
+     "explain_ru": "*butter* → *melts*."
+    },
+    {
+     "t": "order",
+     "answer": "If you see a snake, don't touch it.",
+     "explain": "*If* + present, instruction.",
+     "explain_ru": "*If* + Present, указание."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Если он позвонит, скажи мне.»",
+     "answers": [
+      "If he calls, tell me.",
+      "If he phones, tell me.",
+      "Tell me if he calls.",
+      "If he calls, let me know.",
+      "If he rings, tell me."
+     ],
+     "ai": true,
+     "explain": "*If he calls*.",
+     "explain_ru": "*If he calls*."
+    }
+   ]
+  },
+  {
+   "id": "conditionals-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Conditionals So Far",
+   "title_ru": "Промежуточный экзамен: условные предложения, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "cond-zero",
+    "cond-first",
+    "cond-when-if",
+    "cond-unless",
+    "cond-second",
+    "cond-first-second"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "If you ___ paper, it burns.",
+     "options": [
+      "light",
+      "will light",
+      "lights",
+      "lit to"
+     ],
+     "answer": 0,
+     "explain": "A fact → present.",
+     "explain_ru": "Факт → настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "I'll bring a torch ___ the lights go out.",
+     "options": [
+      "as long as",
+      "unless",
+      "provided",
+      "in case"
+     ],
+     "answer": 3,
+     "explain": "To be ready.",
+     "explain_ru": "На всякий случай."
+    },
+    {
+     "t": "choice",
+     "q": "We won't get tickets ___ we book today.",
+     "options": [
+      "unless",
+      "as long as",
+      "in case",
+      "if"
+     ],
+     "answer": 0,
+     "explain": "= if we don't book.",
+     "explain_ru": "= если не забронируем."
+    },
+    {
+     "t": "choice",
+     "q": "If I ___ his address, I'd write to him.",
+     "options": [
+      "would know",
+      "will know",
+      "know",
+      "knew"
+     ],
+     "answer": 3,
+     "explain": "*would* → past.",
+     "explain_ru": "*would* → прошедшее."
+    },
+    {
+     "t": "choice",
+     "q": "___ the sun goes down, it gets cold in the desert.",
+     "options": [
+      "When",
+      "Until",
+      "In case",
+      "Unless"
+     ],
+     "answer": 0,
+     "explain": "Always happens.",
+     "explain_ru": "Происходит всегда."
+    },
+    {
+     "t": "choice",
+     "q": "If you ___ your room, you can go to the cinema.",
+     "options": [
+      "will clean",
+      "would clean",
+      "cleaned to",
+      "clean"
+     ],
+     "answer": 3,
+     "explain": "Real condition → present.",
+     "explain_ru": "Реальное условие → настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "My uncle ___ in a smaller house if he didn't have five children.",
+     "options": [
+      "lived",
+      "would live",
+      "lives",
+      "will live"
+     ],
+     "answer": 1,
+     "explain": "Imaginary → *would*.",
+     "explain_ru": "Воображаемо → *would*."
+    },
+    {
+     "t": "choice",
+     "q": "You may enter ___ that you show your card.",
+     "options": [
+      "provided",
+      "in case",
+      "unless",
+      "as long"
+     ],
+     "answer": 0,
+     "explain": "*provided that*.",
+     "explain_ru": "*provided that*."
+    },
+    {
+     "t": "typed",
+     "q": "If the baby ___ (wake) up, I'll give her some milk.",
+     "answers": [
+      "wakes"
+     ],
+     "explain": "Present after *if*.",
+     "explain_ru": "После *if* — настоящее."
+    },
+    {
+     "t": "typed",
+     "q": "If I ___ (not / have) to work, I'd travel all year.",
+     "answers": [
+      "didn't have",
+      "did not have"
+     ],
+     "explain": "Imaginary → past.",
+     "explain_ru": "Воображаемо → прошедшее."
+    },
+    {
+     "t": "typed",
+     "q": "I'll love you as ___ as I live.",
+     "answers": [
+      "long"
+     ],
+     "explain": "*as long as*.",
+     "explain_ru": "*as long as*."
+    },
+    {
+     "t": "typed",
+     "q": "Would it be all right if I ___ (pay) tomorrow?",
+     "answers": [
+      "paid"
+     ],
+     "explain": "Polite: *would* + past.",
+     "explain_ru": "Вежливо: *would* + прошедшее."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Call me when you'll get home.",
+     "answers": [
+      "Call me when you get home."
+     ],
+     "explain": "Present after *when*.",
+     "explain_ru": "После *when* — настоящее."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If I would have a car, I'd drive you home.",
+     "answers": [
+      "If I had a car, I'd drive you home.",
+      "If I had a car, I would drive you home."
+     ],
+     "explain": "No *would* after *if*.",
+     "explain_ru": "После *if* нет *would*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Unless you don't eat, you'll be hungry later.",
+     "answers": [
+      "Unless you eat, you'll be hungry later.",
+      "If you don't eat, you'll be hungry later."
+     ],
+     "explain": "*unless* = if not.",
+     "explain_ru": "*unless* = если не."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Если бы я был тобой, я бы не покупал это.»",
+     "answers": [
+      "If I were you, I wouldn't buy it.",
+      "If I were you, I wouldn't buy this.",
+      "If I were you, I would not buy it.",
+      "If I was you, I wouldn't buy it.",
+      "If I were you, I wouldn't buy that.",
+      "I wouldn't buy it if I were you."
+     ],
+     "ai": true,
+     "explain": "*If I were you, I wouldn't…*",
+     "explain_ru": "*If I were you, I wouldn't…*"
+    }
+   ]
+  },
+  {
+   "id": "conditionals-test-2",
+   "kind": "test",
+   "title": "Test 2: Unreal Past",
+   "title_ru": "Тест 2: нереальное прошлое",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after mini-topics 7–8. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 7–8. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "cond-third",
+    "cond-mixed"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "If I ___ you were in hospital, I would have visited you.",
+     "options": [
+      "would know",
+      "knew",
+      "had known",
+      "have known"
+     ],
+     "answer": 2,
+     "explain": "Past Perfect.",
+     "explain_ru": "Past Perfect."
+    },
+    {
+     "t": "choice",
+     "q": "If she hadn't won the scholarship, she ___ here now.",
+     "options": [
+      "wouldn't have studied",
+      "hadn't studied",
+      "wouldn't be studying",
+      "won't study"
+     ],
+     "answer": 2,
+     "explain": "*now* → *would be*.",
+     "explain_ru": "*now* → *would be*."
+    },
+    {
+     "t": "choice",
+     "q": "You ___ the exam if you had read the instructions.",
+     "options": [
+      "might passed",
+      "may pass",
+      "might have passed",
+      "might had passed"
+     ],
+     "answer": 2,
+     "explain": "*might have passed*.",
+     "explain_ru": "*might have passed*."
+    },
+    {
+     "t": "choice",
+     "q": "\"If we had booked earlier, we would have paid less.\" What is true?",
+     "options": [
+      "They booked late and paid more.",
+      "They didn't pay at all.",
+      "They will book early.",
+      "They booked early and paid less."
+     ],
+     "answer": 0,
+     "explain": "The opposite is true.",
+     "explain_ru": "На самом деле всё наоборот."
+    },
+    {
+     "t": "choice",
+     "q": "If I ___ a better swimmer, I would have jumped in to help him.",
+     "options": [
+      "have been",
+      "would be",
+      "am",
+      "were"
+     ],
+     "answer": 3,
+     "explain": "General fact → *were*.",
+     "explain_ru": "Общий факт → *were*."
+    },
+    {
+     "t": "typed",
+     "q": "If the weather ___ (be) better last Sunday, we would have had a barbecue.",
+     "answers": [
+      "had been",
+      "'d been"
+     ],
+     "explain": "*had been*.",
+     "explain_ru": "*had been*."
+    },
+    {
+     "t": "typed",
+     "q": "I wish I ___ (not / eat) that fish last night.",
+     "answers": [
+      "hadn't eaten",
+      "had not eaten"
+     ],
+     "explain": "Regret about the past.",
+     "explain_ru": "Сожаление о прошлом."
+    },
+    {
+     "t": "typed",
+     "q": "If you had gone to the dentist last month, your tooth ___ (not / hurt) now. (use would)",
+     "answers": [
+      "wouldn't hurt",
+      "would not hurt",
+      "wouldn't be hurting"
+     ],
+     "explain": "Result now.",
+     "explain_ru": "Результат сейчас."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If they had leave earlier, they would have caught the train.",
+     "answers": [
+      "If they had left earlier, they would have caught the train.",
+      "If they'd left earlier, they would have caught the train."
+     ],
+     "explain": "Participle: *left*.",
+     "explain_ru": "Третья форма: *left*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If you would have asked, I'd have told you.",
+     "answers": [
+      "If you had asked, I'd have told you.",
+      "If you'd asked, I'd have told you.",
+      "If you had asked, I would have told you."
+     ],
+     "explain": "No *would* after *if*.",
+     "explain_ru": "После *if* нет *would*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Жаль, что я не поехал с тобой. (I wish…)»",
+     "answers": [
+      "I wish I had gone with you.",
+      "I wish I'd gone with you.",
+      "I wish I had come with you.",
+      "I wish I'd come with you."
+     ],
+     "ai": true,
+     "explain": "*I wish I had gone*.",
+     "explain_ru": "*I wish I had gone*."
+    }
+   ]
+  },
+  {
+   "id": "conditionals-final",
+   "kind": "final",
+   "title": "Final Exam: Conditionals",
+   "title_ru": "Итоговый экзамен: условные предложения",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, dialogue completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, диалог, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 10",
+   "afterLabel_ru": "После мини-темы 10",
+   "note": "Recommended after all 10 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (10). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "If you ___ sugar in hot tea, it disappears.",
+     "options": [
+      "putting",
+      "would put",
+      "put",
+      "will put"
+     ],
+     "answer": 2,
+     "explain": "A fact.",
+     "explain_ru": "Факт."
+    },
+    {
+     "t": "choice",
+     "q": "If the doctor ___ late, we'll have to wait.",
+     "options": [
+      "would be",
+      "is",
+      "were",
+      "will be"
+     ],
+     "answer": 1,
+     "explain": "*will* in the result → present.",
+     "explain_ru": "*will* в результате → настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "___ I retire, I'll move to the countryside. I have two years left.",
+     "options": [
+      "Unless",
+      "In case",
+      "If",
+      "When"
+     ],
+     "answer": 3,
+     "explain": "Certain → *when*.",
+     "explain_ru": "Точно → *when*."
+    },
+    {
+     "t": "choice",
+     "q": "The dog won't bite you ___ you pull its tail.",
+     "options": [
+      "in case",
+      "unless",
+      "if",
+      "provided"
+     ],
+     "answer": 1,
+     "explain": "= if you don't.",
+     "explain_ru": "= если не."
+    },
+    {
+     "t": "choice",
+     "q": "I'd go swimming if the water ___ warmer.",
+     "options": [
+      "is",
+      "will be",
+      "would be",
+      "were"
+     ],
+     "answer": 3,
+     "explain": "*would* → past.",
+     "explain_ru": "*would* → прошедшее."
+    },
+    {
+     "t": "choice",
+     "q": "If she ___ the letter, she would have cried.",
+     "options": [
+      "had read",
+      "has read",
+      "read",
+      "would read"
+     ],
+     "answer": 0,
+     "explain": "Third type.",
+     "explain_ru": "Третий тип."
+    },
+    {
+     "t": "choice",
+     "q": "If I hadn't left my wallet at home, I ___ you a coffee now.",
+     "options": [
+      "bought",
+      "will buy",
+      "would buy",
+      "would have bought"
+     ],
+     "answer": 2,
+     "explain": "*now* → *would buy*.",
+     "explain_ru": "*now* → *would buy*."
+    },
+    {
+     "t": "choice",
+     "q": "I don't know the ticket price yet, but I'll go to the match ___ it's expensive.",
+     "options": [
+      "but for",
+      "even though",
+      "even if",
+      "otherwise"
+     ],
+     "answer": 2,
+     "explain": "The price isn't known → *even if*.",
+     "explain_ru": "Цена неизвестна → *even if*."
+    },
+    {
+     "t": "choice",
+     "q": "___ his quick reaction, there would have been an accident.",
+     "options": [
+      "Provided",
+      "Unless",
+      "Even if",
+      "But for"
+     ],
+     "answer": 3,
+     "explain": "*But for* + noun.",
+     "explain_ru": "*But for* + существительное."
+    },
+    {
+     "t": "choice",
+     "q": "___ we taken the other road, we would be home by now.",
+     "options": [
+      "Were",
+      "If",
+      "Should",
+      "Had"
+     ],
+     "answer": 3,
+     "explain": "*taken* → *Had*.",
+     "explain_ru": "*taken* → *Had*."
+    },
+    {
+     "t": "typed",
+     "q": "If you ___ (not / wear) sunscreen, you'll get burnt.",
+     "answers": [
+      "don't wear",
+      "do not wear"
+     ],
+     "explain": "First type.",
+     "explain_ru": "Первый тип."
+    },
+    {
+     "t": "typed",
+     "q": "I'll keep the receipt in ___ I need to return the shoes.",
+     "answers": [
+      "case"
+     ],
+     "explain": "*in case*.",
+     "explain_ru": "*in case*."
+    },
+    {
+     "t": "typed",
+     "q": "What ___ (you / say) if a journalist called you right now? (use would)",
+     "answers": [
+      "would you say"
+     ],
+     "explain": "Second type.",
+     "explain_ru": "Второй тип."
+    },
+    {
+     "t": "typed",
+     "q": "I wish my neighbours ___ (not / play) the drums every night.",
+     "answers": [
+      "didn't play",
+      "did not play",
+      "wouldn't play"
+     ],
+     "explain": "*I wish* + past.",
+     "explain_ru": "*I wish* + прошедшее."
+    },
+    {
+     "t": "typed",
+     "q": "They wouldn't have got lost if they ___ (ask) a policeman.",
+     "answers": [
+      "had asked",
+      "'d asked"
+     ],
+     "explain": "Third type.",
+     "explain_ru": "Третий тип."
+    },
+    {
+     "t": "typed",
+     "q": "Rewrite without \"if\": If you should need a room, please book early. → ___ a room, please book early.",
+     "answers": [
+      "Should you need"
+     ],
+     "explain": "Inversion with *should*.",
+     "explain_ru": "Инверсия с *should*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We'll have a party if she'll win.",
+     "answers": [
+      "We'll have a party if she wins.",
+      "We will have a party if she wins."
+     ],
+     "explain": "No *will* after *if*.",
+     "explain_ru": "После *if* нет *will*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If I were you, I will say sorry.",
+     "answers": [
+      "If I were you, I'd say sorry.",
+      "If I were you, I would say sorry."
+     ],
+     "explain": "*were* + *would*.",
+     "explain_ru": "*were* + *would*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: If he had drove more slowly, he wouldn't have crashed.",
+     "answers": [
+      "If he had driven more slowly, he wouldn't have crashed.",
+      "If he'd driven more slowly, he wouldn't have crashed."
+     ],
+     "explain": "Participle: *driven*.",
+     "explain_ru": "Третья форма: *driven*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue.\nA: You look awful! What happened?\nB: I didn't sleep. If my neighbours ___ (not / have) a party last night, I ___ (be) fine now.\nA: If I ___ (be) you, I'd talk to them.\nB: I will. If they ___ (do) it again tonight, I'll call the police!",
+     "a": [
+      [
+       "hadn't had",
+       "had not had"
+      ],
+      [
+       "would be",
+       "'d be"
+      ],
+      [
+       "were",
+       "was"
+      ],
+      "do"
+     ],
+     "dlg": true,
+     "explain": "Mixed, second and first type.",
+     "explain_ru": "Смешанный, второй и первый тип."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Если бы мы вышли раньше, мы бы не опоздали.»",
+     "answers": [
+      "If we had left earlier, we wouldn't have been late.",
+      "If we'd left earlier, we wouldn't have been late.",
+      "We wouldn't have been late if we had left earlier.",
+      "If we had left earlier, we would not have been late.",
+      "If we had gone out earlier, we wouldn't have been late."
+     ],
+     "ai": true,
+     "explain": "Third type.",
+     "explain_ru": "Третий тип."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Что бы ты сделал, если бы выиграл миллион?»",
+     "answers": [
+      "What would you do if you won a million?",
+      "What would you do if you won a million dollars?",
+      "If you won a million, what would you do?"
+     ],
+     "ai": true,
+     "explain": "Second type.",
+     "explain_ru": "Второй тип."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about a decision in your life. What would have happened if you had chosen differently? What would your life be like now? What will you do if you have to choose again?",
+     "model": "Last year I chose to study design instead of economics. If I had chosen economics, my parents would have been happier. But if I had listened to them, I would be bored now. If I were an economist, I'd spend all day with numbers. Unless something changes, I'll finish my course in two years. If I get a good offer, I'll move to another city. Even if I don't, I won't regret my choice.",
+     "explain": "Check the forms for past, present and future.",
+     "explain_ru": "Проверьте формы для прошлого, настоящего и будущего."
+    }
+   ]
+  }
+ ]
+}

@@ -515,6 +515,166 @@
           "level": "B2–C1"
         }
       ]
+    },
+    {
+      "id": "modal-verbs",
+      "title": "Modal Verbs and Expressions",
+      "title_ru": "Модальные глаголы и выражения",
+      "desc": "Can, could, must, have to, should, may, might, and modal perfects.",
+      "desc_ru": "Can, could, must, have to, should, may, might и модальные глаголы с have done.",
+      "icon": "info",
+      "file": "grammar/modal-verbs.json",
+      "lessons": [
+        {
+          "id": "mv-can",
+          "title": "Can and Can't",
+          "title_ru": "Can и can't",
+          "level": "A1"
+        },
+        {
+          "id": "mv-requests",
+          "title": "Can and Could for Requests",
+          "title_ru": "Can и could в просьбах",
+          "level": "A2"
+        },
+        {
+          "id": "mv-must",
+          "title": "Must and Mustn't",
+          "title_ru": "Must и mustn't",
+          "level": "A2"
+        },
+        {
+          "id": "mv-have-to",
+          "title": "Have To and Don't Have To",
+          "title_ru": "Have to и don't have to",
+          "level": "A2"
+        },
+        {
+          "id": "mv-should",
+          "title": "Should and Shouldn't",
+          "title_ru": "Should и shouldn't",
+          "level": "A2"
+        },
+        {
+          "id": "mv-may-might",
+          "title": "May, Might and Could",
+          "title_ru": "May, might и could",
+          "level": "A2–B1"
+        },
+        {
+          "id": "mv-must-have-should",
+          "title": "Must vs Have To vs Should",
+          "title_ru": "Must, have to или should",
+          "level": "B1"
+        },
+        {
+          "id": "mv-mustnt-donthaveto",
+          "title": "Mustn't vs Don't Have To",
+          "title_ru": "Mustn't или don't have to",
+          "level": "B1"
+        },
+        {
+          "id": "mv-able-need",
+          "title": "Be Able To and Need To",
+          "title_ru": "Be able to и need to",
+          "level": "B1"
+        },
+        {
+          "id": "mv-deduction-present",
+          "title": "Deduction in the Present",
+          "title_ru": "Предположения о настоящем",
+          "level": "B1"
+        },
+        {
+          "id": "mv-perfects",
+          "title": "Modal Perfects",
+          "title_ru": "Модальные глаголы + have done",
+          "level": "B2"
+        },
+        {
+          "id": "mv-neednt-have",
+          "title": "Needn't Have vs Didn't Need To",
+          "title_ru": "Needn't have или didn't need to",
+          "level": "B2"
+        },
+        {
+          "id": "mv-advanced",
+          "title": "Advanced Modality",
+          "title_ru": "Сложная модальность",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals and Hypothetical Language",
+      "title_ru": "Условные предложения и гипотетическая речь",
+      "desc": "If-sentences from zero to third, mixed and inverted conditionals.",
+      "desc_ru": "Предложения с if: от нулевого типа до третьего, смешанные и инверсия.",
+      "icon": "branch",
+      "file": "grammar/conditionals.json",
+      "lessons": [
+        {
+          "id": "cond-zero",
+          "title": "Zero Conditional",
+          "title_ru": "Нулевой тип условных предложений",
+          "level": "A2"
+        },
+        {
+          "id": "cond-first",
+          "title": "First Conditional",
+          "title_ru": "Первый тип условных предложений",
+          "level": "A2"
+        },
+        {
+          "id": "cond-when-if",
+          "title": "When vs If",
+          "title_ru": "When или if",
+          "level": "A2"
+        },
+        {
+          "id": "cond-unless",
+          "title": "Unless, As Long As and Provided That",
+          "title_ru": "Unless, as long as и provided that",
+          "level": "B1"
+        },
+        {
+          "id": "cond-second",
+          "title": "Second Conditional",
+          "title_ru": "Второй тип условных предложений",
+          "level": "B1"
+        },
+        {
+          "id": "cond-first-second",
+          "title": "First vs Second Conditional",
+          "title_ru": "Первый или второй тип",
+          "level": "B1"
+        },
+        {
+          "id": "cond-third",
+          "title": "Third Conditional",
+          "title_ru": "Третий тип условных предложений",
+          "level": "B2"
+        },
+        {
+          "id": "cond-mixed",
+          "title": "Mixed Conditionals",
+          "title_ru": "Смешанные условные предложения",
+          "level": "B2"
+        },
+        {
+          "id": "cond-but-for",
+          "title": "But For, Even If and Other Alternatives",
+          "title_ru": "But for, even if и другие альтернативы",
+          "level": "B2–C1"
+        },
+        {
+          "id": "cond-inverted",
+          "title": "Inverted Conditionals",
+          "title_ru": "Условные предложения с инверсией",
+          "level": "C1"
+        }
+      ]
     }
   ]
 }
