@@ -1,0 +1,5069 @@
+{
+ "version": 1,
+ "id": "relative-clauses",
+ "title": "Relative and Participle Clauses",
+ "title_ru": "Относительные и причастные обороты",
+ "desc": "Learn to join two ideas in one sentence with who, which, that, whose and -ing or -ed forms.",
+ "desc_ru": "Как соединить две мысли в одном предложении с помощью who, which, that, whose и форм на -ing и -ed.",
+ "icon": "link",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Which One?",
+   "title_ru": "Который?",
+   "desc": "The words that point to the right person or thing.",
+   "desc_ru": "Слова, которые указывают на нужного человека или предмет.",
+   "lessons": [
+    "rc-defining",
+    "rc-whose-where-when",
+    "rc-object"
+   ],
+   "assess": "relative-clauses-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Extra Information and Shorter Forms",
+   "title_ru": "Дополнительная информация и короткие формы",
+   "desc": "Commas, formal prepositions and shorter clauses.",
+   "desc_ru": "Запятые, формальные предлоги и короткие обороты.",
+   "lessons": [
+    "rc-non-defining",
+    "rc-prepositions",
+    "rc-reduced"
+   ],
+   "assess": "relative-clauses-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Participle Clauses",
+   "title_ru": "Причастные обороты",
+   "desc": "Short, elegant sentences for stories and essays.",
+   "desc_ru": "Короткие изящные предложения для рассказов и эссе.",
+   "lessons": [
+    "rc-participle",
+    "rc-perfect-participle",
+    "rc-absolute"
+   ],
+   "assess": "relative-clauses-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "rc-defining",
+   "title": "Defining Relative Clauses",
+   "title_ru": "Ограничительные придаточные",
+   "desc": "Say which person or thing you mean with who, which and that.",
+   "desc_ru": "Как уточнить, о ком или о чём речь, с помощью who, which и that.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "What is it for?",
+     "h_ru": "Зачем это нужно?",
+     "b": [
+      {
+       "t": "p",
+       "x": "A relative clause answers the question *which one?* It comes right after the noun.",
+       "x_ru": "Относительное придаточное отвечает на вопрос *какой именно?* Оно стоит сразу после существительного."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I know a girl. She speaks five languages. → I know a girl *who speaks five languages*.",
+        "This is the key *which opens the garage*."
+       ],
+       "tr": [
+        "Я знаю девушку, которая говорит на пяти языках.",
+        "Это ключ, который открывает гараж."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Who, which, that",
+     "h_ru": "Who, which, that",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "Use it for",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Для чего",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*who*",
+         "people",
+         "the man *who* lives here"
+        ],
+        [
+         "*which*",
+         "things and animals",
+         "the bus *which* goes to the sea"
+        ],
+        [
+         "*that*",
+         "people and things",
+         "the man *that* lives here, the bus *that* goes to the sea"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*who*",
+         "люди",
+         "the man *who* lives here"
+        ],
+        [
+         "*which*",
+         "предметы и животные",
+         "the bus *which* goes to the sea"
+        ],
+        [
+         "*that*",
+         "люди и предметы",
+         "the man *that* lives here, the bus *that* goes to the sea"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*That* is very common in speaking. *Who* is better for people in writing.",
+       "x_ru": "*That* очень часто встречается в речи. В письме о людях лучше *who*."
+      }
+     ]
+    },
+    {
+     "h": "One subject only",
+     "h_ru": "Только одно подлежащее",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Who / which / that* replaces *he, she, it* or *they*. Don't use both!",
+       "x_ru": "*Who / which / that* заменяет *he, she, it* или *they*. Не используйте оба слова!"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "the boy *who* won (not *who he won*)",
+        "a phone *that* takes good photos (not *that it takes*)"
+       ],
+       "tr": [
+        "мальчик, который выиграл",
+        "телефон, который делает хорошие фото"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In the middle of a sentence",
+     "h_ru": "В середине предложения",
+     "b": [
+      {
+       "t": "p",
+       "x": "The clause can also stand in the middle. The main verb comes after it: *The woman who works here* is *my aunt.*",
+       "x_ru": "Придаточное может стоять и в середине. Главный глагол идёт после него: *The woman who works here* is *my aunt.*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian we say «который» for everybody. In English first ask: a person (*who*) or a thing (*which*)? And there is *no comma* here, although Russian always has one.",
+       "x_ru": "По-русски мы говорим «который» обо всех. В английском сначала спросите: человек (*who*) или предмет (*which*)? И здесь *нет запятой*, хотя в русском она всегда есть."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The people *who* live next door have a parrot.",
+        "It's a bird *that* never stops talking!",
+        "Yesterday it said a word *which* made my mum blush."
+       ],
+       "tr": [
+        "У людей, которые живут рядом, есть попугай.",
+        "Это птица, которая никогда не замолкает!",
+        "Вчера он сказал слово, от которого мама покраснела."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "the man which lives here",
+         "the man who lives here",
+         "A person → *who*.",
+         "Человек → *who*."
+        ],
+        [
+         "a girl who she sings",
+         "a girl who sings",
+         "Only one subject.",
+         "Только одно подлежащее."
+        ],
+        [
+         "The book, that I like, is old.",
+         "The book that I like is old.",
+         "No commas here.",
+         "Здесь нет запятых."
+        ],
+        [
+         "I have a friend lives in Rome.",
+         "I have a friend who lives in Rome.",
+         "You need *who*.",
+         "Нужно *who*."
+        ],
+        [
+         "the people who lives here",
+         "the people who live here",
+         "*people* = they → *live*.",
+         "*people* = they → *live*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*who* = people, *which* = things, *that* = both.",
+        "Right after the noun.",
+        "No extra *he, she, it*.",
+        "No commas."
+       ],
+       "x_ru": [
+        "*who* = люди, *which* = предметы, *that* = и то, и другое.",
+        "Сразу после существительного.",
+        "Без лишнего *he, she, it*.",
+        "Без запятых."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-defining-p1",
+     "title": "Practice 1: Who or which?",
+     "title_ru": "Практика 1: Who или which?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "A vet is a person ___ helps sick animals. (who / which)",
+       "answers": [
+        "who",
+        "that"
+       ],
+       "explain": "A person → *who*.",
+       "explain_ru": "Человек → *who*."
+      },
+      {
+       "t": "typed",
+       "q": "A fridge is a machine ___ keeps food cold. (who / which)",
+       "answers": [
+        "which",
+        "that"
+       ],
+       "explain": "A thing → *which*.",
+       "explain_ru": "Предмет → *which*."
+      },
+      {
+       "t": "choice",
+       "q": "I don't like films ___ have sad endings.",
+       "options": [
+        "who",
+        "what",
+        "they",
+        "that"
+       ],
+       "answer": 3,
+       "explain": "A thing → *that / which*.",
+       "explain_ru": "Предмет → *that / which*."
+      },
+      {
+       "t": "choice",
+       "q": "The boy ___ sits behind me is always singing.",
+       "options": [
+        "he",
+        "what",
+        "who",
+        "which"
+       ],
+       "answer": 2,
+       "explain": "A person → *who*.",
+       "explain_ru": "Человек → *who*."
+      },
+      {
+       "t": "choice",
+       "q": "Is this the train ___ to Prague?",
+       "options": [
+        "goes",
+        "that it goes",
+        "that goes",
+        "who goes"
+       ],
+       "answer": 2,
+       "explain": "*that* + verb.",
+       "explain_ru": "*that* + глагол."
+      },
+      {
+       "t": "choice",
+       "q": "The children who ___ in this house have two rabbits.",
+       "options": [
+        "living in",
+        "live",
+        "lives",
+        "they live"
+       ],
+       "answer": 1,
+       "explain": "*children* = they.",
+       "explain_ru": "*children* = they."
+      },
+      {
+       "t": "order",
+       "answer": "The woman who sold me this hat was very kind.",
+       "explain": "*who* after *the woman*.",
+       "explain_ru": "*who* после *the woman*."
+      },
+      {
+       "t": "typed",
+       "q": "Make one sentence: I met a man. He collects old clocks. → I met a man ___ old clocks.",
+       "answers": [
+        "who collects",
+        "that collects"
+       ],
+       "explain": "*who* replaces *he*.",
+       "explain_ru": "*who* заменяет *he*."
+      }
+     ]
+    },
+    {
+     "id": "rc-defining-p2",
+     "title": "Practice 2: Join and correct",
+     "title_ru": "Практика 2: Соединяем и исправляем",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I have a cousin who he plays the drums.",
+       "answers": [
+        "I have a cousin who plays the drums.",
+        "I have a cousin that plays the drums."
+       ],
+       "explain": "Only one subject.",
+       "explain_ru": "Одно подлежащее."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The shop who sells bikes is closed.",
+       "answers": [
+        "The shop which sells bikes is closed.",
+        "The shop that sells bikes is closed."
+       ],
+       "explain": "A thing.",
+       "explain_ru": "Предмет."
+      },
+      {
+       "t": "typed",
+       "q": "Join: This is the dog. It ate my shoe. → This is the dog ___ my shoe.",
+       "answers": [
+        "that ate",
+        "which ate"
+       ],
+       "explain": "*that / which* replaces *it*.",
+       "explain_ru": "*that / which* заменяет *it*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use who or which.\nA: Do you know the people ___ bought the old mill?\nB: Yes! They're the couple ___ have the red car.\nA: The car ___ makes that terrible noise?\nB: That's the one!",
+       "a": [
+        [
+         "who",
+         "that"
+        ],
+        [
+         "who",
+         "that"
+        ],
+        [
+         "which",
+         "that"
+        ]
+       ],
+       "dlg": true,
+       "explain": "People → *who*, car → *which*.",
+       "explain_ru": "Люди → *who*, машина → *which*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я знаю человека, который живёт на лодке.»",
+       "answers": [
+        "I know a man who lives on a boat.",
+        "I know a person who lives on a boat.",
+        "I know a man that lives on a boat.",
+        "I know a person that lives on a boat.",
+        "I know someone who lives on a boat."
+       ],
+       "ai": true,
+       "explain": "*who lives*.",
+       "explain_ru": "*who lives*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это автобус, который идёт в центр.»",
+       "answers": [
+        "This is the bus that goes to the centre.",
+        "This is the bus which goes to the centre.",
+        "This is the bus that goes to the city centre.",
+        "It's the bus that goes to the centre.",
+        "This is the bus that goes to the center.",
+        "This is the bus which goes to the city centre."
+       ],
+       "ai": true,
+       "explain": "*that goes*.",
+       "explain_ru": "*that goes*."
+      },
+      {
+       "t": "write",
+       "q": "Describe five people or things without saying their names. For example: It's a person who … / It's a thing that …",
+       "model": "It's a person who flies planes. It's an animal that sleeps all day and hunts at night. It's a thing which you wear on a rainy day. It's a person who never eats meat. It's a machine that washes your clothes.",
+       "explain": "Check: *who* for people, *which / that* for things.",
+       "explain_ru": "Проверьте: *who* — люди, *which / that* — предметы."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "A pilot is someone ___ flies planes.",
+      "options": [
+       "who",
+       "what",
+       "whom he",
+       "which"
+      ],
+      "answer": 0,
+      "explain": "A person.",
+      "explain_ru": "Человек."
+     },
+     {
+      "t": "choice",
+      "q": "She works for a company ___ makes toys.",
+      "options": [
+       "what",
+       "who",
+       "it",
+       "which"
+      ],
+      "answer": 3,
+      "explain": "A thing.",
+      "explain_ru": "Предмет."
+     },
+     {
+      "t": "choice",
+      "q": "The students ___ passed the test are very happy.",
+      "options": [
+       "they",
+       "who",
+       "what",
+       "which"
+      ],
+      "answer": 1,
+      "explain": "People.",
+      "explain_ru": "Люди."
+     },
+     {
+      "t": "choice",
+      "q": "I want a bag ___ big pockets.",
+      "options": [
+       "has",
+       "that has",
+       "that it has",
+       "who has"
+      ],
+      "answer": 1,
+      "explain": "*that has*.",
+      "explain_ru": "*that has*."
+     },
+     {
+      "t": "typed",
+      "q": "The man ___ fixed our roof was only twenty.",
+      "answers": [
+       "who",
+       "that"
+      ],
+      "explain": "A person.",
+      "explain_ru": "Человек."
+     },
+     {
+      "t": "typed",
+      "q": "Where is the milk ___ was in the fridge?",
+      "answers": [
+       "that",
+       "which"
+      ],
+      "explain": "A thing.",
+      "explain_ru": "Предмет."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The teacher which teaches us art is from Chile.",
+      "answers": [
+       "The teacher who teaches us art is from Chile.",
+       "The teacher that teaches us art is from Chile."
+      ],
+      "explain": "A person → *who*.",
+      "explain_ru": "Человек → *who*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: There is a café that it opens at six.",
+      "answers": [
+       "There is a café that opens at six.",
+       "There is a café which opens at six.",
+       "There's a café that opens at six."
+      ],
+      "explain": "No *it*.",
+      "explain_ru": "Без *it*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-whose-where-when",
+   "title": "Whose, Where and When",
+   "title_ru": "Whose, where и when",
+   "desc": "Describe possession, places and time.",
+   "desc_ru": "Описываем принадлежность, места и время.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Three more words",
+     "h_ru": "Ещё три слова",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "Meaning",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Значение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*whose*",
+         "his, her, its, their",
+         "a boy *whose* dog is lost"
+        ],
+        [
+         "*where*",
+         "in / at that place",
+         "the café *where* we met"
+        ],
+        [
+         "*when*",
+         "at that time",
+         "the day *when* it snowed"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*whose*",
+         "чей, у которого",
+         "a boy *whose* dog is lost"
+        ],
+        [
+         "*where*",
+         "где, в котором",
+         "the café *where* we met"
+        ],
+        [
+         "*when*",
+         "когда",
+         "the day *when* it snowed"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Whose",
+     "h_ru": "Whose",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Whose* replaces *his, her, its, their*. A noun always comes after it.",
+       "x_ru": "*Whose* заменяет *his, her, its, their*. После него всегда стоит существительное."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I know a man. *His* son is an astronaut. → I know a man *whose son* is an astronaut.",
+        "She's the writer *whose books* I love.",
+        "It's a tree *whose leaves* turn red."
+       ],
+       "tr": [
+        "Я знаю человека, чей сын — космонавт.",
+        "Это писательница, чьи книги я люблю.",
+        "Это дерево, у которого краснеют листья."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Whose* ≠ *who's*. *Who's* = *who is* or *who has*: *the boy who's singing*.",
+       "x_ru": "*Whose* ≠ *who's*. *Who's* = *who is* или *who has*: *the boy who's singing*."
+      }
+     ]
+    },
+    {
+     "h": "Where or which?",
+     "h_ru": "Where или which?",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *where* there is a full sentence: *the house where I grew up*. If the place is the subject or object, use *which / that*: *the house that has a green door*.",
+       "x_ru": "После *where* идёт полное предложение: *the house where I grew up*. Если место — подлежащее или дополнение, берём *which / that*: *the house that has a green door*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "where",
+        "which / that"
+       ],
+       "head_ru": [
+        "where",
+        "which / that"
+       ],
+       "x": [
+        [
+         "the town *where I live*",
+         "the town *that I love*"
+        ],
+        [
+         "the shop *where she works*",
+         "the shop *that sells tea*"
+        ],
+        [
+         "the hotel *where we stayed*",
+         "the hotel *that we booked*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "the town *where I live*",
+         "the town *that I love*"
+        ],
+        [
+         "the shop *where she works*",
+         "the shop *that sells tea*"
+        ],
+        [
+         "the hotel *where we stayed*",
+         "the hotel *that we booked*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "When and why",
+     "h_ru": "When и why",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use *when* after *day, year, time, moment*. We can use *why* after *reason*.",
+       "x_ru": "*When* используем после *day, year, time, moment*. После *reason* можно сказать *why*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "2020 was the year *when* we moved.",
+        "That's the reason *why* I called."
+       ],
+       "tr": [
+        "2020-й — год, когда мы переехали.",
+        "Вот причина, по которой я позвонил."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Summer is the time *when* our village wakes up.",
+        "There's a small lake *where* everybody swims.",
+        "My best friend there is Gleb, *whose* grandmother bakes the best pies."
+       ],
+       "tr": [
+        "Лето — время, когда наша деревня просыпается.",
+        "Есть озерцо, где все купаются.",
+        "Мой лучший друг там — Глеб, чья бабушка печёт лучшие пироги."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "a man who his car is red",
+         "a man whose car is red",
+         "*his* → *whose*.",
+         "*his* → *whose*."
+        ],
+        [
+         "the girl who's bike was stolen",
+         "the girl whose bike was stolen",
+         "*who's* = *who is*.",
+         "*who's* = *who is*."
+        ],
+        [
+         "the house where I live in",
+         "the house where I live",
+         "*where* already means *in it*.",
+         "*where* уже значит *in it*."
+        ],
+        [
+         "the city where I love",
+         "the city that I love",
+         "I love *it* → *that*.",
+         "I love *it* → *that*."
+        ],
+        [
+         "a woman whose the son is ill",
+         "a woman whose son is ill",
+         "No article after *whose*.",
+         "После *whose* нет артикля."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*whose* + noun, no article.",
+        "*where* = in that place.",
+        "*the town where I live*, but *the town that I love*.",
+        "*day / year … when, reason why*."
+       ],
+       "x_ru": [
+        "*whose* + существительное, без артикля.",
+        "*where* = в том месте.",
+        "*the town where I live*, но *the town that I love*.",
+        "*day / year … when, reason why*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-whose-where-when-p1",
+     "title": "Practice 1: Whose, where, when",
+     "title_ru": "Практика 1: Whose, where, when",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "That's the school ___ I learned to read.",
+       "answers": [
+        "where"
+       ],
+       "explain": "In that place → *where*.",
+       "explain_ru": "В том месте → *where*."
+      },
+      {
+       "t": "typed",
+       "q": "I have a friend ___ father is a clown.",
+       "answers": [
+        "whose"
+       ],
+       "explain": "His father → *whose father*.",
+       "explain_ru": "Его отец → *whose father*."
+      },
+      {
+       "t": "typed",
+       "q": "Do you remember the day ___ we got lost?",
+       "answers": [
+        "when",
+        "that"
+       ],
+       "explain": "Time → *when*.",
+       "explain_ru": "Время → *when*."
+      },
+      {
+       "t": "choice",
+       "q": "The girl ___ phone rang turned red.",
+       "options": [
+        "who",
+        "whose",
+        "who's",
+        "which"
+       ],
+       "answer": 1,
+       "explain": "Her phone → *whose phone*.",
+       "explain_ru": "Её телефон → *whose phone*."
+      },
+      {
+       "t": "choice",
+       "q": "The girl ___ singing is my sister.",
+       "options": [
+        "who's",
+        "which",
+        "whose",
+        "who"
+       ],
+       "answer": 0,
+       "explain": "*who is singing*.",
+       "explain_ru": "*who is singing*."
+      },
+      {
+       "t": "choice",
+       "q": "This is the park ___ has the oldest trees.",
+       "options": [
+        "when",
+        "that",
+        "where",
+        "whose"
+       ],
+       "answer": 1,
+       "explain": "The park *has* → subject → *that*.",
+       "explain_ru": "Парк *имеет* → подлежащее → *that*."
+      },
+      {
+       "t": "choice",
+       "q": "This is the park ___ I walk my dog.",
+       "options": [
+        "whose",
+        "which",
+        "where",
+        "when"
+       ],
+       "answer": 2,
+       "explain": "I walk my dog *there*.",
+       "explain_ru": "Я гуляю с собакой *там*."
+      },
+      {
+       "t": "order",
+       "answer": "I met a woman whose job is testing chocolate.",
+       "explain": "*whose job*.",
+       "explain_ru": "*whose job*."
+      }
+     ]
+    },
+    {
+     "id": "rc-whose-where-when-p2",
+     "title": "Practice 2: Join and correct",
+     "title_ru": "Практика 2: Соединяем и исправляем",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Join: He's the actor. His voice is famous. → He's the actor ___ is famous.",
+       "answers": [
+        "whose voice"
+       ],
+       "explain": "*his voice* → *whose voice*.",
+       "explain_ru": "*his voice* → *whose voice*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: This is the restaurant where we ate in yesterday.",
+       "answers": [
+        "This is the restaurant where we ate yesterday.",
+        "This is the restaurant that we ate in yesterday.",
+        "This is the restaurant we ate in yesterday.",
+        "This is the restaurant which we ate in yesterday."
+       ],
+       "explain": "*where* or *in*, not both.",
+       "explain_ru": "*where* или *in*, но не оба."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I know a boy who his mum is a judge.",
+       "answers": [
+        "I know a boy whose mum is a judge."
+       ],
+       "explain": "*whose mum*.",
+       "explain_ru": "*whose mum*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with whose, where, when or that.\nThis is a photo of the street ___ my grandparents lived. The house ___ has blue windows was theirs. The boy on the bike is Pavel, ___ father had a bakery. It was taken in the year ___ my mum was born.",
+       "a": [
+        "where",
+        [
+         "that",
+         "which"
+        ],
+        "whose",
+        [
+         "when",
+         "that"
+        ]
+       ],
+       "explain": "Place, subject, his father, time.",
+       "explain_ru": "Место, подлежащее, его отец, время."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это город, где я родился.»",
+       "answers": [
+        "This is the city where I was born.",
+        "This is the town where I was born.",
+        "It's the city where I was born.",
+        "This is the city I was born in.",
+        "It is the city where I was born.",
+        "This is the town I was born in."
+       ],
+       "ai": true,
+       "explain": "*where I was born*.",
+       "explain_ru": "*where I was born*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У меня есть друг, чья сестра живёт в Японии.»",
+       "answers": [
+        "I have a friend whose sister lives in Japan.",
+        "I've got a friend whose sister lives in Japan."
+       ],
+       "ai": true,
+       "explain": "*whose sister*.",
+       "explain_ru": "*whose sister*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: a place where …, a day when …, a person whose …, a place that …, a reason why …",
+       "model": "The library is a place where I can think. I'll never forget the day when I got my cat. I have a neighbour whose piano is older than our house. My town has a tower that leans a little. The reason why I learn English is my dream to travel.",
+       "explain": "Check: *whose* + noun, *where* + full sentence.",
+       "explain_ru": "Проверьте: *whose* + существительное, *where* + полное предложение."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The hotel ___ we stayed was near the beach.",
+      "options": [
+       "where",
+       "whose",
+       "when",
+       "which"
+      ],
+      "answer": 0,
+      "explain": "We stayed *there*.",
+      "explain_ru": "Мы жили *там*."
+     },
+     {
+      "t": "choice",
+      "q": "A widow is a woman ___ husband has died.",
+      "options": [
+       "whose",
+       "which",
+       "who's",
+       "who"
+      ],
+      "answer": 0,
+      "explain": "*whose husband*.",
+      "explain_ru": "*whose husband*."
+     },
+     {
+      "t": "choice",
+      "q": "Spring is the season ___ the birds come back.",
+      "options": [
+       "when",
+       "whose",
+       "who",
+       "where"
+      ],
+      "answer": 0,
+      "explain": "Time.",
+      "explain_ru": "Время."
+     },
+     {
+      "t": "choice",
+      "q": "I didn't like the hotel ___ you recommended.",
+      "options": [
+       "when",
+       "that",
+       "where",
+       "whose"
+      ],
+      "answer": 1,
+      "explain": "You recommended *it*.",
+      "explain_ru": "Вы порекомендовали *его*."
+     },
+     {
+      "t": "typed",
+      "q": "The people ___ house burned down are living with us.",
+      "answers": [
+       "whose"
+      ],
+      "explain": "Their house → *whose house*.",
+      "explain_ru": "Их дом → *whose house*."
+     },
+     {
+      "t": "typed",
+      "q": "Tell me the reason ___ you're so late!",
+      "answers": [
+       "why",
+       "that"
+      ],
+      "explain": "*reason why*.",
+      "explain_ru": "*reason why*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: That's the man who's wallet I found.",
+      "answers": [
+       "That's the man whose wallet I found.",
+       "That is the man whose wallet I found."
+      ],
+      "explain": "*whose wallet*.",
+      "explain_ru": "*whose wallet*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: It's a shop where sells old records.",
+      "answers": [
+       "It's a shop that sells old records.",
+       "It's a shop which sells old records.",
+       "It is a shop that sells old records."
+      ],
+      "explain": "The shop *sells* → *that*.",
+      "explain_ru": "Магазин *продаёт* → *that*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-object",
+   "title": "Object Relative Pronouns",
+   "title_ru": "Когда who, which и that можно убрать",
+   "desc": "When you can leave out who, which and that, and when you can't.",
+   "desc_ru": "Когда who, which и that можно опустить, а когда нельзя.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Subject or object?",
+     "h_ru": "Подлежащее или дополнение?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Look at the word after *who / which / that*.",
+       "x_ru": "Посмотрите на слово после *who / which / that*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "After it comes…",
+        "Example",
+        "Can we leave it out?"
+       ],
+       "head_ru": [
+        "После него стоит…",
+        "Пример",
+        "Можно убрать?"
+       ],
+       "x": [
+        [
+         "a verb (subject)",
+         "the man *who called* me",
+         "No"
+        ],
+        [
+         "a new subject: I, you, she, Tom…",
+         "the man (*who*) *I called*",
+         "Yes"
+        ]
+       ],
+       "x_ru": [
+        [
+         "глагол (подлежащее)",
+         "the man *who called* me",
+         "Нет"
+        ],
+        [
+         "новое подлежащее: I, you, she, Tom…",
+         "the man (*who*) *I called*",
+         "Да"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The film *we saw* was great. = The film *that we saw* was great.",
+        "The film *that won* the prize was great."
+       ],
+       "tr": [
+        "Фильм, который мы посмотрели, был отличным.",
+        "Фильм, который получил приз, был отличным."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In speaking, people usually leave the word out: *the book I'm reading, the food she cooks*.",
+       "x_ru": "В речи это слово обычно опускают: *the book I'm reading, the food she cooks*."
+      }
+     ]
+    },
+    {
+     "h": "No extra pronoun",
+     "h_ru": "Без лишнего местоимения",
+     "b": [
+      {
+       "t": "p",
+       "x": "The relative word (or the empty place) already means *it, him, her* or *them*. Don't repeat it.",
+       "x_ru": "Относительное слово (или пустое место) уже значит *it, him, her* или *them*. Не повторяйте его."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "the cake *I made* (not *the cake I made it*)",
+        "the people *we met* (not *the people we met them*)"
+       ],
+       "tr": [
+        "торт, который я испёк",
+        "люди, которых мы встретили"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Who or whom?",
+     "h_ru": "Who или whom?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Whom* is a formal object form: *the lawyer whom we consulted*. In everyday English say *who, that* or nothing.",
+       "x_ru": "*Whom* — формальная форма дополнения: *the lawyer whom we consulted*. В обычной речи говорите *who, that* или ничего."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian you can never drop «который». In English you often can, so a sentence such as *The phone I bought is broken* has two verbs and no *that*. Learn to notice it when you read!",
+       "x_ru": "В русском «который» убрать нельзя. В английском часто можно, поэтому в предложении *The phone I bought is broken* два глагола и нет *that*. Учитесь замечать это при чтении!"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The jacket *I ordered* came today.",
+        "But it's not the colour *I wanted*!",
+        "The woman *I spoke to* was helpful, and the one *that arrives* tomorrow will be blue."
+       ],
+       "tr": [
+        "Сегодня пришла куртка, которую я заказал.",
+        "Но это не тот цвет, который я хотел!",
+        "Женщина, с которой я говорил, помогла, и та, что придёт завтра, будет синей."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The book I read it was funny.",
+         "The book I read was funny.",
+         "No *it*.",
+         "Без *it*."
+        ],
+        [
+         "The man called you is here.",
+         "The man who called you is here.",
+         "Subject → keep *who*.",
+         "Подлежащее → *who* нужно."
+        ],
+        [
+         "The girl which I saw",
+         "The girl who I saw",
+         "A person → *who* or nothing.",
+         "Человек → *who* или ничего."
+        ],
+        [
+         "Everything what I know",
+         "Everything that I know",
+         "After *everything*: *that* or nothing.",
+         "После *everything*: *that* или ничего."
+        ],
+        [
+         "the shoes that I bought them",
+         "the shoes that I bought",
+         "No *them*.",
+         "Без *them*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*who / that* + verb: keep it.",
+        "*who / that* + I, you, she…: you can drop it.",
+        "No extra *it, him, them*.",
+        "*everything, something, all* + *that*, not *what*."
+       ],
+       "x_ru": [
+        "*who / that* + глагол: оставляем.",
+        "*who / that* + I, you, she…: можно убрать.",
+        "Без лишнего *it, him, them*.",
+        "*everything, something, all* + *that*, а не *what*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-object-p1",
+     "title": "Practice 1: Can you leave it out?",
+     "title_ru": "Практика 1: Можно убрать?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "In which sentence can you leave out \"that\"?",
+       "options": [
+        "The bus that stops here is late.",
+        "The team that won was tired.",
+        "The soup that he made was cold.",
+        "The dog that barked was huge."
+       ],
+       "answer": 2,
+       "explain": "*he made* → new subject.",
+       "explain_ru": "*he made* → новое подлежащее."
+      },
+      {
+       "t": "choice",
+       "q": "In which sentence must you keep \"who\"?",
+       "options": [
+        "The boy who we invited is here.",
+        "The boy who she likes is shy.",
+        "The boy who I met was friendly.",
+        "The boy who broke the window ran away."
+       ],
+       "answer": 3,
+       "explain": "*who broke* → subject.",
+       "explain_ru": "*who broke* → подлежащее."
+      },
+      {
+       "t": "choice",
+       "q": "Is this the song ___ ?",
+       "options": [
+        "what you wrote",
+        "you wrote it",
+        "wrote you",
+        "you wrote"
+       ],
+       "answer": 3,
+       "explain": "No *it*.",
+       "explain_ru": "Без *it*."
+      },
+      {
+       "t": "choice",
+       "q": "The scientist ___ this virus is only thirty.",
+       "options": [
+        "which discovered",
+        "who she discovered",
+        "discovered",
+        "who discovered"
+       ],
+       "answer": 3,
+       "explain": "Subject → *who*.",
+       "explain_ru": "Подлежащее → *who*."
+      },
+      {
+       "t": "choice",
+       "q": "That's all ___ I can remember.",
+       "options": [
+        "it",
+        "what",
+        "that",
+        "who"
+       ],
+       "answer": 2,
+       "explain": "*all that*.",
+       "explain_ru": "*all that*."
+      },
+      {
+       "t": "typed",
+       "q": "Leave out one word: \"The photos that you took are lovely.\" → The photos ___ are lovely.",
+       "answers": [
+        "you took"
+       ],
+       "explain": "*that* is not necessary.",
+       "explain_ru": "*that* не обязательно."
+      },
+      {
+       "t": "order",
+       "answer": "The people we met on the train were from Finland.",
+       "explain": "No *who* before *we met*.",
+       "explain_ru": "Нет *who* перед *we met*."
+      }
+     ]
+    },
+    {
+     "id": "rc-object-p2",
+     "title": "Practice 2: Correct and translate",
+     "title_ru": "Практика 2: Исправляем и переводим",
+     "intro_ru": "Исправление ошибок, пропуски, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The cake that I made it was too sweet.",
+       "answers": [
+        "The cake that I made was too sweet.",
+        "The cake I made was too sweet.",
+        "The cake which I made was too sweet."
+       ],
+       "explain": "No *it*.",
+       "explain_ru": "Без *it*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The man lives upstairs is a chef.",
+       "answers": [
+        "The man who lives upstairs is a chef.",
+        "The man that lives upstairs is a chef."
+       ],
+       "explain": "Subject → *who*.",
+       "explain_ru": "Подлежащее → *who*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Tell me everything what you saw.",
+       "answers": [
+        "Tell me everything that you saw.",
+        "Tell me everything you saw."
+       ],
+       "explain": "*everything that*.",
+       "explain_ru": "*everything that*."
+      },
+      {
+       "t": "typed",
+       "q": "Join (without who, which or that): I lost the ring. My aunt gave me it. → I lost the ring ___ me.",
+       "answers": [
+        "my aunt gave"
+       ],
+       "explain": "No *that*, no *it*.",
+       "explain_ru": "Без *that* и без *it*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Фильм, который мы посмотрели, был скучным.»",
+       "answers": [
+        "The film we watched was boring.",
+        "The film that we watched was boring.",
+        "The film we saw was boring.",
+        "The film that we saw was boring.",
+        "The film which we watched was boring.",
+        "The movie we watched was boring.",
+        "The movie that we watched was boring.",
+        "The movie we saw was boring.",
+        "The film which we saw was boring."
+       ],
+       "ai": true,
+       "explain": "*that* is optional.",
+       "explain_ru": "*that* не обязательно."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Где книга, которую я тебе дал?»",
+       "answers": [
+        "Where is the book I gave you?",
+        "Where's the book I gave you?",
+        "Where is the book that I gave you?",
+        "Where's the book that I gave you?",
+        "Where is the book which I gave you?"
+       ],
+       "ai": true,
+       "explain": "No *it*.",
+       "explain_ru": "Без *it*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences without who, which or that. Start with: The best film I …, The food I …, The person I …, The last thing I …, Something I …",
+       "model": "The best film I've ever seen is about a robot. The food I miss most is my grandma's soup. The person I call every day is my brother. The last thing I bought was a pair of socks. Something I want to learn is how to swim well.",
+       "explain": "Check: no extra *it* or *him*.",
+       "explain_ru": "Проверьте: нет лишнего *it* или *him*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The jeans ___ yesterday don't fit.",
+      "options": [
+       "I bought",
+       "I bought them",
+       "what I bought",
+       "bought"
+      ],
+      "answer": 0,
+      "explain": "No *them*.",
+      "explain_ru": "Без *them*."
+     },
+     {
+      "t": "choice",
+      "q": "The nurse ___ after me was very patient.",
+      "options": [
+       "which looked",
+       "who she looked",
+       "looked",
+       "who looked"
+      ],
+      "answer": 3,
+      "explain": "Subject → *who*.",
+      "explain_ru": "Подлежащее → *who*."
+     },
+     {
+      "t": "choice",
+      "q": "Is there anything ___ I can do to help?",
+      "options": [
+       "which it",
+       "that",
+       "who",
+       "what"
+      ],
+      "answer": 1,
+      "explain": "*anything that*.",
+      "explain_ru": "*anything that*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "The man I saw was tall.",
+       "The man saw me he was tall.",
+       "The man I saw him was tall.",
+       "The man which I saw was tall."
+      ],
+      "answer": 0,
+      "explain": "No extra pronoun.",
+      "explain_ru": "Без лишнего местоимения."
+     },
+     {
+      "t": "typed",
+      "q": "Leave out \"which\": \"The game which they played was dangerous.\" → The game ___ was dangerous.",
+      "answers": [
+       "they played"
+      ],
+      "explain": "New subject *they* → you can drop *which*.",
+      "explain_ru": "Новое подлежащее *they* → *which* можно убрать."
+     },
+     {
+      "t": "typed",
+      "q": "The bike ___ was in the garage has disappeared.",
+      "answers": [
+       "that",
+       "which"
+      ],
+      "explain": "Subject → keep it.",
+      "explain_ru": "Подлежащее → оставляем."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The questions that they asked them were hard.",
+      "answers": [
+       "The questions that they asked were hard.",
+       "The questions they asked were hard.",
+       "The questions which they asked were hard."
+      ],
+      "explain": "No *them*.",
+      "explain_ru": "Без *them*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The people live here are quiet.",
+      "answers": [
+       "The people who live here are quiet.",
+       "The people that live here are quiet."
+      ],
+      "explain": "Subject → *who*.",
+      "explain_ru": "Подлежащее → *who*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-non-defining",
+   "title": "Non-Defining Relative Clauses",
+   "title_ru": "Распространительные придаточные",
+   "desc": "Add extra information with commas, who and which.",
+   "desc_ru": "Добавляем информацию с помощью запятых, who и which.",
+   "level": "B1–B2",
+   "sections": [
+    {
+     "h": "Necessary or extra?",
+     "h_ru": "Нужно или дополнительно?",
+     "b": [
+      {
+       "t": "p",
+       "x": "A *defining* clause tells us which one. A *non-defining* clause only adds extra information about somebody or something we already know. Take it out, and the sentence still makes sense.",
+       "x_ru": "*Ограничительное* придаточное говорит, о ком или о чём речь. *Распространительное* только добавляет информацию о том, кого мы уже знаем. Уберите его, и смысл не потеряется."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Defining: which one?",
+        "Non-defining: extra"
+       ],
+       "head_ru": [
+        "Ограничительное: какой?",
+        "Распространительное: дополнительно"
+       ],
+       "x": [
+        [
+         "The man *who lives next door* is a poet.",
+         "My neighbour Karl, *who is 80*, is a poet."
+        ],
+        [
+         "The city *that I love* is far away.",
+         "Venice, *which I love*, is far away."
+        ]
+       ],
+       "x_ru": [
+        [
+         "The man *who lives next door* is a poet.",
+         "My neighbour Karl, *who is 80*, is a poet."
+        ],
+        [
+         "The city *that I love* is far away.",
+         "Venice, *which I love*, is far away."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The rules",
+     "h_ru": "Правила",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "Put *commas* on both sides.",
+        "Use *who* or *which*. Never *that*!",
+        "You can't leave the word out.",
+        "*Whose, where, when* also work: *Rome, where she was born, …*"
+       ],
+       "x_ru": [
+        "Ставьте *запятые* с двух сторон.",
+        "Используйте *who* или *which*. Никогда *that*!",
+        "Слово нельзя убрать.",
+        "*Whose, where, when* тоже подходят: *Rome, where she was born, …*"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Names (Karl, Venice) and *my mother, my car* are already clear, so they usually take commas.",
+       "x_ru": "Имена (Karl, Venice) и *my mother, my car* уже понятны, поэтому обычно нужны запятые."
+      }
+     ]
+    },
+    {
+     "h": "Commas change the meaning",
+     "h_ru": "Запятые меняют смысл",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My brother *who lives in Oslo* is a cook. (I have several brothers.)",
+        "My brother, *who lives in Oslo*, is a cook. (I have one brother.)"
+       ],
+       "tr": [
+        "Тот мой брат, который живёт в Осло, повар. (Братьев несколько.)",
+        "Мой брат, который живёт в Осло, повар. (Брат один.)"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which for a whole idea",
+     "h_ru": "Which о целой мысли",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Which* can talk about the whole sentence before it, like «что» in Russian.",
+       "x_ru": "*Which* может относиться ко всему предложению, как «что» в русском."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "He passed the exam, *which surprised everyone*.",
+        "It rained all week, *which was annoying*."
+       ],
+       "tr": [
+        "Он сдал экзамен, что удивило всех.",
+        "Всю неделю шёл дождь, что раздражало."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Our school, *which* was built in 1905, has a secret room.",
+        "Mrs Bell, *who* teaches history, found it last year.",
+        "She found a diary there, *which* made her famous."
+       ],
+       "tr": [
+        "В нашей школе, которую построили в 1905 году, есть тайная комната.",
+        "Миссис Белл, которая преподаёт историю, нашла её в прошлом году.",
+        "Она нашла там дневник, что сделало её знаменитой."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Paris, that is in France, is old.",
+         "Paris, which is in France, is old.",
+         "No *that* after a comma.",
+         "После запятой нет *that*."
+        ],
+        [
+         "My mother who is 45 is a doctor.",
+         "My mother, who is 45, is a doctor.",
+         "You have one mother → commas.",
+         "Мать одна → запятые."
+        ],
+        [
+         "Anna, is my cousin, lives here.",
+         "Anna, who is my cousin, lives here.",
+         "Don't drop *who*.",
+         "Не убирайте *who*."
+        ],
+        [
+         "He was late, what made me angry.",
+         "He was late, which made me angry.",
+         "«Что» = *which*.",
+         "«Что» = *which*."
+        ],
+        [
+         "Lev, who he is ten, can cook.",
+         "Lev, who is ten, can cook.",
+         "No *he*.",
+         "Без *he*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Extra information → two commas.",
+        "*who / which*, never *that*.",
+        "You can't drop the word.",
+        "*…, which* = «что» about the whole idea."
+       ],
+       "x_ru": [
+        "Дополнительная информация → две запятые.",
+        "*who / which*, никогда *that*.",
+        "Слово нельзя убрать.",
+        "*…, which* = «что» о всей мысли."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-non-defining-p1",
+     "title": "Practice 1: Extra information",
+     "title_ru": "Практика 1: Дополнительная информация",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "My father, ___ is a baker, gets up at four.",
+       "options": [
+        "he",
+        "who",
+        "which",
+        "that"
+       ],
+       "answer": 1,
+       "explain": "Person + comma → *who*.",
+       "explain_ru": "Человек + запятая → *who*."
+      },
+      {
+       "t": "choice",
+       "q": "Mount Elbrus, ___ is 5,642 metres high, is in the Caucasus.",
+       "options": [
+        "where",
+        "which",
+        "who",
+        "that"
+       ],
+       "answer": 1,
+       "explain": "Thing + comma → *which*.",
+       "explain_ru": "Предмет + запятая → *which*."
+      },
+      {
+       "t": "choice",
+       "q": "She forgot my birthday, ___ was a bit sad.",
+       "options": [
+        "that",
+        "what",
+        "which",
+        "it"
+       ],
+       "answer": 2,
+       "explain": "The whole idea → *which*.",
+       "explain_ru": "Вся мысль → *which*."
+      },
+      {
+       "t": "choice",
+       "q": "Oxford, ___ my sister studies, is very old.",
+       "options": [
+        "that",
+        "which",
+        "who",
+        "where"
+       ],
+       "answer": 3,
+       "explain": "She studies *there*.",
+       "explain_ru": "Она учится *там*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence needs commas?",
+       "options": [
+        "The bag that I lost was red.",
+        "I like people who listen.",
+        "The girl who sits there is new.",
+        "My mum who loves jazz is a dentist."
+       ],
+       "answer": 3,
+       "explain": "One mum → extra information.",
+       "explain_ru": "Мама одна → дополнительная информация."
+      },
+      {
+       "t": "typed",
+       "q": "Beethoven, ___ music is still loved, was deaf at the end of his life.",
+       "answers": [
+        "whose"
+       ],
+       "explain": "His music → *whose*.",
+       "explain_ru": "Его музыка → *whose*."
+      },
+      {
+       "t": "typed",
+       "q": "Our teacher, Mr Shaw, ___ has three dogs, never comes late.",
+       "answers": [
+        "who"
+       ],
+       "explain": "Person + comma → *who*.",
+       "explain_ru": "Человек + запятая → *who*."
+      },
+      {
+       "t": "order",
+       "answer": "My car, which is twenty years old, still runs well.",
+       "explain": "*which* + commas.",
+       "explain_ru": "*which* + запятые."
+      }
+     ]
+    },
+    {
+     "id": "rc-non-defining-p2",
+     "title": "Practice 2: Commas and meaning",
+     "title_ru": "Практика 2: Запятые и смысл",
+     "intro_ru": "Выбор ответа, исправление ошибок, пропуски, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, gap-fill, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"My uncle, who lives in Spain, is a painter.\" How many uncles do I probably have?",
+       "options": [
+        "At least two",
+        "None",
+        "One",
+        "Exactly three"
+       ],
+       "answer": 2,
+       "explain": "Commas → extra information about one uncle.",
+       "explain_ru": "Запятые → дополнительная информация об одном дяде."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The Volga, that is very long, flows into the Caspian Sea.",
+       "answers": [
+        "The Volga, which is very long, flows into the Caspian Sea."
+       ],
+       "explain": "No *that* after a comma.",
+       "explain_ru": "После запятой нет *that*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He never says thank you, what I find rude.",
+       "answers": [
+        "He never says thank you, which I find rude."
+       ],
+       "explain": "The whole idea → *which*.",
+       "explain_ru": "Вся мысль → *which*."
+      },
+      {
+       "t": "typed",
+       "q": "Join: Tom is my best friend. He's from Wales. → Tom, ___ from Wales, is my best friend.",
+       "answers": [
+        "who is",
+        "who's"
+       ],
+       "explain": "*who* replaces *he*.",
+       "explain_ru": "*who* заменяет *he*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with who, which, where or whose.\nLast week we visited Tula, ___ my aunt lives. Aunt Nina, ___ is a tour guide, showed us the old samovars. We also met her neighbour, ___ family has made gingerbread for 100 years. We ate far too much of it, ___ was a mistake!",
+       "a": [
+        "where",
+        "who",
+        "whose",
+        "which"
+       ],
+       "explain": "Place, person, their family, the whole idea.",
+       "explain_ru": "Место, человек, его семья, вся мысль."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Моя сестра, которой десять лет, любит шахматы.»",
+       "answers": [
+        "My sister, who is ten, loves chess.",
+        "My sister, who is ten, likes chess.",
+        "My sister, who is ten years old, loves chess.",
+        "My sister, who is ten years old, likes chess.",
+        "My sister, who's ten, loves chess.",
+        "My sister, who's ten, likes chess."
+       ],
+       "ai": true,
+       "explain": "*who is ten* with commas.",
+       "explain_ru": "*who is ten* с запятыми."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about people and places you know. Add extra information with commas and who, which or where.",
+       "model": "My grandmother, who is 78, swims every day. Our town, which is quite small, has two theatres. My best friend, whose parents are doctors, is afraid of blood. I spent the summer in Sochi, where it was very hot. I lost my phone there, which was terrible.",
+       "explain": "Check: two commas, no *that*.",
+       "explain_ru": "Проверьте: две запятые, без *that*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Shakespeare, ___ wrote Hamlet, had three children.",
+      "options": [
+       "who",
+       "that",
+       "he",
+       "which"
+      ],
+      "answer": 0,
+      "explain": "Person + comma.",
+      "explain_ru": "Человек + запятая."
+     },
+     {
+      "t": "choice",
+      "q": "The lift is broken again, ___ means we have to walk.",
+      "options": [
+       "which",
+       "that",
+       "it",
+       "what"
+      ],
+      "answer": 0,
+      "explain": "The whole idea.",
+      "explain_ru": "Вся мысль."
+     },
+     {
+      "t": "choice",
+      "q": "Lisbon, ___ we spent our holiday, was wonderful.",
+      "options": [
+       "whose",
+       "which",
+       "where",
+       "that"
+      ],
+      "answer": 2,
+      "explain": "*there* → *where*.",
+      "explain_ru": "*там* → *where*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "My dad, that is tall, plays basketball.",
+       "My dad, who is tall, plays basketball.",
+       "My dad, is tall, plays basketball.",
+       "My dad, which is tall, plays basketball."
+      ],
+      "answer": 1,
+      "explain": "*who* + commas.",
+      "explain_ru": "*who* + запятые."
+     },
+     {
+      "t": "typed",
+      "q": "My laptop, ___ I bought last month, has already stopped working.",
+      "answers": [
+       "which"
+      ],
+      "explain": "Thing + comma → *which*.",
+      "explain_ru": "Предмет + запятая → *which*."
+     },
+     {
+      "t": "typed",
+      "q": "Mila, ___ brother is a singer, can't sing at all.",
+      "answers": [
+       "whose"
+      ],
+      "explain": "Her brother.",
+      "explain_ru": "Её брат."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Our cat, that is very old, sleeps all day.",
+      "answers": [
+       "Our cat, which is very old, sleeps all day.",
+       "Our cat, who is very old, sleeps all day."
+      ],
+      "explain": "No *that*.",
+      "explain_ru": "Без *that*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Dr Green, who he works at night, is always tired.",
+      "answers": [
+       "Dr Green, who works at night, is always tired."
+      ],
+      "explain": "No *he*.",
+      "explain_ru": "Без *he*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-prepositions",
+   "title": "Prepositions in Relative Clauses",
+   "title_ru": "Предлоги в придаточных",
+   "desc": "Where to put the preposition, and formal structures such as to whom.",
+   "desc_ru": "Куда поставить предлог и формальные конструкции вроде to whom.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Two places for the preposition",
+     "h_ru": "Два места для предлога",
+     "b": [
+      {
+       "t": "p",
+       "x": "*I spoke to the man.* → How do we join it? The preposition can go to the end or before the relative word.",
+       "x_ru": "*I spoke to the man.* → Как это соединить? Предлог может уйти в конец или встать перед относительным словом."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Everyday: at the end",
+        "Formal: before"
+       ],
+       "head_ru": [
+        "Обычно: в конце",
+        "Формально: перед словом"
+       ],
+       "x": [
+        [
+         "the man (who) I spoke *to*",
+         "the man *to whom* I spoke"
+        ],
+        [
+         "the chair (that) you're sitting *on*",
+         "the chair *on which* you are sitting"
+        ],
+        [
+         "the company (that) she works *for*",
+         "the company *for which* she works"
+        ]
+       ],
+       "x_ru": [
+        [
+         "the man (who) I spoke *to*",
+         "the man *to whom* I spoke"
+        ],
+        [
+         "the chair (that) you're sitting *on*",
+         "the chair *on which* you are sitting"
+        ],
+        [
+         "the company (that) she works *for*",
+         "the company *for which* she works"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The formal rules",
+     "h_ru": "Формальные правила",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "After a preposition use only *whom* (people) and *which* (things).",
+        "Never *to who*, *to that*, *in that*.",
+        "You can't leave out *whom* or *which* after a preposition."
+       ],
+       "x_ru": [
+        "После предлога только *whom* (люди) и *which* (предметы).",
+        "Никогда *to who*, *to that*, *in that*.",
+        "После предлога *whom* и *which* нельзя убрать."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In conversation *the friend to whom I gave it* sounds strange. Say *the friend I gave it to*.",
+       "x_ru": "В разговоре *the friend to whom I gave it* звучит странно. Скажите *the friend I gave it to*."
+      }
+     ]
+    },
+    {
+     "h": "In which = where",
+     "h_ru": "In which = where",
+     "b": [
+      {
+       "t": "p",
+       "x": "*In which, at which, on which* can replace *where* or *when*, especially in academic writing: *the house in which he was born, the year in which it began*.",
+       "x_ru": "*In which, at which, on which* могут заменить *where* или *when*, особенно в академическом письме: *the house in which he was born, the year in which it began*."
+      }
+     ]
+    },
+    {
+     "h": "Some of whom, most of which",
+     "h_ru": "Some of whom, most of which",
+     "b": [
+      {
+       "t": "p",
+       "x": "With commas we can say how many: *some / most / none / both / two of* + *whom / which*.",
+       "x_ru": "С запятыми можно сказать, сколько: *some / most / none / both / two of* + *whom / which*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She has four sons, *two of whom* are pilots.",
+        "I bought ten eggs, *most of which* were broken."
+       ],
+       "tr": [
+        "У неё четыре сына, двое из которых лётчики.",
+        "Я купил десять яиц, большинство из которых были разбиты."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The topic *on which* I am writing my essay is sleep.",
+        "I asked twenty students, *half of whom* sleep six hours.",
+        "The teacher *I talked to* was shocked."
+       ],
+       "tr": [
+        "Тема, на которую я пишу эссе, — сон.",
+        "Я опросил двадцать студентов, половина из которых спит шесть часов.",
+        "Учитель, с которым я поговорил, был потрясён."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "the woman to who I wrote",
+         "the woman to whom I wrote",
+         "Preposition + *whom*.",
+         "Предлог + *whom*."
+        ],
+        [
+         "the bed in that I sleep",
+         "the bed in which I sleep",
+         "Not *in that*.",
+         "Не *in that*."
+        ],
+        [
+         "the bus I'm waiting",
+         "the bus I'm waiting for",
+         "Don't lose the preposition.",
+         "Не теряйте предлог."
+        ],
+        [
+         "the box in which I keep it in",
+         "the box in which I keep it",
+         "Only one *in*.",
+         "Только одно *in*."
+        ],
+        [
+         "two friends, both of them are Greek,",
+         "two friends, both of whom are Greek,",
+         "*of whom* joins the clauses.",
+         "*of whom* соединяет части."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Everyday: preposition at the end.",
+        "Formal: preposition + *whom / which*.",
+        "*in which* = *where*.",
+        "*some of whom, most of which*."
+       ],
+       "x_ru": [
+        "Обычно: предлог в конце.",
+        "Формально: предлог + *whom / which*.",
+        "*in which* = *where*.",
+        "*some of whom, most of which*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-prepositions-p1",
+     "title": "Practice 1: Where does it go?",
+     "title_ru": "Практика 1: Куда поставить?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The music I'm listening ___ is from Mali.",
+       "answers": [
+        "to"
+       ],
+       "explain": "*listen to*.",
+       "explain_ru": "*listen to*."
+      },
+      {
+       "t": "typed",
+       "q": "That's the girl I told you ___ .",
+       "answers": [
+        "about",
+        "of"
+       ],
+       "explain": "*tell you about*.",
+       "explain_ru": "*tell you about*."
+      },
+      {
+       "t": "typed",
+       "q": "(formal) The person to ___ you wrote no longer works here.",
+       "answers": [
+        "whom"
+       ],
+       "explain": "Preposition + *whom*.",
+       "explain_ru": "Предлог + *whom*."
+      },
+      {
+       "t": "typed",
+       "q": "(formal) The room in ___ the letter was found is now a museum.",
+       "answers": [
+        "which"
+       ],
+       "explain": "Preposition + *which*.",
+       "explain_ru": "Предлог + *which*."
+      },
+      {
+       "t": "choice",
+       "q": "She has three cats, ___ are black.",
+       "options": [
+        "which two",
+        "two of which",
+        "two of them",
+        "two of whom which"
+       ],
+       "answer": 1,
+       "explain": "*two of which*.",
+       "explain_ru": "*two of which*."
+      },
+      {
+       "t": "choice",
+       "q": "He invited fifty guests, ___ came.",
+       "options": [
+        "none of whom",
+        "no of whom",
+        "none of them",
+        "none of who"
+       ],
+       "answer": 0,
+       "explain": "*none of whom*.",
+       "explain_ru": "*none of whom*."
+      },
+      {
+       "t": "choice",
+       "q": "The bridge ___ we crossed was built by the Romans.",
+       "options": [
+        "over that",
+        "which",
+        "on who",
+        "where"
+       ],
+       "answer": 1,
+       "explain": "*cross* has no preposition.",
+       "explain_ru": "У *cross* нет предлога."
+      },
+      {
+       "t": "order",
+       "answer": "The hotel we stayed at had no hot water.",
+       "explain": "*stay at*, preposition at the end.",
+       "explain_ru": "*stay at*, предлог в конце."
+      }
+     ]
+    },
+    {
+     "id": "rc-prepositions-p2",
+     "title": "Practice 2: Formal and informal",
+     "title_ru": "Практика 2: Формально и неформально",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Make it formal: \"the country she comes from\" → the country from ___ she comes",
+       "answers": [
+        "which"
+       ],
+       "explain": "*from which*.",
+       "explain_ru": "*from which*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it informal: \"the friend with whom I live\" → the friend I live ___",
+       "answers": [
+        "with"
+       ],
+       "explain": "Preposition at the end.",
+       "explain_ru": "Предлог в конце."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: These are the people I work.",
+       "answers": [
+        "These are the people I work with.",
+        "These are the people who I work with.",
+        "These are the people that I work with.",
+        "These are the people I work for.",
+        "These are the people with whom I work."
+       ],
+       "explain": "*work with*.",
+       "explain_ru": "*work with*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The doctor to who I spoke was very young.",
+       "answers": [
+        "The doctor to whom I spoke was very young.",
+        "The doctor I spoke to was very young.",
+        "The doctor who I spoke to was very young.",
+        "The doctor that I spoke to was very young."
+       ],
+       "explain": "*to whom*.",
+       "explain_ru": "*to whom*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with which or whom.\nThe year in ___ Darwin was born was 1809. The ship on ___ he travelled was called the Beagle. He wrote hundreds of letters, many of ___ still exist, and had ten children, three of ___ became well-known scientists.",
+       "a": [
+        "which",
+        "which",
+        "which",
+        "whom"
+       ],
+       "explain": "Things → *which*, people → *whom*.",
+       "explain_ru": "Предметы → *which*, люди → *whom*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это девушка, с которой я танцевал.»",
+       "answers": [
+        "This is the girl I danced with.",
+        "This is the girl who I danced with.",
+        "This is the girl that I danced with.",
+        "This is the girl with whom I danced.",
+        "That's the girl I danced with.",
+        "She's the girl I danced with.",
+        "This is the girl I was dancing with."
+       ],
+       "ai": true,
+       "explain": "*dance with*.",
+       "explain_ru": "*dance with*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: two everyday ones with a preposition at the end, two formal ones with in which, for which or to whom, and one with most of whom or some of which.",
+       "model": "The person I usually sit with at lunch is Danil. The song I'm thinking of has no words. The building in which the school is located is a former factory. The professor to whom I wrote answered the same day. There are twenty people in my group, most of whom are from the north.",
+       "explain": "Check: after a preposition only *whom* or *which*.",
+       "explain_ru": "Проверьте: после предлога только *whom* или *which*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Is that the job you applied ___ ?",
+      "options": [
+       "for it",
+       "which",
+       "to which",
+       "for"
+      ],
+      "answer": 3,
+      "explain": "*apply for*.",
+      "explain_ru": "*apply for*."
+     },
+     {
+      "t": "choice",
+      "q": "The question ___ which I have no answer is simple.",
+      "options": [
+       "with",
+       "at",
+       "to",
+       "of"
+      ],
+      "answer": 2,
+      "explain": "*an answer to*.",
+      "explain_ru": "*an answer to*."
+     },
+     {
+      "t": "choice",
+      "q": "He has two sisters, ___ I know well.",
+      "options": [
+       "both of which",
+       "both of whom",
+       "both of who",
+       "both of them"
+      ],
+      "answer": 1,
+      "explain": "People → *whom*.",
+      "explain_ru": "Люди → *whom*."
+     },
+     {
+      "t": "choice",
+      "q": "Choose the most formal version.",
+      "options": [
+       "the team that he belongs to",
+       "the team which he belongs to",
+       "the team he belongs to",
+       "the team to which he belongs"
+      ],
+      "answer": 3,
+      "explain": "Preposition first = formal.",
+      "explain_ru": "Предлог впереди = формально."
+     },
+     {
+      "t": "typed",
+      "q": "The film was full of jokes, most of ___ I didn't understand.",
+      "answers": [
+       "which"
+      ],
+      "explain": "Things → *which*.",
+      "explain_ru": "Предметы → *which*."
+     },
+     {
+      "t": "typed",
+      "q": "What's the name of the hotel you stayed ___ ?",
+      "answers": [
+       "at",
+       "in"
+      ],
+      "explain": "*stay at*.",
+      "explain_ru": "*stay at*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The house in that he lives is haunted.",
+      "answers": [
+       "The house in which he lives is haunted.",
+       "The house that he lives in is haunted.",
+       "The house he lives in is haunted.",
+       "The house where he lives is haunted.",
+       "The house which he lives in is haunted."
+      ],
+      "explain": "*in which*.",
+      "explain_ru": "*in which*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The dog I'm looking is white.",
+      "answers": [
+       "The dog I'm looking for is white.",
+       "The dog I am looking for is white.",
+       "The dog that I'm looking for is white.",
+       "The dog I'm looking after is white.",
+       "The dog I'm looking at is white."
+      ],
+      "explain": "*look for / at / after*.",
+      "explain_ru": "*look for / at / after*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-reduced",
+   "title": "Reduced Relative Clauses",
+   "title_ru": "Сокращённые придаточные",
+   "desc": "Make relative clauses shorter with -ing, -ed and other forms.",
+   "desc_ru": "Сокращаем придаточные с помощью -ing, -ed и других форм.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Shorter and more natural",
+     "h_ru": "Короче и естественнее",
+     "b": [
+      {
+       "t": "p",
+       "x": "We can often cut out *who / which / that* + *be*. It is very common in news and academic texts.",
+       "x_ru": "Часто можно убрать *who / which / that* + *be*. Это очень частый приём в новостях и академических текстах."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Full clause",
+        "Reduced clause"
+       ],
+       "head_ru": [
+        "Полное придаточное",
+        "Сокращённое"
+       ],
+       "x": [
+        [
+         "the woman *who is talking* to Dan",
+         "the woman *talking* to Dan"
+        ],
+        [
+         "a book *which was written* in 1850",
+         "a book *written* in 1850"
+        ],
+        [
+         "the people *who live* here",
+         "the people *living* here"
+        ],
+        [
+         "the man *who is in* the corner",
+         "the man *in* the corner"
+        ]
+       ],
+       "x_ru": [
+        [
+         "the woman *who is talking* to Dan",
+         "the woman *talking* to Dan"
+        ],
+        [
+         "a book *which was written* in 1850",
+         "a book *written* in 1850"
+        ],
+        [
+         "the people *who live* here",
+         "the people *living* here"
+        ],
+        [
+         "the man *who is in* the corner",
+         "the man *in* the corner"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "-ing or -ed?",
+     "h_ru": "-ing или -ed?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*-ing* is *active*: the person does it. *-ed* / third form is *passive*: somebody does it to them.",
+       "x_ru": "*-ing* — *активное* значение: сам делает. *-ed* / третья форма — *пассивное*: с ним делают."
+      },
+      {
+       "t": "table",
+       "head": [
+        "-ing: active",
+        "-ed / V3: passive"
+       ],
+       "head_ru": [
+        "-ing: активное",
+        "-ed / V3: пассивное"
+       ],
+       "x": [
+        [
+         "a boy *throwing* a ball",
+         "a ball *thrown* by a boy"
+        ],
+        [
+         "a company *making* shoes",
+         "shoes *made* in Italy"
+        ]
+       ],
+       "x_ru": [
+        [
+         "a boy *throwing* a ball",
+         "a ball *thrown* by a boy"
+        ],
+        [
+         "a company *making* shoes",
+         "shoes *made* in Italy"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In Russian it's the same idea: «говорящий» → *-ing*, «написанный» → third form.",
+       "x_ru": "В русском та же идея: «говорящий» → *-ing*, «написанный» → третья форма."
+      }
+     ]
+    },
+    {
+     "h": "With to + verb",
+     "h_ru": "С to + глагол",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *the first, the last, the only* and superlatives we use *to*: *She was the first person to climb it* = who climbed it.",
+       "x_ru": "После *the first, the last, the only* и превосходной степени берём *to*: *She was the first person to climb it* = who climbed it."
+      }
+     ]
+    },
+    {
+     "h": "When you can't do it",
+     "h_ru": "Когда нельзя",
+     "b": [
+      {
+       "t": "p",
+       "x": "Only the *subject* can be cut this way. In *the letter that she wrote*, *she* is the subject, so we can only drop *that*: *the letter she wrote*.",
+       "x_ru": "Так можно сократить только *подлежащее*. В *the letter that she wrote* подлежащее — *she*, поэтому можно убрать только *that*: *the letter she wrote*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Police are looking for a man *wearing* a green hat.",
+        "He took three paintings *painted* by a local artist.",
+        "The last person *to see* them was a guard *working* at night."
+       ],
+       "tr": [
+        "Полиция ищет мужчину в зелёной шляпе.",
+        "Он украл три картины, написанные местным художником.",
+        "Последним их видел охранник, работавший ночью."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "the man sat over there now",
+         "the man sitting over there",
+         "Active, now → *-ing*.",
+         "Активное → *-ing*."
+        ],
+        [
+         "a cake making by my mum",
+         "a cake made by my mum",
+         "Passive → third form.",
+         "Пассив → третья форма."
+        ],
+        [
+         "the girl is singing is my friend",
+         "the girl singing is my friend",
+         "Cut *who* and *is* together.",
+         "Убираем *who* и *is* вместе."
+        ],
+        [
+         "He was the first person arriving.",
+         "He was the first person to arrive.",
+         "*the first … to*.",
+         "*the first … to*."
+        ],
+        [
+         "the people lived here now",
+         "the people living here now",
+         "Active → *-ing*.",
+         "Активное → *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Cut *who / which* + *be*.",
+        "*-ing* = active, third form = passive.",
+        "*the first / last / only … to do*.",
+        "Very useful for essays and TOEFL reading."
+       ],
+       "x_ru": [
+        "Убираем *who / which* + *be*.",
+        "*-ing* = актив, третья форма = пассив.",
+        "*the first / last / only … to do*.",
+        "Очень полезно для эссе и чтения в TOEFL."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-reduced-p1",
+     "title": "Practice 1: Active or passive?",
+     "title_ru": "Практика 1: Актив или пассив?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Do you know the girl ___ (dance) on the table?",
+       "answers": [
+        "dancing"
+       ],
+       "explain": "She is dancing → active.",
+       "explain_ru": "Она танцует → актив."
+      },
+      {
+       "t": "typed",
+       "q": "Most phones ___ (sell) here are made in Asia.",
+       "answers": [
+        "sold"
+       ],
+       "explain": "They are sold → passive.",
+       "explain_ru": "Их продают → пассив."
+      },
+      {
+       "t": "typed",
+       "q": "The road ___ (lead) to the castle is closed.",
+       "answers": [
+        "leading"
+       ],
+       "explain": "The road leads → active.",
+       "explain_ru": "Дорога ведёт → актив."
+      },
+      {
+       "t": "typed",
+       "q": "A poem ___ (write) by a computer won the prize.",
+       "answers": [
+        "written"
+       ],
+       "explain": "It was written → passive.",
+       "explain_ru": "Оно написано → пассив."
+      },
+      {
+       "t": "choice",
+       "q": "Who was the first woman ___ in space?",
+       "options": [
+        "flown",
+        "flying",
+        "to fly",
+        "flew"
+       ],
+       "answer": 2,
+       "explain": "*the first … to*.",
+       "explain_ru": "*the first … to*."
+      },
+      {
+       "t": "choice",
+       "q": "The tickets ___ online are cheaper.",
+       "options": [
+        "are bought",
+        "buying",
+        "to buying",
+        "bought"
+       ],
+       "answer": 3,
+       "explain": "Passive.",
+       "explain_ru": "Пассив."
+      },
+      {
+       "t": "choice",
+       "q": "Anyone ___ to join the club should write to Kim.",
+       "options": [
+        "wanting",
+        "want",
+        "wants",
+        "wanted"
+       ],
+       "answer": 0,
+       "explain": "Active → *-ing*.",
+       "explain_ru": "Актив → *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "The bridge connecting the two islands is new.",
+       "explain": "*which connects* → *connecting*.",
+       "explain_ru": "*which connects* → *connecting*."
+      }
+     ]
+    },
+    {
+     "id": "rc-reduced-p2",
+     "title": "Practice 2: Make it shorter",
+     "title_ru": "Практика 2: Сокращаем",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Make it shorter: \"the man who is waiting outside\" → the man ___ outside",
+       "answers": [
+        "waiting"
+       ],
+       "explain": "Cut *who is*.",
+       "explain_ru": "Убираем *who is*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it shorter: \"the food that was left on the table\" → the food ___ on the table",
+       "answers": [
+        "left"
+       ],
+       "explain": "Cut *that was*.",
+       "explain_ru": "Убираем *that was*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The boy stood by the door now is my nephew.",
+       "answers": [
+        "The boy standing by the door is my nephew.",
+        "The boy standing by the door now is my nephew.",
+        "The boy who is standing by the door is my nephew.",
+        "The boy who is standing by the door now is my nephew."
+       ],
+       "explain": "Active → *-ing*.",
+       "explain_ru": "Актив → *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We live in a house building in 1900.",
+       "answers": [
+        "We live in a house built in 1900.",
+        "We live in a house that was built in 1900.",
+        "We live in a house which was built in 1900."
+       ],
+       "explain": "Passive → *built*.",
+       "explain_ru": "Пассив → *built*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the news story with the right form.\nA dog ___ (call) Biscuit has saved a family ___ (sleep) in a ___ (burn) house. Biscuit was the first ___ (notice) the smoke. Neighbours ___ (live) in the same street brought him a huge bone!",
+       "a": [
+        "called",
+        "sleeping",
+        "burning",
+        "to notice",
+        "living"
+       ],
+       "explain": "Passive, active, active, *the first to*, active.",
+       "explain_ru": "Пассив, актив, актив, *the first to*, актив."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Кто этот мальчик, играющий на гитаре?»",
+       "answers": [
+        "Who is the boy playing the guitar?",
+        "Who's the boy playing the guitar?",
+        "Who is that boy playing the guitar?",
+        "Who's that boy playing the guitar?",
+        "Who is this boy playing the guitar?",
+        "Who is the boy playing guitar?"
+       ],
+       "ai": true,
+       "explain": "Active → *playing*.",
+       "explain_ru": "Актив → *playing*."
+      },
+      {
+       "t": "write",
+       "q": "Describe a busy place (a station, a beach, a market) in five sentences. Use -ing and third forms after nouns: a man selling …, a bag made of …",
+       "model": "There's a man selling balloons near the gate. Two girls sitting on a bench are sharing an ice cream. I can see a dog tied to a tree. A woman carrying a huge suitcase is running to the train. The last person to get on is a boy dressed as a pirate.",
+       "explain": "Check: active *-ing* or passive third form.",
+       "explain_ru": "Проверьте: активное *-ing* или пассивная третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The languages ___ in India include Hindi and Tamil.",
+      "options": [
+       "speaking",
+       "spoken",
+       "speak",
+       "are spoken"
+      ],
+      "answer": 1,
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "choice",
+      "q": "The man ___ the lorry was not hurt.",
+      "options": [
+       "driving",
+       "driven",
+       "drove",
+       "is driving"
+      ],
+      "answer": 0,
+      "explain": "Active.",
+      "explain_ru": "Актив."
+     },
+     {
+      "t": "choice",
+      "q": "Neil was the last guest ___ .",
+      "options": [
+       "leaving",
+       "to leave",
+       "left",
+       "leaves"
+      ],
+      "answer": 1,
+      "explain": "*the last … to*.",
+      "explain_ru": "*the last … to*."
+     },
+     {
+      "t": "choice",
+      "q": "A letter ___ in 1916 arrived last week.",
+      "options": [
+       "posted",
+       "which posted",
+       "was posted",
+       "posting"
+      ],
+      "answer": 0,
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "typed",
+      "q": "Shorten: \"students who study at night\" → students ___ at night",
+      "answers": [
+       "studying"
+      ],
+      "explain": "Active.",
+      "explain_ru": "Актив."
+     },
+     {
+      "t": "typed",
+      "q": "Shorten: \"a car that was stolen last week\" → a car ___ last week",
+      "answers": [
+       "stolen"
+      ],
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The bag making of paper broke.",
+      "answers": [
+       "The bag made of paper broke.",
+       "The bag which was made of paper broke.",
+       "The bag that was made of paper broke."
+      ],
+      "explain": "Passive → *made*.",
+      "explain_ru": "Пассив → *made*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The woman is standing next to Ivan is his boss.",
+      "answers": [
+       "The woman standing next to Ivan is his boss.",
+       "The woman who is standing next to Ivan is his boss.",
+       "The woman who's standing next to Ivan is his boss."
+      ],
+      "explain": "Cut *who is* together.",
+      "explain_ru": "Убираем *who is* вместе."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-participle",
+   "title": "Participle Clauses",
+   "title_ru": "Причастные и деепричастные обороты",
+   "desc": "Use -ing and -ed forms to connect two ideas.",
+   "desc_ru": "Соединяем две мысли с помощью форм на -ing и -ed.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Two ideas, one subject",
+     "h_ru": "Две мысли, одно подлежащее",
+     "b": [
+      {
+       "t": "p",
+       "x": "When both parts have *the same subject*, one part can become a participle clause. In Russian this is often «делая», «сделав» or «написанный».",
+       "x_ru": "Когда у обеих частей *одно подлежащее*, одну из них можно превратить в причастный оборот. В русском это часто «делая», «сделав» или «написанный»."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Walking* home, I found a wallet. = While *I* was walking home, *I* found a wallet.",
+        "*Written* in a hurry, the letter was full of mistakes. = Because *it* was written in a hurry…"
+       ],
+       "tr": [
+        "Идя домой, я нашёл кошелёк.",
+        "Написанное в спешке, письмо было полно ошибок."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "What do they mean?",
+     "h_ru": "Что они значат?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Meaning",
+        "Example"
+       ],
+       "head_ru": [
+        "Значение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "time: while, when",
+         "*Opening* the door, she saw a stranger."
+        ],
+        [
+         "reason: because",
+         "*Feeling* ill, he went to bed."
+        ],
+        [
+         "result: so",
+         "The roof fell, *blocking* the road."
+        ],
+        [
+         "condition: if",
+         "*Used* correctly, this tool is safe."
+        ]
+       ],
+       "x_ru": [
+        [
+         "время: while, when",
+         "*Opening* the door, she saw a stranger."
+        ],
+        [
+         "причина: because",
+         "*Feeling* ill, he went to bed."
+        ],
+        [
+         "результат: so",
+         "The roof fell, *blocking* the road."
+        ],
+        [
+         "условие: if",
+         "*Used* correctly, this tool is safe."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Active or passive",
+     "h_ru": "Актив или пассив",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "The subject *does* it → *-ing*: *Seeing the police, he ran.*",
+        "It *is done* to the subject → third form: *Seen from space, the Earth is blue.*",
+        "Negative: *not* goes first: *Not knowing* the answer, I said nothing."
+       ],
+       "x_ru": [
+        "Подлежащее *делает* → *-ing*: *Seeing the police, he ran.*",
+        "*С подлежащим* делают → третья форма: *Seen from space, the Earth is blue.*",
+        "Отрицание: *not* впереди: *Not knowing* the answer, I said nothing."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "With a linking word",
+     "h_ru": "С союзом",
+     "b": [
+      {
+       "t": "p",
+       "x": "We can keep *when, while, after, before, by, without*: *While cooking, she sings. Before leaving, lock the door.*",
+       "x_ru": "Можно оставить *when, while, after, before, by, without*: *While cooking, she sings. Before leaving, lock the door.*"
+      }
+     ]
+    },
+    {
+     "h": "Danger: the wrong subject!",
+     "h_ru": "Осторожно: чужое подлежащее!",
+     "b": [
+      {
+       "t": "p",
+       "x": "The participle belongs to the *subject* of the main part. *Walking home, the rain started* means that the rain was walking home!",
+       "x_ru": "Причастие относится к *подлежащему* главной части. *Walking home, the rain started* значит, что домой шёл дождь!"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Hearing* a strange noise, Kira got up.",
+        "*Not wanting* to wake anyone, she walked slowly.",
+        "A hedgehog was sitting in the kitchen, *eating* the cat's food!"
+       ],
+       "tr": [
+        "Услышав странный шум, Кира встала.",
+        "Не желая никого разбудить, она шла медленно.",
+        "На кухне сидел ёж и ел кошачий корм!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Walking home, it started to rain.",
+         "While I was walking home, it started to rain.",
+         "Who was walking? Not *it*.",
+         "Кто шёл? Не *it*."
+        ],
+        [
+         "Knowing not what to do, he called me.",
+         "Not knowing what to do, he called me.",
+         "*not* goes first.",
+         "*not* впереди."
+        ],
+        [
+         "Building in 1700, the church is still beautiful.",
+         "Built in 1700, the church is still beautiful.",
+         "Passive → third form.",
+         "Пассив → третья форма."
+        ],
+        [
+         "Before to leave, call me.",
+         "Before leaving, call me.",
+         "*before* + *-ing*.",
+         "*before* + *-ing*."
+        ],
+        [
+         "Was tired, she went to bed.",
+         "Being tired, she went to bed.",
+         "Use *-ing*.",
+         "Нужно *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Same subject in both parts.",
+        "*-ing* = active, third form = passive.",
+        "*Not* + participle.",
+        "Mostly in writing, not in chats."
+       ],
+       "x_ru": [
+        "Одно подлежащее в обеих частях.",
+        "*-ing* = актив, третья форма = пассив.",
+        "*Not* + причастие.",
+        "Чаще в письме, а не в переписке."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-participle-p1",
+     "title": "Practice 1: Choose the form",
+     "title_ru": "Практика 1: Выберите форму",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "___ (look) out of the window, I saw a fox.",
+       "answers": [
+        "Looking"
+       ],
+       "explain": "I looked → active.",
+       "explain_ru": "Я смотрел → актив."
+      },
+      {
+       "t": "typed",
+       "q": "___ (paint) bright yellow, the house was easy to find.",
+       "answers": [
+        "Painted"
+       ],
+       "explain": "The house was painted → passive.",
+       "explain_ru": "Дом покрасили → пассив."
+      },
+      {
+       "t": "typed",
+       "q": "Not ___ (have) any money, we walked home.",
+       "answers": [
+        "having"
+       ],
+       "explain": "*Not having*.",
+       "explain_ru": "*Not having*."
+      },
+      {
+       "t": "choice",
+       "q": "___ the way, she asked a policeman.",
+       "options": [
+        "Not known",
+        "Knowing not",
+        "Didn't know",
+        "Not knowing"
+       ],
+       "answer": 3,
+       "explain": "*not* + *-ing*.",
+       "explain_ru": "*not* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "___ in olive oil, the fish tastes amazing.",
+       "options": [
+        "Cooked",
+        "Cook",
+        "Cooking",
+        "To cooking"
+       ],
+       "answer": 0,
+       "explain": "Passive.",
+       "explain_ru": "Пассив."
+      },
+      {
+       "t": "choice",
+       "q": "He fell off the ladder, ___ his arm.",
+       "options": [
+        "broke",
+        "broken",
+        "breaking",
+        "to broke"
+       ],
+       "answer": 2,
+       "explain": "Result → *-ing*.",
+       "explain_ru": "Результат → *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Always wash your hands before ___ .",
+       "options": [
+        "eating",
+        "to eat",
+        "eat",
+        "eaten"
+       ],
+       "answer": 0,
+       "explain": "*before* + *-ing*.",
+       "explain_ru": "*before* + *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "Feeling hungry, we stopped at a small café.",
+       "explain": "*Feeling* = because we felt.",
+       "explain_ru": "*Feeling* = потому что почувствовали."
+      }
+     ]
+    },
+    {
+     "id": "rc-participle-p2",
+     "title": "Practice 2: Same subject?",
+     "title_ru": "Практика 2: Одно подлежащее?",
+     "intro_ru": "Выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "Running for the bus, I lost my shoe.",
+        "Running for the bus, the driver waved.",
+        "Running for the bus, it started to snow.",
+        "Running for the bus, my shoe came off."
+       ],
+       "answer": 0,
+       "explain": "*I* was running.",
+       "explain_ru": "Бежал *я*."
+      },
+      {
+       "t": "typed",
+       "q": "Shorten: \"Because he was bored, he left early.\" → ___ bored, he left early.",
+       "answers": [
+        "Being",
+        "Feeling"
+       ],
+       "explain": "*Being bored*.",
+       "explain_ru": "*Being bored*."
+      },
+      {
+       "t": "typed",
+       "q": "Shorten: \"If it is kept in the fridge, the cake stays fresh.\" → ___ in the fridge, the cake stays fresh.",
+       "answers": [
+        "Kept"
+       ],
+       "explain": "Passive → *Kept*.",
+       "explain_ru": "Пассив → *Kept*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Writing in 1605, Don Quixote is still popular.",
+       "answers": [
+        "Written in 1605, Don Quixote is still popular."
+       ],
+       "explain": "Passive → *Written*.",
+       "explain_ru": "Пассив → *Written*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story with the right form.\n___ (arrive) at the hotel, we found the door locked. Not ___ (know) what to do, we rang the bell. An old man, ___ (dress) in pyjamas, opened the window and shouted at us, ___ (wake) everyone in the street!",
+       "a": [
+        "Arriving",
+        "knowing",
+        "dressed",
+        "waking"
+       ],
+       "explain": "Active, active, passive, result.",
+       "explain_ru": "Актив, актив, пассив, результат."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Гуляя в парке, я встретил старого друга.»",
+       "answers": [
+        "Walking in the park, I met an old friend.",
+        "While walking in the park, I met an old friend.",
+        "Walking in the park, I met my old friend.",
+        "Walking in the park I met an old friend.",
+        "While I was walking in the park, I met an old friend."
+       ],
+       "ai": true,
+       "explain": "*Walking*, subject *I*.",
+       "explain_ru": "*Walking*, подлежащее *I*."
+      },
+      {
+       "t": "write",
+       "q": "Write a mini-story (5–6 sentences) about a surprise. Use at least three participle clauses.",
+       "model": "Opening my bag at school, I heard a soft noise. Not believing my eyes, I looked inside again. There was my sister's hamster, sleeping on my sandwich! Trying to be quiet, I put him in my hat. Frightened by the bell, he jumped out and ran across the room, making everyone scream.",
+       "explain": "Check: the participle and the subject belong together.",
+       "explain_ru": "Проверьте: причастие относится к подлежащему."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ the news, she started to cry.",
+      "options": [
+       "Hearing",
+       "Heard",
+       "Hear",
+       "To hearing"
+      ],
+      "answer": 0,
+      "explain": "Active.",
+      "explain_ru": "Актив."
+     },
+     {
+      "t": "choice",
+      "q": "___ by a famous chef, the soup cost 40 euros.",
+      "options": [
+       "It made",
+       "Made",
+       "Making",
+       "Make"
+      ],
+      "answer": 1,
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "choice",
+      "q": "The storm hit the coast, ___ hundreds of homes.",
+      "options": [
+       "destroy",
+       "was destroying",
+       "destroying",
+       "destroyed by"
+      ],
+      "answer": 2,
+      "explain": "Result.",
+      "explain_ru": "Результат."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is wrong?",
+      "options": [
+       "Driving to work, I saw a deer.",
+       "Driving to work, we got lost.",
+       "Driving to work, a deer jumped out.",
+       "Driving to work, he listens to music."
+      ],
+      "answer": 2,
+      "explain": "The deer wasn't driving!",
+      "explain_ru": "Олень не был за рулём!"
+     },
+     {
+      "t": "typed",
+      "q": "___ (not / want) to be late, he took a taxi.",
+      "answers": [
+       "Not wanting"
+      ],
+      "explain": "*Not* + *-ing*.",
+      "explain_ru": "*Not* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "While ___ (clean) the attic, we found an old violin.",
+      "answers": [
+       "cleaning"
+      ],
+      "explain": "*while* + *-ing*.",
+      "explain_ru": "*while* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: After to finish the exam, we had pizza.",
+      "answers": [
+       "After finishing the exam, we had pizza.",
+       "After we finished the exam, we had pizza."
+      ],
+      "explain": "*after* + *-ing*.",
+      "explain_ru": "*after* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Surrounding by trees, the house is hard to see.",
+      "answers": [
+       "Surrounded by trees, the house is hard to see."
+      ],
+      "explain": "Passive → *Surrounded*.",
+      "explain_ru": "Пассив → *Surrounded*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-perfect-participle",
+   "title": "Perfect Participle Clauses",
+   "title_ru": "Обороты с having done",
+   "desc": "Show that one action happened before another with having finished.",
+   "desc_ru": "Показываем, что одно действие произошло раньше другого: having finished.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "First this, then that",
+     "h_ru": "Сначала одно, потом другое",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Having* + third form means «сделав»: the first action was *finished* before the second. The subject is the same.",
+       "x_ru": "*Having* + третья форма значит «сделав»: первое действие *закончилось* до второго. Подлежащее одно."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Having finished* her homework, she went out. = After she had finished…",
+        "*Having lived* in Rome for years, he speaks good Italian. = Because he has lived…"
+       ],
+       "tr": [
+        "Сделав уроки, она пошла гулять.",
+        "Прожив много лет в Риме, он хорошо говорит по-итальянски."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "",
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Active",
+         "*having* + V3",
+         "*Having read* the book, I gave it back."
+        ],
+        [
+         "Negative",
+         "*not having* + V3",
+         "*Not having slept*, he was angry."
+        ],
+        [
+         "Passive",
+         "*having been* + V3",
+         "*Having been bitten* once, she's afraid of dogs."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Актив",
+         "*having* + V3",
+         "*Having read* the book, I gave it back."
+        ],
+        [
+         "Отрицание",
+         "*not having* + V3",
+         "*Not having slept*, he was angry."
+        ],
+        [
+         "Пассив",
+         "*having been* + V3",
+         "*Having been bitten* once, she's afraid of dogs."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Doing or having done?",
+     "h_ru": "Doing или having done?",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "At the same time, or one quick action right after another → *-ing*: *Opening the letter, he smiled.*",
+        "The first action is long, finished, or the reason for the second → *having done*: *Having worked all day, he fell asleep at once.*"
+       ],
+       "x_ru": [
+        "Одновременно или быстро одно за другим → *-ing*: *Opening the letter, he smiled.*",
+        "Первое действие долгое, закончено или стало причиной второго → *having done*: *Having worked all day, he fell asleep at once.*"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "With *after* the simple *-ing* is enough: *After finishing the book…* You don't need *after having finished*.",
+       "x_ru": "С *after* достаточно простого *-ing*: *After finishing the book…* Говорить *after having finished* не обязательно."
+      }
+     ]
+    },
+    {
+     "h": "Style",
+     "h_ru": "Стиль",
+     "b": [
+      {
+       "t": "p",
+       "x": "This is a written, formal structure. In conversation we say *After I finished…* or *Because I'd lived…*",
+       "x_ru": "Это письменная, формальная конструкция. В разговоре мы скажем *After I finished…* или *Because I'd lived…*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Having sold* his flat, my uncle bought a boat.",
+        "*Not having sailed* before, he hit a rock on the first day.",
+        "*Having been rescued* by fishermen, he now lives with us."
+       ],
+       "tr": [
+        "Продав квартиру, мой дядя купил лодку.",
+        "Никогда раньше не ходив под парусом, он в первый же день налетел на камень.",
+        "После того как его спасли рыбаки, он живёт у нас."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Having finish the work, I left.",
+         "Having finished the work, I left.",
+         "*having* + third form.",
+         "*having* + третья форма."
+        ],
+        [
+         "Having eaten lunch, the bill came.",
+         "Having eaten lunch, we asked for the bill.",
+         "Same subject!",
+         "Одно подлежащее!"
+        ],
+        [
+         "Having not seen the film, I can't say.",
+         "Not having seen the film, I can't say.",
+         "*Not* usually goes first.",
+         "*Not* обычно впереди."
+        ],
+        [
+         "Having invited to the party, she was happy.",
+         "Having been invited to the party, she was happy.",
+         "Passive → *having been*.",
+         "Пассив → *having been*."
+        ],
+        [
+         "Having singing, he walked home.",
+         "Singing, he walked home.",
+         "At the same time → *-ing*.",
+         "Одновременно → *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*having* + V3 = «сделав».",
+        "*not having done; having been done*.",
+        "Same subject in both parts.",
+        "Formal, written English."
+       ],
+       "x_ru": [
+        "*having* + V3 = «сделав».",
+        "*not having done; having been done*.",
+        "Одно подлежащее в обеих частях.",
+        "Формальный письменный английский."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-perfect-participle-p1",
+     "title": "Practice 1: Build it",
+     "title_ru": "Практика 1: Соберите форму",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Having ___ (lose) his key, he climbed in through the window.",
+       "answers": [
+        "lost"
+       ],
+       "explain": "*having* + V3.",
+       "explain_ru": "*having* + V3."
+      },
+      {
+       "t": "typed",
+       "q": "___ (not / eat) all day, we were very hungry.",
+       "answers": [
+        "Not having eaten"
+       ],
+       "explain": "*Not having* + V3.",
+       "explain_ru": "*Not having* + V3."
+      },
+      {
+       "t": "typed",
+       "q": "Having ___ (write) three novels, she decided to rest.",
+       "answers": [
+        "written"
+       ],
+       "explain": "*having* + V3.",
+       "explain_ru": "*having* + V3."
+      },
+      {
+       "t": "choice",
+       "q": "___ twice by the same bank, he lost hope.",
+       "options": [
+        "Refusing",
+        "Having refused",
+        "Having been refused",
+        "Being refuse"
+       ],
+       "answer": 2,
+       "explain": "Passive.",
+       "explain_ru": "Пассив."
+      },
+      {
+       "t": "choice",
+       "q": "___ the same mistake before, I was careful.",
+       "options": [
+        "Having made",
+        "Having make",
+        "Making",
+        "Made"
+       ],
+       "answer": 0,
+       "explain": "Earlier → *having made*.",
+       "explain_ru": "Раньше → *having made*."
+      },
+      {
+       "t": "choice",
+       "q": "___ loudly, she ran down the street. (at the same time)",
+       "options": [
+        "Having laughed",
+        "Laughed",
+        "Having laughing",
+        "Laughing"
+       ],
+       "answer": 3,
+       "explain": "Same time → *-ing*.",
+       "explain_ru": "Одновременно → *-ing*."
+      },
+      {
+       "t": "order",
+       "answer": "Having missed the last train, they slept at the station.",
+       "explain": "First missed, then slept.",
+       "explain_ru": "Сначала опоздали, потом спали."
+      }
+     ]
+    },
+    {
+     "id": "rc-perfect-participle-p2",
+     "title": "Practice 2: Shorten and correct",
+     "title_ru": "Практика 2: Сокращаем и исправляем",
+     "intro_ru": "Пропуски, выбор ответа, исправление ошибок, перевод и письменное задание.",
+     "intro": "Gap-fill, multiple choice, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Shorten: \"After he had paid the bill, he left.\" → ___ the bill, he left.",
+       "answers": [
+        "Having paid",
+        "After paying"
+       ],
+       "explain": "*Having paid*.",
+       "explain_ru": "*Having paid*."
+      },
+      {
+       "t": "typed",
+       "q": "Shorten: \"Because she had been warned, she stayed at home.\" → Having ___ , she stayed at home.",
+       "answers": [
+        "been warned"
+       ],
+       "explain": "Passive → *been warned*.",
+       "explain_ru": "Пассив → *been warned*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "Having read the menu, the soup was ordered.",
+        "Having read the menu, it was expensive.",
+        "Having read the menu, I ordered soup.",
+        "Having read the menu, the waiter came to me."
+       ],
+       "answer": 2,
+       "explain": "*I* read the menu.",
+       "explain_ru": "Меню читал *я*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Having forget her password, she couldn't log in.",
+       "answers": [
+        "Having forgotten her password, she couldn't log in."
+       ],
+       "explain": "*forgotten*.",
+       "explain_ru": "*forgotten*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Having built in 1920, the bridge needs repairs.",
+       "answers": [
+        "Having been built in 1920, the bridge needs repairs.",
+        "Built in 1920, the bridge needs repairs."
+       ],
+       "explain": "Passive.",
+       "explain_ru": "Пассив."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Прочитав письмо, она улыбнулась.»",
+       "answers": [
+        "Having read the letter, she smiled.",
+        "After reading the letter, she smiled.",
+        "After reading the letter she smiled.",
+        "Having read the letter she smiled.",
+        "After she had read the letter, she smiled.",
+        "Reading the letter, she smiled."
+       ],
+       "ai": true,
+       "explain": "*Having read*.",
+       "explain_ru": "*Having read*."
+      },
+      {
+       "t": "write",
+       "q": "Write 5–6 sentences for a short biography of a real or imaginary person. Use having done at least three times.",
+       "model": "Vera Stone was born in a small village. Having learned to read at four, she finished every book in the house. Not having enough money for university, she worked on a ship. Having seen half the world, she came home and wrote her first novel. Having been rejected by ten publishers, the book finally came out in 1998.",
+       "explain": "Check: *having* + V3, same subject.",
+       "explain_ru": "Проверьте: *having* + V3, одно подлежащее."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ the exam, he threw away his notes.",
+      "options": [
+       "Having passed",
+       "Having pass",
+       "Have passed",
+       "Passed"
+      ],
+      "answer": 0,
+      "explain": "*having* + V3.",
+      "explain_ru": "*having* + V3."
+     },
+     {
+      "t": "choice",
+      "q": "___ before, I felt nervous on the plane.",
+      "options": [
+       "Didn't fly",
+       "Having not fly",
+       "Not having flown",
+       "Not having flew"
+      ],
+      "answer": 2,
+      "explain": "*Not having* + V3.",
+      "explain_ru": "*Not having* + V3."
+     },
+     {
+      "t": "choice",
+      "q": "___ by a snake as a child, he never walks in tall grass.",
+      "options": [
+       "Biting",
+       "Having been bitten",
+       "Having bitten",
+       "Having been biting"
+      ],
+      "answer": 1,
+      "explain": "Passive.",
+      "explain_ru": "Пассив."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is wrong?",
+      "options": [
+       "Having closed the shop, he counted the money.",
+       "Having closed the shop, the lights went out.",
+       "Having closed the shop, she went home.",
+       "Having closed the shop, we had tea."
+      ],
+      "answer": 1,
+      "explain": "The lights didn't close the shop.",
+      "explain_ru": "Магазин закрыл не свет."
+     },
+     {
+      "t": "typed",
+      "q": "Having ___ (see) the film twice, I knew the ending.",
+      "answers": [
+       "seen"
+      ],
+      "explain": "V3 → *seen*.",
+      "explain_ru": "V3 → *seen*."
+     },
+     {
+      "t": "typed",
+      "q": "Shorten: \"As I had spent all my money, I walked.\" → Having ___ all my money, I walked.",
+      "answers": [
+       "spent"
+      ],
+      "explain": "V3 → *spent*.",
+      "explain_ru": "V3 → *spent*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Having saw the prices, we left the shop.",
+      "answers": [
+       "Having seen the prices, we left the shop.",
+       "Seeing the prices, we left the shop."
+      ],
+      "explain": "*seen*.",
+      "explain_ru": "*seen*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Having been cleaned the kitchen, he sat down.",
+      "answers": [
+       "Having cleaned the kitchen, he sat down.",
+       "After cleaning the kitchen, he sat down."
+      ],
+      "explain": "He cleaned → active.",
+      "explain_ru": "Он убрал → актив."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rc-absolute",
+   "title": "Absolute Clauses",
+   "title_ru": "Независимые причастные обороты",
+   "desc": "Add background with a clause that has its own subject.",
+   "desc_ru": "Добавляем фон с помощью оборота со своим подлежащим.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "A clause with its own subject",
+     "h_ru": "Оборот со своим подлежащим",
+     "b": [
+      {
+       "t": "p",
+       "x": "In a normal participle clause the subject is the same. An *absolute clause* has *its own subject*: noun + participle. It adds a picture or a reason.",
+       "x_ru": "В обычном причастном обороте подлежащее одно. У *независимого оборота* есть *своё подлежащее*: существительное + причастие. Он добавляет картинку или причину."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*The sun having set*, we lit a fire. = After the sun had set…",
+        "*Weather permitting*, we'll eat outside. = If the weather permits…",
+        "She sat by the window, *her eyes closed*."
+       ],
+       "tr": [
+        "Когда солнце село, мы развели костёр.",
+        "Если погода позволит, поедим на улице.",
+        "Она сидела у окна с закрытыми глазами."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Three patterns",
+     "h_ru": "Три модели",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "noun + *-ing* (active)",
+         "*His hands shaking*, he opened the box."
+        ],
+        [
+         "noun + third form (passive)",
+         "*The work finished*, they went home."
+        ],
+        [
+         "noun + adjective / place",
+         "He came in, *his face red*, *a bag in his hand*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "существительное + *-ing* (актив)",
+         "*His hands shaking*, he opened the box."
+        ],
+        [
+         "существительное + третья форма (пассив)",
+         "*The work finished*, they went home."
+        ],
+        [
+         "существительное + прилагательное / место",
+         "He came in, *his face red*, *a bag in his hand*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "There is no *was* or *were* in an absolute clause: *his hands shaking*, not *his hands were shaking*.",
+       "x_ru": "В независимом обороте нет *was* и *were*: *his hands shaking*, а не *his hands were shaking*."
+      }
+     ]
+    },
+    {
+     "h": "With",
+     "h_ru": "With",
+     "b": [
+      {
+       "t": "p",
+       "x": "In everyday English we often add *with*: *With the children asleep, the house was quiet. Don't talk with your mouth full.*",
+       "x_ru": "В обычной речи часто добавляют *with*: *With the children asleep, the house was quiet. Don't talk with your mouth full.*"
+      }
+     ]
+    },
+    {
+     "h": "Ready phrases",
+     "h_ru": "Готовые фразы",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "weather permitting",
+        "all things considered",
+        "that being said",
+        "time permitting",
+        "other things being equal"
+       ],
+       "tr": [
+        "если погода позволит",
+        "если всё учесть",
+        "при всём при этом",
+        "если будет время",
+        "при прочих равных"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "When to use it",
+     "h_ru": "Когда использовать",
+     "b": [
+      {
+       "t": "p",
+       "x": "You'll meet it mostly in stories and formal writing. For speaking, learn the pattern with *with* and the ready phrases.",
+       "x_ru": "Чаще всего вы встретите его в рассказах и формальных текстах. Для речи выучите модель с *with* и готовые фразы."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*The storm over*, we went outside.",
+        "The garden was a mess, *branches lying* everywhere.",
+        "Our dog sat in the middle, *his tail wagging*."
+       ],
+       "tr": [
+        "Когда буря закончилась, мы вышли на улицу.",
+        "В саду был беспорядок, повсюду лежали ветки.",
+        "Посередине сидел наш пёс и вилял хвостом."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The work was finished, we left.",
+         "The work finished, we left.",
+         "No *was*.",
+         "Без *was*."
+        ],
+        [
+         "Weather is permitting, we'll go.",
+         "Weather permitting, we'll go.",
+         "Noun + *-ing*.",
+         "Существительное + *-ing*."
+        ],
+        [
+         "With the radio was on, I couldn't sleep.",
+         "With the radio on, I couldn't sleep.",
+         "No *was* after *with*.",
+         "После *with* нет *was*."
+        ],
+        [
+         "His heart beaten fast, he waited.",
+         "His heart beating fast, he waited.",
+         "The heart beats → *-ing*.",
+         "Сердце бьётся → *-ing*."
+        ],
+        [
+         "She sat with closed the eyes.",
+         "She sat with her eyes closed.",
+         "*her eyes closed*.",
+         "*her eyes closed*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Own subject + participle, no *was / were*.",
+        "*-ing* = active, V3 = passive.",
+        "*With* + noun + participle in everyday English.",
+        "*Weather permitting, all things considered*."
+       ],
+       "x_ru": [
+        "Своё подлежащее + причастие, без *was / were*.",
+        "*-ing* = актив, V3 = пассив.",
+        "*With* + существительное + причастие в обычной речи.",
+        "*Weather permitting, all things considered*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rc-absolute-p1",
+     "title": "Practice 1: Complete the clause",
+     "title_ru": "Практика 1: Дополните оборот",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "___ permitting, the concert will be in the garden.",
+       "answers": [
+        "Weather",
+        "The weather"
+       ],
+       "explain": "*Weather permitting*.",
+       "explain_ru": "*Weather permitting*."
+      },
+      {
+       "t": "typed",
+       "q": "He stood at the door, his coat ___ (cover) in snow.",
+       "answers": [
+        "covered"
+       ],
+       "explain": "Passive → V3.",
+       "explain_ru": "Пассив → V3."
+      },
+      {
+       "t": "typed",
+       "q": "She ran up the stairs, her long hair ___ (fly) behind her.",
+       "answers": [
+        "flying"
+       ],
+       "explain": "Active → *-ing*.",
+       "explain_ru": "Актив → *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "___ , the students left the room.",
+       "options": [
+        "Finished it the exam",
+        "The exam finishing it",
+        "The exam finished",
+        "The exam was finished"
+       ],
+       "answer": 2,
+       "explain": "Noun + V3, no *was*.",
+       "explain_ru": "Существительное + V3, без *was*."
+      },
+      {
+       "t": "choice",
+       "q": "I can't work with that music ___ .",
+       "options": [
+        "playing",
+        "plays",
+        "is playing",
+        "played"
+       ],
+       "answer": 0,
+       "explain": "*with* + noun + *-ing*.",
+       "explain_ru": "*with* + существительное + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Don't speak with your mouth ___ !",
+       "options": [
+        "is full",
+        "fully",
+        "filling it",
+        "full"
+       ],
+       "answer": 3,
+       "explain": "*with* + noun + adjective.",
+       "explain_ru": "*with* + существительное + прилагательное."
+      },
+      {
+       "t": "order",
+       "answer": "She fell asleep with the light on.",
+       "explain": "*with the light on*.",
+       "explain_ru": "*with the light on*."
+      }
+     ]
+    },
+    {
+     "id": "rc-absolute-p2",
+     "title": "Practice 2: Join and correct",
+     "title_ru": "Практика 2: Соединяем и исправляем",
+     "intro_ru": "Пропуски, исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Join: \"The sun had set. It got cold.\" → The sun having ___ , it got cold.",
+       "answers": [
+        "set"
+       ],
+       "explain": "*having* + V3.",
+       "explain_ru": "*having* + V3."
+      },
+      {
+       "t": "typed",
+       "q": "Join: \"He was lying on the sofa. His eyes were closed.\" → He was lying on the sofa, his eyes ___ .",
+       "answers": [
+        "closed"
+       ],
+       "explain": "No *were*.",
+       "explain_ru": "Без *were*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: All things are considered, it was a good trip.",
+       "answers": [
+        "All things considered, it was a good trip."
+       ],
+       "explain": "Fixed phrase.",
+       "explain_ru": "Устойчивая фраза."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: With the windows were open, we could hear the sea.",
+       "answers": [
+        "With the windows open, we could hear the sea."
+       ],
+       "explain": "No *were* after *with*.",
+       "explain_ru": "После *with* нет *were*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence has an absolute clause?",
+       "options": [
+        "His voice shaking, he began to read.",
+        "He, who was shaking, began to read.",
+        "He began to read because he was ready.",
+        "Shaking, he began to read."
+       ],
+       "answer": 0,
+       "explain": "*His voice* is its own subject.",
+       "explain_ru": "*His voice* — своё подлежащее."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она сидела с закрытыми глазами.»",
+       "answers": [
+        "She sat with her eyes closed.",
+        "She was sitting with her eyes closed.",
+        "She sat with her eyes shut.",
+        "She sat, her eyes closed."
+       ],
+       "ai": true,
+       "explain": "*with her eyes closed*.",
+       "explain_ru": "*with her eyes closed*."
+      },
+      {
+       "t": "write",
+       "q": "Write the opening of a story (5–6 sentences). Use at least three absolute clauses, with or without with.",
+       "model": "The last train having left, the station was empty. An old man sat on a bench, his hat pulled over his eyes. With the lights off, it was hard to see his face. A cat walked past, its tail held high. Suddenly he stood up, his hands shaking, and took a letter from his pocket.",
+       "explain": "Check: own subject, no *was / were*.",
+       "explain_ru": "Проверьте: своё подлежащее, без *was / were*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ , we had to walk home.",
+      "options": [
+       "The buses had stopped having",
+       "Having the buses stopped them",
+       "The buses having stopped",
+       "The buses were stopping"
+      ],
+      "answer": 2,
+      "explain": "Noun + *having* + V3.",
+      "explain_ru": "Существительное + *having* + V3."
+     },
+     {
+      "t": "choice",
+      "q": "He listened to the story, his mouth wide ___ .",
+      "options": [
+       "open",
+       "is opening",
+       "opens",
+       "was open"
+      ],
+      "answer": 0,
+      "explain": "Noun + adjective.",
+      "explain_ru": "Существительное + прилагательное."
+     },
+     {
+      "t": "choice",
+      "q": "All things ___ , this is the best phone for you.",
+      "options": [
+       "are considered",
+       "consider",
+       "considering them",
+       "considered"
+      ],
+      "answer": 3,
+      "explain": "Fixed phrase.",
+      "explain_ru": "Устойчивая фраза."
+     },
+     {
+      "t": "choice",
+      "q": "With winter ___ , we need warm coats.",
+      "options": [
+       "is coming",
+       "came",
+       "comes",
+       "coming"
+      ],
+      "answer": 3,
+      "explain": "*with* + noun + *-ing*.",
+      "explain_ru": "*with* + существительное + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "The dinner ___ (eat), they started to dance. (= after it was eaten)",
+      "answers": [
+       "eaten"
+      ],
+      "explain": "Passive → V3.",
+      "explain_ru": "Пассив → V3."
+     },
+     {
+      "t": "typed",
+      "q": "She waited, her heart ___ (beat) fast.",
+      "answers": [
+       "beating"
+      ],
+      "explain": "Active → *-ing*.",
+      "explain_ru": "Актив → *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Time is permitting, we will visit the museum.",
+      "answers": [
+       "Time permitting, we will visit the museum.",
+       "Time permitting, we'll visit the museum."
+      ],
+      "explain": "Fixed phrase, no *is*.",
+      "explain_ru": "Устойчивая фраза, без *is*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He sleeps with the door is locked.",
+      "answers": [
+       "He sleeps with the door locked."
+      ],
+      "explain": "No *is* after *with*.",
+      "explain_ru": "После *with* нет *is*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "relative-clauses-test-1",
+   "kind": "test",
+   "title": "Test 1: Defining Relative Clauses",
+   "title_ru": "Тест 1: ограничительные придаточные",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "rc-defining",
+    "rc-whose-where-when",
+    "rc-object"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "A detective is a person ___ solves crimes.",
+     "options": [
+      "who",
+      "where",
+      "whose",
+      "which"
+     ],
+     "answer": 0,
+     "explain": "A person.",
+     "explain_ru": "Человек."
+    },
+    {
+     "t": "choice",
+     "q": "I'm looking for a jacket ___ is warm but light.",
+     "options": [
+      "whose",
+      "who",
+      "where",
+      "that"
+     ],
+     "answer": 3,
+     "explain": "A thing.",
+     "explain_ru": "Предмет."
+    },
+    {
+     "t": "choice",
+     "q": "The town ___ she grew up has only one street.",
+     "options": [
+      "which",
+      "that",
+      "where",
+      "whose"
+     ],
+     "answer": 2,
+     "explain": "She grew up *there*.",
+     "explain_ru": "Она выросла *там*."
+    },
+    {
+     "t": "choice",
+     "q": "The town ___ she loves most is Suzdal.",
+     "options": [
+      "where",
+      "whose",
+      "that",
+      "when"
+     ],
+     "answer": 2,
+     "explain": "She loves *it*.",
+     "explain_ru": "Она любит *его*."
+    },
+    {
+     "t": "choice",
+     "q": "The boy ___ bike was stolen called the police.",
+     "options": [
+      "which",
+      "who",
+      "whose",
+      "who's"
+     ],
+     "answer": 2,
+     "explain": "His bike.",
+     "explain_ru": "Его велосипед."
+    },
+    {
+     "t": "choice",
+     "q": "In which sentence can you leave out the relative word?",
+     "options": [
+      "The cat which lives here is ginger.",
+      "The cat that found me is ginger.",
+      "The man who found the cat is kind.",
+      "The cat that I found is ginger."
+     ],
+     "answer": 3,
+     "explain": "*I found* → object.",
+     "explain_ru": "*I found* → дополнение."
+    },
+    {
+     "t": "typed",
+     "q": "Sunday is the day ___ nobody sets an alarm.",
+     "answers": [
+      "when",
+      "that"
+     ],
+     "explain": "Time.",
+     "explain_ru": "Время."
+    },
+    {
+     "t": "typed",
+     "q": "The man ___ painted this picture was blind.",
+     "answers": [
+      "who",
+      "that"
+     ],
+     "explain": "Subject → *who*.",
+     "explain_ru": "Подлежащее → *who*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The letter that you wrote it made me cry.",
+     "answers": [
+      "The letter that you wrote made me cry.",
+      "The letter you wrote made me cry.",
+      "The letter which you wrote made me cry."
+     ],
+     "explain": "No *it*.",
+     "explain_ru": "Без *it*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I know a woman who her cat can open doors.",
+     "answers": [
+      "I know a woman whose cat can open doors."
+     ],
+     "explain": "*whose cat*.",
+     "explain_ru": "*whose cat*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Люди, которые живут здесь, очень добрые.»",
+     "answers": [
+      "The people who live here are very kind.",
+      "The people that live here are very kind.",
+      "People who live here are very kind.",
+      "The people who live here are very nice."
+     ],
+     "ai": true,
+     "explain": "*who live*.",
+     "explain_ru": "*who live*."
+    }
+   ]
+  },
+  {
+   "id": "relative-clauses-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Relative Clauses",
+   "title_ru": "Промежуточный экзамен: относительные придаточные",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "rc-defining",
+    "rc-whose-where-when",
+    "rc-object",
+    "rc-non-defining",
+    "rc-prepositions",
+    "rc-reduced"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "The boy ___ won the race is only nine.",
+     "options": [
+      "he",
+      "which",
+      "who",
+      "whose"
+     ],
+     "answer": 2,
+     "explain": "Subject, person.",
+     "explain_ru": "Подлежащее, человек."
+    },
+    {
+     "t": "choice",
+     "q": "Is this the drawer ___ you keep the knives?",
+     "options": [
+      "where",
+      "which",
+      "when",
+      "that"
+     ],
+     "answer": 0,
+     "explain": "You keep them *there*.",
+     "explain_ru": "Вы храните их *там*."
+    },
+    {
+     "t": "choice",
+     "q": "The author ___ book we're reading lives near here.",
+     "options": [
+      "which",
+      "who",
+      "whose",
+      "who's"
+     ],
+     "answer": 2,
+     "explain": "Her book.",
+     "explain_ru": "Её книга."
+    },
+    {
+     "t": "choice",
+     "q": "My phone, ___ is only a month old, is already slow.",
+     "options": [
+      "which",
+      "that",
+      "who",
+      "it"
+     ],
+     "answer": 0,
+     "explain": "Comma → *which*.",
+     "explain_ru": "Запятая → *which*."
+    },
+    {
+     "t": "choice",
+     "q": "He didn't say hello, ___ was strange.",
+     "options": [
+      "what",
+      "who",
+      "that",
+      "which"
+     ],
+     "answer": 3,
+     "explain": "The whole idea.",
+     "explain_ru": "Вся мысль."
+    },
+    {
+     "t": "choice",
+     "q": "The knife ___ was very sharp.",
+     "options": [
+      "what I used",
+      "I used",
+      "I used it",
+      "used I"
+     ],
+     "answer": 1,
+     "explain": "Object, no *it*.",
+     "explain_ru": "Дополнение, без *it*."
+    },
+    {
+     "t": "choice",
+     "q": "She has six cousins, most of ___ live abroad.",
+     "options": [
+      "them",
+      "which",
+      "whom",
+      "who"
+     ],
+     "answer": 2,
+     "explain": "People + *of* → *whom*.",
+     "explain_ru": "Люди + *of* → *whom*."
+    },
+    {
+     "t": "choice",
+     "q": "The picture ___ by my little sister is on the fridge.",
+     "options": [
+      "painting",
+      "painted",
+      "to paint",
+      "was painted"
+     ],
+     "answer": 1,
+     "explain": "Passive.",
+     "explain_ru": "Пассив."
+    },
+    {
+     "t": "typed",
+     "q": "The people ___ (sit) behind us talked all through the film.",
+     "answers": [
+      "sitting"
+     ],
+     "explain": "Active → *-ing*.",
+     "explain_ru": "Актив → *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "(formal) The question to ___ you refer has been answered.",
+     "answers": [
+      "which"
+     ],
+     "explain": "Preposition + *which*.",
+     "explain_ru": "Предлог + *which*."
+    },
+    {
+     "t": "typed",
+     "q": "What's the name of the boy you're sitting next ___ ?",
+     "answers": [
+      "to"
+     ],
+     "explain": "*next to*.",
+     "explain_ru": "*next to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: My mum, that hates spiders, found one in her shoe.",
+     "answers": [
+      "My mum, who hates spiders, found one in her shoe."
+     ],
+     "explain": "No *that* after a comma.",
+     "explain_ru": "После запятой нет *that*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Everything what he said was true.",
+     "answers": [
+      "Everything that he said was true.",
+      "Everything he said was true."
+     ],
+     "explain": "*everything that*.",
+     "explain_ru": "*everything that*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The café where we met it is closed now.",
+     "answers": [
+      "The café where we met is closed now."
+     ],
+     "explain": "No *it*.",
+     "explain_ru": "Без *it*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with one word in each gap.\nLast month I met a man ___ hobby is keeping bees. The honey ___ makes is the best I've ever tried. His garden, ___ is behind our school, is full of flowers. He was also the first person in our town ___ open a bee museum!",
+     "a": [
+      "whose",
+      "he",
+      "which",
+      "to"
+     ],
+     "explain": "His hobby, the honey he makes, comma + *which*, *the first to*.",
+     "explain_ru": "Его хобби, the honey he makes, запятая + *which*, *the first to*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Дом, в котором мы живём, очень старый.»",
+     "answers": [
+      "The house we live in is very old.",
+      "The house where we live is very old.",
+      "The house that we live in is very old.",
+      "The house in which we live is very old.",
+      "The house which we live in is very old.",
+      "The building we live in is very old."
+     ],
+     "ai": true,
+     "explain": "*live in* or *where*.",
+     "explain_ru": "*live in* или *where*."
+    }
+   ]
+  },
+  {
+   "id": "relative-clauses-final",
+   "kind": "final",
+   "title": "Final Exam: Relative and Participle Clauses",
+   "title_ru": "Итоговый экзамен: относительные и причастные обороты",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 9",
+   "afterLabel_ru": "После мини-темы 9",
+   "note": "Recommended after all 9 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (9). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "Do you know anyone ___ can fix a violin?",
+     "options": [
+      "who",
+      "which",
+      "whom he",
+      "whose"
+     ],
+     "answer": 0,
+     "explain": "A person, subject.",
+     "explain_ru": "Человек, подлежащее."
+    },
+    {
+     "t": "choice",
+     "q": "The machine ___ makes the coffee is broken.",
+     "options": [
+      "where",
+      "that",
+      "it",
+      "who"
+     ],
+     "answer": 1,
+     "explain": "A thing, subject.",
+     "explain_ru": "Предмет, подлежащее."
+    },
+    {
+     "t": "choice",
+     "q": "The island ___ they got married has no cars.",
+     "options": [
+      "which",
+      "that",
+      "whose",
+      "where"
+     ],
+     "answer": 3,
+     "explain": "They married *there*.",
+     "explain_ru": "Они поженились *там*."
+    },
+    {
+     "t": "choice",
+     "q": "A child ___ parents speak two languages learns both.",
+     "options": [
+      "whose",
+      "who",
+      "which",
+      "who's"
+     ],
+     "answer": 0,
+     "explain": "Their parents.",
+     "explain_ru": "Его родители."
+    },
+    {
+     "t": "choice",
+     "q": "Which word can you leave out? \"The coat that I wanted was sold.\"",
+     "options": [
+      "that",
+      "wanted",
+      "I",
+      "was"
+     ],
+     "answer": 0,
+     "explain": "Object → *that* is optional.",
+     "explain_ru": "Дополнение → *that* не обязательно."
+    },
+    {
+     "t": "choice",
+     "q": "Lake Como, ___ is in Italy, is very deep.",
+     "options": [
+      "which",
+      "that",
+      "who",
+      "where"
+     ],
+     "answer": 0,
+     "explain": "Comma → *which*.",
+     "explain_ru": "Запятая → *which*."
+    },
+    {
+     "t": "choice",
+     "q": "They cancelled the show, ___ disappointed the children.",
+     "options": [
+      "it",
+      "which",
+      "that",
+      "what"
+     ],
+     "answer": 1,
+     "explain": "The whole idea.",
+     "explain_ru": "Вся мысль."
+    },
+    {
+     "t": "choice",
+     "q": "(formal) The lawyer ___ the case was given is very experienced.",
+     "options": [
+      "to that",
+      "to who",
+      "to whom",
+      "whom to"
+     ],
+     "answer": 2,
+     "explain": "Preposition + *whom*.",
+     "explain_ru": "Предлог + *whom*."
+    },
+    {
+     "t": "choice",
+     "q": "Marie Curie was the first woman ___ a Nobel Prize.",
+     "options": [
+      "wins",
+      "won",
+      "winning",
+      "to win"
+     ],
+     "answer": 3,
+     "explain": "*the first … to*.",
+     "explain_ru": "*the first … to*."
+    },
+    {
+     "t": "choice",
+     "q": "___ from the top of the tower, the people look like ants.",
+     "options": [
+      "Seeing",
+      "Having seen",
+      "Seen",
+      "Saw"
+     ],
+     "answer": 2,
+     "explain": "Passive.",
+     "explain_ru": "Пассив."
+    },
+    {
+     "t": "choice",
+     "q": "___ all night, the nurses were exhausted.",
+     "options": [
+      "Have worked",
+      "Worked",
+      "Having work",
+      "Having worked"
+     ],
+     "answer": 3,
+     "explain": "Earlier → *having worked*.",
+     "explain_ru": "Раньше → *having worked*."
+    },
+    {
+     "t": "choice",
+     "q": "He walked in, his boots ___ mud everywhere.",
+     "options": [
+      "leave",
+      "leaving",
+      "were leaving",
+      "left"
+     ],
+     "answer": 1,
+     "explain": "Noun + *-ing*.",
+     "explain_ru": "Существительное + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "I bought six apples, three of ___ were bad.",
+     "answers": [
+      "which"
+     ],
+     "explain": "Things → *of which*.",
+     "explain_ru": "Предметы → *of which*."
+    },
+    {
+     "t": "typed",
+     "q": "That's the bed I sleep ___ when I visit Grandma.",
+     "answers": [
+      "in",
+      "on"
+     ],
+     "explain": "*sleep in*.",
+     "explain_ru": "*sleep in*."
+    },
+    {
+     "t": "typed",
+     "q": "The road ___ (block) by snow yesterday is open again.",
+     "answers": [
+      "blocked"
+     ],
+     "explain": "Passive → V3.",
+     "explain_ru": "Пассив → V3."
+    },
+    {
+     "t": "typed",
+     "q": "___ (not / speak) any Turkish, I used my hands.",
+     "answers": [
+      "Not speaking"
+     ],
+     "explain": "*Not* + *-ing*.",
+     "explain_ru": "*Not* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She's the girl who I sit next in class.",
+     "answers": [
+      "She's the girl who I sit next to in class.",
+      "She's the girl I sit next to in class.",
+      "She is the girl I sit next to in class.",
+      "She's the girl that I sit next to in class."
+     ],
+     "explain": "*next to*.",
+     "explain_ru": "*next to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: My grandfather, that fought in the war, never talks about it.",
+     "answers": [
+      "My grandfather, who fought in the war, never talks about it."
+     ],
+     "explain": "No *that* after a comma.",
+     "explain_ru": "После запятой нет *that*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The man was bitten by the dog is my teacher.",
+     "answers": [
+      "The man bitten by the dog is my teacher.",
+      "The man who was bitten by the dog is my teacher.",
+      "The man that was bitten by the dog is my teacher."
+     ],
+     "explain": "Keep *who was* or cut both words.",
+     "explain_ru": "Оставьте *who was* или уберите оба слова."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Having ate too much, he couldn't move.",
+     "answers": [
+      "Having eaten too much, he couldn't move."
+     ],
+     "explain": "V3 → *eaten*.",
+     "explain_ru": "V3 → *eaten*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with one word in each gap.\nThe hotel in ___ we stayed was run by a woman ___ family had owned it for 200 years. The breakfast ___ made was wonderful. On the last day, ___ was my birthday, she gave me a cake ___ (cover) in tiny sugar birds!",
+     "a": [
+      "which",
+      "whose",
+      "she",
+      "which",
+      "covered"
+     ],
+     "explain": "*in which, whose family*, no *that*, comma + *which*, V3.",
+     "explain_ru": "*in which, whose family*, без *that*, запятая + *which*, V3."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Человек, который продал мне машину, исчез.»",
+     "answers": [
+      "The man who sold me the car has disappeared.",
+      "The man who sold me the car disappeared.",
+      "The person who sold me the car has disappeared.",
+      "The person who sold me the car disappeared.",
+      "The man that sold me the car has disappeared.",
+      "The man who sold me a car has disappeared.",
+      "The man that sold me the car disappeared.",
+      "The man who sold me my car has disappeared."
+     ],
+     "ai": true,
+     "explain": "Subject → keep *who*.",
+     "explain_ru": "Подлежащее → *who* нужно."
+    },
+    {
+     "t": "write",
+     "q": "Write a story of 7–8 sentences about a strange journey. Use who, which or that, one clause with commas, one shorter clause (a man wearing …), one participle clause and one with having done.",
+     "model": "Last winter I took a train that went through the mountains at night. The woman sitting opposite me had a parrot, which was unusual. Having eaten his dinner, the parrot began to sing. A man wearing a white suit, who looked very tired, asked for silence. Not knowing what to do, the woman covered the cage. The train stopped at a station whose name I couldn't read. Looking out of the window, I saw the man in white running away with the cage!",
+     "explain": "Check: relative words, commas and the subject of the participle.",
+     "explain_ru": "Проверьте: относительные слова, запятые и подлежащее причастия."
+    }
+   ]
+  }
+ ]
+}
