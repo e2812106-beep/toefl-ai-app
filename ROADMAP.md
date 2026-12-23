@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **the app remembers every saved exercise a student has seen (step 2 of the Full Exam)**._
+_Last updated: 2026-12-23, **the Full Exam is ready: four sections in one go, with exercises that are new to the student**._
 
 ---
 
@@ -19,7 +19,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 
 | Part | What's live |
 |---|---|
-| **Mock exam** | 10 original tests (2026-12-16) in each of Reading, Listening, Writing (Build a Sentence, E-mail, Academic Discussion) and Speaking. Recordings are made with Kokoro. Reading and Listening tests can be paused and continued. *Full Exam* says "Coming soon". |
+| **Mock exam** | 10 original tests (2026-12-16) in each of Reading, Listening, Writing (Build a Sentence, E-mail, Academic Discussion) and Speaking. Recordings are made with Kokoro. Reading and Listening tests can be paused and continued. **Full Exam** (2026-12-23): all four sections in about 90 minutes, with exercises the student hasn't done, pause and continue, AI marking and an overall band. 3 exam-only tests. |
 | **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud) and Speaking |
 | **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
 | **Grammar** | Three topics, all with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), each with midterms and a final. Random practice, Check my sentence (AI), Grammar exam. |
@@ -36,6 +36,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 |---|---|---|
 | **Big testing round** (under way) | Eldar goes through [the testing list](https://claude.ai/artifact/LajbcMc7seprxAg6EM3zVB): 11 parts, on an Android phone and a laptop. It replaces separate phone checks after each feature. Claude already tested the rest on the live site on 2026-12-16 (the start of the list says what). Not covered: a real iPhone. | Eldar tests and reports; Claude fixes |
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
+| **Look at the 3 exam-only tests** (optional) | Claude wrote them and the voices are computer-made (Kokoro). Nobody else has solved them or listened to the recordings yet. Take a Full Exam and report anything that sounds wrong or has two right answers. | Eldar |
 | **Read through sublists 4–10** (optional) | Eldar sent the words; Claude wrote the translations, definitions and examples (2026-12-23). A teacher's eye on the Russian is welcome. | Eldar |
 | **Read the Word Order lessons** | Live since 2026-12-08, built from Eldar's Russian material. The English version is a translation, and exercises were added. Look especially at the fixes listed under "Word Order topic" in the old decisions log (`docs/history.md`). (Optional step 10.4 of the testing list.) | Eldar |
 | **Private repository and new hosting** | See the launch plan in section 3. Not before Eldar says so. | Eldar (say when) |
@@ -45,7 +46,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 ## 3. Next ideas
 
 ### ⭐ What to build next (Eldar decides which first)
-1. **Full Exam** (agreed with Eldar 2026-12-23, being built in steps): ~~1. a Speaking score~~ (done); ~~2. remember every exercise a student has seen~~ (done, `js/seen.js`); 3. three exam-only tests with recordings; 4. the Full Exam itself. How exercises are chosen: see *Exam* in section 5.
+1. **More exam-only tests for the Full Exam.** There are 3. After those, a student gets saved exercises they haven't done. How to add one: `docs/tests.md`, *Full Exam*.
 2. **More grammar topics** (Future forms, Articles, Conditionals; the *More topics* chips say "soon"). Follow the rules in `docs/grammar.md`, with Russian for everything.
 3. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
 4. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
@@ -132,7 +133,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **A Listening test with only one version of Module 2** sends everyone to that one. (No live test is like this now.)
 - **Pausing:** one paused test per section; *Leave without saving* removes the saved copy; a page closed mid-test saves it; a Listening clip that started counts as heard.
 - **Score estimate** (always shown as "unofficial"). Reading and Listening: correct answers scaled to a raw score out of 50, then 49–50 = 6.0, 46–48 = 5.5, 40–45 = 5.0, 38–39 = 4.5, 30–37 = 4.0, 20–29 = 3.5, 10–19 = 3.0, 6–9 = 2.5, 5 = 2.0, 3–4 = 1.5, 0–2 = 1.0. E-mail and Discussion: the 0–5 rubric score + 1. Build a Sentence: the raw-50 table (10 questions × 5). Speaking (2026-12-23): (7 × Listen and Repeat + 4 × Interview) / 11, + 1, because the exam gives 5 points to each of the 11 answers; both parts need a score; a skipped answer counts as 0. A section = the average of its last 3 results; the overall = the average of the sections with results; all rounded to 0.5.
-- **Full Exam mix** (2026-12-23): exam-only exercises first, then saved ones this student hasn't done (section tests and the 8-week plan), then AI-made ones (only E-mail, Discussion and Interview), and last the one done longest ago, with a note to the student. No AI-made Reading or Listening, and no Grammar or Words exercises.
+- **Full Exam mix** (2026-12-23): exam-only exercises first, then saved ones this student hasn't done (section tests and the 8-week plan), then AI-made ones (only E-mail, Discussion and Interview), and last the one done longest ago, with a note to the student. No AI-made Reading or Listening, and no Grammar or Words exercises. In the exam, writing time limits are real, recordings play once, and answers and scores appear only at the end. Results count in the TOEFL estimate.
 - **TOEFL tab: two big parts**, the *Mock exam* (saved timed tests; five buttons) and *AI Training* (one row per section).
 - **Speaking tests reuse the AI Training Speaking screens**, and their marks are saved in `toefl_writing` (2026-12-15).
 
