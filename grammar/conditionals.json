@@ -191,6 +191,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*If* my cat *is* hungry, she *sits* on my book.",
+        "*If* I *don't move*, she *bites* my pen.",
+        "And *if* the fridge *opens*, she *runs*!"
+       ],
+       "tr": [
+        "Если моя кошка голодна, она садится на мою книгу.",
+        "Если я не двигаюсь, она кусает мою ручку.",
+        "А если открывается холодильник, она бежит!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -302,8 +321,8 @@
        "t": "choice",
        "q": "What ___ if you mix oil and water?",
        "options": [
-        "does happen",
         "is happen",
+        "does happen",
         "happens",
         "will happens"
        ],
@@ -315,12 +334,12 @@
        "t": "choice",
        "q": "If a baby is hungry, it ___ .",
        "options": [
-        "cry",
         "crying",
+        "cries",
         "is cry",
-        "cries"
+        "cry"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "*it* → *cries*.",
        "explain_ru": "*it* → *cries*."
       },
@@ -328,8 +347,8 @@
        "t": "choice",
        "q": "If you have a fever, ___ a doctor.",
        "options": [
-        "calling",
         "you calls",
+        "calling",
         "call",
         "to call"
        ],
@@ -374,12 +393,12 @@
        "t": "choice",
        "q": "Which sentence is a zero conditional?",
        "options": [
-        "If I had known, I'd have come.",
         "If I were rich, I'd travel.",
-        "If I eat nuts, I get ill.",
-        "If I see Tom, I'll tell him."
+        "If I had known, I'd have come.",
+        "If I see Tom, I'll tell him.",
+        "If I eat nuts, I get ill."
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "Present + present = always true.",
        "explain_ru": "Present + Present = верно всегда."
       },
@@ -443,12 +462,12 @@
       "t": "choice",
       "q": "If you ___ red and white, you get pink.",
       "options": [
-       "mixing",
        "mix",
-       "will mix",
-       "mixed"
+       "mixed",
+       "mixing",
+       "will mix"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Present Simple.",
       "explain_ru": "Present Simple."
      },
@@ -456,9 +475,9 @@
       "t": "choice",
       "q": "My phone switches off if it ___ too hot.",
       "options": [
+       "will get",
        "got",
        "get",
-       "will get",
        "gets"
       ],
       "answer": 3,
@@ -469,12 +488,12 @@
       "t": "choice",
       "q": "If he ___ time, he walks to work.",
       "options": [
-       "has",
-       "having",
        "will have",
-       "have"
+       "have",
+       "having",
+       "has"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*he* → *has*.",
       "explain_ru": "*he* → *has*."
      },
@@ -484,8 +503,8 @@
       "options": [
        "don't use",
        "you no use",
-       "not use",
-       "doesn't use"
+       "doesn't use",
+       "not use"
       ],
       "answer": 0,
       "explain": "A negative instruction.",
@@ -693,6 +712,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*If* the snow *stops*, we*'ll drive* to Grandma's.",
+        "*If* it *doesn't stop*, we*'ll call* her instead.",
+        "She*'ll be* sad *if* nobody *eats* her pies!"
+       ],
+       "tr": [
+        "Если снег прекратится, мы поедем к бабушке.",
+        "Если нет — позвоним ей.",
+        "Она расстроится, если никто не съест её пироги!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -805,12 +843,12 @@
        "t": "choice",
        "q": "If you touch the oven, you ___ yourself.",
        "options": [
-        "burned",
         "will burn",
-        "would to burn",
-        "will burning"
+        "will burning",
+        "burned",
+        "would to burn"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*will* + base verb.",
        "explain_ru": "*will* + начальная форма."
       },
@@ -818,12 +856,12 @@
        "t": "choice",
        "q": "What ___ if we miss the last train?",
        "options": [
-        "we do",
-        "do we did",
         "will we do",
-        "we will do"
+        "do we did",
+        "we will do",
+        "we do"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "Question: *will* + subject.",
        "explain_ru": "Вопрос: *will* + подлежащее."
       },
@@ -879,12 +917,12 @@
        "t": "choice",
        "q": "Which sentence is about one future situation?",
        "options": [
-        "If water boils, it turns into steam.",
         "If I miss the bus, I'll call you.",
         "If people miss a bus, they get angry.",
-        "If I miss the bus, I always walk."
+        "If I miss the bus, I always walk.",
+        "If water boils, it turns into steam."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*will* = one future situation.",
        "explain_ru": "*will* = один случай в будущем."
       },
@@ -947,12 +985,12 @@
       "t": "choice",
       "q": "If you ___ your phone in the rain, it won't work any more.",
       "options": [
-       "will leave",
-       "leaves",
        "left",
-       "leave"
+       "will leave",
+       "leave",
+       "leaves"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "After *if*: present.",
       "explain_ru": "После *if* — настоящее."
      },
@@ -960,12 +998,12 @@
       "t": "choice",
       "q": "I ___ you a postcard if I go to Rome.",
       "options": [
-       "sending",
+       "'ll send",
        "sent",
-       "will sending",
-       "'ll send"
+       "sending",
+       "will sending"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Result: *will send*.",
       "explain_ru": "Результат: *will send*."
      },
@@ -986,12 +1024,12 @@
       "t": "choice",
       "q": "If you need help, ___ me.",
       "options": [
-       "to call",
        "call",
+       "you calls",
        "will calling",
-       "you calls"
+       "to call"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "An instruction.",
       "explain_ru": "Указание."
      },
@@ -1168,6 +1206,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*When* I finish school, I'll study biology.",
+        "*If* I get a grant, I'll study abroad.",
+        "*When* my parents hear this, they'll be surprised!"
+       ],
+       "tr": [
+        "Когда я окончу школу, буду изучать биологию.",
+        "Если я получу грант, буду учиться за границей.",
+        "Когда родители это услышат, они удивятся!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1243,11 +1300,11 @@
        "q": "I'm not sure about the weather. ___ it's sunny, we'll have a picnic.",
        "options": [
         "When",
-        "Until",
+        "If",
         "As soon",
-        "If"
+        "Until"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "Not certain → *if*.",
        "explain_ru": "Не точно → *if*."
       },
@@ -1256,11 +1313,11 @@
        "q": "___ the film finishes, we'll go for a pizza. It ends at nine.",
        "options": [
         "If",
-        "When",
         "Until",
+        "When",
         "Unless"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Certain → *when*.",
        "explain_ru": "Точно → *when*."
       },
@@ -1268,12 +1325,12 @@
        "t": "choice",
        "q": "___ I grow up, I want to be a vet, says little Mia.",
        "options": [
-        "Unless",
-        "When",
         "If",
-        "Until"
+        "Until",
+        "When",
+        "Unless"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Children certainly grow up.",
        "explain_ru": "Дети точно вырастают."
       },
@@ -1281,12 +1338,12 @@
        "t": "choice",
        "q": "___ somebody steals your card, call the bank at once.",
        "options": [
-        "Until",
         "When",
         "If",
+        "Until",
         "Before"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "We hope it won't happen → *if*.",
        "explain_ru": "Надеемся, что не случится → *if*."
       },
@@ -1330,12 +1387,12 @@
        "t": "choice",
        "q": "\"When she comes, we'll eat.\" What does the speaker think?",
        "options": [
+        "She never comes.",
         "She will certainly come.",
         "She came earlier.",
-        "She may not come.",
-        "She never comes."
+        "She may not come."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*when* = certain.",
        "explain_ru": "*when* = точно."
       },
@@ -1411,12 +1468,12 @@
       "t": "choice",
       "q": "___ I'm late tomorrow, start without me. But I'll try to be on time.",
       "options": [
-       "Until",
        "When",
        "As soon as",
-       "If"
+       "If",
+       "Until"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Not certain.",
       "explain_ru": "Не точно."
      },
@@ -1425,8 +1482,8 @@
       "q": "It's 11.50. ___ the clock strikes twelve, we'll open the presents.",
       "options": [
        "Unless",
-       "If",
        "Until",
+       "If",
        "When"
       ],
       "answer": 3,
@@ -1437,12 +1494,12 @@
       "t": "choice",
       "q": "I'll wash the dishes after we ___ .",
       "options": [
-       "will eat",
-       "eat",
        "to eat",
-       "eating"
+       "eating",
+       "will eat",
+       "eat"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Present after *after*.",
       "explain_ru": "После *after* — настоящее."
      },
@@ -1452,10 +1509,10 @@
       "options": [
        "to open",
        "open",
-       "will open",
-       "opening"
+       "opening",
+       "will open"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Not a condition: an indirect question.",
       "explain_ru": "Это не условие, а косвенный вопрос."
      },
@@ -1642,6 +1699,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "You can borrow my bike *as long as* you bring it back today.",
+        "Don't ride on the road *unless* you have lights.",
+        "Take a pump *in case* you get a flat tyre."
+       ],
+       "tr": [
+        "Можешь взять мой велосипед, если вернёшь его сегодня.",
+        "Не езди по дороге без фонарей.",
+        "Возьми насос на случай, если спустит колесо."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1716,10 +1792,10 @@
        "t": "choice",
        "q": "You won't get better ___ you take the medicine.",
        "options": [
-        "if",
         "in case",
+        "as long as",
         "unless",
-        "as long as"
+        "if"
        ],
        "answer": 2,
        "explain": "= if you don't take it.",
@@ -1755,12 +1831,12 @@
        "t": "choice",
        "q": "The company will pay for the course ___ that employees attend every lesson.",
        "options": [
-        "provided",
         "in case",
-        "unless",
-        "as long"
+        "provided",
+        "as long",
+        "unless"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*provided that* = formal condition.",
        "explain_ru": "*provided that* = формальное условие."
       },
@@ -1804,12 +1880,12 @@
        "t": "choice",
        "q": "\"I won't tell him unless he asks.\" When will the speaker tell him?",
        "options": [
-        "never",
-        "only if he asks",
         "before he asks",
-        "only if he doesn't ask"
+        "never",
+        "only if he doesn't ask",
+        "only if he asks"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*unless he asks* = if he doesn't ask.",
        "explain_ru": "*unless he asks* = если не спросит."
       },
@@ -1880,12 +1956,12 @@
       "t": "choice",
       "q": "___ you apologise, I won't speak to you.",
       "options": [
+       "In case",
        "Unless",
        "As long as",
-       "If",
-       "In case"
+       "If"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "= if you don't apologise.",
       "explain_ru": "= если не извинишься."
      },
@@ -1893,12 +1969,12 @@
       "t": "choice",
       "q": "Children may swim here ___ an adult is with them.",
       "options": [
+       "as long as",
        "unless",
-       "in case",
        "until",
-       "as long as"
+       "in case"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "On this condition.",
       "explain_ru": "При этом условии."
      },
@@ -1908,10 +1984,10 @@
       "options": [
        "unless",
        "as long as",
-       "provided",
-       "in case"
+       "in case",
+       "provided"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "To be ready.",
       "explain_ru": "На всякий случай."
      },
@@ -1919,12 +1995,12 @@
       "t": "choice",
       "q": "Which one is the most formal?",
       "options": [
-       "as long as",
-       "when",
        "if",
-       "on condition that"
+       "as long as",
+       "on condition that",
+       "when"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*On condition that* = very formal.",
       "explain_ru": "*On condition that* = очень формально."
      },
@@ -2134,6 +2210,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*If* I *had* a time machine, I*'d visit* ancient Egypt.",
+        "I*'d ask* how they built the pyramids.",
+        "But *would* they *understand* me *if* I *spoke* English?"
+       ],
+       "tr": [
+        "Будь у меня машина времени, я побывал бы в Древнем Египте.",
+        "Я бы спросил, как они строили пирамиды.",
+        "Но поняли бы они меня, если бы я говорил по-английски?"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2247,10 +2342,10 @@
        "t": "choice",
        "q": "What ___ if you lost your passport abroad?",
        "options": [
-        "you would do",
-        "would you do",
         "will you did",
-        "did you would do"
+        "would you do",
+        "did you would do",
+        "you would do"
        ],
        "answer": 1,
        "explain": "*would* before the subject.",
@@ -2260,12 +2355,12 @@
        "t": "choice",
        "q": "If elephants ___ fly, airports would need bigger windows.",
        "options": [
+        "could",
         "will",
         "can",
-        "could",
         "would"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*could* = were able to.",
        "explain_ru": "*could* = умели бы."
       },
@@ -2273,12 +2368,12 @@
        "t": "choice",
        "q": "I wish I ___ in a warmer country.",
        "options": [
+        "would lived",
         "live",
         "will live",
-        "lived",
-        "would lived"
+        "lived"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*I wish* + past.",
        "explain_ru": "*I wish* + прошедшее."
       },
@@ -2301,9 +2396,9 @@
        "t": "choice",
        "q": "\"If I had a sister, I'd share everything with her.\" What is true?",
        "options": [
-        "The speaker has a sister.",
         "The speaker had a sister long ago.",
         "The sister shares everything.",
+        "The speaker has a sister.",
         "The speaker has no sister."
        ],
        "answer": 3,
@@ -2394,12 +2489,12 @@
       "t": "choice",
       "q": "If I ___ more free time, I'd learn to paint.",
       "options": [
-       "had",
        "have",
+       "had",
        "will have",
        "would have"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Past after *if*.",
       "explain_ru": "После *if* — прошедшее."
      },
@@ -2407,12 +2502,12 @@
       "t": "choice",
       "q": "He ___ happier if he changed his job.",
       "options": [
-       "was be",
-       "will be",
        "would is",
-       "would be"
+       "was be",
+       "would be",
+       "will be"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*would* + *be*.",
       "explain_ru": "*would* + *be*."
      },
@@ -2420,12 +2515,12 @@
       "t": "choice",
       "q": "If I ___ you, I wouldn't trust him.",
       "options": [
-       "were",
+       "am",
        "be",
        "would be",
-       "am"
+       "were"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*If I were you*.",
       "explain_ru": "*If I were you*."
      },
@@ -2434,11 +2529,11 @@
       "q": "If you could have dinner with anyone, who ___ ?",
       "options": [
        "do you chose",
-       "would you choose",
        "will you chose",
+       "would you choose",
        "you would choose"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Question with *would*.",
       "explain_ru": "Вопрос с *would*."
      },
@@ -2616,6 +2711,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I've bought a lottery ticket. *If* I *won* a million, I*'d buy* an island.",
+        "*If* I *win* ten euros, I*'ll buy* a pizza.",
+        "The pizza is much more likely!"
+       ],
+       "tr": [
+        "Я купил лотерейный билет. Выиграй я миллион, я купил бы остров.",
+        "Если выиграю десять евро, куплю пиццу.",
+        "Пицца намного вероятнее!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2690,12 +2804,12 @@
        "t": "choice",
        "q": "The sky is dark. If it ___ , we'll go inside.",
        "options": [
-        "rains",
         "rained",
-        "will rain",
-        "would rain"
+        "rains",
+        "would rain",
+        "will rain"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Possible + *will* → present.",
        "explain_ru": "Возможно + *will* → настоящее."
       },
@@ -2703,12 +2817,12 @@
        "t": "choice",
        "q": "If I ___ on the moon, I'd miss trees.",
        "options": [
-        "will live",
-        "would live",
         "lived",
-        "live"
+        "live",
+        "would live",
+        "will live"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "Imaginary → past.",
        "explain_ru": "Воображаемо → прошедшее."
       },
@@ -2716,12 +2830,12 @@
        "t": "choice",
        "q": "If you finish your homework, we ___ a film. Hurry up!",
        "options": [
-        "'d watch",
         "watched",
         "'ll watch",
+        "'d watch",
         "would watched"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "Real promise → *will*.",
        "explain_ru": "Реальное обещание → *will*."
       },
@@ -2729,10 +2843,10 @@
        "t": "choice",
        "q": "If dogs could talk, they ___ a lot about us.",
        "options": [
-        "said",
+        "will say",
         "say",
         "would say",
-        "will say"
+        "said"
        ],
        "answer": 2,
        "explain": "Imaginary → *would*.",
@@ -2779,8 +2893,8 @@
        "t": "choice",
        "q": "\"If I won the competition, I'd be amazed.\" What does the speaker think?",
        "options": [
-        "I won last year.",
         "I'll surely win.",
+        "I won last year.",
         "I probably won't win.",
         "I don't want to win."
        ],
@@ -2792,12 +2906,12 @@
        "t": "choice",
        "q": "Who has a better chance? A: If I pass the exam, I'll celebrate. B: If I passed the exam, I'd celebrate.",
        "options": [
+        "They have the same chance.",
         "Neither: the exam is over.",
         "B",
-        "A",
-        "They have the same chance."
+        "A"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "First type = a real chance.",
        "explain_ru": "Первый тип = реальный шанс."
       },
@@ -2882,12 +2996,12 @@
       "t": "choice",
       "q": "If you ___ late again tonight, Dad will be furious.",
       "options": [
-       "are",
        "would be",
        "were",
-       "will be"
+       "will be",
+       "are"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*will* → present.",
       "explain_ru": "*will* → настоящее."
      },
@@ -2895,12 +3009,12 @@
       "t": "choice",
       "q": "If I ___ a famous singer, I'd wear sunglasses all day.",
       "options": [
-       "would be",
-       "were",
+       "will be",
        "am",
-       "will be"
+       "were",
+       "would be"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Imaginary.",
       "explain_ru": "Воображаемо."
      },
@@ -2910,10 +3024,10 @@
       "options": [
        "wouldn't cost",
        "won't cost",
-       "didn't cost",
-       "doesn't cost"
+       "doesn't cost",
+       "didn't cost"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "*would* → past.",
       "explain_ru": "*would* → прошедшее."
      },
@@ -2922,11 +3036,11 @@
       "q": "The shop is still open. If we run, we ___ some bread.",
       "options": [
        "'d get",
+       "'ll get",
        "would got",
-       "got",
-       "'ll get"
+       "got"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Real → *will*.",
       "explain_ru": "Реально → *will*."
      },
@@ -3108,6 +3222,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*If* I *hadn't missed* my train, I *wouldn't have met* Tim.",
+        "We *wouldn't have started* our band.",
+        "So thank you, slow taxi!"
+       ],
+       "tr": [
+        "Не опоздай я на поезд, я бы не встретил Тима.",
+        "Мы бы не создали нашу группу.",
+        "Так что спасибо тебе, медленное такси!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3213,12 +3346,12 @@
        "t": "choice",
        "q": "If they ___ a map, they wouldn't have got lost.",
        "options": [
-        "had taken",
         "would have taken",
         "took",
+        "had taken",
         "had took"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*had taken*.",
        "explain_ru": "*had taken*."
       },
@@ -3226,9 +3359,9 @@
        "t": "choice",
        "q": "What would you ___ if the plane had been cancelled?",
        "options": [
+        "done",
         "did",
         "had done",
-        "done",
         "have done"
        ],
        "answer": 3,
@@ -3239,12 +3372,12 @@
        "t": "choice",
        "q": "I wish I ___ that text message last night.",
        "options": [
+        "didn't send",
         "wouldn't send",
         "hadn't sent",
-        "didn't send",
         "haven't sent"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Regret about the past.",
        "explain_ru": "Сожаление о прошлом."
       },
@@ -3252,12 +3385,12 @@
        "t": "choice",
        "q": "If I'd had more money, I'd have bought it. Here the first 'd means ___ .",
        "options": [
+        "would",
         "should",
         "did",
-        "had",
-        "would"
+        "had"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*If I had had…, I would have bought…*",
        "explain_ru": "*If I had had…, I would have bought…*"
       }
@@ -3274,12 +3407,12 @@
        "t": "choice",
        "q": "\"If he hadn't called, I would have forgotten.\" What happened?",
        "options": [
+        "He called, and I remembered.",
         "He didn't call, but I remembered.",
         "He didn't call, and I forgot.",
-        "He called, and I remembered.",
         "He called, but I forgot."
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "Everything is the opposite.",
        "explain_ru": "Всё наоборот."
       },
@@ -3359,11 +3492,11 @@
       "q": "If you ___ your umbrella, you wouldn't have got wet.",
       "options": [
        "took",
-       "would take",
        "had taken",
+       "would take",
        "have taken"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*had taken*.",
       "explain_ru": "*had taken*."
      },
@@ -3372,8 +3505,8 @@
       "q": "They ___ the prize if they had finished first.",
       "options": [
        "will have won",
-       "would won",
        "had won",
+       "would won",
        "would have won"
       ],
       "answer": 3,
@@ -3384,12 +3517,12 @@
       "t": "choice",
       "q": "\"If it hadn't rained, we would have gone out.\" Did they go out?",
       "options": [
-       "Maybe",
-       "No",
+       "Not yet",
        "Yes",
-       "Not yet"
+       "Maybe",
+       "No"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "It rained, and they stayed in.",
       "explain_ru": "Шёл дождь, они остались дома."
      },
@@ -3397,12 +3530,12 @@
       "t": "choice",
       "q": "If only I ___ more careful with your camera! It's broken now.",
       "options": [
+       "have been",
        "would be",
        "had been",
-       "have been",
        "was"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Regret about the past.",
       "explain_ru": "Сожаление о прошлом."
      },
@@ -3615,6 +3748,23 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*If* my parents *hadn't moved* here, I *wouldn't speak* two languages now.",
+        "*If* I *were* shy, I *wouldn't have made* so many friends."
+       ],
+       "tr": [
+        "Если бы родители не переехали сюда, я бы сейчас не говорил на двух языках.",
+        "Будь я застенчивым, я бы не нашёл столько друзей."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3689,12 +3839,12 @@
        "t": "choice",
        "q": "If I hadn't missed the bus, I ___ at work now.",
        "options": [
-        "had been",
+        "would be",
         "would have been",
         "will be",
-        "would be"
+        "had been"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "*now* → *would be*.",
        "explain_ru": "*now* → *would be*."
       },
@@ -3702,12 +3852,12 @@
        "t": "choice",
        "q": "If he ___ so shy, he would have spoken to her at the party.",
        "options": [
-        "weren't",
+        "isn't",
         "hadn't",
         "wouldn't be",
-        "isn't"
+        "weren't"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "He is shy in general → *weren't*.",
        "explain_ru": "Он вообще застенчив → *weren't*."
       },
@@ -3715,10 +3865,10 @@
        "t": "choice",
        "q": "If you ___ that sandwich yesterday, you wouldn't feel ill today.",
        "options": [
-        "wouldn't eat",
+        "haven't eaten",
         "hadn't eaten",
         "didn't eat",
-        "haven't eaten"
+        "wouldn't eat"
        ],
        "answer": 1,
        "explain": "Yesterday → *hadn't eaten*.",
@@ -3728,10 +3878,10 @@
        "t": "choice",
        "q": "If we liked cold weather, we ___ to Norway last winter.",
        "options": [
-        "had gone",
+        "would go",
         "would have gone",
         "will go",
-        "would go"
+        "had gone"
        ],
        "answer": 1,
        "explain": "*last winter* → *would have gone*.",
@@ -3783,12 +3933,12 @@
        "t": "choice",
        "q": "\"If I had saved the file, I wouldn't be so angry.\" What is true?",
        "options": [
-        "I saved the file, and I'm calm.",
-        "I'm saving the file now.",
+        "I didn't save the file, and I'm angry now.",
         "I was angry last year.",
-        "I didn't save the file, and I'm angry now."
+        "I saved the file, and I'm calm.",
+        "I'm saving the file now."
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "Past condition, present result.",
        "explain_ru": "Условие в прошлом, результат сейчас."
       },
@@ -3887,8 +4037,8 @@
       "q": "If I had brought my glasses, I ___ the screen now.",
       "options": [
        "had seen",
-       "can see",
        "could have seen",
+       "can see",
        "could see"
       ],
       "answer": 3,
@@ -3912,12 +4062,12 @@
       "t": "choice",
       "q": "We'd be on the beach now if the flight ___ cancelled.",
       "options": [
-       "wouldn't be",
        "isn't",
        "hadn't been",
-       "wasn't being"
+       "wasn't being",
+       "wouldn't be"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Past event → *hadn't been*.",
       "explain_ru": "Событие в прошлом → *hadn't been*."
      },
@@ -3927,10 +4077,10 @@
       "options": [
        "If I had won, I'd have cried.",
        "If I won, I'd be famous.",
-       "If I had won, I'd be famous now.",
-       "If I win, I'll be famous."
+       "If I win, I'll be famous.",
+       "If I had won, I'd be famous now."
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "*had won* + *would be now*.",
       "explain_ru": "*had won* + *would be now*."
      },
@@ -4130,6 +4280,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*But for* the map, we would have been lost.",
+        "Dad says he can find the way *even if* it's dark.",
+        "*Suppose* he's wrong? Then we'll sleep in the forest!"
+       ],
+       "tr": [
+        "Если бы не карта, мы бы заблудились.",
+        "Папа говорит, что найдёт дорогу, даже если темно.",
+        "А вдруг он ошибается? Тогда заночуем в лесу!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -4204,12 +4373,12 @@
        "t": "choice",
        "q": "___ the rope, he would have fallen.",
        "options": [
-        "Even if",
         "But for",
+        "Unless",
         "Otherwise",
-        "Unless"
+        "Even if"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*But for* + noun.",
        "explain_ru": "*But for* + существительное."
       },
@@ -4217,12 +4386,12 @@
        "t": "choice",
        "q": "She won't change her mind ___ you beg her.",
        "options": [
-        "even if",
+        "but for",
         "otherwise",
-        "even though",
-        "but for"
+        "even if",
+        "even though"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "Maybe you'll beg → *even if*.",
        "explain_ru": "Может, будешь умолять → *even if*."
       },
@@ -4230,12 +4399,12 @@
        "t": "choice",
        "q": "He passed ___ he hadn't studied at all.",
        "options": [
-        "even if",
         "but for",
         "even though",
-        "whether"
+        "whether",
+        "even if"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "A fact → *even though*.",
        "explain_ru": "Факт → *even though*."
       },
@@ -4245,8 +4414,8 @@
        "options": [
         "but for",
         "otherwise",
-        "unless",
-        "even if"
+        "even if",
+        "unless"
        ],
        "answer": 1,
        "explain": "= if you don't.",
@@ -4256,12 +4425,12 @@
        "t": "choice",
        "q": "___ you could live anywhere. Where would you go?",
        "options": [
-        "But for",
-        "Whether",
         "Suppose",
-        "Otherwise"
+        "Otherwise",
+        "Whether",
+        "But for"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "Let's imagine.",
        "explain_ru": "Представим."
       },
@@ -4269,12 +4438,12 @@
        "t": "choice",
        "q": "The show will go on ___ the star is well or not.",
        "options": [
-        "whether",
+        "unless",
         "even",
         "if",
-        "unless"
+        "whether"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*whether … or not*.",
        "explain_ru": "*whether … or not*."
       },
@@ -4319,12 +4488,12 @@
        "t": "choice",
        "q": "\"I'll marry him even if my parents are against it.\" What do we know?",
        "options": [
-        "The parents are against it.",
-        "The wedding was last year.",
+        "The parents are happy.",
         "The parents may or may not agree.",
-        "The parents are happy."
+        "The parents are against it.",
+        "The wedding was last year."
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*even if* = maybe.",
        "explain_ru": "*even if* = возможно."
       },
@@ -4380,12 +4549,12 @@
       "t": "choice",
       "q": "___ his seat belt, he would have been badly hurt.",
       "options": [
-       "Unless",
-       "But for",
+       "What if",
        "Even though",
-       "What if"
+       "Unless",
+       "But for"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "*But for* + noun.",
       "explain_ru": "*But for* + существительное."
      },
@@ -4393,9 +4562,9 @@
       "t": "choice",
       "q": "I wouldn't eat snails ___ you paid me.",
       "options": [
-       "even though",
-       "but for",
        "otherwise",
+       "but for",
+       "even though",
        "even if"
       ],
       "answer": 3,
@@ -4406,12 +4575,12 @@
       "t": "choice",
       "q": "We must save water; ___ , there won't be enough for everyone.",
       "options": [
-       "unless",
        "suppose",
        "otherwise",
+       "unless",
        "even if"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "= if we don't.",
       "explain_ru": "= иначе."
      },
@@ -4419,12 +4588,12 @@
       "t": "choice",
       "q": "___ the lift stops? — Press the red button.",
       "options": [
-       "Otherwise",
        "But for",
        "What if",
+       "Otherwise",
        "Even though"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "A worry.",
       "explain_ru": "Опасение."
      },
@@ -4610,6 +4779,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Had I read* the instructions, I wouldn't have broken the lamp.",
+        "*Were it* cheaper, I'd simply buy a new one.",
+        "*Should you find* the same lamp, please tell me!"
+       ],
+       "tr": [
+        "Прочитай я инструкцию, я бы не сломал лампу.",
+        "Будь она дешевле, я бы просто купил новую.",
+        "Если вдруг найдёте такую же лампу, скажите мне!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -4720,12 +4908,12 @@
        "t": "choice",
        "q": "___ the prices to rise, fewer people would buy houses.",
        "options": [
+        "Had",
         "Were",
         "Would",
-        "Had",
         "Should"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*Were … to rise*.",
        "explain_ru": "*Were … to rise*."
       },
@@ -4733,12 +4921,12 @@
        "t": "choice",
        "q": "___ you require further information, please write to us.",
        "options": [
+        "Were",
         "Should",
-        "Would",
         "Had",
-        "Were"
+        "Would"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Polite: *Should you require*.",
        "explain_ru": "Вежливо: *Should you require*."
       },
@@ -4748,8 +4936,8 @@
        "options": [
         "Had",
         "If",
-        "Were",
-        "Should"
+        "Should",
+        "Were"
        ],
        "answer": 0,
        "explain": "*studied* is a participle → *Had*.",
@@ -4768,12 +4956,12 @@
        "t": "choice",
        "q": "Where would you most probably read \"Should you wish to cancel, please call us\"?",
        "options": [
-        "in a comic book",
-        "in a chat about football",
         "in a message from a little brother",
-        "in an e-mail from a hotel"
+        "in an e-mail from a hotel",
+        "in a chat about football",
+        "in a comic book"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "Polite and formal.",
        "explain_ru": "Вежливо и формально."
       },
@@ -4846,12 +5034,12 @@
       "t": "choice",
       "q": "___ I been more careful, this wouldn't have happened.",
       "options": [
-       "Should",
        "Had",
-       "Were",
-       "If"
+       "If",
+       "Should",
+       "Were"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*been* → *Had*.",
       "explain_ru": "*been* → *Had*."
      },
@@ -4859,12 +5047,12 @@
       "t": "choice",
       "q": "___ I in your position, I would sign the contract.",
       "options": [
-       "Were",
-       "Should",
+       "Was",
        "Had",
-       "Was"
+       "Were",
+       "Should"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "*Were I*.",
       "explain_ru": "*Were I*."
      },
@@ -4872,12 +5060,12 @@
       "t": "choice",
       "q": "___ you see anything unusual, inform the guard.",
       "options": [
-       "Should",
        "Had",
-       "Were",
-       "Would"
+       "Would",
+       "Should",
+       "Were"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "*Should you see*.",
       "explain_ru": "*Should you see*."
      },
@@ -4885,12 +5073,12 @@
       "t": "choice",
       "q": "Had they ___ us, we would have prepared a room.",
       "options": [
-       "told",
-       "tells",
+       "tell",
        "telling",
-       "tell"
+       "tells",
+       "told"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Participle after *Had they*.",
       "explain_ru": "После *Had they* — третья форма."
      },
@@ -4959,12 +5147,12 @@
      "t": "choice",
      "q": "If you ___ onions, your eyes water.",
      "options": [
+      "cut",
       "will cut",
       "cutting",
-      "cut",
       "to cut"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "A fact → present.",
      "explain_ru": "Факт → настоящее."
     },
@@ -4974,10 +5162,10 @@
      "options": [
       "missing",
       "'ll to miss",
-      "'ll miss",
-      "missed"
+      "missed",
+      "'ll miss"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": "Future result.",
      "explain_ru": "Будущий результат."
     },
@@ -4985,12 +5173,12 @@
      "t": "choice",
      "q": "___ I'm eighteen next month, I'll have a big party.",
      "options": [
-      "When",
-      "If",
       "Until",
+      "If",
+      "When",
       "Unless"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "Certain.",
      "explain_ru": "Точно."
     },
@@ -4998,12 +5186,12 @@
      "t": "choice",
      "q": "She'll be angry if you ___ her birthday.",
      "options": [
-      "forgets",
-      "forget",
       "forgot to",
-      "will forget"
+      "will forget",
+      "forget",
+      "forgets"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "After *if*: present.",
      "explain_ru": "После *if* — настоящее."
     },
@@ -5011,9 +5199,9 @@
      "t": "choice",
      "q": "If anyone ___ , say I'm busy.",
      "options": [
+      "call",
       "calling",
       "will call",
-      "call",
       "calls"
      ],
      "answer": 3,
@@ -5115,12 +5303,12 @@
      "t": "choice",
      "q": "If you ___ paper, it burns.",
      "options": [
-      "light",
-      "will light",
       "lights",
-      "lit to"
+      "lit to",
+      "light",
+      "will light"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "A fact → present.",
      "explain_ru": "Факт → настоящее."
     },
@@ -5130,10 +5318,10 @@
      "options": [
       "as long as",
       "unless",
-      "provided",
-      "in case"
+      "in case",
+      "provided"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "To be ready.",
      "explain_ru": "На всякий случай."
     },
@@ -5141,12 +5329,12 @@
      "t": "choice",
      "q": "We won't get tickets ___ we book today.",
      "options": [
-      "unless",
-      "as long as",
       "in case",
-      "if"
+      "if",
+      "as long as",
+      "unless"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": "= if we don't book.",
      "explain_ru": "= если не забронируем."
     },
@@ -5154,12 +5342,12 @@
      "t": "choice",
      "q": "If I ___ his address, I'd write to him.",
      "options": [
-      "would know",
-      "will know",
       "know",
-      "knew"
+      "knew",
+      "would know",
+      "will know"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "*would* → past.",
      "explain_ru": "*would* → прошедшее."
     },
@@ -5167,12 +5355,12 @@
      "t": "choice",
      "q": "___ the sun goes down, it gets cold in the desert.",
      "options": [
-      "When",
       "Until",
+      "When",
       "In case",
       "Unless"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": "Always happens.",
      "explain_ru": "Происходит всегда."
     },
@@ -5181,11 +5369,11 @@
      "q": "If you ___ your room, you can go to the cinema.",
      "options": [
       "will clean",
+      "clean",
       "would clean",
-      "cleaned to",
-      "clean"
+      "cleaned to"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "Real condition → present.",
      "explain_ru": "Реальное условие → настоящее."
     },
@@ -5193,12 +5381,12 @@
      "t": "choice",
      "q": "My uncle ___ in a smaller house if he didn't have five children.",
      "options": [
-      "lived",
       "would live",
+      "lived",
       "lives",
       "will live"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "Imaginary → *would*.",
      "explain_ru": "Воображаемо → *would*."
     },
@@ -5206,12 +5394,12 @@
      "t": "choice",
      "q": "You may enter ___ that you show your card.",
      "options": [
-      "provided",
       "in case",
       "unless",
-      "as long"
+      "as long",
+      "provided"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": "*provided that*.",
      "explain_ru": "*provided that*."
     },
@@ -5320,10 +5508,10 @@
      "t": "choice",
      "q": "If I ___ you were in hospital, I would have visited you.",
      "options": [
-      "would know",
+      "have known",
       "knew",
       "had known",
-      "have known"
+      "would know"
      ],
      "answer": 2,
      "explain": "Past Perfect.",
@@ -5335,10 +5523,10 @@
      "options": [
       "wouldn't have studied",
       "hadn't studied",
-      "wouldn't be studying",
-      "won't study"
+      "won't study",
+      "wouldn't be studying"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": "*now* → *would be*.",
      "explain_ru": "*now* → *would be*."
     },
@@ -5346,12 +5534,12 @@
      "t": "choice",
      "q": "You ___ the exam if you had read the instructions.",
      "options": [
-      "might passed",
-      "may pass",
       "might have passed",
+      "may pass",
+      "might passed",
       "might had passed"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "*might have passed*.",
      "explain_ru": "*might have passed*."
     },
@@ -5359,12 +5547,12 @@
      "t": "choice",
      "q": "\"If we had booked earlier, we would have paid less.\" What is true?",
      "options": [
-      "They booked late and paid more.",
       "They didn't pay at all.",
-      "They will book early.",
-      "They booked early and paid less."
+      "They booked early and paid less.",
+      "They booked late and paid more.",
+      "They will book early."
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "The opposite is true.",
      "explain_ru": "На самом деле всё наоборот."
     },
@@ -5373,11 +5561,11 @@
      "q": "If I ___ a better swimmer, I would have jumped in to help him.",
      "options": [
       "have been",
-      "would be",
       "am",
-      "were"
+      "were",
+      "would be"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "General fact → *were*.",
      "explain_ru": "Общий факт → *were*."
     },
@@ -5467,8 +5655,8 @@
      "t": "choice",
      "q": "If you ___ sugar in hot tea, it disappears.",
      "options": [
-      "putting",
       "would put",
+      "putting",
       "put",
       "will put"
      ],
@@ -5481,11 +5669,11 @@
      "q": "If the doctor ___ late, we'll have to wait.",
      "options": [
       "would be",
-      "is",
       "were",
+      "is",
       "will be"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "*will* in the result → present.",
      "explain_ru": "*will* в результате → настоящее."
     },
@@ -5494,11 +5682,11 @@
      "q": "___ I retire, I'll move to the countryside. I have two years left.",
      "options": [
       "Unless",
+      "When",
       "In case",
-      "If",
-      "When"
+      "If"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "Certain → *when*.",
      "explain_ru": "Точно → *when*."
     },
@@ -5508,8 +5696,8 @@
      "options": [
       "in case",
       "unless",
-      "if",
-      "provided"
+      "provided",
+      "if"
      ],
      "answer": 1,
      "explain": "= if you don't.",
@@ -5519,12 +5707,12 @@
      "t": "choice",
      "q": "I'd go swimming if the water ___ warmer.",
      "options": [
-      "is",
-      "will be",
       "would be",
-      "were"
+      "is",
+      "were",
+      "will be"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*would* → past.",
      "explain_ru": "*would* → прошедшее."
     },
@@ -5533,8 +5721,8 @@
      "q": "If she ___ the letter, she would have cried.",
      "options": [
       "had read",
-      "has read",
       "read",
+      "has read",
       "would read"
      ],
      "answer": 0,
@@ -5545,12 +5733,12 @@
      "t": "choice",
      "q": "If I hadn't left my wallet at home, I ___ you a coffee now.",
      "options": [
-      "bought",
-      "will buy",
       "would buy",
-      "would have bought"
+      "will buy",
+      "would have bought",
+      "bought"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": "*now* → *would buy*.",
      "explain_ru": "*now* → *would buy*."
     },
@@ -5558,12 +5746,12 @@
      "t": "choice",
      "q": "I don't know the ticket price yet, but I'll go to the match ___ it's expensive.",
      "options": [
-      "but for",
-      "even though",
+      "otherwise",
       "even if",
-      "otherwise"
+      "but for",
+      "even though"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": "The price isn't known → *even if*.",
      "explain_ru": "Цена неизвестна → *even if*."
     },
@@ -5571,12 +5759,12 @@
      "t": "choice",
      "q": "___ his quick reaction, there would have been an accident.",
      "options": [
-      "Provided",
-      "Unless",
+      "But for",
       "Even if",
-      "But for"
+      "Provided",
+      "Unless"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "*But for* + noun.",
      "explain_ru": "*But for* + существительное."
     },
@@ -5584,8 +5772,8 @@
      "t": "choice",
      "q": "___ we taken the other road, we would be home by now.",
      "options": [
-      "Were",
       "If",
+      "Were",
       "Should",
       "Had"
      ],

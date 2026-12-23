@@ -206,6 +206,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Olya *said* she *was* on a diet.",
+        "She *told me* she *didn't eat* sugar.",
+        "Then she *said* my cake *looked* lonely!"
+       ],
+       "tr": [
+        "Оля сказала, что сидит на диете.",
+        "Она сказала мне, что не ест сахар.",
+        "А потом сказала, что мой торт выглядит одиноко!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -318,12 +337,12 @@
        "t": "choice",
        "q": "\"I'm cooking dinner.\" → Leo said he ___ dinner.",
        "options": [
+        "cooked",
         "has cooked",
-        "was cooking",
         "is cooking",
-        "cooked"
+        "was cooking"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*am cooking* → *was cooking*.",
        "explain_ru": "*am cooking* → *was cooking*."
       },
@@ -331,12 +350,12 @@
        "t": "choice",
        "q": "\"I have lost my phone.\" → Eva said ___ her phone.",
        "options": [
-        "I had lost",
-        "she lose",
         "she had lost",
-        "she has lost"
+        "she lose",
+        "she has lost",
+        "I had lost"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*have lost* → *had lost*.",
        "explain_ru": "*have lost* → *had lost*."
       },
@@ -344,12 +363,12 @@
        "t": "choice",
        "q": "\"I love your hat!\" → Rita told me she loved ___ hat.",
        "options": [
-        "his",
         "my",
         "your",
+        "his",
         "her"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*your* → *my* (she spoke to me).",
        "explain_ru": "*your* → *my* (она говорила мне)."
       }
@@ -405,12 +424,12 @@
        "t": "choice",
        "q": "Direct speech for \"Jim said he was learning Chinese\" is ___ .",
        "options": [
-        "\"I learned Chinese.\"",
         "\"He's learning Chinese.\"",
         "\"I was learn Chinese.\"",
-        "\"I'm learning Chinese.\""
+        "\"I'm learning Chinese.\"",
+        "\"I learned Chinese.\""
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*was learning* ← *am learning*.",
        "explain_ru": "*was learning* ← *am learning*."
       },
@@ -455,9 +474,9 @@
       "t": "choice",
       "q": "\"I speak Greek.\" → He said he ___ Greek.",
       "options": [
-       "is speaking",
        "speaks to",
        "speak",
+       "is speaking",
        "spoke"
       ],
       "answer": 3,
@@ -468,10 +487,10 @@
       "t": "choice",
       "q": "\"It will rain.\" → The man said it ___ .",
       "options": [
-       "rains",
        "would rained",
+       "will rained",
        "would rain",
-       "will rained"
+       "rains"
       ],
       "answer": 2,
       "explain": "*will* → *would*.",
@@ -481,9 +500,9 @@
       "t": "choice",
       "q": "\"I've seen this film.\" → Dana said she ___ that film.",
       "options": [
-       "sees",
        "have seen",
        "was seen",
+       "sees",
        "had seen"
       ],
       "answer": 3,
@@ -494,12 +513,12 @@
       "t": "choice",
       "q": "\"I need your help.\" → Bob told me he needed ___ help.",
       "options": [
-       "my",
-       "his",
        "your",
-       "her"
+       "her",
+       "his",
+       "my"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*your* → *my*.",
       "explain_ru": "*your* → *my*."
      },
@@ -786,6 +805,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "On Friday the painter said he *would finish* the kitchen *the next day*.",
+        "On Saturday he said he *had been* ill *the day before*.",
+        "It's Tuesday, and the kitchen is still green!"
+       ],
+       "tr": [
+        "В пятницу маляр сказал, что закончит кухню на следующий день.",
+        "В субботу он сказал, что накануне болел.",
+        "Сегодня вторник, а кухня всё ещё зелёная!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -860,12 +898,12 @@
        "t": "choice",
        "q": "\"I'll do it tomorrow.\" → In March he said he would do it ___ .",
        "options": [
-        "yesterday",
-        "the next day",
         "tomorrow",
-        "the day before"
+        "the day before",
+        "yesterday",
+        "the next day"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*tomorrow* → *the next day*.",
        "explain_ru": "*tomorrow* → *the next day*."
       },
@@ -873,12 +911,12 @@
        "t": "choice",
        "q": "\"I arrived yesterday.\" → She said she had arrived ___ .",
        "options": [
-        "yesterday ago",
+        "the next day",
         "that day",
-        "the day before",
-        "the next day"
+        "yesterday ago",
+        "the day before"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*yesterday* → *the day before*.",
        "explain_ru": "*yesterday* → *the day before*."
       },
@@ -914,12 +952,12 @@
        "t": "choice",
        "q": "\"We met two years ago.\" → They said they had met two years ___ .",
        "options": [
-        "last",
-        "before",
         "ago",
-        "after"
+        "after",
+        "last",
+        "before"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*ago* → *before*.",
        "explain_ru": "*ago* → *before*."
       },
@@ -927,12 +965,12 @@
        "t": "choice",
        "q": "\"I like it here.\" → In her letter from Greece she said she liked it ___ .",
        "options": [
-        "then",
-        "here",
         "that",
-        "there"
+        "then",
+        "there",
+        "here"
        ],
-       "answer": 3,
+       "answer": 2,
        "explain": "*here* → *there*.",
        "explain_ru": "*here* → *there*."
       },
@@ -940,12 +978,12 @@
        "t": "choice",
        "q": "\"You should rest.\" → The doctor said I ___ rest.",
        "options": [
-        "had should",
-        "shall",
         "should",
+        "shall",
+        "had should",
         "would should"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*should* doesn't change.",
        "explain_ru": "*should* не меняется."
       }
@@ -999,12 +1037,12 @@
        "t": "choice",
        "q": "Which sentence can keep the present tense?",
        "options": [
-        "He said that she is there then.",
         "He said that ice is lighter than water.",
+        "He said that he is late yesterday.",
         "He said that he is tired last night.",
-        "He said that he is late yesterday."
+        "He said that she is there then."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "A general truth.",
        "explain_ru": "Общая истина."
       },
@@ -1050,8 +1088,8 @@
       "t": "choice",
       "q": "\"I'm busy now.\" → He said he was busy ___ .",
       "options": [
-       "here",
        "the day before",
+       "here",
        "then",
        "now ago"
       ],
@@ -1063,12 +1101,12 @@
       "t": "choice",
       "q": "\"I lost my ring.\" → She said she ___ her ring.",
       "options": [
-       "had lost",
        "loses",
-       "has lost",
-       "was lost"
+       "was lost",
+       "had lost",
+       "has lost"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Past Simple → Past Perfect.",
       "explain_ru": "Past Simple → Past Perfect."
      },
@@ -1076,12 +1114,12 @@
       "t": "choice",
       "q": "\"We'll move next year.\" → In 2019 they said they would move ___ .",
       "options": [
-       "last year",
        "the following year",
-       "the year before",
-       "next year ago"
+       "next year ago",
+       "last year",
+       "the year before"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*next year* → *the following year*.",
       "explain_ru": "*next year* → *the following year*."
      },
@@ -1091,10 +1129,10 @@
       "options": [
        "had could",
        "can",
-       "would",
-       "could"
+       "could",
+       "would"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "*could* doesn't change.",
       "explain_ru": "*could* не меняется."
      },
@@ -1259,6 +1297,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "At the interview they asked me *where I had worked* before.",
+        "They wanted to know *if I could* drive a bus.",
+        "I asked *why they needed* a driver in a library!"
+       ],
+       "tr": [
+        "На собеседовании меня спросили, где я работал раньше.",
+        "Они хотели знать, умею ли я водить автобус.",
+        "Я спросил, зачем библиотеке водитель!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1334,8 +1391,8 @@
        "q": "\"Where do you live?\" → He asked me where ___ .",
        "options": [
         "lived I",
-        "did I live",
         "do I live",
+        "did I live",
         "I lived"
        ],
        "answer": 3,
@@ -1346,12 +1403,12 @@
        "t": "choice",
        "q": "\"Are you Spanish?\" → She asked ___ Spanish.",
        "options": [
-        "that I was",
         "if I was",
+        "if was I",
         "was I",
-        "if was I"
+        "that I was"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "*if* + subject + verb.",
        "explain_ru": "*if* + подлежащее + глагол."
       },
@@ -1361,10 +1418,10 @@
        "options": [
         "it did",
         "was it",
-        "it was",
-        "is it"
+        "is it",
+        "it was"
        ],
-       "answer": 2,
+       "answer": 3,
        "explain": "*it was*.",
        "explain_ru": "*it was*."
       },
@@ -1468,12 +1525,12 @@
        "t": "choice",
        "q": "What was the direct question? \"He asked if I had eaten.\"",
        "options": [
-        "\"Do you ate?\"",
-        "\"Had I eaten?\"",
+        "\"If you have eaten?\"",
         "\"Have you eaten?\"",
-        "\"If you have eaten?\""
+        "\"Do you ate?\"",
+        "\"Had I eaten?\""
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*had eaten* ← *Have you eaten?*",
        "explain_ru": "*had eaten* ← *Have you eaten?*"
       },
@@ -1522,12 +1579,12 @@
       "t": "choice",
       "q": "\"How are you?\" → She asked how ___ .",
       "options": [
-       "was I",
+       "I was",
        "am I",
-       "I am being",
-       "I was"
+       "was I",
+       "I am being"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Normal order.",
       "explain_ru": "Обычный порядок."
      },
@@ -1535,12 +1592,12 @@
       "t": "choice",
       "q": "\"Do you smoke?\" → The doctor asked me ___ .",
       "options": [
-       "did I smoke",
-       "if did I smoke",
        "that I smoked",
-       "if I smoked"
+       "if I smoked",
+       "did I smoke",
+       "if did I smoke"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "*if I smoked*.",
       "explain_ru": "*if I smoked*."
      },
@@ -1548,12 +1605,12 @@
       "t": "choice",
       "q": "\"When will you be back?\" → Mum asked when I ___ back.",
       "options": [
-       "would be",
        "had be",
-       "would",
-       "will be"
+       "will be",
+       "would be",
+       "would"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "*will* → *would*.",
       "explain_ru": "*will* → *would*."
      },
@@ -1561,12 +1618,12 @@
       "t": "choice",
       "q": "Do you know ___ ?",
       "options": [
-       "what does this word mean",
-       "what means this word",
        "what this word mean",
-       "what this word means"
+       "what does this word mean",
+       "what this word means",
+       "what means this word"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Normal order after *Do you know*.",
       "explain_ru": "После *Do you know* — обычный порядок."
      },
@@ -1802,6 +1859,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The doctor *told me to drink* more water.",
+        "She *advised me not to work* at night.",
+        "I *asked her to write* it down for my boss!"
+       ],
+       "tr": [
+        "Врач велел мне пить больше воды.",
+        "Она посоветовала мне не работать по ночам.",
+        "Я попросил её написать это для моего начальника!"
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -1903,12 +1979,12 @@
        "t": "choice",
        "q": "\"Don't forget your passport!\" → He ___ me to take my passport.",
        "options": [
-        "reminded to",
-        "said",
         "reminded",
-        "remembered"
+        "remembered",
+        "reminded to",
+        "said"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*remind* somebody *to do*.",
        "explain_ru": "*remind* somebody *to do*."
       },
@@ -1916,9 +1992,9 @@
        "t": "choice",
        "q": "\"Don't go near the dog!\" → She ___ us not to go near the dog.",
        "options": [
-        "invited",
-        "warned",
         "promised",
+        "warned",
+        "invited",
         "said"
        ],
        "answer": 1,
@@ -1929,12 +2005,12 @@
        "t": "choice",
        "q": "\"Would you like to come to my party?\" → Ann ___ to her party.",
        "options": [
-        "said me to come",
         "ordered me come",
         "invited me to come",
+        "said me to come",
         "invited that I come"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*invite* + person + *to*.",
        "explain_ru": "*invite* + человек + *to*."
       },
@@ -1943,11 +2019,11 @@
        "q": "\"Hands up!\" → The policeman ___ .",
        "options": [
         "said them to put hands up",
-        "ordered them to put their hands up",
+        "asked that hands up",
         "ordered them put their hands up",
-        "asked that hands up"
+        "ordered them to put their hands up"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*order* + person + *to*.",
        "explain_ru": "*order* + человек + *to*."
       }
@@ -2006,12 +2082,12 @@
        "t": "choice",
        "q": "What were the direct words? \"Mum reminded me to call Grandma.\"",
        "options": [
+        "\"I called Grandma.\"",
         "\"Don't forget to call Grandma.\"",
         "\"I'll call Grandma.\"",
-        "\"I called Grandma.\"",
         "\"Did Grandma call?\""
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*remind* = don't forget.",
        "explain_ru": "*remind* = не забудь."
       },
@@ -2048,12 +2124,12 @@
       "t": "choice",
       "q": "\"Please be quiet.\" → He asked us ___ quiet.",
       "options": [
-       "to be",
        "that we be to",
+       "be",
        "being",
-       "be"
+       "to be"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*ask* + person + *to*.",
       "explain_ru": "*ask* + человек + *to*."
      },
@@ -2061,12 +2137,12 @@
       "t": "choice",
       "q": "\"Don't worry.\" → She told me ___ .",
       "options": [
-       "don't worry",
        "not to worry",
        "to not worried",
+       "don't worry",
        "not worry"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*not to* + verb.",
       "explain_ru": "*not to* + глагол."
      },
@@ -2074,12 +2150,12 @@
       "t": "choice",
       "q": "\"You should buy a map.\" → The guide ___ a map.",
       "options": [
-       "advised us to buy",
+       "said us to buy",
        "advised to us buy",
-       "advised us buy",
-       "said us to buy"
+       "advised us to buy",
+       "advised us buy"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "*advise* + person + *to*.",
       "explain_ru": "*advise* + человек + *to*."
      },
@@ -2087,12 +2163,12 @@
       "t": "choice",
       "q": "The captain ordered the sailors ___ the ship.",
       "options": [
-       "leave",
        "leaving",
-       "that leave",
-       "to leave"
+       "to leave",
+       "leave",
+       "that leave"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "*order* + person + *to*.",
       "explain_ru": "*order* + человек + *to*."
      },
@@ -2314,6 +2390,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Grandpa *told us* a story about a talking fish.",
+        "He *said* it was true.",
+        "Grandma *said nothing*, but she smiled."
+       ],
+       "tr": [
+        "Дедушка рассказал нам историю о говорящей рыбе.",
+        "Он сказал, что это правда.",
+        "Бабушка ничего не сказала, но улыбнулась."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2388,12 +2483,12 @@
        "t": "choice",
        "q": "Nick ___ us that the shop was closed.",
        "options": [
-        "told",
+        "said",
         "talked",
-        "spoke",
-        "said"
+        "told",
+        "spoke"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "Person *us* → *tell*.",
        "explain_ru": "Есть *us* → *tell*."
       },
@@ -2402,11 +2497,11 @@
        "q": "Nick ___ that the shop was closed.",
        "options": [
         "spoke",
-        "talked",
+        "said",
         "told",
-        "said"
+        "talked"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "No person → *say*.",
        "explain_ru": "Нет человека → *say*."
       },
@@ -2414,12 +2509,12 @@
        "t": "choice",
        "q": "What did the doctor ___ to you?",
        "options": [
-        "say",
-        "tell",
         "told",
-        "speak about"
+        "speak about",
+        "tell",
+        "say"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "*say to* + person.",
        "explain_ru": "*say to* + человек."
       },
@@ -2428,9 +2523,9 @@
        "q": "Always ___ the truth.",
        "options": [
         "tell",
-        "say",
+        "talk",
         "speak to",
-        "talk"
+        "say"
        ],
        "answer": 0,
        "explain": "Fixed: *tell the truth*.",
@@ -2497,12 +2592,12 @@
        "t": "choice",
        "q": "Which sentence is correct?",
        "options": [
-        "She talked to me about her job.",
-        "She talked that she had a job.",
         "She talked me about her job.",
-        "She spoke me her job."
+        "She talked to me about her job.",
+        "She spoke me her job.",
+        "She talked that she had a job."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*talk to somebody about*.",
        "explain_ru": "*talk to somebody about*."
       },
@@ -2570,12 +2665,12 @@
       "t": "choice",
       "q": "Can your son ___ the time yet?",
       "options": [
-       "speak",
-       "tell",
+       "talk",
        "say",
-       "talk"
+       "speak",
+       "tell"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Fixed: *tell the time*.",
       "explain_ru": "Устойчиво: *tell the time*."
      },
@@ -2583,10 +2678,10 @@
       "t": "choice",
       "q": "Dad ___ no, so we stayed at home.",
       "options": [
-       "talked",
+       "told",
        "spoke",
        "said",
-       "told"
+       "talked"
       ],
       "answer": 2,
       "explain": "Fixed: *say no*.",
@@ -2596,12 +2691,12 @@
       "t": "choice",
       "q": "I ___ to the manager yesterday, and she was very kind.",
       "options": [
+       "told",
        "spoke",
        "asked",
-       "said",
-       "told"
+       "said"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "*speak to* somebody.",
       "explain_ru": "*speak to* somebody."
      },
@@ -2609,12 +2704,12 @@
       "t": "choice",
       "q": "Why didn't you ___ me about the test?",
       "options": [
-       "speak",
-       "tell",
        "say",
-       "talk"
+       "talk",
+       "speak",
+       "tell"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Person → *tell*.",
       "explain_ru": "Есть человек → *tell*."
      },
@@ -2834,6 +2929,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Kolya *denied breaking* the window.",
+        "Then his sister *offered to show* us a video.",
+        "Kolya *admitted* it and *promised to pay*."
+       ],
+       "tr": [
+        "Коля отрицал, что разбил окно.",
+        "Тогда его сестра предложила показать нам видео.",
+        "Коля признался и пообещал заплатить."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -2944,12 +3058,12 @@
        "t": "choice",
        "q": "She insisted ___ me home.",
        "options": [
+        "to drive",
         "on driving",
         "driving",
-        "for driving",
-        "to drive"
+        "for driving"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "*insist on* + *-ing*.",
        "explain_ru": "*insist on* + *-ing*."
       },
@@ -2957,12 +3071,12 @@
        "t": "choice",
        "q": "\"I didn't steal the bike!\" → He ___ the bike.",
        "options": [
-        "denied to steal",
-        "refused to steal",
+        "denied stealing",
         "admitted stealing",
-        "denied stealing"
+        "refused to steal",
+        "denied to steal"
        ],
-       "answer": 3,
+       "answer": 0,
        "explain": "Says «no, I didn't» → *deny*.",
        "explain_ru": "Говорит «нет, не я» → *deny*."
       },
@@ -2970,12 +3084,12 @@
        "t": "choice",
        "q": "\"I can wash up for you.\" → Lena ___ to wash up.",
        "options": [
-        "offered",
-        "admitted",
         "suggested",
-        "insisted"
+        "insisted",
+        "admitted",
+        "offered"
        ],
-       "answer": 0,
+       "answer": 3,
        "explain": "She will do it → *offer*.",
        "explain_ru": "Сделает сама → *offer*."
       }
@@ -3047,12 +3161,12 @@
        "t": "choice",
        "q": "\"If you don't leave, I'll call the police!\" The woman ___ .",
        "options": [
-        "suggested calling the police",
-        "refused to call the police",
         "threatened to call the police",
+        "refused to call the police",
+        "suggested calling the police",
         "admitted calling the police"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*threaten to do*.",
        "explain_ru": "*threaten to do*."
       },
@@ -3089,8 +3203,8 @@
       "options": [
        "suggested",
        "refused",
-       "insisted",
-       "denied"
+       "denied",
+       "insisted"
       ],
       "answer": 1,
       "explain": "*refuse to do*.",
@@ -3100,12 +3214,12 @@
       "t": "choice",
       "q": "I recommend ___ the museum early in the morning.",
       "options": [
-       "visit",
        "visiting",
+       "you visiting to",
        "to visiting",
-       "you visiting to"
+       "visit"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*recommend* + *-ing*.",
       "explain_ru": "*recommend* + *-ing*."
      },
@@ -3113,12 +3227,12 @@
       "t": "choice",
       "q": "He ___ that he had lied.",
       "options": [
-       "offered",
-       "refused",
+       "threatened",
        "admitted",
-       "threatened"
+       "offered",
+       "refused"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "*admit that*.",
       "explain_ru": "*admit that*."
      },
@@ -3126,12 +3240,12 @@
       "t": "choice",
       "q": "\"Shall I open the door for you?\" → She ___ to open the door.",
       "options": [
-       "suggested",
-       "denied",
        "offered",
-       "promised that"
+       "promised that",
+       "suggested",
+       "denied"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "*offer to do*.",
       "explain_ru": "*offer to do*."
      },
@@ -3325,6 +3439,25 @@
      ]
     },
     {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The passengers *complained about waiting* for five hours.",
+        "The company *apologised for losing* their bags.",
+        "One man *insisted that* the director *come* in person."
+       ],
+       "tr": [
+        "Пассажиры жаловались, что ждали пять часов.",
+        "Компания извинилась за потерю их багажа.",
+        "Один мужчина настаивал, чтобы директор пришёл лично."
+       ]
+      }
+     ]
+    },
+    {
      "h": "Common mistakes",
      "h_ru": "Частые ошибки",
      "b": [
@@ -3400,9 +3533,9 @@
        "q": "He apologised ___ my name.",
        "options": [
         "for forgetting",
+        "forgetting",
         "of forgetting",
-        "to forget",
-        "forgetting"
+        "to forget"
        ],
        "answer": 0,
        "explain": "*apologise for*.",
@@ -3412,12 +3545,12 @@
        "t": "choice",
        "q": "The neighbour accused us ___ too much noise.",
        "options": [
-        "of making",
         "for making",
         "on making",
+        "of making",
         "to make"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "*accuse of*.",
        "explain_ru": "*accuse of*."
       },
@@ -3426,11 +3559,11 @@
        "q": "We congratulated Mia ___ her exam.",
        "options": [
         "with passing",
-        "on passing",
+        "to pass",
         "of passing",
-        "to pass"
+        "on passing"
        ],
-       "answer": 1,
+       "answer": 3,
        "explain": "*congratulate on*.",
        "explain_ru": "*congratulate on*."
       },
@@ -3438,12 +3571,12 @@
        "t": "choice",
        "q": "My coach encouraged me ___ .",
        "options": [
+        "not to give up",
         "not giving up",
         "don't give up",
-        "not to give up",
         "to not gave up"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "*encourage* + person + *to*.",
        "explain_ru": "*encourage* + человек + *to*."
       },
@@ -3489,8 +3622,8 @@
        "q": "\"It's your fault that we lost!\" → He ___ .",
        "options": [
         "thanked me for losing",
-        "accused me for losing",
         "blamed me to lose",
+        "accused me for losing",
         "blamed me for losing"
        ],
        "answer": 3,
@@ -3501,12 +3634,12 @@
        "t": "choice",
        "q": "\"I'm the best player here!\" → He ___ .",
        "options": [
-        "apologised for being the best player",
         "denied being the best player",
         "boasted about being the best player",
+        "apologised for being the best player",
         "objected to being the best player"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "*boast about* = хвастаться.",
        "explain_ru": "*boast about* = хвастаться."
       },
@@ -3589,9 +3722,9 @@
       "q": "They blamed the storm ___ the damage.",
       "options": [
        "for",
+       "to",
        "of",
-       "on",
-       "to"
+       "on"
       ],
       "answer": 0,
       "explain": "*blame something for*.",
@@ -3601,12 +3734,12 @@
       "t": "choice",
       "q": "He begged them ___ him.",
       "options": [
-       "not to leave",
+       "that not leave",
        "don't leave",
        "not leaving",
-       "that not leave"
+       "not to leave"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "*beg* + person + *to*.",
       "explain_ru": "*beg* + человек + *to*."
      },
@@ -3614,12 +3747,12 @@
       "t": "choice",
       "q": "I object ___ like a child.",
       "options": [
-       "being treated",
        "to being treated",
-       "for treating",
-       "to be treated"
+       "to be treated",
+       "being treated",
+       "for treating"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "*object to* + *-ing*.",
       "explain_ru": "*object to* + *-ing*."
      },
@@ -3627,12 +3760,12 @@
       "t": "choice",
       "q": "The judge insisted that the witness ___ the question.",
       "options": [
-       "answer",
-       "answers to",
        "answering",
-       "to answer"
+       "to answer",
+       "answer",
+       "answers to"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Base form.",
       "explain_ru": "Начальная форма."
      },
@@ -3705,9 +3838,9 @@
      "q": "\"I'm learning to drive.\" → Zoe said she ___ to drive.",
      "options": [
       "was learning",
-      "had learning",
       "is learned",
-      "learns"
+      "learns",
+      "had learning"
      ],
      "answer": 0,
      "explain": "*am learning* → *was learning*.",
@@ -3718,9 +3851,9 @@
      "q": "\"I'll be here tomorrow.\" → He said he would be ___ the next day.",
      "options": [
       "there",
-      "here",
       "then",
-      "this"
+      "this",
+      "here"
      ],
      "answer": 0,
      "explain": "*here* → *there*.",
@@ -3730,9 +3863,9 @@
      "t": "choice",
      "q": "\"Where are my shoes?\" → Tim asked where ___ .",
      "options": [
+      "were his shoes",
       "are his shoes",
       "my shoes are",
-      "were his shoes",
       "his shoes were"
      ],
      "answer": 3,
@@ -3743,12 +3876,12 @@
      "t": "choice",
      "q": "\"Have you finished?\" → She asked me ___ .",
      "options": [
-      "if I had finished",
-      "had I finished",
       "if have I finished",
-      "that I had finished"
+      "that I had finished",
+      "if I had finished",
+      "had I finished"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "*if I had finished*.",
      "explain_ru": "*if I had finished*."
     },
@@ -3756,12 +3889,12 @@
      "t": "choice",
      "q": "The guide said that the sun ___ in the east.",
      "options": [
-      "rises",
+      "is rose",
       "risen",
-      "had risen",
-      "is rose"
+      "rises",
+      "had risen"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "A general truth.",
      "explain_ru": "Общая истина."
     },
@@ -3857,12 +3990,12 @@
      "t": "choice",
      "q": "\"I'm not coming.\" → Dan said he ___ .",
      "options": [
-      "hasn't coming",
-      "isn't come",
+      "wasn't coming",
       "didn't coming",
-      "wasn't coming"
+      "hasn't coming",
+      "isn't come"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": "*am not coming* → *wasn't coming*.",
      "explain_ru": "*am not coming* → *wasn't coming*."
     },
@@ -3870,12 +4003,12 @@
      "t": "choice",
      "q": "\"We've sold the car.\" → They said they ___ the car.",
      "options": [
-      "sell",
       "had sold",
+      "sell",
       "were sold",
       "have sold it"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "*have sold* → *had sold*.",
      "explain_ru": "*have sold* → *had sold*."
     },
@@ -3883,10 +4016,10 @@
      "t": "choice",
      "q": "\"Is it cold outside?\" → She asked ___ outside.",
      "options": [
+      "that it was cold",
       "if was it cold",
-      "was it cold",
       "if it was cold",
-      "that it was cold"
+      "was it cold"
      ],
      "answer": 2,
      "explain": "*if it was*.",
@@ -3910,11 +4043,11 @@
      "q": "She ___ that her name was Vera.",
      "options": [
       "asked",
+      "said",
       "talked",
-      "told",
-      "said"
+      "told"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "No person → *say*.",
      "explain_ru": "Нет человека → *say*."
     },
@@ -3923,11 +4056,11 @@
      "q": "\"I'll finish it tomorrow.\" → Last Monday he said he would finish it ___ .",
      "options": [
       "tomorrow",
-      "yesterday",
       "the day before",
-      "the following day"
+      "the following day",
+      "yesterday"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*tomorrow* → *the following day*.",
      "explain_ru": "*tomorrow* → *the following day*."
     },
@@ -3935,12 +4068,12 @@
      "t": "choice",
      "q": "\"Don't open the oven!\" → Granny warned me ___ the oven.",
      "options": [
-      "don't open",
       "not to open",
       "to not opened",
-      "not open"
+      "not open",
+      "don't open"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "*not to*.",
      "explain_ru": "*not to*."
     },
@@ -3948,12 +4081,12 @@
      "t": "choice",
      "q": "Do you know where ___ ?",
      "options": [
-      "my glasses are",
       "my glasses is",
+      "my glasses are",
       "do my glasses",
       "are my glasses"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": "Normal order.",
      "explain_ru": "Обычный порядок."
     },
@@ -4066,8 +4199,8 @@
      "q": "\"I don't understand.\" → He said he ___ .",
      "options": [
       "didn't understand",
-      "hasn't understand",
       "wasn't understand",
+      "hasn't understand",
       "don't understand"
      ],
      "answer": 0,
@@ -4079,11 +4212,11 @@
      "q": "\"My parents are coming.\" → She said ___ parents were coming.",
      "options": [
       "their",
+      "his",
       "her",
-      "my",
-      "his"
+      "my"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": "*my* → *her*.",
      "explain_ru": "*my* → *her*."
     },
@@ -4091,12 +4224,12 @@
      "t": "choice",
      "q": "\"I've been here before.\" → He said he had been ___ before.",
      "options": [
-      "there",
-      "here",
       "then",
-      "that"
+      "that",
+      "there",
+      "here"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "*here* → *there*.",
      "explain_ru": "*here* → *there*."
     },
@@ -4104,12 +4237,12 @@
      "t": "choice",
      "q": "\"What does this mean?\" → She asked me what ___ .",
      "options": [
-      "did that mean",
       "that meant",
+      "did that mean",
       "that means did",
       "meant that"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": "Normal order.",
      "explain_ru": "Обычный порядок."
     },
@@ -4117,12 +4250,12 @@
      "t": "choice",
      "q": "\"Will there be food?\" → They asked ___ food.",
      "options": [
-      "if would there be",
-      "if there would be",
+      "that there would be",
       "would there be",
-      "that there would be"
+      "if would there be",
+      "if there would be"
      ],
-     "answer": 1,
+     "answer": 3,
      "explain": "*if* + normal order.",
      "explain_ru": "*if* + обычный порядок."
     },
@@ -4130,12 +4263,12 @@
      "t": "choice",
      "q": "\"Keep the receipt.\" → The shop assistant told me ___ the receipt.",
      "options": [
-      "keep",
-      "that keep",
       "keeping",
-      "to keep"
+      "to keep",
+      "that keep",
+      "keep"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": "*told me to*.",
      "explain_ru": "*told me to*."
     },
@@ -4143,10 +4276,10 @@
      "t": "choice",
      "q": "Could you ___ me what happened?",
      "options": [
-      "say",
       "explain me",
+      "speak",
       "tell",
-      "speak"
+      "say"
      ],
      "answer": 2,
      "explain": "Person → *tell*.",
@@ -4156,12 +4289,12 @@
      "t": "choice",
      "q": "The witness ___ seeing the man before.",
      "options": [
-      "told",
-      "promised",
       "refused",
-      "denied"
+      "promised",
+      "denied",
+      "told"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": "*deny* + *-ing*.",
      "explain_ru": "*deny* + *-ing*."
     },
@@ -4169,12 +4302,12 @@
      "t": "choice",
      "q": "Why don't you ___ sorry to her?",
      "options": [
-      "say",
-      "tell",
       "talk",
-      "speak"
+      "say",
+      "speak",
+      "tell"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": "*say sorry*.",
      "explain_ru": "*say sorry*."
     },
@@ -4182,12 +4315,12 @@
      "t": "choice",
      "q": "My uncle offered ___ us to the airport.",
      "options": [
-      "to drive",
       "driving",
       "drive",
+      "to drive",
       "that he drives"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": "*offer to do*.",
      "explain_ru": "*offer to do*."
     },
@@ -4196,8 +4329,8 @@
      "q": "The school congratulated him ___ the competition.",
      "options": [
       "on winning",
-      "for win",
       "to win",
+      "for win",
       "with winning"
      ],
      "answer": 0,
