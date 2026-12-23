@@ -40,6 +40,7 @@ topic-packs.json         Topic packs: 10 themed TOEFL word lists of 12 words (id
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
 grammar/past-tenses.json      The second grammar topic (Past Tenses: 3 blocks, 8 mini-topics, 2 midterms, final)
+grammar/future-forms.json, articles.json ...   The topics from Eldar's list of 2026-12-23 (one file per topic; tests, one midterm, final)
 grammar/word-order.json       The third grammar topic (Word Order: 5 blocks, 15 mini-topics, 3 midterms, final "Final Challenge")
 privacy.html             The public Privacy Policy page (plain HTML, opens without signing in; linked from Profile and the sign-in screen)
 manifest.webmanifest     Lets students install the site on the phone's home screen (name, colours, icons). Icons are in icons/

@@ -162,6 +162,130 @@
       ]
     },
     {
+      "id": "future-forms",
+      "title": "Future Forms",
+      "title_ru": "Будущее время",
+      "desc": "Will, going to, Present Continuous for the future, Future Perfect and more.",
+      "desc_ru": "Will, going to, Present Continuous для будущего, Future Perfect и другие формы.",
+      "icon": "clock",
+      "file": "grammar/future-forms.json",
+      "lessons": [
+        {
+          "id": "will-wont",
+          "title": "Will and Won't",
+          "title_ru": "Will и won't",
+          "level": "A2"
+        },
+        {
+          "id": "going-to",
+          "title": "Be Going To",
+          "title_ru": "Be going to",
+          "level": "A2"
+        },
+        {
+          "id": "pc-future",
+          "title": "Present Continuous for Future Arrangements",
+          "title_ru": "Present Continuous для планов на будущее",
+          "level": "A2"
+        },
+        {
+          "id": "ps-timetables",
+          "title": "Present Simple for Timetables",
+          "title_ru": "Present Simple для расписаний",
+          "level": "A2"
+        },
+        {
+          "id": "future-comparison",
+          "title": "Future Forms: Will vs Going To vs Present Continuous",
+          "title_ru": "Will, going to или Present Continuous",
+          "level": "A2–B1"
+        },
+        {
+          "id": "future-continuous",
+          "title": "Future Continuous",
+          "title_ru": "Future Continuous",
+          "level": "B1"
+        },
+        {
+          "id": "future-perfect",
+          "title": "Future Perfect",
+          "title_ru": "Future Perfect",
+          "level": "B2"
+        },
+        {
+          "id": "future-perfect-continuous",
+          "title": "Future Perfect Continuous",
+          "title_ru": "Future Perfect Continuous",
+          "level": "B2"
+        },
+        {
+          "id": "future-in-the-past",
+          "title": "Future in the Past",
+          "title_ru": "Будущее в прошедшем",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "Articles",
+      "title_ru": "Артикли",
+      "desc": "A, an, the and no article: general and specific, places, names and fixed phrases.",
+      "desc_ru": "A, an, the и отсутствие артикля: общее и конкретное, места, названия и устойчивые выражения.",
+      "icon": "doc",
+      "file": "grammar/articles.json",
+      "lessons": [
+        {
+          "id": "a-an",
+          "title": "A and An",
+          "title_ru": "A и an",
+          "level": "A1"
+        },
+        {
+          "id": "the-article",
+          "title": "The",
+          "title_ru": "Определённый артикль the",
+          "level": "A1"
+        },
+        {
+          "id": "a-an-vs-the",
+          "title": "A/An vs The",
+          "title_ru": "A/an или the",
+          "level": "A1–A2"
+        },
+        {
+          "id": "zero-article",
+          "title": "Zero Article",
+          "title_ru": "Нулевой артикль",
+          "level": "A2"
+        },
+        {
+          "id": "articles-geography",
+          "title": "Articles with Geographical Names",
+          "title_ru": "Артикли с географическими названиями",
+          "level": "B1"
+        },
+        {
+          "id": "articles-institutions",
+          "title": "Articles with Institutions and Places",
+          "title_ru": "Артикли с учреждениями и местами",
+          "level": "B1–B2"
+        },
+        {
+          "id": "articles-abstract",
+          "title": "Articles with Abstract and General Nouns",
+          "title_ru": "Артикли с абстрактными и общими существительными",
+          "level": "B2"
+        },
+        {
+          "id": "articles-advanced",
+          "title": "Advanced Article Usage",
+          "title_ru": "Сложные случаи употребления артиклей",
+          "level": "C1"
+        }
+      ]
+    },
+    {
       "id": "word-order",
       "title": "Word Order",
       "title_ru": "Порядок слов",

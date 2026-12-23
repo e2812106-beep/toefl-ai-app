@@ -4,7 +4,7 @@
 // Loaded by index.html before the other js/ files. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
 // Content lives in JSON files: grammar/index.json (topics, lesson titles and levels, used by the library and the search)
 // and one file per big topic, for example grammar/present-tenses.json (lessons, practice, tests, midterms, final exam).
-const GRV = "7"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
+const GRV = "8"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
 
 (function () {
   const css = `
@@ -223,7 +223,7 @@ function grAsStatus(a) {
 function grLockBy(d, a) {
   if (!a || a.kind !== "final") return null;
   const as = d.assessments || [], i = as.indexOf(a);
-  const mids = as.slice(0, i < 0 ? as.length : i).filter((x) => x.kind !== "final" && grAsHas(x)), m = mids[mids.length - 1];
+  const mids = as.slice(0, i < 0 ? as.length : i).filter((x) => x.kind === "midterm" && grAsHas(x)), m = mids[mids.length - 1];
   return m && !(grRec(m.id) && grRec(m.id).ok) ? m : null;
 }
 const grLockText = (m) => grS("Locked · opens after ", "Закрыто · сначала сдайте: ") + grF(m, "title");
