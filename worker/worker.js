@@ -203,6 +203,13 @@ const FREE_NEURONS = 10000; // Cloudflare's free AI allowance per day for the wh
 const hex = (u8) => [...u8].map((x) => x.toString(16).padStart(2, "0")).join("");
 const randHex = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const sha = async (t) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))));
+// A random 5-character code without letters that look alike (no I, L, O). 256 % 31 isn't 0, so bytes above 247 are skipped.
+function newCode() {
+  const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let c = "";
+  while (c.length < 5) for (const x of crypto.getRandomValues(new Uint8Array(8))) if (x < 248 && c.length < 5) c += abc[x % 31];
+  return c;
+}
 async function adminSession(env, who) {
   const token = randHex(32);
   await env.DB.prepare("DELETE FROM admin_sessions WHERE expires < ?").bind(who.now).run();
@@ -276,6 +283,36 @@ async function adminJob(env, task, b, who) {
       free: FREE_NEURONS, days: [6, 5, 4, 3, 2, 1, 0].map((n) => ({ day: day(n), used: by[day(n)] || 0 })),
       students: r.results.map((x) => ({ id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, limit: x.daily_limit, used: x.used || 0 })),
     }, 200];
+  }
+  // ----- managing students. A code is sent only here, once, when it is made. -----
+  const okLimit = (x) => Number.isInteger(x) && x >= 0 && x <= FREE_NEURONS;
+  if (task === "admin_add") {
+    const label = typeof b.label === "string" ? b.label.replace(/\s+/g, " ").trim() : "";
+    if (!label || label.length > 40 || !okLimit(b.limit)) return [{ error: "bad input" }, 400];
+    for (let n = 0; n < 5; n++) { // a code that is already taken changes nothing, so another one is tried
+      const code = newCode();
+      const r = await env.DB.prepare("INSERT INTO students (code, label, daily_limit) VALUES (?, ?, ?) ON CONFLICT(code) DO NOTHING").bind(code, label, b.limit).run();
+      if (r.meta.changes) return [{ code, label }, 200];
+    }
+    return [{ error: "no free code" }, 500];
+  }
+  if (task === "admin_newcode" || task === "admin_update") {
+    if (!Number.isInteger(b.id)) return [{ error: "bad input" }, 400];
+    const s = await env.DB.prepare("SELECT id, is_admin FROM students WHERE id = ?").bind(b.id).first();
+    if (!s) return [{ error: "no such student" }, 404];
+    if (s.is_admin) return [{ error: "not for admin accounts" }, 400]; // so the owner can't be locked out by mistake
+    if (task === "admin_newcode") { // the old code stops working at once; the progress stays
+      for (let n = 0; n < 5; n++) {
+        const code = newCode();
+        const r = await env.DB.prepare("UPDATE OR IGNORE students SET code = ? WHERE id = ?").bind(code, s.id).run();
+        if (r.meta.changes) return [{ code }, 200];
+      }
+      return [{ error: "no free code" }, 500];
+    }
+    if (typeof b.active === "boolean") await env.DB.prepare("UPDATE students SET active = ? WHERE id = ?").bind(b.active ? 1 : 0, s.id).run();
+    else if (okLimit(b.limit)) await env.DB.prepare("UPDATE students SET daily_limit = ? WHERE id = ?").bind(b.limit, s.id).run();
+    else return [{ error: "bad input" }, 400];
+    return [{ ok: true }, 200];
   }
   return [{ error: "bad task" }, 400];
 }

@@ -18,6 +18,8 @@ Eldar's private screen: **Profile → Admin screen**. Agreed on 2026-12-23, buil
 
 The free AI allowance (10,000 units a day, `FREE_NEURONS` in the Worker) is shared by the whole Cloudflare account. If all students' daily limits together are higher, AI can run out for everyone; the screen says so.
 
+Managing works only on student accounts. An admin account can't be paused or get a new code here, so Eldar can't be locked out by mistake. Accounts are never deleted here: a student's request to delete data (see `privacy.html`) is done in the D1 console.
+
 ## How it is locked
 1. The sign-in code must belong to an account with `is_admin = 1`.
 2. The admin password must have been entered. The browser turns it into a long fingerprint (`admKey`, PBKDF2) and sends only that. The Worker keeps a salted hash of it (`admin_auth`) and gives a session token for 12 hours (`admin_sessions`, also kept as a hash). The browser keeps the token in `sessionStorage` (`toefl_admin`), so it is gone when the tab is closed or the user signs out.
