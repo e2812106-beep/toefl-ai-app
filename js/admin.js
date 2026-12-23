@@ -83,10 +83,12 @@ function adminPage(){rs("adminPage");
   <div class="in-stats"><div><b>${all.length}</b><span>Students</span></div><div><b>${act.length}</b><span>Active this week</span></div><div><b>${quiet.length}</b><span>Quiet for a week</span></div></div>
   ${chips("af",[["all","All",all.length],["act","Active",act.length],["quiet","Quiet",quiet.length]],ADMF,"Which students")}
   <div class="lc" id="al"></div>
+  <div class="lc"><button class="in-row" id="au">${inIcon("ai","mi in-ic")}<span class="in-tx"><b>AI use today</b><span>Per student and in total</span></span>${inIcon("go","in-chev")}</button></div>
   <button class="btn alt" id="lk">Lock the admin screen</button></div>`;
   const paint=()=>{const l=ADMF=="act"?act:ADMF=="quiet"?quiet:all;document.getElementById("al").innerHTML=l.map(row).join("")||'<p class="muted" style="margin:0;padding:16px">Nobody here.</p>'};
   document.getElementById("al").onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(()=>adminStudent(+b.dataset.id))};
   paint();onChips("af",k=>{ADMF=k;paint()});
+  document.getElementById("au").onclick=()=>go(adminUsage);
   document.getElementById("lk").onclick=()=>{const t=admTok();admForget();callAI({task:"admin_lock",token:t}).catch(()=>{});goBack()};
  });
 }
@@ -130,5 +132,19 @@ function adminStudent(id){
    const ts=j.topics.map(t=>({t,all:t.lessons.length,ok:t.lessons.filter(l=>c.g[l.id]).length})).filter(x=>x.ok);
    e.innerHTML=ts.map(x=>line("check",x.t.title,"",rt(x.ok,`of ${x.all} lessons`))).join("")||'<p class="muted" style="margin:0;padding:16px">No grammar lessons finished yet.</p>';
   }).catch(()=>{const e=document.getElementById("ag");if(tok===GEN&&e)e.innerHTML='<p class="muted" style="margin:0;padding:16px">Couldn\'t load the grammar topics.</p>'});
+ });
+}
+// AI use today: the free allowance is shared by all accounts, so the total matters as much as each student's own limit.
+function adminUsage(){
+ admRun(backHead("Admin","AI use today"),{task:"admin_usage"},r=>{
+  const f=x=>Math.round(admNum(x)).toLocaleString("en-GB"),free=admNum(r.free)||1,ds=r.days||[],tot=admNum(ds.length&&ds[ds.length-1].used);
+  const pc=(a,b)=>b>0?Math.min(100,Math.round(100*a/b)):0,bar=(a,b)=>`<span class="pb" style="display:block;height:6px"><i style="width:${pc(a,b)}%"></i></span>`;
+  const on=(r.students||[]).filter(s=>s.used>0),max=(r.students||[]).filter(s=>s.active).reduce((n,s)=>n+admNum(s.limit),0);
+  app.innerHTML=`<div class="pg">${backHead("Admin","AI use today",`Starts again at ${aiReset()} (your time)`)}
+  <div class="wc"><div class="in-pt"><p>${f(tot)} <span>of ${f(free)} free units</span></p><span>${pc(tot,free)}%</span></div><div style="margin:12px 0 0">${bar(tot,free)}</div><p class="muted" style="margin:12px 0 0;font-size:14px">When the free units run out, AI stops for everyone until the next day. Nothing is charged. ${max>free?`If everyone used their full limit, it would be ${f(max)} units, more than the free amount.`:`Even if everyone used their full limit (${f(max)} units), it would fit.`} Other projects on your Cloudflare account share these units and aren't counted here.</p></div>
+  ${secHead("Who used AI today")}
+  <div class="lc">${on.map(s=>`<div class="in-row" style="cursor:default"><span class="in-tx in-sb"><span class="in-sbt"><b>${esc(s.label)}${s.admin?" (you)":""}</b><span>${f(s.used)} of ${f(s.limit)}</span></span>${bar(admNum(s.used),admNum(s.limit))}</span></div>`).join("")||'<p class="muted" style="margin:0;padding:16px">Nobody has used AI today.</p>'}</div>
+  ${secHead("Last 7 days","Total units")}
+  <div class="lc">${[...ds].reverse().map((d,i)=>`<div class="in-row" style="cursor:default;min-height:44px;padding:10px 16px"><span class="in-tx"><b style="font-weight:500">${i==0?"Today":esc(new Date(d.day+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"}))}</b></span><span class="in-rt">${f(d.used)}</span></div>`).join("")}</div></div>`;
  });
 }

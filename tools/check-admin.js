@@ -41,6 +41,9 @@ const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first
  assert(!/TEST[ABC]/.test(o.t)&&!o.t.includes("SECRET"));assert.equal(o.j.words,1);assert.deepEqual(o.j.w,doc.x.w);assert.deepEqual(o.j.fx,{"h|1":[1,{O:4}]});
  assert.equal((await call("TESTA","admin_student",{token,id:3})).j.words,0); // never opened the app
  assert.equal((await call("TESTA","admin_student",{token,id:99})).s,404);assert.equal((await call("TESTA","admin_student",{token,id:"2"})).s,400);
+ // AI use: today's units per account and in total
+ const today=new Date().toISOString().slice(0,10);db.prepare("INSERT INTO ai_usage VALUES (2,?,120.5),(3,?,30),(2,'2020-01-01',999)").run(today,today);
+ const u=(await call("TESTA","admin_usage",{token})).j;assert.equal(u.days.length,7);assert.deepEqual(u.days[6],{day:today,used:150.5});assert.equal(u.students[0].id,2);assert.equal(u.students.length,3);
  // a stolen token is useless with a student's code
  assert.equal((await call("TESTB","admin_list",{token})).s,403);
  // wrong passwords lock the sign-in, even for the right one; the open session keeps working

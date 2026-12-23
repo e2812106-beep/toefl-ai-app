@@ -199,6 +199,7 @@ async function rememberNetwork(env, who) {
 // ("key", PBKDF2 made in the browser), and the database keeps only a salted hash of that key.
 // Never answer 401 here: the app would sign the user out.
 const ADMIN_HOURS = 12, ADMIN_TRIES = 5, ADMIN_LOCK = 900; // a session lasts 12 hours; 5 wrong passwords lock the sign-in for 15 minutes
+const FREE_NEURONS = 10000; // Cloudflare's free AI allowance per day for the whole Cloudflare account (checked 2026-12-23)
 const hex = (u8) => [...u8].map((x) => x.toString(16).padStart(2, "0")).join("");
 const randHex = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const sha = async (t) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))));
@@ -263,6 +264,17 @@ async function adminJob(env, task, b, who) {
     return [{
       id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
       words: x.words, acad: x.acad, k: js(x.k, {}), p: js(x.p, []), g: js(x.g, {}), w: js(x.w, {}), go: js(x.go, {}), fx: js(x.fx, {}),
+    }, 200];
+  }
+  // AI use of every account today (the Worker's day, UTC), and the totals of the last 7 days
+  if (task === "admin_usage") {
+    const day = (n) => new Date(who.now * 1000 - n * 86400000).toISOString().slice(0, 10);
+    const r = await env.DB.prepare("SELECT s.id, s.label, s.is_admin, s.active, s.daily_limit, u.used FROM students s LEFT JOIN ai_usage u ON u.student_id = s.id AND u.day = ? ORDER BY u.used DESC, s.label COLLATE NOCASE").bind(day(0)).all();
+    const w = await env.DB.prepare("SELECT day, sum(used) AS used FROM ai_usage WHERE day >= ? GROUP BY day").bind(day(6)).all();
+    const by = Object.fromEntries(w.results.map((x) => [x.day, x.used]));
+    return [{
+      free: FREE_NEURONS, days: [6, 5, 4, 3, 2, 1, 0].map((n) => ({ day: day(n), used: by[day(n)] || 0 })),
+      students: r.results.map((x) => ({ id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, limit: x.daily_limit, used: x.used || 0 })),
     }, 200];
   }
   return [{ error: "bad task" }, 400];
