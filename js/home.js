@@ -124,9 +124,11 @@ function profile(){rs("profile");
   <button class="lr out" id="so">${ico("out")}<span class="lab">Sign out</span></button>
   <a class="lr" href="privacy.html" style="text-decoration:none">${ico("doc")}<span class="lab">Privacy policy</span>${ico("go","chev")}</a>
  </div>
+ ${ACC.admin?`<div class="lc sl"><button class="lr" id="adm">${ico("lock")}<span class="lab">Admin screen<small class="lsub">Only for you: students and their progress</small></span>${ico("go","chev")}</button></div>`:""}
  <p class="foot">Unofficial practice, not an ETS test.</p>
  </div>`;
  paintQuota();
+ const ad=document.getElementById("adm");if(ad)ad.onclick=()=>go(adminPage);
  document.getElementById("eg").onclick=()=>go(goalPage);
  document.getElementById("skc").onclick=()=>{SKM=0;go(streakPage)};
  document.getElementById("tc").onclick=()=>go(progress);document.getElementById("wc").onclick=()=>go(myVocab);document.getElementById("pp").onclick=()=>go(progress);

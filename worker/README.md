@@ -42,6 +42,7 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `speakgen` | AI Training → Speaking: `kind` `repeat` (returns `situation`, `sentences` ×7) or `interview` (returns `topic`, `questions` ×4 with `q` and `sample`) |
 | `speakcheck` | AI Training → Speaking and the saved Speaking tests: feedback on an interview answer (`question`, `answer` = the speech-to-text); returns `score` 0–5, `feedback` (Russian when `lang` is `ru`), `better` |
 | `sentence` | Today's practice, top level: is the student's own `sentence` with `word` (Russian `meaning`) right? Returns `ok`, `feedback` (Russian when `lang` is `ru`) and `corrected` |
+| `admin_...` | The admin screen; only for admin codes with the admin password. See `docs/admin.md` |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |
 
 Answers may include `quota: {used, limit}` for the "AI left today" bar. Special replies: **401** = code no longer valid (student is signed out), **429** with `error: "daily limit"` = today's AI allowance is used up, **429** at login = too many wrong attempts. Student codes are stored in the D1 database, never in this repo. Never commit secret keys or student codes.
@@ -52,7 +53,7 @@ If you change what the app sends or expects from the Worker, the Worker must be 
 
 These are set in the Cloudflare dashboard (Worker → Settings → Bindings), not in the code:
 - **`AI`**: Workers AI binding.
-- **`DB`**: a D1 database (`studio-db`) with five tables: `students`, `progress`, `login_fails`, `ai_usage`, `known_ips`.
+- **`DB`**: a D1 database (`studio-db`) with seven tables: `students`, `progress`, `login_fails`, `ai_usage`, `known_ips`, `admin_auth`, `admin_sessions`.
 
 In the code:
 - **`ALLOWED`**: the only website allowed to call the Worker (`https://e2812106-beep.github.io`). If the site ever moves to a new address, change this too. Requests from anywhere else, including `localhost`, get "forbidden".
@@ -69,6 +70,8 @@ This is worked out from the code. It is not an exact copy of the real table defi
 | `login_fails` | `ip` (unique), `n` (wrong attempts), `ts` (time of first failure) |
 | `ai_usage` | `student_id`, `day` (e.g. `2026-11-30`, UTC), `used` (Neurons used that day); unique on (`student_id`, `day`) |
 | `known_ips` | `student_id`, `ip_hash` (a SHA-256 fingerprint of the address + student id, not the address itself), `ts` (last seen); primary key (`student_id`, `ip_hash`). Created 2026-12-12 with `CREATE TABLE IF NOT EXISTS known_ips (student_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (student_id, ip_hash))`. Rows older than 30 days are deleted now and then. |
+| `admin_auth` | `student_id`, `salt`, `hash` (of the admin password's fingerprint), `fails`, `fail_ts` (wrong tries). Created 2026-12-23 |
+| `admin_sessions` | `token_hash`, `student_id`, `expires`. Created 2026-12-23. The exact definitions of both tables are in `tools/check-admin.js` |
 
 To add a student, add a row to `students` in the D1 console in Cloudflare.
 
