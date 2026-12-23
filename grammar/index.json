@@ -611,7 +611,7 @@
       "title_ru": "Условные предложения и гипотетическая речь",
       "desc": "If-sentences from zero to third, mixed and inverted conditionals.",
       "desc_ru": "Предложения с if: от нулевого типа до третьего, смешанные и инверсия.",
-      "icon": "branch",
+      "icon": "shuffle",
       "file": "grammar/conditionals.json",
       "lessons": [
         {
@@ -682,7 +682,7 @@
       "title_ru": "Страдательный залог и каузативные конструкции",
       "desc": "The passive in all tenses, reporting passives, have and get something done.",
       "desc_ru": "Пассив во всех временах, конструкции It is said, have и get something done.",
-      "icon": "swap",
+      "icon": "contrast",
       "file": "grammar/passive-voice.json",
       "lessons": [
         {
@@ -747,7 +747,7 @@
       "title_ru": "Косвенная речь",
       "desc": "Reported statements, questions and commands, say and tell, reporting verbs.",
       "desc_ru": "Утверждения, вопросы и просьбы в косвенной речи, say и tell, глаголы передачи речи.",
-      "icon": "message",
+      "icon": "chat",
       "file": "grammar/reported-speech.json",
       "lessons": [
         {
@@ -791,6 +791,154 @@
           "title": "Advanced Reporting Patterns",
           "title_ru": "Сложные модели передачи речи",
           "level": "B2–C1"
+        }
+      ]
+    },
+    {
+      "id": "gerunds-infinitives",
+      "title": "Gerunds, Infinitives and Verb Patterns",
+      "title_ru": "Герундий, инфинитив и модели глаголов",
+      "desc": "Doing or to do: after verbs, adjectives, prepositions and objects.",
+      "desc_ru": "Doing или to do: после глаголов, прилагательных, предлогов и дополнений.",
+      "icon": "words",
+      "file": "grammar/gerunds-infinitives.json",
+      "lessons": [
+        {
+          "id": "gi-gerund-noun",
+          "title": "Gerunds as Subjects and Objects",
+          "title_ru": "Герундий как подлежащее и дополнение",
+          "level": "A2"
+        },
+        {
+          "id": "gi-infinitive",
+          "title": "Infinitives with To",
+          "title_ru": "Инфинитив с to",
+          "level": "A2"
+        },
+        {
+          "id": "gi-verb-gerund",
+          "title": "Verb + Gerund",
+          "title_ru": "Глагол + герундий",
+          "level": "A2–B1"
+        },
+        {
+          "id": "gi-verb-infinitive",
+          "title": "Verb + Infinitive",
+          "title_ru": "Глагол + инфинитив",
+          "level": "A2–B1"
+        },
+        {
+          "id": "gi-both",
+          "title": "Verbs Followed by Both Forms",
+          "title_ru": "Глаголы с обеими формами",
+          "level": "B1"
+        },
+        {
+          "id": "gi-remember-stop",
+          "title": "Remember, Forget, Stop, Try and Regret",
+          "title_ru": "Remember, forget, stop, try и regret",
+          "level": "B1–B2"
+        },
+        {
+          "id": "gi-preposition-gerund",
+          "title": "Preposition + Gerund",
+          "title_ru": "Предлог + герундий",
+          "level": "B1"
+        },
+        {
+          "id": "gi-object-infinitive",
+          "title": "Object + Infinitive",
+          "title_ru": "Дополнение + инфинитив",
+          "level": "B2"
+        },
+        {
+          "id": "gi-perfect-passive",
+          "title": "Perfect and Passive Gerunds and Infinitives",
+          "title_ru": "Перфектные и пассивные формы",
+          "level": "B2–C1"
+        }
+      ]
+    },
+    {
+      "id": "adjectives-adverbs",
+      "title": "Adjectives, Adverbs and Comparison",
+      "title_ru": "Прилагательные, наречия и сравнение",
+      "desc": "Adjectives, adverbs, comparatives, superlatives and intensifiers.",
+      "desc_ru": "Прилагательные, наречия, степени сравнения и усилители.",
+      "icon": "chart",
+      "file": "grammar/adjectives-adverbs.json",
+      "lessons": [
+        {
+          "id": "aa-position",
+          "title": "Adjectives and Their Position",
+          "title_ru": "Прилагательные и их место",
+          "level": "A1"
+        },
+        {
+          "id": "aa-frequency",
+          "title": "Adverbs of Frequency",
+          "title_ru": "Наречия частоты",
+          "level": "A1"
+        },
+        {
+          "id": "aa-manner",
+          "title": "Adverbs of Manner",
+          "title_ru": "Наречия образа действия",
+          "level": "A2"
+        },
+        {
+          "id": "aa-comparative",
+          "title": "Comparative Adjectives",
+          "title_ru": "Сравнительная степень",
+          "level": "A2"
+        },
+        {
+          "id": "aa-superlative",
+          "title": "Superlative Adjectives",
+          "title_ru": "Превосходная степень",
+          "level": "A2"
+        },
+        {
+          "id": "aa-as-as",
+          "title": "As…As and Less Than",
+          "title_ru": "As…as и less than",
+          "level": "A2"
+        },
+        {
+          "id": "aa-comparative-adverbs",
+          "title": "Comparative and Superlative Adverbs",
+          "title_ru": "Степени сравнения наречий",
+          "level": "B1"
+        },
+        {
+          "id": "aa-ed-ing",
+          "title": "-Ed and -Ing Adjectives",
+          "title_ru": "Прилагательные на -ed и -ing",
+          "level": "B1"
+        },
+        {
+          "id": "aa-too-enough-so-such",
+          "title": "Too, Enough, So and Such",
+          "title_ru": "Too, enough, so и such",
+          "level": "B1"
+        },
+        {
+          "id": "aa-order",
+          "title": "Adjective Order",
+          "title_ru": "Порядок прилагательных",
+          "level": "B1"
+        },
+        {
+          "id": "aa-intensifiers",
+          "title": "Advanced Intensifiers and Modifiers",
+          "title_ru": "Усилители и ослабители",
+          "level": "B2"
+        },
+        {
+          "id": "aa-gradable",
+          "title": "Gradable and Non-Gradable Adjectives",
+          "title_ru": "Градуируемые и неградуируемые прилагательные",
+          "level": "B2"
         }
       ]
     }

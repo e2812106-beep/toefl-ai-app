@@ -5,7 +5,7 @@
  "title_ru": "Косвенная речь",
  "desc": "Learn to tell other people what somebody said, asked, ordered or promised.",
  "desc_ru": "Как передать другим, что кто-то сказал, спросил, велел или пообещал.",
- "icon": "message",
+ "icon": "chat",
  "blocks": [
   {
    "id": "block-1",
