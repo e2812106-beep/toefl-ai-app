@@ -1,0 +1,4723 @@
+{
+ "version": 1,
+ "id": "inversion-emphasis",
+ "title": "Inversion, Emphasis and Advanced Structures",
+ "title_ru": "Инверсия, эмфаза и сложные конструкции",
+ "desc": "Learn to make your English stronger, more elegant and less repetitive.",
+ "desc_ru": "Как сделать английский выразительнее, изящнее и без повторов.",
+ "icon": "flame",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Simple Emphasis",
+   "title_ru": "Простое усиление",
+   "desc": "Make a point stronger and agree in two words.",
+   "desc_ru": "Усиливаем мысль и соглашаемся в двух словах.",
+   "lessons": [
+    "inv-emphatic-do",
+    "inv-so-neither",
+    "inv-cleft"
+   ],
+   "assess": "inversion-emphasis-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Inversion",
+   "title_ru": "Инверсия",
+   "desc": "Turn the order around for a dramatic or formal effect.",
+   "desc_ru": "Меняем порядок слов ради драматичности или формальности.",
+   "lessons": [
+    "inv-negative",
+    "inv-advanced",
+    "inv-conditionals"
+   ],
+   "assess": "inversion-emphasis-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Elegant Sentences",
+   "title_ru": "Изящные предложения",
+   "desc": "Move words to the front and leave out what everybody knows.",
+   "desc_ru": "Выносим слова вперёд и убираем то, что и так понятно.",
+   "lessons": [
+    "inv-fronting",
+    "inv-ellipsis"
+   ],
+   "assess": "inversion-emphasis-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "inv-emphatic-do",
+   "title": "Emphatic Do",
+   "title_ru": "Усилительное do",
+   "desc": "Add emphasis with do, does and did in positive sentences.",
+   "desc_ru": "Усиливаем утверждение с помощью do, does и did.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Why «do» in a positive sentence?",
+     "h_ru": "Зачем do в утверждении?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Normally *do / does / did* live in questions and negatives. In a positive sentence they add *force*: «действительно», «всё-таки», «же».",
+       "x_ru": "Обычно *do / does / did* живут в вопросах и отрицаниях. В утверждении они добавляют *силу*: «действительно», «всё-таки», «же»."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I like your hat. → I *do like* your hat!",
+        "She works hard. → She *does work* hard.",
+        "I called you. → I *did call* you!"
+       ],
+       "tr": [
+        "Мне правда нравится твоя шляпа!",
+        "Она действительно много работает.",
+        "Я же тебе звонил!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Time",
+        "Form"
+       ],
+       "head_ru": [
+        "Время",
+        "Форма"
+       ],
+       "x": [
+        [
+         "present: I, you, we, they",
+         "*do* + verb"
+        ],
+        [
+         "present: he, she, it",
+         "*does* + verb (no *-s*)"
+        ],
+        [
+         "past: everybody",
+         "*did* + verb (first form)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "настоящее: I, you, we, they",
+         "*do* + глагол"
+        ],
+        [
+         "настоящее: he, she, it",
+         "*does* + глагол (без *-s*)"
+        ],
+        [
+         "прошедшее: все лица",
+         "*did* + глагол (первая форма)"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The main verb is always in the *first form*: *She does like it*, not *She does likes it*. *He did go*, not *He did went*.",
+       "x_ru": "Основной глагол всегда в *первой форме*: *She does like it*, а не *She does likes it*. *He did go*, а не *He did went*."
+      }
+     ]
+    },
+    {
+     "h": "When do we use it?",
+     "h_ru": "Когда это нужно?",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "To *disagree* politely: “You never help me.” “I *do help* you!”",
+        "To show a *contrast*: I don't eat meat, but I *do eat* fish.",
+        "To say something finally happened: He was late, but he *did come*.",
+        "To be warm and polite: *Do sit* down! *Do have* some cake!"
+       ],
+       "x_ru": [
+        "Чтобы *возразить*: “You never help me.” “I *do help* you!”",
+        "Чтобы показать *контраст*: I don't eat meat, but I *do eat* fish.",
+        "Чтобы сказать, что это всё-таки случилось: He was late, but he *did come*.",
+        "Чтобы быть приветливым: *Do sit* down! *Do have* some cake!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "With be, can, will",
+     "h_ru": "С be, can, will",
+     "b": [
+      {
+       "t": "p",
+       "x": "These verbs don't need *do*. We simply say them louder: *I AM ready. She CAN swim.*",
+       "x_ru": "Этим глаголам *do* не нужно. Мы просто выделяем их голосом: *I AM ready. She CAN swim.*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“You didn't water my plants!” “I *did water* them!”",
+        "“Then why are they dead?” “Well, I *do remember* the kitchen ones…”",
+        "“You *do know* there are plants in the bedroom, too?”"
+       ],
+       "tr": [
+        "«Ты не полил мои цветы!» — «Я же полил!»",
+        "«Тогда почему они засохли?» — «Ну, те, что на кухне, я точно помню…»",
+        "«Ты ведь знаешь, что в спальне тоже есть цветы?»"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "She does likes jazz.",
+         "She does like jazz.",
+         "First form after *does*.",
+         "После *does* первая форма."
+        ],
+        [
+         "I did told you!",
+         "I did tell you!",
+         "First form after *did*.",
+         "После *did* первая форма."
+        ],
+        [
+         "I do am tired.",
+         "I am tired!",
+         "No *do* with *be*.",
+         "С *be* нет *do*."
+        ],
+        [
+         "He do want to come.",
+         "He does want to come.",
+         "*he* → *does*.",
+         "*he* → *does*."
+        ],
+        [
+         "She does can swim.",
+         "She can swim!",
+         "No *do* with *can*.",
+         "С *can* нет *do*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*do / does / did* + first form.",
+        "It means «действительно», «всё-таки», «же».",
+        "Not with *be, can, will*.",
+        "*Do come in!* = a warm invitation."
+       ],
+       "x_ru": [
+        "*do / does / did* + первая форма.",
+        "Значит «действительно», «всё-таки», «же».",
+        "Не с *be, can, will*.",
+        "*Do come in!* = тёплое приглашение."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-emphatic-do-p1",
+     "title": "Practice 1: Make it stronger",
+     "title_ru": "Практика 1: Усиливаем",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Make it stronger: \"I love this song.\" → I ___ this song!",
+       "answers": [
+        "do love"
+       ],
+       "explain": "*do* + first form.",
+       "explain_ru": "*do* + первая форма."
+      },
+      {
+       "t": "typed",
+       "q": "Make it stronger: \"He looks like you.\" → He ___ like you!",
+       "answers": [
+        "does look"
+       ],
+       "explain": "*does* + first form.",
+       "explain_ru": "*does* + первая форма."
+      },
+      {
+       "t": "typed",
+       "q": "Make it stronger: \"We told him.\" → We ___ him!",
+       "answers": [
+        "did tell"
+       ],
+       "explain": "*did* + first form.",
+       "explain_ru": "*did* + первая форма."
+      },
+      {
+       "t": "choice",
+       "q": "“You didn't lock the door.” “I ___ it! Go and check.”",
+       "options": [
+        "do locked",
+        "did lock",
+        "was lock",
+        "did locked"
+       ],
+       "answer": 1,
+       "explain": "Past → *did lock*.",
+       "explain_ru": "Прошедшее → *did lock*."
+      },
+      {
+       "t": "choice",
+       "q": "She doesn't play tennis, but she ___ golf.",
+       "options": [
+        "does plays",
+        "does play",
+        "do play",
+        "is play"
+       ],
+       "answer": 1,
+       "explain": "Contrast.",
+       "explain_ru": "Контраст."
+      },
+      {
+       "t": "choice",
+       "q": "___ have another biscuit!",
+       "options": [
+        "Did",
+        "Are",
+        "Does",
+        "Do"
+       ],
+       "answer": 3,
+       "explain": "A warm invitation.",
+       "explain_ru": "Тёплое приглашение."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is wrong?",
+       "options": [
+        "I do want to help.",
+        "She does help us.",
+        "They did help me.",
+        "I do can help you."
+       ],
+       "answer": 3,
+       "explain": "No *do* with *can*.",
+       "explain_ru": "С *can* нет *do*."
+      },
+      {
+       "t": "order",
+       "answer": "I do hope you feel better soon.",
+       "explain": "*do hope*.",
+       "explain_ru": "*do hope*."
+      }
+     ]
+    },
+    {
+     "id": "inv-emphatic-do-p2",
+     "title": "Practice 2: Answer back",
+     "title_ru": "Практика 2: Возражаем",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My dog does understands me!",
+       "answers": [
+        "My dog does understand me!",
+        "My dog does understand me."
+       ],
+       "explain": "First form.",
+       "explain_ru": "Первая форма."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We did went to the museum in the end.",
+       "answers": [
+        "We did go to the museum in the end."
+       ],
+       "explain": "First form after *did*.",
+       "explain_ru": "После *did* первая форма."
+      },
+      {
+       "t": "typed",
+       "q": "“You don't listen to me!” “I ___ to you!” (listen)",
+       "answers": [
+        "do listen"
+       ],
+       "explain": "*do* + first form.",
+       "explain_ru": "*do* + первая форма."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with do, does or did.\nA: Your brother never says hello.\nB: He ___ say hello, but very quietly.\nA: And you forgot my birthday.\nB: I ___ send you a card! It's probably still in the post.\nA: Oh! Well, ___ come in and have some cake, then.",
+       "a": [
+        "does",
+        "did",
+        "do"
+       ],
+       "dlg": true,
+       "explain": "He → *does*, past → *did*, invitation → *do*.",
+       "explain_ru": "He → *does*, прошлое → *did*, приглашение → *do*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я действительно люблю тебя!»",
+       "answers": [
+        "I do love you!",
+        "I do love you.",
+        "I really do love you!",
+        "I really love you!"
+       ],
+       "ai": true,
+       "explain": "*do love*.",
+       "explain_ru": "*do love*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он всё-таки пришёл. (did)»",
+       "answers": [
+        "He did come.",
+        "He did come in the end.",
+        "He did come after all.",
+        "But he did come.",
+        "He did arrive."
+       ],
+       "ai": true,
+       "explain": "*did come*.",
+       "explain_ru": "*did come*."
+      },
+      {
+       "t": "write",
+       "q": "Somebody says to you: \"You never clean your room, you don't read, and you forgot to call me!\" Answer in 4–5 sentences. Use do and did for emphasis.",
+       "model": "That's not true! I do clean my room, but you always come on the wrong day. I don't read novels, but I do read a lot of comics. And I did call you! You just didn't hear your phone.",
+       "explain": "Check: first form after *do / did*.",
+       "explain_ru": "Проверьте: первая форма после *do / did*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "He's strict, but he ___ his students.",
+      "options": [
+       "does like",
+       "do like",
+       "does likes",
+       "did likes"
+      ],
+      "answer": 0,
+      "explain": "*does* + first form.",
+      "explain_ru": "*does* + первая форма."
+     },
+     {
+      "t": "choice",
+      "q": "“Why didn't you write?” “I ___ write!”",
+      "options": [
+       "was",
+       "have",
+       "do",
+       "did"
+      ],
+      "answer": 3,
+      "explain": "Past.",
+      "explain_ru": "Прошедшее."
+     },
+     {
+      "t": "choice",
+      "q": "___ be careful on the ice!",
+      "options": [
+       "Does",
+       "Did",
+       "Are",
+       "Do"
+      ],
+      "answer": 3,
+      "explain": "*Do be careful* = polite, warm.",
+      "explain_ru": "*Do be careful* = заботливо."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is the strongest?",
+      "options": [
+       "Did I lock the car?",
+       "I did lock the car!",
+       "I locked the car.",
+       "I have a car."
+      ],
+      "answer": 1,
+      "explain": "*did* adds force.",
+      "explain_ru": "*did* добавляет силу."
+     },
+     {
+      "t": "typed",
+      "q": "I don't know her name, but I ___ (know) her face. (stronger)",
+      "answers": [
+       "do know"
+      ],
+      "explain": "Contrast.",
+      "explain_ru": "Контраст."
+     },
+     {
+      "t": "typed",
+      "q": "It took a long time, but we ___ (find) it in the end. (stronger)",
+      "answers": [
+       "did find"
+      ],
+      "explain": "Past.",
+      "explain_ru": "Прошедшее."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She do speak Chinese!",
+      "answers": [
+       "She does speak Chinese!",
+       "She does speak Chinese."
+      ],
+      "explain": "*she* → *does*.",
+      "explain_ru": "*she* → *does*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I did paid the bill!",
+      "answers": [
+       "I did pay the bill!",
+       "I did pay the bill."
+      ],
+      "explain": "First form.",
+      "explain_ru": "Первая форма."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-so-neither",
+   "title": "So and Neither",
+   "title_ru": "So и neither",
+   "desc": "Agree with positive and negative statements in three words.",
+   "desc_ru": "Соглашаемся с утверждениями и отрицаниями в трёх словах.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Me too, but better",
+     "h_ru": "«Я тоже», только лучше",
+     "b": [
+      {
+       "t": "p",
+       "x": "To say «я тоже» we can use *so* or *neither* + a small verb + the subject. The verb goes *before* the subject, like in a question.",
+       "x_ru": "Чтобы сказать «я тоже», берём *so* или *neither* + маленький глагол + подлежащее. Глагол стоит *перед* подлежащим, как в вопросе."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "“I'm hungry.” “*So am I.*”",
+        "“I don't like onions.” “*Neither do I.*”"
+       ],
+       "tr": [
+        "«Я голоден». — «Я тоже».",
+        "«Я не люблю лук». — «Я тоже»."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to choose",
+     "h_ru": "Как выбрать",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "They say",
+        "You agree"
+       ],
+       "head_ru": [
+        "Вам говорят",
+        "Вы соглашаетесь"
+       ],
+       "x": [
+        [
+         "+ positive: *I live here.*",
+         "*So do I.*"
+        ],
+        [
+         "– negative: *I don't live here.*",
+         "*Neither do I.*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "+ утверждение: *I live here.*",
+         "*So do I.*"
+        ],
+        [
+         "– отрицание: *I don't live here.*",
+         "*Neither do I.*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which small verb?",
+     "h_ru": "Какой маленький глагол?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Repeat the helping verb from the sentence. If there isn't one, use *do / does / did*.",
+       "x_ru": "Повторите вспомогательный глагол из предложения. Если его нет, берите *do / does / did*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Answer"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Ответ"
+       ],
+       "x": [
+        [
+         "I*'m* tired.",
+         "So *am* I."
+        ],
+        [
+         "I *can't* sing.",
+         "Neither *can* I."
+        ],
+        [
+         "I*'ve* seen it.",
+         "So *have* I."
+        ],
+        [
+         "She *went* home.",
+         "So *did* he."
+        ],
+        [
+         "Tom *works* here.",
+         "So *does* Ann."
+        ],
+        [
+         "I *won't* go.",
+         "Neither *will* we."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I*'m* tired.",
+         "So *am* I."
+        ],
+        [
+         "I *can't* sing.",
+         "Neither *can* I."
+        ],
+        [
+         "I*'ve* seen it.",
+         "So *have* I."
+        ],
+        [
+         "She *went* home.",
+         "So *did* he."
+        ],
+        [
+         "Tom *works* here.",
+         "So *does* Ann."
+        ],
+        [
+         "I *won't* go.",
+         "Neither *will* we."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Neither* is already negative: *Neither do I*, not *Neither don't I*. *Nor do I* means the same.",
+       "x_ru": "*Neither* уже содержит отрицание: *Neither do I*, а не *Neither don't I*. *Nor do I* — то же самое."
+      }
+     ]
+    },
+    {
+     "h": "When you disagree",
+     "h_ru": "Когда вы не согласны",
+     "b": [
+      {
+       "t": "p",
+       "x": "Then use the normal order: subject + small verb.",
+       "x_ru": "Тогда обычный порядок: подлежащее + маленький глагол."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "“I like rain.” “*I don't.*”",
+        "“I can't swim.” “*I can.*”"
+       ],
+       "tr": [
+        "«Я люблю дождь». — «А я нет».",
+        "«Я не умею плавать». — «А я умею»."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“I've never been to a rock concert.” “*Neither have I.*”",
+        "“But I love loud music.” “*So does* my brother. He's got two tickets!”",
+        "My sister wants to go, and *so do I*."
+       ],
+       "tr": [
+        "«Я никогда не была на рок-концерте». — «Я тоже».",
+        "«Но я люблю громкую музыку». — «Мой брат тоже. У него два билета!»",
+        "Моя сестра хочет пойти, и я тоже."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "So I am. (я тоже)",
+         "So am I.",
+         "Verb before subject.",
+         "Глагол перед подлежащим."
+        ],
+        [
+         "I don't know. – So do I.",
+         "I don't know. – Neither do I.",
+         "Negative → *neither*.",
+         "Отрицание → *neither*."
+        ],
+        [
+         "Neither don't I.",
+         "Neither do I.",
+         "Only one negative.",
+         "Только одно отрицание."
+        ],
+        [
+         "I was late. – So did I.",
+         "I was late. – So was I.",
+         "Repeat *was*.",
+         "Повторяем *was*."
+        ],
+        [
+         "I like it. – So like I.",
+         "I like it. – So do I.",
+         "Use *do*.",
+         "Нужно *do*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*So* + verb + subject: positive.",
+        "*Neither* + verb + subject: negative.",
+        "Same helping verb, or *do / does / did*.",
+        "Disagree: *I don't. I can.*"
+       ],
+       "x_ru": [
+        "*So* + глагол + подлежащее: утверждение.",
+        "*Neither* + глагол + подлежащее: отрицание.",
+        "Тот же вспомогательный глагол или *do / does / did*.",
+        "Не согласны: *I don't. I can.*"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-so-neither-p1",
+     "title": "Practice 1: Agree!",
+     "title_ru": "Практика 1: Соглашаемся!",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "“I'm from the north.” “___”",
+       "options": [
+        "So do I.",
+        "Neither am I.",
+        "So I am.",
+        "So am I."
+       ],
+       "answer": 3,
+       "explain": "*be* → *am*.",
+       "explain_ru": "*be* → *am*."
+      },
+      {
+       "t": "choice",
+       "q": "“I don't drink coffee.” “___”",
+       "options": [
+        "So do I.",
+        "So don't I.",
+        "Neither don't I.",
+        "Neither do I."
+       ],
+       "answer": 3,
+       "explain": "Negative → *neither*.",
+       "explain_ru": "Отрицание → *neither*."
+      },
+      {
+       "t": "choice",
+       "q": "“We went to Spain last year.” “___”",
+       "options": [
+        "So went we.",
+        "So did we.",
+        "So were we.",
+        "So do we."
+       ],
+       "answer": 1,
+       "explain": "Past → *did*.",
+       "explain_ru": "Прошедшее → *did*."
+      },
+      {
+       "t": "choice",
+       "q": "“I've lost my ticket.” “___”",
+       "options": [
+        "Neither have I.",
+        "So have I.",
+        "So I've.",
+        "So did I have."
+       ],
+       "answer": 1,
+       "explain": "*have* → *have*.",
+       "explain_ru": "*have* → *have*."
+      },
+      {
+       "t": "choice",
+       "q": "“I love maths.” “Really? ___ I hate it!”",
+       "options": [
+        "Neither do I.",
+        "I don't.",
+        "I do.",
+        "So do I."
+       ],
+       "answer": 1,
+       "explain": "Disagree.",
+       "explain_ru": "Не согласны."
+      },
+      {
+       "t": "typed",
+       "q": "“I can't drive.” “Neither ___ I.”",
+       "answers": [
+        "can"
+       ],
+       "explain": "Repeat *can*.",
+       "explain_ru": "Повторяем *can*."
+      },
+      {
+       "t": "typed",
+       "q": "“My cat sleeps all day.” “So ___ mine.”",
+       "answers": [
+        "does"
+       ],
+       "explain": "*sleeps* → *does*.",
+       "explain_ru": "*sleeps* → *does*."
+      },
+      {
+       "t": "order",
+       "answer": "My parents won't come and neither will I.",
+       "explain": "*neither will I*.",
+       "explain_ru": "*neither will I*."
+      }
+     ]
+    },
+    {
+     "id": "inv-so-neither-p2",
+     "title": "Practice 2: Short answers",
+     "title_ru": "Практика 2: Короткие ответы",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: “I'm cold.” “So I am.” (я тоже)",
+       "answers": [
+        "“I'm cold.” “So am I.”",
+        "So am I.",
+        "I'm cold. So am I."
+       ],
+       "explain": "Verb first.",
+       "explain_ru": "Сначала глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: “I didn't see him.” “Neither didn't I.”",
+       "answers": [
+        "“I didn't see him.” “Neither did I.”",
+        "Neither did I.",
+        "I didn't see him. Neither did I."
+       ],
+       "explain": "One negative.",
+       "explain_ru": "Одно отрицание."
+      },
+      {
+       "t": "typed",
+       "q": "Kate was born in May. ___ was her twin sister, of course!",
+       "answers": [
+        "So"
+       ],
+       "explain": "Positive → *So*.",
+       "explain_ru": "Утверждение → *So*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: I'm really nervous about the exam.\nB: So ___ I. I didn't sleep last night.\nA: ___ did I! And I haven't had breakfast.\nB: Neither ___ I. Let's buy some bananas.\nA: I don't like bananas.\nB: I ___ ! I'll eat yours.",
+       "a": [
+        "am",
+        [
+         "Neither",
+         "Nor"
+        ],
+        "have",
+        "do"
+       ],
+       "dlg": true,
+       "explain": "Repeat the helping verb. The last one disagrees.",
+       "explain_ru": "Повторяем вспомогательный глагол. В последнем — несогласие."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: ««Я не знаю ответа». — «Я тоже». (translate only the second sentence)»",
+       "answers": [
+        "Neither do I.",
+        "Nor do I.",
+        "I don't either.",
+        "Me neither.",
+        "“Neither do I.”"
+       ],
+       "ai": true,
+       "explain": "Negative → *neither*.",
+       "explain_ru": "Отрицание → *neither*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мой брат играет на скрипке, и я тоже. (so)»",
+       "answers": [
+        "My brother plays the violin and so do I.",
+        "My brother plays the violin, and so do I.",
+        "My brother plays violin, and so do I.",
+        "My brother plays violin and so do I."
+       ],
+       "ai": true,
+       "explain": "*so do I*.",
+       "explain_ru": "*so do I*."
+      },
+      {
+       "t": "write",
+       "q": "Compare yourself with a friend or a relative in five sentences. Use so (twice), neither (twice) and one contrast.",
+       "model": "My cousin loves old cars, and so do I. She has been to Turkey, and so have I. I can't cook, and neither can she. She didn't enjoy school, and neither did I. But she speaks Korean, and I don't.",
+       "explain": "Check: verb before the subject.",
+       "explain_ru": "Проверьте: глагол перед подлежащим."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "“I was at the match.” “___ my dad.”",
+      "options": [
+       "So is",
+       "So was",
+       "Neither was",
+       "So did"
+      ],
+      "answer": 1,
+      "explain": "*was* → *was*.",
+      "explain_ru": "*was* → *was*."
+     },
+     {
+      "t": "choice",
+      "q": "“She won't tell anyone.” “___ I.”",
+      "options": [
+       "Neither will",
+       "So won't",
+       "So will",
+       "Neither won't"
+      ],
+      "answer": 0,
+      "explain": "Negative → *neither will*.",
+      "explain_ru": "Отрицание → *neither will*."
+     },
+     {
+      "t": "choice",
+      "q": "“Ivan has a boat.” “So ___ Oleg.”",
+      "options": [
+       "do",
+       "is",
+       "does",
+       "has got a"
+      ],
+      "answer": 2,
+      "explain": "*has* as a main verb → *does*.",
+      "explain_ru": "*has* как основной глагол → *does*."
+     },
+     {
+      "t": "choice",
+      "q": "“I'm not afraid of mice.” “___ . I run away from them!”",
+      "options": [
+       "I am",
+       "So am I",
+       "Neither am I",
+       "I'm not"
+      ],
+      "answer": 0,
+      "explain": "Disagree.",
+      "explain_ru": "Не согласны."
+     },
+     {
+      "t": "typed",
+      "q": "“I'd love some tea.” “So ___ I.”",
+      "answers": [
+       "would"
+      ],
+      "explain": "*I'd* = *I would*.",
+      "explain_ru": "*I'd* = *I would*."
+     },
+     {
+      "t": "typed",
+      "q": "Dogs can swim, and ___ can elephants.",
+      "answers": [
+       "so"
+      ],
+      "explain": "Positive → *so*.",
+      "explain_ru": "Утверждение → *so*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: “I don't smoke.” “So do I.” (you don't smoke)",
+      "answers": [
+       "“I don't smoke.” “Neither do I.”",
+       "Neither do I.",
+       "I don't smoke. Neither do I.",
+       "Nor do I."
+      ],
+      "explain": "Negative → *neither*.",
+      "explain_ru": "Отрицание → *neither*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She is a nurse and so her mother is.",
+      "answers": [
+       "She is a nurse and so is her mother.",
+       "She is a nurse, and so is her mother."
+      ],
+      "explain": "Verb first.",
+      "explain_ru": "Сначала глагол."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-cleft",
+   "title": "Cleft Sentences",
+   "title_ru": "Расщеплённые предложения",
+   "desc": "Put the light on one part: It was John who…, What I need is…",
+   "desc_ru": "Выделяем одну часть: It was John who…, What I need is…",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "One sentence in two parts",
+     "h_ru": "Одно предложение в двух частях",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Tom broke the vase* is neutral. To point at one part, we split («расщепляем») the sentence. In Russian we do it with word order or «именно».",
+       "x_ru": "*Tom broke the vase* — нейтрально. Чтобы выделить одну часть, мы «расщепляем» предложение. В русском для этого есть порядок слов или «именно»."
+      }
+     ]
+    },
+    {
+     "h": "It is / was … who / that",
+     "h_ru": "It is / was … who / that",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "What is important?",
+        "Sentence"
+       ],
+       "head_ru": [
+        "Что важно?",
+        "Предложение"
+       ],
+       "x": [
+        [
+         "who",
+         "*It was Tom who* broke the vase."
+        ],
+        [
+         "what",
+         "*It was the vase that* Tom broke."
+        ],
+        [
+         "when",
+         "*It was on Monday that* he broke it."
+        ],
+        [
+         "why",
+         "*It's because of you that* I came."
+        ]
+       ],
+       "x_ru": [
+        [
+         "кто",
+         "*It was Tom who* broke the vase."
+        ],
+        [
+         "что",
+         "*It was the vase that* Tom broke."
+        ],
+        [
+         "когда",
+         "*It was on Monday that* he broke it."
+        ],
+        [
+         "почему",
+         "*It's because of you that* I came."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After *it* the verb is always singular: *It was my friends who helped me*, not *They were*.",
+       "x_ru": "После *it* глагол всегда в ед. числе: *It was my friends who helped me*, а не *They were*."
+      }
+     ]
+    },
+    {
+     "h": "What … is …",
+     "h_ru": "What … is …",
+     "b": [
+      {
+       "t": "p",
+       "x": "Start with *What* + subject + verb, then *is / was* + the important part.",
+       "x_ru": "Начинаем с *What* + подлежащее + глагол, затем *is / was* + главное."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I need a holiday. → *What I need is* a holiday.",
+        "I love her smile. → *What I love is* her smile.",
+        "He called the police. → *What he did was call* the police."
+       ],
+       "tr": [
+        "Что мне нужно, так это отпуск.",
+        "Что я люблю, так это её улыбку.",
+        "Он сделал вот что: вызвал полицию."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "More patterns",
+     "h_ru": "Ещё модели",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*All I want is…* = the only thing I want: *All I want is some peace.*",
+        "*The reason why … is that…*: *The reason why I'm late is that I overslept.*",
+        "*The person who … is…*: *The person who runs this place is Olga.*"
+       ],
+       "x_ru": [
+        "*All I want is…* = единственное, чего я хочу: *All I want is some peace.*",
+        "*The reason why … is that…*: *The reason why I'm late is that I overslept.*",
+        "*The person who … is…*: *The person who runs this place is Olga.*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*It wasn't the exam that* worried me.",
+        "*What worried me was* the journey there.",
+        "In the end *it was my grandfather who* drove me, at 40 kilometres an hour!"
+       ],
+       "tr": [
+        "Меня беспокоил не экзамен.",
+        "Меня беспокоила дорога туда.",
+        "В итоге меня повёз именно дедушка — со скоростью 40 километров в час!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "It was Anna which called.",
+         "It was Anna who called.",
+         "A person → *who / that*.",
+         "Человек → *who / that*."
+        ],
+        [
+         "What I need it is sleep.",
+         "What I need is sleep.",
+         "No *it*.",
+         "Без *it*."
+        ],
+        [
+         "That I want is a dog.",
+         "What I want is a dog.",
+         "«То, что» = *what*.",
+         "«То, что» = *what*."
+        ],
+        [
+         "They were my parents who paid.",
+         "It was my parents who paid.",
+         "Always *it*.",
+         "Всегда *it*."
+        ],
+        [
+         "What do I like is tea.",
+         "What I like is tea.",
+         "No question order.",
+         "Без порядка слов вопроса."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*It is / was* + important part + *who / that*.",
+        "*What* + subject + verb + *is* + important part.",
+        "*All I want is…*.",
+        "Great for speaking and essays."
+       ],
+       "x_ru": [
+        "*It is / was* + главное + *who / that*.",
+        "*What* + подлежащее + глагол + *is* + главное.",
+        "*All I want is…*.",
+        "Отлично для устной речи и эссе."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-cleft-p1",
+     "title": "Practice 1: Find the light",
+     "title_ru": "Практика 1: Где акцент?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ Max who found the key, not me.",
+       "options": [
+        "That was the",
+        "It was",
+        "He was",
+        "There was"
+       ],
+       "answer": 1,
+       "explain": "*It was … who*.",
+       "explain_ru": "*It was … who*."
+      },
+      {
+       "t": "choice",
+       "q": "___ I like about this town is the silence.",
+       "options": [
+        "What",
+        "That",
+        "It",
+        "Which"
+       ],
+       "answer": 0,
+       "explain": "«То, что» → *What*.",
+       "explain_ru": "«То, что» → *What*."
+      },
+      {
+       "t": "choice",
+       "q": "It was in Rome ___ they first met.",
+       "options": [
+        "who",
+        "what",
+        "that",
+        "which"
+       ],
+       "answer": 2,
+       "explain": "Place → *that*.",
+       "explain_ru": "Место → *that*."
+      },
+      {
+       "t": "choice",
+       "q": "All I want ___ a hot bath.",
+       "options": [
+        "that is",
+        "it is",
+        "is",
+        "are"
+       ],
+       "answer": 2,
+       "explain": "*All I want is*.",
+       "explain_ru": "*All I want is*."
+      },
+      {
+       "t": "choice",
+       "q": "What he did was ___ the door and run.",
+       "options": [
+        "he closed",
+        "closing",
+        "close",
+        "closed to"
+       ],
+       "answer": 2,
+       "explain": "*What he did was* + verb.",
+       "explain_ru": "*What he did was* + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "It was my neighbours ___ called the fire service.",
+       "answers": [
+        "who",
+        "that"
+       ],
+       "explain": "People → *who*.",
+       "explain_ru": "Люди → *who*."
+      },
+      {
+       "t": "typed",
+       "q": "___ was yesterday that I noticed the hole.",
+       "answers": [
+        "It"
+       ],
+       "explain": "Always *it*.",
+       "explain_ru": "Всегда *it*."
+      },
+      {
+       "t": "order",
+       "answer": "What I need is a strong cup of tea.",
+       "explain": "*What I need is*.",
+       "explain_ru": "*What I need is*."
+      }
+     ]
+    },
+    {
+     "id": "inv-cleft-p2",
+     "title": "Practice 2: Change the focus",
+     "title_ru": "Практика 2: Меняем акцент",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Stress \"Lena\": \"Lena wrote the song.\" → It ___ wrote the song.",
+       "answers": [
+        "was Lena who",
+        "was Lena that"
+       ],
+       "explain": "*It was … who*.",
+       "explain_ru": "*It was … who*."
+      },
+      {
+       "t": "typed",
+       "q": "Stress \"more time\": \"We need more time.\" → ___ more time.",
+       "answers": [
+        "What we need is"
+       ],
+       "explain": "*What we need is*.",
+       "explain_ru": "*What we need is*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: What I don't understand it is this question.",
+       "answers": [
+        "What I don't understand is this question."
+       ],
+       "explain": "No *it*.",
+       "explain_ru": "Без *it*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: They were the children who found the cave. (stress \"the children\")",
+       "answers": [
+        "It was the children who found the cave.",
+        "It was the children that found the cave."
+       ],
+       "explain": "Always *it was*.",
+       "explain_ru": "Всегда *it was*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with what, it, who or is.\nMany people think the main actor makes a film great. But ___ was the music that made me cry. ___ I remember best ___ the last scene, with one violin. And it was a sixteen-year-old girl ___ wrote it!",
+       "a": [
+        "it",
+        "What",
+        [
+         "is",
+         "was"
+        ],
+        [
+         "who",
+         "that"
+        ]
+       ],
+       "explain": "*it was … that, what … is, it was … who*.",
+       "explain_ru": "*it was … that, what … is, it was … who*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Именно Анна помогла мне.»",
+       "answers": [
+        "It was Anna who helped me.",
+        "It was Anna that helped me.",
+        "It was Anna who has helped me."
+       ],
+       "ai": true,
+       "explain": "*It was … who*.",
+       "explain_ru": "*It was … who*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Что мне нравится, так это твоя честность. (what)»",
+       "answers": [
+        "What I like is your honesty.",
+        "What I like about you is your honesty.",
+        "What I love is your honesty."
+       ],
+       "ai": true,
+       "explain": "*What I like is*.",
+       "explain_ru": "*What I like is*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences: What I love about my town is …, What annoys me is …, It was … who taught me …, All I want for my birthday is …, The reason why I … is that …",
+       "model": "What I love about my town is the smell of the sea. What annoys me is the noise in summer. It was my uncle who taught me to fish. All I want for my birthday is a day without plans. The reason why I get up early is that my dog can't wait.",
+       "explain": "Check: *it was* always singular, no extra *it*.",
+       "explain_ru": "Проверьте: *it was* в ед. числе, без лишнего *it*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "It ___ my glasses that I lost, not my keys.",
+      "options": [
+       "are",
+       "was",
+       "they",
+       "were"
+      ],
+      "answer": 1,
+      "explain": "*It was*, also for plural.",
+      "explain_ru": "*It was* и для мн. числа."
+     },
+     {
+      "t": "choice",
+      "q": "___ surprised me was the price.",
+      "options": [
+       "Which",
+       "It",
+       "What",
+       "That"
+      ],
+      "answer": 2,
+      "explain": "«То, что».",
+      "explain_ru": "«То, что»."
+     },
+     {
+      "t": "choice",
+      "q": "It was ___ of the fog that the ship stopped.",
+      "options": [
+       "reason",
+       "because",
+       "why",
+       "due"
+      ],
+      "answer": 1,
+      "explain": "*It was because of … that*.",
+      "explain_ru": "*It was because of … that*."
+     },
+     {
+      "t": "choice",
+      "q": "What she does every morning is ___ for an hour.",
+      "options": [
+       "she swims",
+       "swam",
+       "swims her",
+       "swim"
+      ],
+      "answer": 3,
+      "explain": "*What she does is* + verb.",
+      "explain_ru": "*What she does is* + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "It wasn't me ___ ate the last biscuit!",
+      "answers": [
+       "who",
+       "that"
+      ],
+      "explain": "Person.",
+      "explain_ru": "Человек."
+     },
+     {
+      "t": "typed",
+      "q": "___ I need is love, nothing else! (one word: the only thing)",
+      "answers": [
+       "All"
+      ],
+      "explain": "*All I need is* = the only thing.",
+      "explain_ru": "*All I need is* = единственное."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: What do I hate is waiting.",
+      "answers": [
+       "What I hate is waiting."
+      ],
+      "explain": "No question order.",
+      "explain_ru": "Без порядка слов вопроса."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: It was in 1961 when that Gagarin flew into space.",
+      "answers": [
+       "It was in 1961 that Gagarin flew into space."
+      ],
+      "explain": "Only *that*.",
+      "explain_ru": "Только *that*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-negative",
+   "title": "Negative Inversion",
+   "title_ru": "Инверсия после отрицательных слов",
+   "desc": "Use question order after never, rarely, not only and similar words.",
+   "desc_ru": "Порядок слов вопроса после never, rarely, not only и подобных.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Never have I seen…",
+     "h_ru": "Never have I seen…",
+     "b": [
+      {
+       "t": "p",
+       "x": "When a *negative* or *limiting* expression comes first, the verb jumps before the subject, like in a question. It sounds strong and formal.",
+       "x_ru": "Когда *отрицательное* или *ограничительное* выражение стоит первым, глагол перепрыгивает через подлежащее, как в вопросе. Звучит сильно и формально."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I have never seen such a storm. → *Never have I seen* such a storm.",
+        "She rarely smiles. → *Rarely does she smile*."
+       ],
+       "tr": [
+        "Никогда я не видел такой бури.",
+        "Редко она улыбается."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which words?",
+     "h_ru": "Какие слова?",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "never",
+        "rarely / seldom",
+        "little",
+        "not only … but also",
+        "under no circumstances",
+        "at no time",
+        "in no way",
+        "nowhere"
+       ],
+       "tr": [
+        "никогда",
+        "редко",
+        "совсем не (о знании)",
+        "не только …, но и",
+        "ни при каких обстоятельствах",
+        "ни разу",
+        "никоим образом",
+        "нигде"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to build it",
+     "h_ru": "Как построить",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Normal",
+        "Inverted"
+       ],
+       "head_ru": [
+        "Обычный",
+        "С инверсией"
+       ],
+       "x": [
+        [
+         "I *have* never felt so happy.",
+         "Never *have I felt* so happy."
+        ],
+        [
+         "We *are* rarely at home.",
+         "Rarely *are we* at home."
+        ],
+        [
+         "You *must* never tell him.",
+         "Never *must you* tell him."
+        ],
+        [
+         "He seldom *goes* out.",
+         "Seldom *does he go* out."
+        ],
+        [
+         "She little *knew*…",
+         "Little *did she know*…"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *have* never felt so happy.",
+         "Never *have I felt* so happy."
+        ],
+        [
+         "We *are* rarely at home.",
+         "Rarely *are we* at home."
+        ],
+        [
+         "You *must* never tell him.",
+         "Never *must you* tell him."
+        ],
+        [
+         "He seldom *goes* out.",
+         "Seldom *does he go* out."
+        ],
+        [
+         "She little *knew*…",
+         "Little *did she know*…"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "No helping verb? Add *do / does / did*, and put the main verb in the first form: *Rarely does he go*, not *Rarely goes he*.",
+       "x_ru": "Нет вспомогательного глагола? Добавьте *do / does / did*, а основной глагол в первой форме: *Rarely does he go*, а не *Rarely goes he*."
+      }
+     ]
+    },
+    {
+     "h": "Not only … but also",
+     "h_ru": "Not only … but also",
+     "b": [
+      {
+       "t": "p",
+       "x": "The inversion is only in the *first* part.",
+       "x_ru": "Инверсия только в *первой* части."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Not only did he win*, *but he also* broke the record.",
+        "*Not only is it* cheap, *but it's also* tasty."
+       ],
+       "tr": [
+        "Он не только победил, но и побил рекорд.",
+        "Это не только дёшево, но и вкусно."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Little did I know",
+     "h_ru": "Little did I know",
+     "b": [
+      {
+       "t": "p",
+       "x": "This phrase is loved by storytellers: *Little did I know* that my life was about to change = I had no idea.",
+       "x_ru": "Эту фразу любят рассказчики: *Little did I know* that my life was about to change = я и не подозревал."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Never had we been* so far from home.",
+        "*Not only was the road* empty, *but our phones* were dead, too.",
+        "*Little did we know* that a farmer was already watching us."
+       ],
+       "tr": [
+        "Никогда мы ещё не были так далеко от дома.",
+        "Мало того что дорога была пустой, так ещё и телефоны разрядились.",
+        "Мы и не подозревали, что за нами уже наблюдает фермер."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Never I have seen it.",
+         "Never have I seen it.",
+         "Verb first.",
+         "Сначала глагол."
+        ],
+        [
+         "Rarely she goes out.",
+         "Rarely does she go out.",
+         "Add *does*.",
+         "Добавьте *does*."
+        ],
+        [
+         "Not only he is rich, but…",
+         "Not only is he rich, but…",
+         "Inversion after *not only*.",
+         "Инверсия после *not only*."
+        ],
+        [
+         "Not only did he came late…",
+         "Not only did he come late…",
+         "First form after *did*.",
+         "После *did* первая форма."
+        ],
+        [
+         "I never have I seen it.",
+         "I have never seen it.",
+         "Inversion only when *never* is first.",
+         "Инверсия, только если *never* первое."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Negative word first → question order.",
+        "No helping verb → *do / does / did*.",
+        "*Not only* + inversion, *but also* + normal order.",
+        "Formal and dramatic."
+       ],
+       "x_ru": [
+        "Отрицательное слово первым → порядок слов вопроса.",
+        "Нет вспомогательного → *do / does / did*.",
+        "*Not only* + инверсия, *but also* + обычный порядок.",
+        "Формально и драматично."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-negative-p1",
+     "title": "Practice 1: Turn it around",
+     "title_ru": "Практика 1: Переворачиваем",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Never ___ such a beautiful sunset.",
+       "options": [
+        "I saw",
+        "I have seen",
+        "have I seen",
+        "have seen I"
+       ],
+       "answer": 2,
+       "explain": "Verb before subject.",
+       "explain_ru": "Глагол перед подлежащим."
+      },
+      {
+       "t": "choice",
+       "q": "Rarely ___ before midnight.",
+       "options": [
+        "he sleeps",
+        "sleeps he",
+        "does he sleeps",
+        "does he sleep"
+       ],
+       "answer": 3,
+       "explain": "*does he sleep*.",
+       "explain_ru": "*does he sleep*."
+      },
+      {
+       "t": "choice",
+       "q": "Not only ___ late, but he also forgot the tickets.",
+       "options": [
+        "was he",
+        "he was",
+        "he did",
+        "did he"
+       ],
+       "answer": 0,
+       "explain": "*be* → *was he*.",
+       "explain_ru": "*be* → *was he*."
+      },
+      {
+       "t": "choice",
+       "q": "Under no circumstances ___ this button.",
+       "options": [
+        "you should press",
+        "should you press",
+        "you press",
+        "press you should"
+       ],
+       "answer": 1,
+       "explain": "*should you*.",
+       "explain_ru": "*should you*."
+      },
+      {
+       "t": "typed",
+       "q": "Little ___ she know that we were hiding behind the sofa.",
+       "answers": [
+        "did"
+       ],
+       "explain": "*Little did she know*.",
+       "explain_ru": "*Little did she know*."
+      },
+      {
+       "t": "typed",
+       "q": "Seldom ___ we have visitors in winter.",
+       "answers": [
+        "do"
+       ],
+       "explain": "Present, *we* → *do*.",
+       "explain_ru": "Настоящее, *we* → *do*."
+      },
+      {
+       "t": "typed",
+       "q": "Not only does she sing, ___ she also writes the songs.",
+       "answers": [
+        "but"
+       ],
+       "explain": "*not only … but also*.",
+       "explain_ru": "*not only … but also*."
+      },
+      {
+       "t": "order",
+       "answer": "Never have I felt so proud.",
+       "explain": "*Never have I*.",
+       "explain_ru": "*Never have I*."
+      }
+     ]
+    },
+    {
+     "id": "inv-negative-p2",
+     "title": "Practice 2: Formal and dramatic",
+     "title_ru": "Практика 2: Формально и драматично",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Start with \"Never\": \"I have never heard such nonsense.\" → Never ___ such nonsense.",
+       "answers": [
+        "have I heard"
+       ],
+       "explain": "*have I heard*.",
+       "explain_ru": "*have I heard*."
+      },
+      {
+       "t": "typed",
+       "q": "Start with \"Rarely\": \"He rarely makes mistakes.\" → Rarely ___ mistakes.",
+       "answers": [
+        "does he make"
+       ],
+       "explain": "*does he make*.",
+       "explain_ru": "*does he make*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Not only they lost the game, but they also lost their coach.",
+       "answers": [
+        "Not only did they lose the game, but they also lost their coach.",
+        "Not only did they lose the game, they also lost their coach."
+       ],
+       "explain": "*did they lose*.",
+       "explain_ru": "*did they lose*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: At no time I was in danger.",
+       "answers": [
+        "At no time was I in danger."
+       ],
+       "explain": "*was I*.",
+       "explain_ru": "*was I*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story opening.\nNever ___ the old house looked so dark. Not only ___ there no moon, but the wind was also howling like a wolf. Little ___ Boris know that somebody was waiting inside. \"Under no circumstances ___ I turn back,\" he said, and his knees were shaking.",
+       "a": [
+        "had",
+        "was",
+        "did",
+        [
+         "will",
+         "must",
+         "shall",
+         "should",
+         "can"
+        ]
+       ],
+       "explain": "The helping verb comes before the subject.",
+       "explain_ru": "Вспомогательный глагол стоит перед подлежащим."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Никогда я не был так счастлив. (start with never)»",
+       "answers": [
+        "Never have I been so happy.",
+        "Never had I been so happy.",
+        "Never have I felt so happy.",
+        "Never was I so happy.",
+        "Never have I been this happy."
+       ],
+       "ai": true,
+       "explain": "*Never have I been*.",
+       "explain_ru": "*Never have I been*."
+      },
+      {
+       "t": "write",
+       "q": "Write a dramatic story opening (5 sentences). Use Never, Not only … but also and Little did … know.",
+       "model": "Never had I been in a castle at night. Not only was it freezing, but there was also a strange smell of roses. I lit a candle and went up the stairs. Little did I know that the stairs would move. At no time did I think about running away, and that was my mistake.",
+       "explain": "Check: verb before the subject.",
+       "explain_ru": "Проверьте: глагол перед подлежащим."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Seldom ___ so much rain in June.",
+      "options": [
+       "do we get",
+       "we get",
+       "get we",
+       "we do get"
+      ],
+      "answer": 0,
+      "explain": "*do we get*.",
+      "explain_ru": "*do we get*."
+     },
+     {
+      "t": "choice",
+      "q": "Never in my life ___ so angry.",
+      "options": [
+       "have I been",
+       "I was",
+       "I have been",
+       "been I have"
+      ],
+      "answer": 0,
+      "explain": "*have I been*.",
+      "explain_ru": "*have I been*."
+     },
+     {
+      "t": "choice",
+      "q": "Not only ___ English, but he also speaks Arabic.",
+      "options": [
+       "does he speaks",
+       "he speaks",
+       "does he speak",
+       "speaks he"
+      ],
+      "answer": 2,
+      "explain": "*does he speak*.",
+      "explain_ru": "*does he speak*."
+     },
+     {
+      "t": "choice",
+      "q": "In no way ___ responsible for this.",
+      "options": [
+       "do you",
+       "you are",
+       "you do",
+       "are you"
+      ],
+      "answer": 3,
+      "explain": "*are you*.",
+      "explain_ru": "*are you*."
+     },
+     {
+      "t": "typed",
+      "q": "Nowhere ___ you find better pancakes than here. (future)",
+      "answers": [
+       "will"
+      ],
+      "explain": "*will you find*.",
+      "explain_ru": "*will you find*."
+     },
+     {
+      "t": "typed",
+      "q": "Little ___ they realise how dangerous it was.",
+      "answers": [
+       "did"
+      ],
+      "explain": "*Little did they realise*.",
+      "explain_ru": "*Little did they realise*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Rarely we see stars in the city.",
+      "answers": [
+       "Rarely do we see stars in the city."
+      ],
+      "explain": "*do we see*.",
+      "explain_ru": "*do we see*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Not only did she cooked dinner, but she also washed up.",
+      "answers": [
+       "Not only did she cook dinner, but she also washed up."
+      ],
+      "explain": "First form after *did*.",
+      "explain_ru": "После *did* первая форма."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-advanced",
+   "title": "Advanced Inversion",
+   "title_ru": "Сложная инверсия",
+   "desc": "Build sentences with no sooner, hardly, scarcely and only after.",
+   "desc_ru": "Строим предложения с no sooner, hardly, scarcely и only after.",
+   "level": "B2–C1",
+   "sections": [
+    {
+     "h": "As soon as… but more elegant",
+     "h_ru": "«Как только…», но изящнее",
+     "b": [
+      {
+       "t": "p",
+       "x": "These structures say that one thing happened *immediately* after another: «Едва …, как …».",
+       "x_ru": "Эти конструкции говорят, что одно случилось *сразу* после другого: «Едва …, как …»."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*No sooner had* … *than* …",
+         "*No sooner had I sat* down *than* the bell rang."
+        ],
+        [
+         "*Hardly had* … *when* …",
+         "*Hardly had we started* *when* the lights went out."
+        ],
+        [
+         "*Scarcely had* … *when* …",
+         "*Scarcely had he spoken* *when* she left."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*No sooner had* … *than* …",
+         "*No sooner had I sat* down *than* the bell rang."
+        ],
+        [
+         "*Hardly had* … *when* …",
+         "*Hardly had we started* *when* the lights went out."
+        ],
+        [
+         "*Scarcely had* … *when* …",
+         "*Scarcely had he spoken* *when* she left."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Remember the pairs: *no sooner … than* (like *sooner than*), *hardly / scarcely … when*.",
+       "x_ru": "Запомните пары: *no sooner … than* (как *sooner than*), *hardly / scarcely … when*."
+      }
+     ]
+    },
+    {
+     "h": "Tenses",
+     "h_ru": "Времена",
+     "b": [
+      {
+       "t": "p",
+       "x": "First action: *past perfect* with inversion (*had I sat*). Second action: *past simple* with normal order (*the bell rang*).",
+       "x_ru": "Первое действие: *past perfect* с инверсией (*had I sat*). Второе: *past simple* с обычным порядком (*the bell rang*)."
+      }
+     ]
+    },
+    {
+     "h": "Only after, only when, not until",
+     "h_ru": "Only after, only when, not until",
+     "b": [
+      {
+       "t": "p",
+       "x": "Here the inversion is in the *second* part, not right after *only when*!",
+       "x_ru": "Здесь инверсия во *второй* части, а не сразу после *only when*!"
+      },
+      {
+       "t": "table",
+       "head": [
+        "First part: normal",
+        "Second part: inversion"
+       ],
+       "head_ru": [
+        "Первая часть: обычная",
+        "Вторая: инверсия"
+       ],
+       "x": [
+        [
+         "*Only when* he took off his hat",
+         "*did I recognise* him."
+        ],
+        [
+         "*Only after* the war",
+         "*did they meet* again."
+        ],
+        [
+         "*Not until* I got home",
+         "*did I notice* the hole."
+        ],
+        [
+         "*Only by* working together",
+         "*can we win*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*Only when* he took off his hat",
+         "*did I recognise* him."
+        ],
+        [
+         "*Only after* the war",
+         "*did they meet* again."
+        ],
+        [
+         "*Not until* I got home",
+         "*did I notice* the hole."
+        ],
+        [
+         "*Only by* working together",
+         "*can we win*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "So and such at the front",
+     "h_ru": "So и such в начале",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*So loud was the music* that we couldn't talk.",
+        "*Such was her fear* that she couldn't move."
+       ],
+       "x_ru": [
+        "*So loud was the music* that we couldn't talk.",
+        "*Such was her fear* that she couldn't move."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*No sooner had* the plane landed *than* everybody stood up.",
+        "*Only then did* the pilot say that we were in the wrong city!",
+        "*Not until* midnight *did we get* new tickets."
+       ],
+       "tr": [
+        "Едва самолёт приземлился, как все встали.",
+        "Только тогда пилот сказал, что мы не в том городе!",
+        "Только в полночь мы получили новые билеты."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "No sooner had I left when it rained.",
+         "No sooner had I left than it rained.",
+         "*no sooner … than*.",
+         "*no sooner … than*."
+        ],
+        [
+         "Hardly I had slept when…",
+         "Hardly had I slept when…",
+         "*had* before the subject.",
+         "*had* перед подлежащим."
+        ],
+        [
+         "Only when did he speak I knew him.",
+         "Only when he spoke did I know him.",
+         "Inversion in the second part.",
+         "Инверсия во второй части."
+        ],
+        [
+         "Not until I arrived I saw it.",
+         "Not until I arrived did I see it.",
+         "*did I see*.",
+         "*did I see*."
+        ],
+        [
+         "Hardly had she sat down than…",
+         "Hardly had she sat down when…",
+         "*hardly … when*.",
+         "*hardly … when*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*No sooner had … than …*.",
+        "*Hardly / Scarcely had … when …*.",
+        "*Only when / after, Not until*: inversion in the second part.",
+        "For stories and formal writing."
+       ],
+       "x_ru": [
+        "*No sooner had … than …*.",
+        "*Hardly / Scarcely had … when …*.",
+        "*Only when / after, Not until*: инверсия во второй части.",
+        "Для рассказов и формального письма."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-advanced-p1",
+     "title": "Practice 1: Find the pair",
+     "title_ru": "Практика 1: Найдите пару",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "No sooner had he shut the door ___ he remembered the keys.",
+       "options": [
+        "that",
+        "than",
+        "then",
+        "when"
+       ],
+       "answer": 1,
+       "explain": "*no sooner … than*.",
+       "explain_ru": "*no sooner … than*."
+      },
+      {
+       "t": "choice",
+       "q": "Hardly had I closed my eyes ___ the baby cried.",
+       "options": [
+        "when",
+        "until",
+        "that",
+        "than"
+       ],
+       "answer": 0,
+       "explain": "*hardly … when*.",
+       "explain_ru": "*hardly … when*."
+      },
+      {
+       "t": "choice",
+       "q": "No sooner ___ the car than it broke down.",
+       "options": [
+        "did we bought",
+        "had we bought",
+        "we bought",
+        "we had bought"
+       ],
+       "answer": 1,
+       "explain": "*had we bought*.",
+       "explain_ru": "*had we bought*."
+      },
+      {
+       "t": "choice",
+       "q": "Only after the exam ___ how tired I was.",
+       "options": [
+        "did I realise",
+        "realised I",
+        "I realised",
+        "I did realise"
+       ],
+       "answer": 0,
+       "explain": "*did I realise*.",
+       "explain_ru": "*did I realise*."
+      },
+      {
+       "t": "choice",
+       "q": "Not until 1920 ___ in our town.",
+       "options": [
+        "women voted",
+        "did women vote",
+        "voted women",
+        "women did vote"
+       ],
+       "answer": 1,
+       "explain": "*did women vote*.",
+       "explain_ru": "*did women vote*."
+      },
+      {
+       "t": "typed",
+       "q": "Scarcely ___ the concert begun when it started to snow.",
+       "answers": [
+        "had"
+       ],
+       "explain": "*Scarcely had*.",
+       "explain_ru": "*Scarcely had*."
+      },
+      {
+       "t": "typed",
+       "q": "Only when it got dark ___ we stop working.",
+       "answers": [
+        "did"
+       ],
+       "explain": "Inversion in the second part.",
+       "explain_ru": "Инверсия во второй части."
+      },
+      {
+       "t": "order",
+       "answer": "Only by asking questions can you learn.",
+       "explain": "*Only by … can you*.",
+       "explain_ru": "*Only by … can you*."
+      }
+     ]
+    },
+    {
+     "id": "inv-advanced-p2",
+     "title": "Practice 2: Rewrite",
+     "title_ru": "Практика 2: Переписываем",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "\"As soon as I sat down, the phone rang.\" → No sooner ___ down than the phone rang.",
+       "answers": [
+        "had I sat"
+       ],
+       "explain": "*had I sat*.",
+       "explain_ru": "*had I sat*."
+      },
+      {
+       "t": "typed",
+       "q": "\"I didn't understand it until I saw the picture.\" → Not until I saw the picture ___ it.",
+       "answers": [
+        "did I understand"
+       ],
+       "explain": "*did I understand*.",
+       "explain_ru": "*did I understand*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Hardly we had arrived when the show ended.",
+       "answers": [
+        "Hardly had we arrived when the show ended."
+       ],
+       "explain": "*had we*.",
+       "explain_ru": "*had we*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Only later I found out her real name.",
+       "answers": [
+        "Only later did I find out her real name."
+       ],
+       "explain": "*did I find out*.",
+       "explain_ru": "*did I find out*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story.\nNo ___ had Zoya opened the cage than the parrot flew out. ___ had she closed the window when it landed on the lamp. Only after an hour ___ she catch it. So tired ___ she that she fell asleep on the floor, with the parrot on her head!",
+       "a": [
+        "sooner",
+        [
+         "Hardly",
+         "Scarcely"
+        ],
+        [
+         "did",
+         "could"
+        ],
+        "was"
+       ],
+       "explain": "*no sooner, hardly … when, only after … did, so tired was she*.",
+       "explain_ru": "*no sooner, hardly … when, only after … did, so tired was she*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Едва я вышел, как начался дождь. (no sooner)»",
+       "answers": [
+        "No sooner had I left than it started to rain.",
+        "No sooner had I gone out than it started to rain.",
+        "No sooner had I gone out than it started raining.",
+        "No sooner had I left than it started raining.",
+        "No sooner had I gone out than it began to rain.",
+        "No sooner had I left than it began to rain.",
+        "No sooner had I gone outside than it started to rain.",
+        "No sooner had I left than the rain started.",
+        "No sooner had I gone out than the rain started."
+       ],
+       "ai": true,
+       "explain": "*No sooner had I … than*.",
+       "explain_ru": "*No sooner had I … than*."
+      },
+      {
+       "t": "write",
+       "q": "Tell the story of an unlucky day in 5–6 sentences. Use No sooner … than, Hardly … when and Only then or Not until.",
+       "model": "No sooner had I left the house than a car splashed me. Hardly had I changed my clothes when I heard my bus drive away. I ran all the way to school. The doors were locked. Only then did I remember that it was a holiday. Not until the evening did I laugh about it.",
+       "explain": "Check: *than* or *when*, and where the inversion is.",
+       "explain_ru": "Проверьте: *than* или *when* и где стоит инверсия."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Hardly ___ the letter when she burst into tears.",
+      "options": [
+       "did she read it",
+       "had she read",
+       "she had read",
+       "she read"
+      ],
+      "answer": 1,
+      "explain": "*had she read*.",
+      "explain_ru": "*had she read*."
+     },
+     {
+      "t": "choice",
+      "q": "No sooner had we eaten ___ the waiter brought the bill.",
+      "options": [
+       "when",
+       "that",
+       "than",
+       "then"
+      ],
+      "answer": 2,
+      "explain": "*no sooner … than*.",
+      "explain_ru": "*no sooner … than*."
+     },
+     {
+      "t": "choice",
+      "q": "Only when you lose something ___ how much it means.",
+      "options": [
+       "understand you",
+       "you do understand",
+       "do you understand",
+       "you understand"
+      ],
+      "answer": 2,
+      "explain": "Inversion in the second part.",
+      "explain_ru": "Инверсия во второй части."
+     },
+     {
+      "t": "choice",
+      "q": "So bright ___ that I had to close my eyes.",
+      "options": [
+       "the light was",
+       "light was the",
+       "was the light",
+       "did the light"
+      ],
+      "answer": 2,
+      "explain": "*So bright was the light*.",
+      "explain_ru": "*So bright was the light*."
+     },
+     {
+      "t": "typed",
+      "q": "Not until the last page ___ we learn who the thief is. (present)",
+      "answers": [
+       "do"
+      ],
+      "explain": "*do we learn*.",
+      "explain_ru": "*do we learn*."
+     },
+     {
+      "t": "typed",
+      "q": "Scarcely had he said it ___ he was sorry.",
+      "answers": [
+       "when"
+      ],
+      "explain": "*scarcely … when*.",
+      "explain_ru": "*scarcely … when*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: No sooner I had paid than I saw a cheaper one.",
+      "answers": [
+       "No sooner had I paid than I saw a cheaper one."
+      ],
+      "explain": "*had I paid*.",
+      "explain_ru": "*had I paid*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Only after did she leave he understood his mistake.",
+      "answers": [
+       "Only after she left did he understand his mistake.",
+       "Only after she had left did he understand his mistake."
+      ],
+      "explain": "Inversion in the second part.",
+      "explain_ru": "Инверсия во второй части."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-conditionals",
+   "title": "Inversion in Conditionals",
+   "title_ru": "Инверсия в условных предложениях",
+   "desc": "Leave out if and use should, were and had in letters, reports and speeches.",
+   "desc_ru": "Убираем if и используем should, were и had в письмах, отчётах и речах.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "Where will you meet it?",
+     "h_ru": "Где вы это встретите?",
+     "b": [
+      {
+       "t": "p",
+       "x": "If you know the topic Conditionals, you have seen this structure. Now we'll learn to *use it in real texts*: business letters, instructions, speeches.",
+       "x_ru": "Если вы прошли тему Conditionals, вы уже видели эту конструкцию. Теперь научимся *использовать её в настоящих текстах*: деловых письмах, инструкциях, речах."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Normal",
+        "Formal, without if",
+        "Where?"
+       ],
+       "head_ru": [
+        "Обычно",
+        "Формально, без if",
+        "Где?"
+       ],
+       "x": [
+        [
+         "If you *should need* help…",
+         "*Should you need* help…",
+         "letters, signs"
+        ],
+        [
+         "If the plan *were* to fail…",
+         "*Were* the plan *to fail*…",
+         "reports, essays"
+        ],
+        [
+         "If we *had known*…",
+         "*Had we known*…",
+         "apologies, history"
+        ]
+       ],
+       "x_ru": [
+        [
+         "If you *should need* help…",
+         "*Should you need* help…",
+         "письма, объявления"
+        ],
+        [
+         "If the plan *were* to fail…",
+         "*Were* the plan *to fail*…",
+         "отчёты, эссе"
+        ],
+        [
+         "If we *had known*…",
+         "*Had we known*…",
+         "извинения, история"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Should: politeness",
+     "h_ru": "Should: вежливость",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Should you…* makes an offer or an instruction very polite. It is about a possible future. The second part often has an imperative or *will*.",
+       "x_ru": "*Should you…* делает предложение или инструкцию очень вежливыми. Речь о возможном будущем. Во второй части часто повелительное наклонение или *will*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Should you have* any questions, please contact us.",
+        "*Should the alarm ring*, leave by the nearest exit."
+       ],
+       "tr": [
+        "Если у вас возникнут вопросы, свяжитесь с нами.",
+        "Если сработает сигнализация, выходите через ближайший выход."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Were: imagining",
+     "h_ru": "Were: представляем",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Were* is for unreal or unlikely situations. With an action verb add *to*.",
+       "x_ru": "*Were* — для нереальных или маловероятных ситуаций. С глаголом действия добавляем *to*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Were I* the mayor, I would plant more trees.",
+        "*Were prices to rise*, many shops would close."
+       ],
+       "tr": [
+        "Будь я мэром, я посадил бы больше деревьев.",
+        "Если бы цены выросли, многие магазины закрылись бы."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Had: looking back",
+     "h_ru": "Had: оглядываемся назад",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Had the captain listened*, the ship would have survived.",
+        "*Had it not been for* the dog, nobody would have woken up."
+       ],
+       "tr": [
+        "Послушай капитан, корабль бы уцелел.",
+        "Если бы не собака, никто бы не проснулся."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Negative: *not* stays after the subject and is never short: *Had he not called*, not *Hadn't he called*.",
+       "x_ru": "Отрицание: *not* стоит после подлежащего и не сокращается: *Had he not called*, а не *Hadn't he called*."
+      }
+     ]
+    },
+    {
+     "h": "In a formal letter",
+     "h_ru": "В формальном письме",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Should the parcel not arrive* by Friday, we will send a new one.",
+        "*Had we known* about the strike, we would have used another company."
+       ],
+       "tr": [
+        "Если посылка не придёт до пятницы, мы отправим новую.",
+        "Знай мы о забастовке, мы выбрали бы другую компанию."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "If should you need help…",
+         "Should you need help…",
+         "No *if* with inversion.",
+         "С инверсией нет *if*."
+        ],
+        [
+         "Should you needs…",
+         "Should you need…",
+         "First form.",
+         "Первая форма."
+        ],
+        [
+         "Were I know…",
+         "Were I to know… / If I knew…",
+         "*were* + *to* + verb.",
+         "*were* + *to* + глагол."
+        ],
+        [
+         "Hadn't he helped us…",
+         "Had he not helped us…",
+         "No short form.",
+         "Без сокращения."
+        ],
+        [
+         "Had I knew…",
+         "Had I known…",
+         "*had* + third form.",
+         "*had* + третья форма."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*Should you…* = polite, possible.",
+        "*Were I… / Were prices to…* = unreal.",
+        "*Had we known…* = the past.",
+        "*Had it not been for* + noun = «если бы не»."
+       ],
+       "x_ru": [
+        "*Should you…* = вежливо, возможно.",
+        "*Were I… / Were prices to…* = нереально.",
+        "*Had we known…* = прошлое.",
+        "*Had it not been for* + существительное = «если бы не»."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-conditionals-p1",
+     "title": "Practice 1: Choose the formal form",
+     "title_ru": "Практика 1: Выберите формальный вариант",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ you wish to cancel, please call us.",
+       "options": [
+        "Had",
+        "Were",
+        "Would",
+        "Should"
+       ],
+       "answer": 3,
+       "explain": "Polite, possible → *Should*.",
+       "explain_ru": "Вежливо, возможно → *Should*."
+      },
+      {
+       "t": "choice",
+       "q": "___ I in your position, I would accept the offer.",
+       "options": [
+        "Was if",
+        "Were",
+        "Had",
+        "Should"
+       ],
+       "answer": 1,
+       "explain": "Unreal now → *Were*.",
+       "explain_ru": "Нереально сейчас → *Were*."
+      },
+      {
+       "t": "choice",
+       "q": "___ they checked the engine, the accident would not have happened.",
+       "options": [
+        "Should",
+        "Have",
+        "Were",
+        "Had"
+       ],
+       "answer": 3,
+       "explain": "Past → *Had*.",
+       "explain_ru": "Прошлое → *Had*."
+      },
+      {
+       "t": "choice",
+       "q": "Had it ___ for your letter, I would have given up.",
+       "options": [
+        "not been",
+        "been not",
+        "not be",
+        "wasn't"
+       ],
+       "answer": 0,
+       "explain": "*Had it not been for*.",
+       "explain_ru": "*Had it not been for*."
+      },
+      {
+       "t": "choice",
+       "q": "Were the bank ___ , thousands of people would lose their money.",
+       "options": [
+        "to close",
+        "closing",
+        "closed it",
+        "close"
+       ],
+       "answer": 0,
+       "explain": "*were … to* + verb.",
+       "explain_ru": "*were … to* + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Should the lift ___ (stop), press the red button.",
+       "answers": [
+        "stop"
+       ],
+       "explain": "First form.",
+       "explain_ru": "Первая форма."
+      },
+      {
+       "t": "typed",
+       "q": "Had the letter ___ (arrive) in time, she would have stayed.",
+       "answers": [
+        "arrived"
+       ],
+       "explain": "*had* + third form.",
+       "explain_ru": "*had* + третья форма."
+      },
+      {
+       "t": "order",
+       "answer": "Should you change your mind let us know.",
+       "explain": "*Should you* + verb.",
+       "explain_ru": "*Should you* + глагол."
+      }
+     ]
+    },
+    {
+     "id": "inv-conditionals-p2",
+     "title": "Practice 2: Make it formal",
+     "title_ru": "Практика 2: Делаем формальным",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "\"If you have any problems, write to us.\" → Should ___ any problems, write to us.",
+       "answers": [
+        "you have"
+       ],
+       "explain": "*Should you have*.",
+       "explain_ru": "*Should you have*."
+      },
+      {
+       "t": "typed",
+       "q": "\"If we had left earlier, we would have caught the ferry.\" → ___ earlier, we would have caught the ferry.",
+       "answers": [
+        "Had we left"
+       ],
+       "explain": "*Had we left*.",
+       "explain_ru": "*Had we left*."
+      },
+      {
+       "t": "typed",
+       "q": "\"If she were alive today, she would be proud.\" → ___ alive today, she would be proud.",
+       "answers": [
+        "Were she"
+       ],
+       "explain": "*Were she*.",
+       "explain_ru": "*Were she*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If had I seen the sign, I would have stopped.",
+       "answers": [
+        "Had I seen the sign, I would have stopped.",
+        "If I had seen the sign, I would have stopped."
+       ],
+       "explain": "*if* or inversion, not both.",
+       "explain_ru": "*if* или инверсия, но не вместе."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Hadn't you called, I would have forgotten.",
+       "answers": [
+        "Had you not called, I would have forgotten.",
+        "If you hadn't called, I would have forgotten."
+       ],
+       "explain": "*Had you not*.",
+       "explain_ru": "*Had you not*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the hotel letter with Should, Had or Were.\nDear Ms Orlova, we are sorry about the noise. ___ we known about the building work, we would have offered you another room. ___ you visit us again, your first night will be free. ___ this to happen again, we would return all your money.",
+       "a": [
+        "Had",
+        "Should",
+        "Were"
+       ],
+       "explain": "Past, polite future, unlikely.",
+       "explain_ru": "Прошлое, вежливое будущее, маловероятное."
+      },
+      {
+       "t": "write",
+       "q": "Write a formal letter (5–6 sentences) from a school or a company. Use Should, Were and Had without if.",
+       "model": "Dear parents, the trip to the mountains is planned for 5 May. Had we received more money, we would have booked a hotel, but we are going to sleep in tents. Should your child have any allergies, please tell us by Friday. Were the weather to become dangerous, we would come home early. Should you have any questions, please call the school office.",
+       "explain": "Check: no *if*, correct verb form.",
+       "explain_ru": "Проверьте: нет *if*, правильная форма глагола."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ you see anything unusual, tell a member of staff.",
+      "options": [
+       "Had",
+       "Should",
+       "If should",
+       "Were"
+      ],
+      "answer": 1,
+      "explain": "Possible.",
+      "explain_ru": "Возможно."
+     },
+     {
+      "t": "choice",
+      "q": "___ he studied harder, he would have become a doctor.",
+      "options": [
+       "Should",
+       "Did",
+       "Were",
+       "Had"
+      ],
+      "answer": 3,
+      "explain": "Past.",
+      "explain_ru": "Прошлое."
+     },
+     {
+      "t": "choice",
+      "q": "___ it not for the high rent, I would live in the centre.",
+      "options": [
+       "Were",
+       "Had",
+       "Should",
+       "Was"
+      ],
+      "answer": 0,
+      "explain": "*Were it not for* = now.",
+      "explain_ru": "*Were it not for* = сейчас."
+     },
+     {
+      "t": "choice",
+      "q": "Were scientists ___ a cure, millions of lives would be saved.",
+      "options": [
+       "find",
+       "found",
+       "finding",
+       "to find"
+      ],
+      "answer": 3,
+      "explain": "*were … to* + verb.",
+      "explain_ru": "*were … to* + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "___ it not been for the lifeguard, the boy would have drowned.",
+      "answers": [
+       "Had"
+      ],
+      "explain": "*Had it not been for*.",
+      "explain_ru": "*Had it not been for*."
+     },
+     {
+      "t": "typed",
+      "q": "Should she ___ (be) late, start without her.",
+      "answers": [
+       "be"
+      ],
+      "explain": "First form → *be*.",
+      "explain_ru": "Первая форма → *be*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Should you will need a taxi, ask at the desk.",
+      "answers": [
+       "Should you need a taxi, ask at the desk."
+      ],
+      "explain": "No *will*.",
+      "explain_ru": "Без *will*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Had they took a map, they wouldn't have got lost.",
+      "answers": [
+       "Had they taken a map, they wouldn't have got lost."
+      ],
+      "explain": "*taken*.",
+      "explain_ru": "*taken*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-fronting",
+   "title": "Fronting and Emphasis",
+   "title_ru": "Вынос вперёд и эмфаза",
+   "desc": "Move information to the beginning of a sentence for emphasis or effect.",
+   "desc_ru": "Переносим информацию в начало предложения ради акцента или эффекта.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "What comes first is important",
+     "h_ru": "Первое — важное",
+     "b": [
+      {
+       "t": "p",
+       "x": "English likes the order *subject – verb – object*. If we move another part to the front, the reader notices it at once. This is *fronting*. In Russian we do it all the time, in English only for a reason.",
+       "x_ru": "Английский любит порядок *подлежащее – глагол – дополнение*. Если вынести вперёд другую часть, читатель сразу это заметит. Это *fronting*. В русском мы делаем так постоянно, а в английском — только с причиной."
+      }
+     ]
+    },
+    {
+     "h": "Fronting an object",
+     "h_ru": "Выносим дополнение",
+     "b": [
+      {
+       "t": "p",
+       "x": "The rest of the sentence keeps the *normal order*. It is often a contrast.",
+       "x_ru": "Остальная часть сохраняет *обычный порядок*. Часто это контраст."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*This film* I've seen, but *that one* I haven't.",
+        "*Her face* I remember. *Her name* I've forgotten."
+       ],
+       "tr": [
+        "Этот фильм я видел, а тот — нет.",
+        "Лицо её я помню. Имя забыл."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Fronting a place",
+     "h_ru": "Выносим место",
+     "b": [
+      {
+       "t": "p",
+       "x": "After a place, verbs such as *stand, lie, sit, come, be* often go *before* the noun. It's beautiful in descriptions.",
+       "x_ru": "После места глаголы *stand, lie, sit, come, be* часто стоят *перед* существительным. Это красиво в описаниях."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*On the hill stood* an old castle.",
+        "*In the corner sat* a tiny man with a drum.",
+        "*Here comes* the bus!"
+       ],
+       "tr": [
+        "На холме стоял старый замок.",
+        "В углу сидел крошечный человек с барабаном.",
+        "А вот и автобус!"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "With a pronoun there is no inversion: *Here it comes!* *On the hill it stood.* No *did* either: *On the hill stood*, not *did stand*.",
+       "x_ru": "С местоимением инверсии нет: *Here it comes!* *On the hill it stood.* И без *did*: *On the hill stood*, а не *did stand*."
+      }
+     ]
+    },
+    {
+     "h": "Fronting an adjective",
+     "h_ru": "Выносим прилагательное",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "comparative + *be* + subject",
+         "*Even more surprising was* his answer."
+        ],
+        [
+         "adjective + *as / though* + subject + verb",
+         "*Strange as it may seem*, I like Mondays."
+        ],
+        [
+         "*Tired though she was*, …",
+         "= Although she was tired, …"
+        ]
+       ],
+       "x_ru": [
+        [
+         "сравнительная степень + *be* + подлежащее",
+         "*Even more surprising was* his answer."
+        ],
+        [
+         "прилагательное + *as / though* + подлежащее + глагол",
+         "*Strange as it may seem*, I like Mondays."
+        ],
+        [
+         "*Tired though she was*, …",
+         "= Although she was tired, …"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*At the end of the street stood* a blue house.",
+        "*Behind it was* a garden full of cats.",
+        "*Small though it was*, the garden had room for everybody."
+       ],
+       "tr": [
+        "В конце улицы стоял голубой дом.",
+        "За ним был сад, полный кошек.",
+        "Каким бы маленьким ни был сад, места хватало всем."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "On the hill did stand a castle.",
+         "On the hill stood a castle.",
+         "No *did* with places.",
+         "С местом нет *did*."
+        ],
+        [
+         "Here comes it!",
+         "Here it comes!",
+         "Pronoun before the verb.",
+         "Местоимение перед глаголом."
+        ],
+        [
+         "This book have I read.",
+         "This book I have read.",
+         "An object → normal order.",
+         "Дополнение → обычный порядок."
+        ],
+        [
+         "Tired although she was, she smiled.",
+         "Tired though she was, she smiled.",
+         "*though* or *as*, not *although*.",
+         "*though* или *as*, а не *although*."
+        ],
+        [
+         "In the box was three rings.",
+         "In the box were three rings.",
+         "*three rings* → *were*.",
+         "*three rings* → *were*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Object first → normal order after it.",
+        "Place first → verb before the noun.",
+        "Pronoun: *Here it comes*.",
+        "Adjective + *as / though*: a strong «хотя»."
+       ],
+       "x_ru": [
+        "Дополнение впереди → дальше обычный порядок.",
+        "Место впереди → глагол перед существительным.",
+        "Местоимение: *Here it comes*.",
+        "Прилагательное + *as / though*: сильное «хотя»."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-fronting-p1",
+     "title": "Practice 1: What goes first?",
+     "title_ru": "Практика 1: Что вперёд?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Under the bridge ___ .",
+       "options": [
+        "lived an old troll",
+        "did an old troll lived",
+        "an old troll did lived",
+        "did live an old troll"
+       ],
+       "answer": 0,
+       "explain": "Place + verb + noun.",
+       "explain_ru": "Место + глагол + существительное."
+      },
+      {
+       "t": "choice",
+       "q": "Look! Here ___ the bride!",
+       "options": [
+        "comes",
+        "she comes",
+        "come",
+        "does come"
+       ],
+       "answer": 0,
+       "explain": "*Here comes* + noun.",
+       "explain_ru": "*Here comes* + существительное."
+      },
+      {
+       "t": "choice",
+       "q": "“Where's my bag?” “Here ___ .”",
+       "options": [
+        "is",
+        "is it",
+        "it is",
+        "it does"
+       ],
+       "answer": 2,
+       "explain": "Pronoun before the verb.",
+       "explain_ru": "Местоимение перед глаголом."
+      },
+      {
+       "t": "choice",
+       "q": "Rich ___ he is, he isn't generous.",
+       "options": [
+        "despite",
+        "however",
+        "though",
+        "although"
+       ],
+       "answer": 2,
+       "explain": "Adjective + *though*.",
+       "explain_ru": "Прилагательное + *though*."
+      },
+      {
+       "t": "choice",
+       "q": "On the table ___ two letters.",
+       "options": [
+        "lies",
+        "did lie",
+        "lay",
+        "laid"
+       ],
+       "answer": 2,
+       "explain": "*lie – lay*.",
+       "explain_ru": "*lie – lay*."
+      },
+      {
+       "t": "typed",
+       "q": "Even more important ___ the third question. (now)",
+       "answers": [
+        "is"
+       ],
+       "explain": "Comparative + *is* + subject.",
+       "explain_ru": "Сравнительная степень + *is* + подлежащее."
+      },
+      {
+       "t": "typed",
+       "q": "Strange as it may ___ , I enjoy ironing. (seem / seems)",
+       "answers": [
+        "seem"
+       ],
+       "explain": "*may* + first form.",
+       "explain_ru": "*may* + первая форма."
+      },
+      {
+       "t": "order",
+       "answer": "Outside the window sat a black crow.",
+       "explain": "Place + *sat* + noun.",
+       "explain_ru": "Место + *sat* + существительное."
+      }
+     ]
+    },
+    {
+     "id": "inv-fronting-p2",
+     "title": "Practice 2: Make it stronger",
+     "title_ru": "Практика 2: Усиливаем",
+     "intro_ru": "Пропуски, исправление ошибок, выбор ответа, текст с пропусками и письменное задание.",
+     "intro": "Gap-fill, error correction, multiple choice, text completion and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Start with the place: \"A lonely tree stood in the field.\" → In the field ___ a lonely tree.",
+       "answers": [
+        "stood"
+       ],
+       "explain": "No *did*.",
+       "explain_ru": "Без *did*."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"Although he was brave, he was afraid of the dentist.\" → Brave ___ he was, he was afraid of the dentist.",
+       "answers": [
+        "though",
+        "as"
+       ],
+       "explain": "Adjective + *though / as*.",
+       "explain_ru": "Прилагательное + *though / as*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: There goes it!",
+       "answers": [
+        "There it goes!"
+       ],
+       "explain": "Pronoun before the verb.",
+       "explain_ru": "Местоимение перед глаголом."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: At the door was standing two policemen.",
+       "answers": [
+        "At the door were standing two policemen.",
+        "At the door stood two policemen.",
+        "At the door were two policemen."
+       ],
+       "explain": "*two policemen* → plural.",
+       "explain_ru": "*two policemen* → мн. число."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence shows contrast best?",
+       "options": [
+        "Understood the first part I.",
+        "The first part I understood. The second part I didn't.",
+        "I understood it and I didn't.",
+        "Did I understand the first part?"
+       ],
+       "answer": 1,
+       "explain": "Two objects at the front.",
+       "explain_ru": "Два дополнения впереди."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the description with sat, was, hung or though.\nIn the middle of the room ___ a huge green armchair. In it ___ a woman in a red dress. On the wall behind her ___ a portrait of the same woman, a hundred years older. Afraid ___ I was, I said good evening.",
+       "a": [
+        "was",
+        "sat",
+        [
+         "hung",
+         "was"
+        ],
+        [
+         "though",
+         "as"
+        ]
+       ],
+       "explain": "Place + verb + noun; adjective + *though*.",
+       "explain_ru": "Место + глагол + существительное; прилагательное + *though*."
+      },
+      {
+       "t": "write",
+       "q": "Describe a mysterious room, street or forest in 5–6 sentences. Put a place first at least three times, and use one adjective + though or as.",
+       "model": "At the edge of the forest stood a small wooden church. In front of it lay a sleeping dog. Above the door hung a bell without a rope. Old though it was, the bell shone like gold. From inside came the sound of a piano. Even stranger was the fact that the door had no handle.",
+       "explain": "Check: place + verb + noun, no *did*.",
+       "explain_ru": "Проверьте: место + глагол + существительное, без *did*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Behind the curtain ___ .",
+      "options": [
+       "did stand a boy",
+       "a boy did stood",
+       "stood a boy",
+       "did a boy stand"
+      ],
+      "answer": 2,
+      "explain": "Place + verb + noun.",
+      "explain_ru": "Место + глагол + существительное."
+     },
+     {
+      "t": "choice",
+      "q": "Meat I don't eat, but ___ .",
+      "options": [
+       "fish love I",
+       "love fish do I",
+       "fish I love",
+       "fish do I love"
+      ],
+      "answer": 2,
+      "explain": "Object + normal order.",
+      "explain_ru": "Дополнение + обычный порядок."
+     },
+     {
+      "t": "choice",
+      "q": "Cold ___ it was, we went swimming.",
+      "options": [
+       "though",
+       "although",
+       "despite",
+       "even"
+      ],
+      "answer": 0,
+      "explain": "Adjective + *though*.",
+      "explain_ru": "Прилагательное + *though*."
+     },
+     {
+      "t": "choice",
+      "q": "Here ___ our train!",
+      "options": [
+       "does come",
+       "is come",
+       "it comes",
+       "comes"
+      ],
+      "answer": 3,
+      "explain": "*Here comes* + noun.",
+      "explain_ru": "*Here comes* + существительное."
+     },
+     {
+      "t": "typed",
+      "q": "Next to the lake ___ (be) three tents yesterday.",
+      "answers": [
+       "were"
+      ],
+      "explain": "*three tents* → *were*.",
+      "explain_ru": "*three tents* → *were*."
+     },
+     {
+      "t": "typed",
+      "q": "“I can't find my hat.” “There it ___ , on your head!”",
+      "answers": [
+       "is"
+      ],
+      "explain": "*There it is*.",
+      "explain_ru": "*There it is*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: In the garden did grow a tall oak.",
+      "answers": [
+       "In the garden grew a tall oak.",
+       "In the garden a tall oak grew."
+      ],
+      "explain": "No *did*.",
+      "explain_ru": "Без *did*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Young although she is, she runs a company.",
+      "answers": [
+       "Young though she is, she runs a company.",
+       "Young as she is, she runs a company.",
+       "Although she is young, she runs a company."
+      ],
+      "explain": "*though* or *as*.",
+      "explain_ru": "*though* или *as*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "inv-ellipsis",
+   "title": "Ellipsis and Substitution",
+   "title_ru": "Эллипсис и замена",
+   "desc": "Avoid repetition with so, not, one, do and words you can leave out.",
+   "desc_ru": "Избегаем повторов с помощью so, not, one, do и пропуска слов.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "Don't say it twice",
+     "h_ru": "Не говорите дважды",
+     "b": [
+      {
+       "t": "p",
+       "x": "Good English doesn't repeat what is already clear. There are two ways: *substitution* (put a short word instead) and *ellipsis* (say nothing).",
+       "x_ru": "Хороший английский не повторяет того, что уже ясно. Есть два способа: *замена* (короткое слово вместо длинного) и *эллипсис* (не говорим совсем)."
+      }
+     ]
+    },
+    {
+     "h": "Substitution: short words",
+     "h_ru": "Замена: короткие слова",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Instead of",
+        "Use",
+        "Example"
+       ],
+       "head_ru": [
+        "Вместо",
+        "Берём",
+        "Пример"
+       ],
+       "x": [
+        [
+         "a noun",
+         "*one, ones*",
+         "This pen is dry. Have you got another *one*?"
+        ],
+        [
+         "a verb phrase",
+         "*do, does, did*",
+         "She runs faster than I *do*."
+        ],
+        [
+         "a whole sentence (+)",
+         "*so*",
+         "“Is it far?” “I think *so*.”"
+        ],
+        [
+         "a whole sentence (–)",
+         "*not*",
+         "“Will it rain?” “I hope *not*.”"
+        ]
+       ],
+       "x_ru": [
+        [
+         "существительного",
+         "*one, ones*",
+         "This pen is dry. Have you got another *one*?"
+        ],
+        [
+         "глагола с дополнением",
+         "*do, does, did*",
+         "She runs faster than I *do*."
+        ],
+        [
+         "целого предложения (+)",
+         "*so*",
+         "“Is it far?” “I think *so*.”"
+        ],
+        [
+         "целого предложения (–)",
+         "*not*",
+         "“Will it rain?” “I hope *not*.”"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*I think so, I hope so, I'm afraid so.* Negative: *I hope not, I'm afraid not*, but *I don't think so*.",
+       "x_ru": "*I think so, I hope so, I'm afraid so.* Отрицание: *I hope not, I'm afraid not*, но *I don't think so*."
+      }
+     ]
+    },
+    {
+     "h": "One and ones",
+     "h_ru": "One и ones",
+     "b": [
+      {
+       "t": "p",
+       "x": "*One* is only for *countable* nouns. For uncountable nouns use *some* or nothing: *I've got no milk. Can you buy some?*",
+       "x_ru": "*One* — только для *исчисляемых*. Для неисчисляемых берите *some* или ничего: *I've got no milk. Can you buy some?*"
+      }
+     ]
+    },
+    {
+     "h": "Ellipsis: leave it out",
+     "h_ru": "Эллипсис: пропускаем",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Full",
+        "Short"
+       ],
+       "head_ru": [
+        "Полностью",
+        "Коротко"
+       ],
+       "x": [
+        [
+         "He can swim, and she can *swim*, too.",
+         "He can swim, and she *can*, too."
+        ],
+        [
+         "I wanted to go, but I couldn't *go*.",
+         "I wanted to go, but I *couldn't*."
+        ],
+        [
+         "“Do you want to come?” “I'd love to *come*.”",
+         "“I'd love *to*.”"
+        ],
+        [
+         "She has finished, but I haven't *finished*.",
+         "She has finished, but I *haven't*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "He can swim, and she can *swim*, too.",
+         "He can swim, and she *can*, too."
+        ],
+        [
+         "I wanted to go, but I couldn't *go*.",
+         "I wanted to go, but I *couldn't*."
+        ],
+        [
+         "“Do you want to come?” “I'd love to *come*.”",
+         "“I'd love *to*.”"
+        ],
+        [
+         "She has finished, but I haven't *finished*.",
+         "She has finished, but I *haven't*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Keep the small *to*: *I'd love to. I'm trying to. I don't want to.*",
+       "x_ru": "Сохраняйте маленькое *to*: *I'd love to. I'm trying to. I don't want to.*"
+      }
+     ]
+    },
+    {
+     "h": "If so, if not",
+     "h_ru": "If so, if not",
+     "b": [
+      {
+       "t": "p",
+       "x": "Elegant in letters: *Are you free on Friday? If so, come to dinner. If not, let's meet on Sunday.*",
+       "x_ru": "Изящно в письмах: *Are you free on Friday? If so, come to dinner. If not, let's meet on Sunday.*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "“Shall I wear the black shoes or the brown *ones*?”",
+        "“The black *ones*. Is Gena coming?” “I hope *so*. He said he *would*.”",
+        "“He dances better than I *do*!”"
+       ],
+       "tr": [
+        "«Надеть чёрные туфли или коричневые?»",
+        "«Чёрные. Гена придёт?» — «Надеюсь. Он сказал, что придёт».",
+        "«Он танцует лучше меня!»"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I think yes.",
+         "I think so.",
+         "*I think so*.",
+         "*I think so*."
+        ],
+        [
+         "I hope that not.",
+         "I hope not.",
+         "*I hope not*.",
+         "*I hope not*."
+        ],
+        [
+         "I'd love.",
+         "I'd love to.",
+         "Keep *to*.",
+         "Сохраняйте *to*."
+        ],
+        [
+         "I need a pen. Have you got?",
+         "I need a pen. Have you got one?",
+         "Add *one*.",
+         "Добавьте *one*."
+        ],
+        [
+         "I like the red. (apples)",
+         "I like the red ones.",
+         "Adjective + *one / ones*.",
+         "Прилагательное + *one / ones*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*one / ones* = a noun, *do* = a verb, *so / not* = a sentence.",
+        "*I think so. I hope not. I don't think so.*",
+        "Helping verb alone: *she can, I haven't*.",
+        "Keep *to*: *I'd love to*."
+       ],
+       "x_ru": [
+        "*one / ones* = существительное, *do* = глагол, *so / not* = предложение.",
+        "*I think so. I hope not. I don't think so.*",
+        "Один вспомогательный: *she can, I haven't*.",
+        "Сохраняем *to*: *I'd love to*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "inv-ellipsis-p1",
+     "title": "Practice 1: Short and natural",
+     "title_ru": "Практика 1: Коротко и естественно",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "“Is the museum open?” “I think ___ .”",
+       "options": [
+        "yes",
+        "it",
+        "so",
+        "that"
+       ],
+       "answer": 2,
+       "explain": "*I think so*.",
+       "explain_ru": "*I think so*."
+      },
+      {
+       "t": "choice",
+       "q": "“Are we lost?” “I hope ___ !”",
+       "options": [
+        "not",
+        "not so",
+        "don't",
+        "no"
+       ],
+       "answer": 0,
+       "explain": "*I hope not*.",
+       "explain_ru": "*I hope not*."
+      },
+      {
+       "t": "choice",
+       "q": "“Would you like to dance?” “I'd love ___ !”",
+       "options": [
+        "so",
+        "to",
+        "to do it so",
+        "it"
+       ],
+       "answer": 1,
+       "explain": "Keep *to*.",
+       "explain_ru": "Сохраняем *to*."
+      },
+      {
+       "t": "choice",
+       "q": "My phone is old. I need a new ___ .",
+       "options": [
+        "one",
+        "some",
+        "ones",
+        "it"
+       ],
+       "answer": 0,
+       "explain": "Singular noun → *one*.",
+       "explain_ru": "Ед. число → *one*."
+      },
+      {
+       "t": "choice",
+       "q": "He promised to help, but he ___ .",
+       "options": [
+        "didn't to",
+        "didn't",
+        "not",
+        "helped not"
+       ],
+       "answer": 1,
+       "explain": "Helping verb alone.",
+       "explain_ru": "Один вспомогательный глагол."
+      },
+      {
+       "t": "typed",
+       "q": "These jeans are too small. Have you got any bigger ___ ?",
+       "answers": [
+        "ones"
+       ],
+       "explain": "Plural → *ones*.",
+       "explain_ru": "Мн. число → *ones*."
+      },
+      {
+       "t": "typed",
+       "q": "My brother eats twice as much as I ___ .",
+       "answers": [
+        "do"
+       ],
+       "explain": "*do* = eat.",
+       "explain_ru": "*do* = eat."
+      },
+      {
+       "t": "order",
+       "answer": "I asked her to stay but she didn't want to.",
+       "explain": "Keep *to*.",
+       "explain_ru": "Сохраняем *to*."
+      }
+     ]
+    },
+    {
+     "id": "inv-ellipsis-p2",
+     "title": "Practice 2: Cut the repetition",
+     "title_ru": "Практика 2: Убираем повторы",
+     "intro_ru": "Пропуски, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Make it shorter: \"I haven't seen it, but Rita has seen it.\" → I haven't seen it, but Rita ___ .",
+       "answers": [
+        "has"
+       ],
+       "explain": "Helping verb alone.",
+       "explain_ru": "Один вспомогательный глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Make it shorter: \"Are you hungry? If you are hungry, eat something.\" → Are you hungry? If ___ , eat something.",
+       "answers": [
+        "so"
+       ],
+       "explain": "*If so*.",
+       "explain_ru": "*If so*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: “Is she angry?” “I'm afraid yes.”",
+       "answers": [
+        "“Is she angry?” “I'm afraid so.”",
+        "I'm afraid so.",
+        "Is she angry? I'm afraid so."
+       ],
+       "explain": "*I'm afraid so*.",
+       "explain_ru": "*I'm afraid so*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I forgot my umbrella. Can you lend me?",
+       "answers": [
+        "I forgot my umbrella. Can you lend me one?",
+        "I forgot my umbrella. Can you lend me yours?"
+       ],
+       "explain": "Add *one*.",
+       "explain_ru": "Добавьте *one*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with one, so, to or did.\nA: Did you call the plumber?\nB: Yes, I ___ . But he can't come today.\nA: Do we know another ___ ?\nB: I don't think ___ . Can you fix the tap yourself?\nA: I can try ___ , but call the fire service first!",
+       "a": [
+        "did",
+        "one",
+        "so",
+        "to"
+       ],
+       "dlg": true,
+       "explain": "Verb, noun, sentence, keep *to*.",
+       "explain_ru": "Глагол, существительное, предложение, сохраняем *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: ««Он придёт?» — «Надеюсь, что нет». (translate only the answer)»",
+       "answers": [
+        "I hope not.",
+        "“I hope not.”"
+       ],
+       "ai": true,
+       "explain": "*I hope not*.",
+       "explain_ru": "*I hope not*."
+      },
+      {
+       "t": "write",
+       "q": "Write a short dialogue (6–8 lines) between two friends who are choosing a present. Use one or ones, I think so, I hope not, and I'd love to.",
+       "model": "A: Which scarf shall we buy? B: The green one. A: Isn't it too expensive? B: I hope not. A: Do you think Rita will like it? B: I think so. She likes bright ones. A: Would you like to go for a coffee after this? B: I'd love to!",
+       "explain": "Check: no repetition.",
+       "explain_ru": "Проверьте: нет повторов."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "“Has the post come?” “I don't think ___ .”",
+      "options": [
+       "that yes",
+       "not",
+       "so",
+       "it"
+      ],
+      "answer": 2,
+      "explain": "*I don't think so*.",
+      "explain_ru": "*I don't think so*."
+     },
+     {
+      "t": "choice",
+      "q": "She said she'd write, and she ___ .",
+      "options": [
+       "wrote it did",
+       "did",
+       "does it",
+       "has write"
+      ],
+      "answer": 1,
+      "explain": "*did* = wrote.",
+      "explain_ru": "*did* = wrote."
+     },
+     {
+      "t": "choice",
+      "q": "I don't like the blue curtains. I prefer the white ___ .",
+      "options": [
+       "some",
+       "ones",
+       "one",
+       "–"
+      ],
+      "answer": 1,
+      "explain": "Plural → *ones*.",
+      "explain_ru": "Мн. число → *ones*."
+     },
+     {
+      "t": "choice",
+      "q": "You don't have to pay if you don't want ___ .",
+      "options": [
+       "it to",
+       "that",
+       "to",
+       "so"
+      ],
+      "answer": 2,
+      "explain": "Keep *to*.",
+      "explain_ru": "Сохраняем *to*."
+     },
+     {
+      "t": "typed",
+      "q": "I've never won anything, but my dad ___ . Twice!",
+      "answers": [
+       "has"
+      ],
+      "explain": "Helping verb alone.",
+      "explain_ru": "Один вспомогательный глагол."
+     },
+     {
+      "t": "typed",
+      "q": "Is the shop open on Sunday? If ___ , we'll go on Monday. (negative)",
+      "answers": [
+       "not"
+      ],
+      "explain": "*If not*.",
+      "explain_ru": "*If not*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: “Will it be cold?” “I think yes.”",
+      "answers": [
+       "“Will it be cold?” “I think so.”",
+       "I think so.",
+       "Will it be cold? I think so."
+      ],
+      "explain": "*I think so*.",
+      "explain_ru": "*I think so*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: “Do you want to join us?” “Yes, I'd like.”",
+      "answers": [
+       "“Do you want to join us?” “Yes, I'd like to.”",
+       "Yes, I'd like to.",
+       "Do you want to join us? Yes, I'd like to.",
+       "Yes, I'd love to."
+      ],
+      "explain": "Keep *to*.",
+      "explain_ru": "Сохраняем *to*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "inversion-emphasis-test-1",
+   "kind": "test",
+   "title": "Test 1: Simple Emphasis",
+   "title_ru": "Тест 1: простое усиление",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "inv-emphatic-do",
+    "inv-so-neither",
+    "inv-cleft"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "He doesn't talk much, but he ___ listen.",
+     "options": [
+      "do",
+      "is",
+      "has",
+      "does"
+     ],
+     "answer": 3,
+     "explain": "Contrast → *does listen*.",
+     "explain_ru": "Контраст → *does listen*."
+    },
+    {
+     "t": "choice",
+     "q": "“I haven't finished.” “___”",
+     "options": [
+      "Neither have I.",
+      "So have I.",
+      "Neither haven't I.",
+      "So I haven't."
+     ],
+     "answer": 0,
+     "explain": "Negative.",
+     "explain_ru": "Отрицание."
+    },
+    {
+     "t": "choice",
+     "q": "“I play chess.” “So ___ my sister.”",
+     "options": [
+      "do",
+      "plays",
+      "does",
+      "is"
+     ],
+     "answer": 2,
+     "explain": "*does*.",
+     "explain_ru": "*does*."
+    },
+    {
+     "t": "choice",
+     "q": "It was a student ___ solved the problem.",
+     "options": [
+      "he",
+      "which",
+      "what",
+      "who"
+     ],
+     "answer": 3,
+     "explain": "Person.",
+     "explain_ru": "Человек."
+    },
+    {
+     "t": "choice",
+     "q": "What we want ___ a clear answer.",
+     "options": [
+      "are it",
+      "it is",
+      "that",
+      "is"
+     ],
+     "answer": 3,
+     "explain": "No *it*.",
+     "explain_ru": "Без *it*."
+    },
+    {
+     "t": "choice",
+     "q": "Which sentence is correct?",
+     "options": [
+      "I did see her!",
+      "I was see her!",
+      "I do saw her!",
+      "I did saw her!"
+     ],
+     "answer": 0,
+     "explain": "*did* + first form.",
+     "explain_ru": "*did* + первая форма."
+    },
+    {
+     "t": "typed",
+     "q": "“We're moving to Kazan.” “Really? So ___ we!”",
+     "answers": [
+      "are"
+     ],
+     "explain": "*are* → *are*.",
+     "explain_ru": "*are* → *are*."
+    },
+    {
+     "t": "typed",
+     "q": "___ sit down, please. You must be tired! (a warm invitation)",
+     "answers": [
+      "Do"
+     ],
+     "explain": "*Do sit down*.",
+     "explain_ru": "*Do sit down*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: It were my brothers who built this boat.",
+     "answers": [
+      "It was my brothers who built this boat.",
+      "It was my brothers that built this boat."
+     ],
+     "explain": "Always *it was*.",
+     "explain_ru": "Всегда *it was*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He does knows the truth.",
+     "answers": [
+      "He does know the truth."
+     ],
+     "explain": "First form.",
+     "explain_ru": "Первая форма."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: ««Я люблю зиму». — «Я тоже». (so; translate only the second sentence)»",
+     "answers": [
+      "So do I.",
+      "“So do I.”"
+     ],
+     "ai": true,
+     "explain": "*So do I*.",
+     "explain_ru": "*So do I*."
+    }
+   ]
+  },
+  {
+   "id": "inversion-emphasis-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Emphasis and Inversion",
+   "title_ru": "Промежуточный экзамен: усиление и инверсия",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "inv-emphatic-do",
+    "inv-so-neither",
+    "inv-cleft",
+    "inv-negative",
+    "inv-advanced",
+    "inv-conditionals"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "She ___ know how to cook. She just doesn't want to!",
+     "options": [
+      "do",
+      "does",
+      "is",
+      "has"
+     ],
+     "answer": 1,
+     "explain": "*does know*.",
+     "explain_ru": "*does know*."
+    },
+    {
+     "t": "choice",
+     "q": "“I couldn't hear a word.” “___”",
+     "options": [
+      "Neither could I.",
+      "Neither couldn't I.",
+      "So I couldn't.",
+      "So could I."
+     ],
+     "answer": 0,
+     "explain": "Negative.",
+     "explain_ru": "Отрицание."
+    },
+    {
+     "t": "choice",
+     "q": "It was the silence ___ frightened us most.",
+     "options": [
+      "that",
+      "what",
+      "who",
+      "it"
+     ],
+     "answer": 0,
+     "explain": "*It was … that*.",
+     "explain_ru": "*It was … that*."
+    },
+    {
+     "t": "choice",
+     "q": "___ I can't stand is people who are late.",
+     "options": [
+      "It",
+      "What",
+      "Which",
+      "That"
+     ],
+     "answer": 1,
+     "explain": "«То, что».",
+     "explain_ru": "«То, что»."
+    },
+    {
+     "t": "choice",
+     "q": "Never ___ such a kind person.",
+     "options": [
+      "I have met",
+      "have I met",
+      "met I",
+      "I met"
+     ],
+     "answer": 1,
+     "explain": "*have I met*.",
+     "explain_ru": "*have I met*."
+    },
+    {
+     "t": "choice",
+     "q": "Not only ___ the piano, but she also builds pianos.",
+     "options": [
+      "does she plays",
+      "she plays",
+      "does she play",
+      "plays she"
+     ],
+     "answer": 2,
+     "explain": "*does she play*.",
+     "explain_ru": "*does she play*."
+    },
+    {
+     "t": "choice",
+     "q": "Hardly had the film begun ___ my phone rang.",
+     "options": [
+      "that",
+      "than",
+      "when",
+      "then"
+     ],
+     "answer": 2,
+     "explain": "*hardly … when*.",
+     "explain_ru": "*hardly … when*."
+    },
+    {
+     "t": "choice",
+     "q": "Only after a week ___ us the truth.",
+     "options": [
+      "he told",
+      "told he",
+      "did he tell",
+      "he did tell"
+     ],
+     "answer": 2,
+     "explain": "*did he tell*.",
+     "explain_ru": "*did he tell*."
+    },
+    {
+     "t": "choice",
+     "q": "___ we known you were vegetarian, we would have made something else.",
+     "options": [
+      "If",
+      "Should",
+      "Had",
+      "Were"
+     ],
+     "answer": 2,
+     "explain": "Past.",
+     "explain_ru": "Прошлое."
+    },
+    {
+     "t": "typed",
+     "q": "“My parents are teachers.” “So ___ mine!”",
+     "answers": [
+      "are"
+     ],
+     "explain": "*are* → *are*.",
+     "explain_ru": "*are* → *are*."
+    },
+    {
+     "t": "typed",
+     "q": "___ you need more time, just tell me. (formal, no \"if\")",
+     "answers": [
+      "Should"
+     ],
+     "explain": "*Should you need*.",
+     "explain_ru": "*Should you need*."
+    },
+    {
+     "t": "typed",
+     "q": "No ___ had the guests left than we fell asleep.",
+     "answers": [
+      "sooner"
+     ],
+     "explain": "*No sooner … than*.",
+     "explain_ru": "*No sooner … than*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Rarely he speaks about his past.",
+     "answers": [
+      "Rarely does he speak about his past."
+     ],
+     "explain": "*does he speak*.",
+     "explain_ru": "*does he speak*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: What I want it is a quiet evening.",
+     "answers": [
+      "What I want is a quiet evening."
+     ],
+     "explain": "No *it*.",
+     "explain_ru": "Без *it*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the story.\nIt ___ a small boy who first saw the whale. Never ___ anyone in the village seen such a big animal on the beach. Not only ___ it alive, but it was also singing! People ran for water. Only when the tide came in ___ the whale swim away. I ___ hope it's happy now!",
+     "a": [
+      "was",
+      "had",
+      "was",
+      [
+       "did",
+       "could"
+      ],
+      "do"
+     ],
+     "explain": "Cleft, inversion ×3, emphatic *do*.",
+     "explain_ru": "Расщепление, инверсия ×3, усилительное *do*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Именно мой дедушка построил этот дом.»",
+     "answers": [
+      "It was my grandfather who built this house.",
+      "It was my grandfather that built this house.",
+      "It was my grandad who built this house.",
+      "It was my grandpa who built this house.",
+      "It was my granddad who built this house."
+     ],
+     "ai": true,
+     "explain": "*It was … who*.",
+     "explain_ru": "*It was … who*."
+    }
+   ]
+  },
+  {
+   "id": "inversion-emphasis-final",
+   "kind": "final",
+   "title": "Final Exam: Inversion and Emphasis",
+   "title_ru": "Итоговый экзамен: инверсия и эмфаза",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками и письменное задание.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after all 8 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (8). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "“You didn't say goodbye.” “I ___ say goodbye!”",
+     "options": [
+      "do",
+      "did",
+      "was",
+      "said"
+     ],
+     "answer": 1,
+     "explain": "*did say*.",
+     "explain_ru": "*did say*."
+    },
+    {
+     "t": "choice",
+     "q": "“I'd like to be younger.” “___”",
+     "options": [
+      "So would I.",
+      "Neither would I.",
+      "So do I.",
+      "So I would."
+     ],
+     "answer": 0,
+     "explain": "*would* → *would*.",
+     "explain_ru": "*would* → *would*."
+    },
+    {
+     "t": "choice",
+     "q": "“I haven't got a garden.” “Neither ___ I.”",
+     "options": [
+      "am",
+      "have",
+      "haven't",
+      "do"
+     ],
+     "answer": 1,
+     "explain": "*have*.",
+     "explain_ru": "*have*."
+    },
+    {
+     "t": "choice",
+     "q": "It was in this café ___ the band played for the first time.",
+     "options": [
+      "who",
+      "which",
+      "that",
+      "what"
+     ],
+     "answer": 2,
+     "explain": "*It was … that*.",
+     "explain_ru": "*It was … that*."
+    },
+    {
+     "t": "choice",
+     "q": "What they did ___ sell the farm.",
+     "options": [
+      "were",
+      "was",
+      "did",
+      "it was"
+     ],
+     "answer": 1,
+     "explain": "*What they did was*.",
+     "explain_ru": "*What they did was*."
+    },
+    {
+     "t": "choice",
+     "q": "Rarely ___ such honest people.",
+     "options": [
+      "you meet",
+      "meet you",
+      "do you meet",
+      "you do meet"
+     ],
+     "answer": 2,
+     "explain": "*do you meet*.",
+     "explain_ru": "*do you meet*."
+    },
+    {
+     "t": "choice",
+     "q": "Not only ___ the wrong day, but we also went to the wrong airport.",
+     "options": [
+      "we chose",
+      "did we choose",
+      "we did choose",
+      "did we chose"
+     ],
+     "answer": 1,
+     "explain": "*did we choose*.",
+     "explain_ru": "*did we choose*."
+    },
+    {
+     "t": "choice",
+     "q": "No sooner had the snow melted ___ the flowers appeared.",
+     "options": [
+      "then",
+      "when",
+      "that",
+      "than"
+     ],
+     "answer": 3,
+     "explain": "*no sooner … than*.",
+     "explain_ru": "*no sooner … than*."
+    },
+    {
+     "t": "choice",
+     "q": "Not until he spoke ___ who he was.",
+     "options": [
+      "knew we",
+      "did we know",
+      "we knew",
+      "we did know"
+     ],
+     "answer": 1,
+     "explain": "*did we know*.",
+     "explain_ru": "*did we know*."
+    },
+    {
+     "t": "choice",
+     "q": "___ the weather improve, the boats will leave at noon.",
+     "options": [
+      "Should",
+      "Had",
+      "Were",
+      "If should"
+     ],
+     "answer": 0,
+     "explain": "Possible → *Should*.",
+     "explain_ru": "Возможно → *Should*."
+    },
+    {
+     "t": "choice",
+     "q": "On the roof ___ a large white owl.",
+     "options": [
+      "sitting",
+      "did sit",
+      "sat",
+      "it sat"
+     ],
+     "answer": 2,
+     "explain": "Place + verb + noun.",
+     "explain_ru": "Место + глагол + существительное."
+    },
+    {
+     "t": "choice",
+     "q": "“Is the lake deep?” “I'm afraid ___ .”",
+     "options": [
+      "so",
+      "it",
+      "yes",
+      "that"
+     ],
+     "answer": 0,
+     "explain": "*I'm afraid so*.",
+     "explain_ru": "*I'm afraid so*."
+    },
+    {
+     "t": "typed",
+     "q": "I don't eat much chocolate, but I ___ (love) ice cream. (stronger)",
+     "answers": [
+      "do love"
+     ],
+     "explain": "Contrast → *do love*.",
+     "explain_ru": "Контраст → *do love*."
+    },
+    {
+     "t": "typed",
+     "q": "___ matters most is that you're safe.",
+     "answers": [
+      "What"
+     ],
+     "explain": "«То, что» → *What*.",
+     "explain_ru": "«То, что» → *What*."
+    },
+    {
+     "t": "typed",
+     "q": "Hardly had we sat down ___ the bell rang.",
+     "answers": [
+      "when"
+     ],
+     "explain": "*hardly … when*.",
+     "explain_ru": "*hardly … when*."
+    },
+    {
+     "t": "typed",
+     "q": "___ it not been for the map, we would have been lost. (formal)",
+     "answers": [
+      "Had"
+     ],
+     "explain": "*Had it not been for*.",
+     "explain_ru": "*Had it not been for*."
+    },
+    {
+     "t": "typed",
+     "q": "My old boots were better than these new ___ .",
+     "answers": [
+      "ones"
+     ],
+     "explain": "Plural → *ones*.",
+     "explain_ru": "Мн. число → *ones*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Never I will forget that day.",
+     "answers": [
+      "Never will I forget that day.",
+      "I will never forget that day.",
+      "I'll never forget that day."
+     ],
+     "explain": "*Never will I*.",
+     "explain_ru": "*Never will I*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: They were the neighbours who saved our cat. (stress \"the neighbours\")",
+     "answers": [
+      "It was the neighbours who saved our cat.",
+      "It was the neighbours that saved our cat."
+     ],
+     "explain": "*It was*.",
+     "explain_ru": "*It was*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She does speaks six languages!",
+     "answers": [
+      "She does speak six languages!",
+      "She does speak six languages."
+     ],
+     "explain": "First form.",
+     "explain_ru": "Первая форма."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Clever although he is, he makes silly mistakes.",
+     "answers": [
+      "Clever though he is, he makes silly mistakes.",
+      "Clever as he is, he makes silly mistakes.",
+      "Although he is clever, he makes silly mistakes."
+     ],
+     "explain": "*though* or *as*.",
+     "explain_ru": "*though* или *as*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the story. Use one word in each gap.\nAt the end of the harbour ___ an old boat. ___ was my uncle who bought it, for one euro. Never ___ I seen so many holes! He asked me to help him, and I said I'd love ___ . It took two years. \"Will it swim?\" asked my aunt. \"I think ___ ,\" said my uncle.",
+     "a": [
+      [
+       "stood",
+       "lay",
+       "was",
+       "sat"
+      ],
+      "It",
+      [
+       "had",
+       "have"
+      ],
+      "to",
+      "so"
+     ],
+     "explain": "Place first, cleft, inversion, keep *to*, *I think so*.",
+     "explain_ru": "Место впереди, расщепление, инверсия, сохраняем *to*, *I think so*."
+    },
+    {
+     "t": "write",
+     "q": "Write a dramatic story (7–8 sentences). Use at least four of these: emphatic did, It was … who, What … was, Never or Not only, No sooner … than, a place at the start, Little did … know.",
+     "model": "On the edge of the desert stood a lonely petrol station. Never had I been so glad to see one. No sooner had I stopped the car than an old woman came out. What surprised me was her dress: it was made of road maps. Not only did she fill my tank, but she also gave me a warning. \"Don't take the left road,\" she said. Little did I know that there was only a left road. I did thank her, but she was already gone.",
+     "explain": "Check: the order of words after each structure.",
+     "explain_ru": "Проверьте: порядок слов после каждой конструкции."
+    }
+   ]
+  }
+ ]
+}

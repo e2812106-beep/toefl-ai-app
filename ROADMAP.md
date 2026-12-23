@@ -22,7 +22,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Mock exam** | 10 original tests (2026-12-16) in each of Reading, Listening, Writing (Build a Sentence, E-mail, Academic Discussion) and Speaking. Recordings are made with Kokoro. Reading and Listening tests can be paused and continued. **Full Exam** (2026-12-23): all four sections in about 90 minutes, with exercises the student hasn't done, pause and continue, AI marking and an overall band. 3 exam-only tests. |
 | **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud) and Speaking |
 | **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
-| **Grammar** | All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
+| **Grammar** | All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
 | **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy |
@@ -47,7 +47,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 
 ### ⭐ What to build next (Eldar decides which first)
 1. **More exam-only tests for the Full Exam.** There are 3. After those, a student gets saved exercises they haven't done. How to add one: `docs/tests.md`, *Full Exam*.
-2. **The rest of Eldar's grammar list** (under way, 2026-12-23): Linking Words, Inversion and Emphasis. Follow the rules in `docs/grammar.md`.
+2. **The rest of Eldar's grammar list** (under way, 2026-12-23): Inversion and Emphasis. Follow the rules in `docs/grammar.md`.
 3. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
 4. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
 
