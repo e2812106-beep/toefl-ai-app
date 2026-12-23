@@ -56,9 +56,9 @@ function spTest(i){
   <div class="lc">${listRow({n:"1",title:"Listen and Repeat",sub:"7 sentences to say back",status:r!=null?"done":"new",chip:spSc(r),attrs:'data-p="r"'})}${listRow({n:"2",title:"Take an Interview",sub:"4 questions · 45 seconds each",status:q!=null?"done":"new",chip:spSc(q),attrs:'data-p="i"'})}</div>
   ${spkBand(r,q)!=null?`<div class="wc"><p class="lb" style="margin:0">Estimated band for this test</p><p style="margin:6px 0 0"><b class="big">${bandTxt(spkBand(r,q))}</b> / 6</p><p class="muted" style="margin:6px 0 0;font-size:14px">Unofficial. It uses the words you said, not your pronunciation.</p></div>`:r!=null&&q===true?`<p class="muted" style="margin:0;font-size:14px">There is no band yet, because the AI hasn\u2019t checked your interview answers. Do the interview again to get one.</p>`:""}
   ${rec?`<p class="muted" style="margin:0;font-size:14px">The first time, your browser asks to use the microphone: tap Allow. Your browser's speech service (Google in Chrome, Apple in Safari) turns your voice into text. Only the words are checked, not pronunciation.</p>`:`<div class="wc warn"><p style="margin:0">This browser can't turn speech into text, so you will say your answers aloud and then type them. Chrome on Android or Safari on iPhone can do it.</p></div>`}`;
-  const runR=()=>asRepeat({sentences:t.repeat.sentences},()=>swap(runR),{clips:t.repeat.audio,eyebrow:ey+" · Listen and Repeat",intro:t.repeat.situation,done:v=>wMark("spr",i,v)});
-  const runI=()=>asInterview({questions:t.interview.questions},()=>swap(runI),{eyebrow:ey+" · Interview",intro:t.interview.situation,done:v=>wMark("spi",i,v),
-   ask:x=>`(The student heard this question; it is not written down.) Interview situation: ${t.interview.situation} A model answer to this question: ${x.sample||""}`});
+  const runR=()=>{seenMark("sr",i);asRepeat({sentences:t.repeat.sentences},()=>swap(runR),{clips:t.repeat.audio,eyebrow:ey+" · Listen and Repeat",intro:t.repeat.situation,done:v=>wMark("spr",i,v)})};
+  const runI=()=>{seenMark("si",i);asInterview({questions:t.interview.questions},()=>swap(runI),{eyebrow:ey+" · Interview",intro:t.interview.situation,done:v=>wMark("spi",i,v),
+   ask:x=>`(The student heard this question; it is not written down.) Interview situation: ${t.interview.situation} A model answer to this question: ${x.sample||""}`})};
   app.querySelector('[data-p="r"]').onclick=()=>go(runR);
   app.querySelector('[data-p="i"]').onclick=()=>go(runI);
  }).catch(()=>swap(speakTests));

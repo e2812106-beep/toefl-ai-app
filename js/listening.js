@@ -108,6 +108,7 @@ function lShow(){
 function lPlay(t){
  const box=document.getElementById("lp"),tok=GEN,a=new Audio(audioSrc(t.audio));
  box.innerHTML=`<p style="margin:0"><b>Playing\u2026</b> Listen carefully.</p><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px"><div id="lb" style="width:0;height:100%;background:var(--teal)"></div></div>`;
+ seenTask(t); // js/seen.js
  S.paused=true;S.audio=a;srSay("Playing the recording.");
  let lastT=-1,still=0;
  const stillHere=()=>tok===GEN&&S.audio===a&&document.getElementById("lp");

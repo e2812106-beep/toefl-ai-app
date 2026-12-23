@@ -17,7 +17,7 @@ const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{},k:{},x:{}};
 // like "sum3" or "done|3:words"), and each piece is [when it last changed, value]. A removed piece
 // is [when it was removed]. When two devices are merged, the newer change of each piece wins.
 // SY.xt remembers on this device when each piece last changed. XS is the box as it was at the last check.
-const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last",sr:"toefl_srs",ru:"toefl_run"};
+const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last",sr:"toefl_srs",ru:"toefl_run",sn:"toefl_seen"};
 const XSLOW={pl:1,em:1,ds:1}; // boxes the student types into: wait 10 seconds before saving to the cloud
 const xRead=b=>{try{if(b==="gl"){const l=localStorage.getItem(XB.gl);return l?{lang:l}:{}}const o=JSON.parse(localStorage.getItem(XB[b])||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
 // {done:{"3:words":1}, sum3:"..."} → {"done|3:words":1, "sum3":"..."} and back
@@ -61,6 +61,7 @@ function mergeDoc(a,b){
   for(const key of new Set([...Object.keys(A),...Object.keys(B)])){const p=ok(A[key])?A[key]:null,q=ok(B[key])?B[key]:null;if(!p&&!q)continue;
    let w=!p?q:!q?p:p[0]>q[0]?p:q;
    if(bx==="w"&&p&&q&&p.length>1&&q.length>1){if(w[1]===true&&typeof p[1]=="number")w=[w[0],p[1]];else if(w[1]===true&&typeof q[1]=="number")w=[w[0],q[1]]}
+   if(bx==="sn"&&p&&q&&Array.isArray(p[1])&&Array.isArray(q[1]))w=[w[0],[Math.max(p[1][0],q[1][0]),p[1][1]|q[1][1]]]; // seen tasks: join both lists (js/seen.js)
    o[key]=w}
   x[bx]=o}
  return {v,vd,p,la,ad,g,k,x};
@@ -153,8 +154,8 @@ function limitDialog(){
  document.body.appendChild(o);const ok=document.getElementById("limok");ok.onclick=()=>o.remove();ok.focus();
 }
 function wipe(){
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
- V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);SNL=null;stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){

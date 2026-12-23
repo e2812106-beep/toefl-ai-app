@@ -150,6 +150,7 @@ async function planTopic(n,open){rs("planMenu");
  if(PL["lo2_"+n]||(PL.rq&&PL.rq["l2_"+n]))openQ();
  $p("lOpen").onclick=openQ;
  $p("lectureAudio").addEventListener("ended",openQ,{once:true});
+ $p("lectureAudio").addEventListener("play",()=>seenMark("pt",n),{once:true});const cvA=$p("convAudio");if(cvA)cvA.addEventListener("play",()=>seenMark("pc",n),{once:true}); // js/seen.js
  if(Cv)plQuiz(n,"c",Cv.qs,null);
  $p("retellScript").onclick=()=>{const s=$p("lectureScript");s.open=true;s.scrollIntoView({block:"start",behavior:"smooth"})};
  // Revision
