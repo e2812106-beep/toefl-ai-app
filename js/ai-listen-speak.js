@@ -165,9 +165,10 @@ function asRepeat(r,again,o){
  const tok=GEN,S=r.sentences,res=[],rec=lsRecOK();let i=0,mic=null,say=o?true:prCanSay();
  const play=(j,cb)=>o?spPlay(o.clips[j],ok=>{if(!ok)say=false;cb&&cb(ok)}):lsSpeak([{s:0,t:S[j]}],[{g:j%2?"m":"f"}],cb);
  const end=()=>{
-  guard=false;const avg=res.length?Math.round(10*res.reduce((a,x)=>a+x.band,0)/res.length)/10:0;
-  if(o&&o.done&&res.length)o.done(avg);
-  app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${res.length} sentences (words only, not pronunciation)</span></div>
+  // Saved tests: a skipped sentence counts as 0, like in the exam. AI Training: the average of the sentences that were said.
+  guard=false;const said=res.filter(Boolean),cnt=o?S.length:said.length,avg=said.length?Math.round(10*said.reduce((a,x)=>a+x.band,0)/cnt)/10:0;
+  if(o&&o.done&&said.length)o.done(avg);
+  app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${cnt} sentences (words only, not pronunciation)${o&&said.length<cnt?". Skipped ones count as 0.":""}</span></div>
   <div class="lc">${S.map((t,j)=>{const x=res[j];return `<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${x?asMarked(t,x.ok):esc(t)}</b><span>${x?x.band+" / 5"+(x.said?" · you said: "+esc(x.said):""):"skipped"}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`}).join("")}</div>
   <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">${o?"Try again":"New task"}</button></div>`);
   app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>o?spPlay(o.clips[+b.dataset.j]):sayWord(S[+b.dataset.j]));
@@ -206,9 +207,9 @@ function asInterview(r,again,o){
  const stopAll=()=>{if(mic){mic.stop();mic=null}clearInterval(timer);timer=null};
  const end=()=>{
   guard=false;const sc=res.filter(x=>x&&typeof x.score=="number"),avg=sc.length?Math.round(10*sc.reduce((a,x)=>a+x.score,0)/sc.length)/10:null;
-  if(o&&o.done&&res.length)o.done(avg==null?true:avg);
+  if(o&&o.done&&res.some(x=>x!==undefined&&!(x&&x.skip)))o.done(avg==null?true:avg); // nothing answered = not done
   app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking",o?"Take an Interview":"Interview: "+(r.topic||""),`<div class="wc pr-sc"><b>${avg==null?"–":avg+" / 5"}</b><span class="muted">${avg==null?"no answers were checked":"AI estimate for the "+sc.length+" answers (content and language, not pronunciation)"}</span></div>
-  <div class="lc">${Q.map((q,j)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(qText(q,j))}</b><span>${res[j]&&typeof res[j].score=="number"?res[j].score+" / 5":"not checked"}</span></span></div>`).join("")}</div>
+  <div class="lc">${Q.map((q,j)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(qText(q,j))}</b><span>${res[j]&&res[j].skip?"skipped · 0 / 5":res[j]&&typeof res[j].score=="number"?res[j].score+" / 5":"not checked"}</span></span></div>`).join("")}</div>
   <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="asb">Back</button><button class="btn" id="asn">${o?"Try again":"New interview"}</button></div>`);
   document.getElementById("asb").onclick=goBack;document.getElementById("asn").onclick=again;
  };
@@ -241,7 +242,7 @@ function asInterview(r,again,o){
    try{const f=await callAI({task:"speakcheck",question:(q.q||(o&&o.ask?o.ask(q):"")).slice(0,500),answer:a.slice(0,2000),lang:typeof grRu=="function"&&grRu()?"ru":"en"});if(!f||!f.feedback)throw new Error("empty");res[i]=f;if(tok===GEN)draw("fb",a,f)}
    catch(e){if(tok!==GEN)return;res[i]=null;draw("fb",a,{err:e&&e.message=="limit"?"Today's AI allowance is used up, so this answer wasn't checked. Compare it with the sample answer.":"The AI check isn't available right now. Compare your answer with the sample answer."})}
   };
-  const sk=document.getElementById("ask");if(sk)sk.onclick=()=>{stopAll();i++;draw("")};
+  const sk=document.getElementById("ask");if(sk)sk.onclick=()=>{stopAll();if(o)res[i]={score:0,skip:1};i++;draw("")}; // saved tests: a skipped question counts as 0
   const nx=document.getElementById("asx");if(nx){nx.onclick=()=>{i++;draw("")};nx.focus({preventScroll:true})}
  };
  guard="exercise";draw("");

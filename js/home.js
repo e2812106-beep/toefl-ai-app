@@ -7,7 +7,9 @@ const ico=(n,cls)=>`<svg class="mi${cls?" "+cls:""}" aria-hidden="true"><use hre
 // (exam-guide.json) says the easy route caps the score at "around 3.0 or 3.5"; the app uses the higher number.
 // No cap when the test has no hard Module 2 at all (nh, saved by saveRun in js/exam.js): there the easy one is the only route.
 // Writing: Build a Sentence uses the same rubric (10 questions → out of 50); E-mail and Discussion use the AI score 0–5 + 1.
-// A section's band = the average of its last 3 results, rounded to 0.5 (like ETS rounds). Speaking has no tests yet.
+// Speaking: every sentence and every interview answer is worth 5 points, as in the exam (7 + 4 = 11 answers), so a test's
+// average is (7 × Listen and Repeat + 4 × Interview) / 11, and its band is that average + 1. Both parts must have a score.
+// A section's band = the average of its last 3 results, rounded to 0.5 (like ETS rounds).
 const BANDS=[[49,6],[46,5.5],[40,5],[38,4.5],[30,4],[20,3.5],[10,3],[6,2.5],[5,2],[3,1.5],[0,1]];
 const rawBand=raw=>(BANDS.find(([m])=>raw>=m)||[0,1])[1];
 const half=v=>Math.round(v*2)/2;
@@ -22,11 +24,18 @@ function writingResults(){
  for(const part of ["bs","em","ds"])for(const i in W[part]||{}){const v=W[part][i];if(typeof v!="number")continue;out.push({t:xt[part+"|"+i]||0,b:part=="bs"?rawBand(Math.round(50*v/10)):Math.min(6,Math.max(1,v+1))})}
  return out.sort((a,b)=>a.t-b.t);
 }
+// Band of a Speaking test from its two part averages (0–5 each); null when a part has no score yet
+const spkBand=(r,q)=>typeof r=="number"&&typeof q=="number"?half(Math.min(6,Math.max(1,(7*r+4*q)/11+1))):null;
+function speakingResults(){
+ const W=wRaw(),xt=(SY.xt&&SY.xt.w)||{},out=[];
+ for(const i in W.spr||{}){const b=spkBand(W.spr[i],(W.spi||{})[i]);if(b!=null)out.push({t:Math.max(xt["spr|"+i]||0,xt["spi|"+i]||0),b})}
+ return out.sort((a,b)=>a.t-b.t);
+}
 function scores(){
  const avg=a=>a.length?half(a.reduce((s,x)=>s+x,0)/a.length):null,last3=a=>a.slice(-3);
  const ps=[...P].sort((a,b)=>a.d-b.d);
- const R=last3(ps.filter(x=>!isListen(x)).map(testBand)),L=last3(ps.filter(isListen).map(testBand)),W=last3(writingResults().map(x=>x.b));
- const sec={R:avg(R),L:avg(L),W:avg(W),S:null},have=["R","L","W"].filter(k=>sec[k]!=null);
+ const R=last3(ps.filter(x=>!isListen(x)).map(testBand)),L=last3(ps.filter(isListen).map(testBand)),W=last3(writingResults().map(x=>x.b)),K=last3(speakingResults().map(x=>x.b));
+ const sec={R:avg(R),L:avg(L),W:avg(W),S:avg(K)},have=["R","L","W","S"].filter(k=>sec[k]!=null);
  return {...sec,overall:have.length?half(have.reduce((s,k)=>s+sec[k],0)/have.length):null,n:have.length};
 }
 // ----- Exam goal (toefl_goal, synced as box "go") and "Continue where you left off" (toefl_last, synced as box "la") -----
