@@ -1,0 +1,5216 @@
+{
+ "version": 1,
+ "id": "linking-words",
+ "title": "Conjunctions and Linking Words",
+ "title_ru": "Союзы и слова-связки",
+ "desc": "Learn to join words, sentences and whole paragraphs.",
+ "desc_ru": "Как соединять слова, предложения и целые абзацы.",
+ "icon": "list",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Simple Connections",
+   "title_ru": "Простые связи",
+   "desc": "The small words that hold sentences together.",
+   "desc_ru": "Маленькие слова, на которых держатся предложения.",
+   "lessons": [
+    "lw-basic",
+    "lw-time",
+    "lw-although"
+   ],
+   "assess": "linking-words-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Reason, Contrast, Result",
+   "title_ru": "Причина, контраст, результат",
+   "desc": "Because of, despite, so … that: grammar after the linking word.",
+   "desc_ru": "Because of, despite, so … that: грамматика после связки.",
+   "lessons": [
+    "lw-because-of",
+    "lw-despite",
+    "lw-so-such"
+   ],
+   "assess": "linking-words-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Linking for Essays",
+   "title_ru": "Связки для эссе",
+   "desc": "Connect ideas in formal writing and longer texts.",
+   "desc_ru": "Соединяем идеи в формальном письме и длинных текстах.",
+   "lessons": [
+    "lw-contrast",
+    "lw-cause-result-purpose",
+    "lw-cohesion"
+   ],
+   "assess": "linking-words-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "lw-basic",
+   "title": "Basic Conjunctions",
+   "title_ru": "Основные союзы",
+   "desc": "Connect words and sentences with and, but, or, because and so.",
+   "desc_ru": "Соединяем слова и предложения с помощью and, but, or, because и so.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Five small words",
+     "h_ru": "Пять маленьких слов",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "It shows",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Что показывает",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*and*",
+         "more information",
+         "I have a cat *and* a dog."
+        ],
+        [
+         "*but*",
+         "a difference",
+         "It's small *but* cosy."
+        ],
+        [
+         "*or*",
+         "a choice",
+         "Tea *or* coffee?"
+        ],
+        [
+         "*because*",
+         "a reason: why?",
+         "I'm happy *because* it's Friday."
+        ],
+        [
+         "*so*",
+         "a result",
+         "It was dark, *so* I turned on the lamp."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*and*",
+         "ещё информация",
+         "I have a cat *and* a dog."
+        ],
+        [
+         "*but*",
+         "различие",
+         "It's small *but* cosy."
+        ],
+        [
+         "*or*",
+         "выбор",
+         "Tea *or* coffee?"
+        ],
+        [
+         "*because*",
+         "причина: почему?",
+         "I'm happy *because* it's Friday."
+        ],
+        [
+         "*so*",
+         "результат",
+         "It was dark, *so* I turned on the lamp."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Because or so?",
+     "h_ru": "Because или so?",
+     "b": [
+      {
+       "t": "p",
+       "x": "They show the same two facts from different sides.",
+       "x_ru": "Они показывают те же два факта с разных сторон."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I was hungry, *so* I made a sandwich. (reason → result)",
+        "I made a sandwich *because* I was hungry. (result ← reason)"
+       ],
+       "tr": [
+        "Я был голоден, поэтому сделал бутерброд. (причина → результат)",
+        "Я сделал бутерброд, потому что был голоден. (результат ← причина)"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Use only one: not *Because I was hungry, so I made a sandwich*.",
+       "x_ru": "Используйте только одно: не *Because I was hungry, so I made a sandwich*."
+      }
+     ]
+    },
+    {
+     "h": "And or or?",
+     "h_ru": "And или or?",
+     "b": [
+      {
+       "t": "p",
+       "x": "After a negative verb we use *or*, not *and*.",
+       "x_ru": "После отрицания используем *or*, а не *and*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I don't eat meat *or* fish.",
+        "She can't swim *or* ride a bike."
+       ],
+       "tr": [
+        "Я не ем ни мяса, ни рыбы.",
+        "Она не умеет ни плавать, ни кататься на велосипеде."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Commas",
+     "h_ru": "Запятые",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "Two short things: no comma: *bread and butter*.",
+        "Two full sentences: a comma before *and, but, or, so*: *I called, but nobody answered.*",
+        "No comma before *because*. In Russian there is one!"
+       ],
+       "x_ru": [
+        "Два слова — без запятой: *bread and butter*.",
+        "Два полных предложения — запятая перед *and, but, or, so*: *I called, but nobody answered.*",
+        "Перед *because* запятой нет. А в русском есть!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Today is Sunday, *so* I'm at home.",
+        "I want to go out, *but* it's raining.",
+        "I can read *or* watch a film.",
+        "I like rainy days *because* they are quiet."
+       ],
+       "tr": [
+        "Сегодня воскресенье, поэтому я дома.",
+        "Я хочу погулять, но идёт дождь.",
+        "Я могу почитать или посмотреть фильм.",
+        "Я люблю дождливые дни, потому что они тихие."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Because I was ill, so I stayed at home.",
+         "Because I was ill, I stayed at home.",
+         "Only one word.",
+         "Только одно слово."
+        ],
+        [
+         "I don't like milk and eggs.",
+         "I don't like milk or eggs.",
+         "Negative → *or*.",
+         "Отрицание → *or*."
+        ],
+        [
+         "I went home, because I was tired.",
+         "I went home because I was tired.",
+         "No comma before *because*.",
+         "Перед *because* нет запятой."
+        ],
+        [
+         "It was cold because I wore a hat.",
+         "It was cold, so I wore a hat.",
+         "The hat is the result.",
+         "Шапка — это результат."
+        ],
+        [
+         "He is young, a clever.",
+         "He is young and clever.",
+         "*and* between two adjectives.",
+         "*and* между двумя прилагательными."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*and* + more, *but* + difference, *or* + choice.",
+        "*because* + reason, *so* + result.",
+        "Never *because … so* together.",
+        "Negative + *or*."
+       ],
+       "x_ru": [
+        "*and* + ещё, *but* + различие, *or* + выбор.",
+        "*because* + причина, *so* + результат.",
+        "Никогда *because … so* вместе.",
+        "Отрицание + *or*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-basic-p1",
+     "title": "Practice 1: Choose the word",
+     "title_ru": "Практика 1: Выберите слово",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The soup is hot, ___ be careful!",
+       "options": [
+        "so",
+        "because",
+        "or",
+        "but"
+       ],
+       "answer": 0,
+       "explain": "Result → *so*.",
+       "explain_ru": "Результат → *so*."
+      },
+      {
+       "t": "choice",
+       "q": "I like this coat, ___ it's too expensive.",
+       "options": [
+        "so",
+        "because",
+        "but",
+        "or"
+       ],
+       "answer": 2,
+       "explain": "A difference → *but*.",
+       "explain_ru": "Различие → *but*."
+      },
+      {
+       "t": "choice",
+       "q": "Would you like to sit inside ___ outside?",
+       "options": [
+        "or",
+        "so",
+        "but",
+        "because"
+       ],
+       "answer": 0,
+       "explain": "A choice → *or*.",
+       "explain_ru": "Выбор → *or*."
+      },
+      {
+       "t": "choice",
+       "q": "She's crying ___ she lost her toy.",
+       "options": [
+        "but",
+        "so",
+        "because",
+        "or"
+       ],
+       "answer": 2,
+       "explain": "Reason → *because*.",
+       "explain_ru": "Причина → *because*."
+      },
+      {
+       "t": "choice",
+       "q": "We don't have a car ___ a bike.",
+       "options": [
+        "because",
+        "but",
+        "or",
+        "so"
+       ],
+       "answer": 2,
+       "explain": "Negative → *or*.",
+       "explain_ru": "Отрицание → *or*."
+      },
+      {
+       "t": "typed",
+       "q": "My name is Tim ___ I'm from Leeds. (more information)",
+       "answers": [
+        "and"
+       ],
+       "explain": "More information → *and*.",
+       "explain_ru": "Ещё информация → *and*."
+      },
+      {
+       "t": "typed",
+       "q": "There was no bus, ___ we walked. (result)",
+       "answers": [
+        "so"
+       ],
+       "explain": "Result → *so*.",
+       "explain_ru": "Результат → *so*."
+      },
+      {
+       "t": "order",
+       "answer": "He can sing but he can't dance.",
+       "explain": "Difference → *but*.",
+       "explain_ru": "Различие → *but*."
+      }
+     ]
+    },
+    {
+     "id": "lw-basic-p2",
+     "title": "Practice 2: Join and correct",
+     "title_ru": "Практика 2: Соединяем и исправляем",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Because it was late, so we went to bed.",
+       "answers": [
+        "Because it was late, we went to bed.",
+        "It was late, so we went to bed."
+       ],
+       "explain": "Only one word.",
+       "explain_ru": "Только одно слово."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I can't cook and sew.",
+       "answers": [
+        "I can't cook or sew."
+       ],
+       "explain": "Negative → *or*.",
+       "explain_ru": "Отрицание → *or*."
+      },
+      {
+       "t": "typed",
+       "q": "Change to \"because\": It was sunny, so we ate outside. → We ate outside ___ sunny.",
+       "answers": [
+        "because it was"
+       ],
+       "explain": "*because* + reason.",
+       "explain_ru": "*because* + причина."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with and, but, or, so, because.\nA: Shall we go to the pool ___ to the cinema?\nB: I like the pool, ___ it's closed today.\nA: OK, ___ let's see a film.\nB: Great! I love the cinema ___ they sell salty popcorn there.",
+       "a": [
+        "or",
+        "but",
+        "so",
+        "because"
+       ],
+       "dlg": true,
+       "explain": "Choice, difference, result, reason.",
+       "explain_ru": "Выбор, различие, результат, причина."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я устал, но счастлив.»",
+       "answers": [
+        "I'm tired but happy.",
+        "I am tired but happy.",
+        "I'm tired, but I'm happy.",
+        "I am tired, but I am happy."
+       ],
+       "ai": true,
+       "explain": "*but*.",
+       "explain_ru": "*but*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я изучаю английский, потому что люблю путешествовать.»",
+       "answers": [
+        "I study English because I like travelling.",
+        "I'm learning English because I love travelling.",
+        "I learn English because I love to travel.",
+        "I study English because I love travelling.",
+        "I study English because I love to travel.",
+        "I study English because I like to travel.",
+        "I'm learning English because I love to travel.",
+        "I'm learning English because I like travelling.",
+        "I'm studying English because I love travelling.",
+        "I learn English because I love travelling.",
+        "I'm learning English because I like to travel.",
+        "I am learning English because I love travelling."
+       ],
+       "ai": true,
+       "explain": "*because* + reason.",
+       "explain_ru": "*because* + причина."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about your day. Use and, but, or, because and so, one in each sentence.",
+       "model": "I got up at seven and made pancakes. I wanted to walk to school, but it was too cold. I took the bus because I was late. My friend was sad, so I told her a joke. In the evening I usually read or draw.",
+       "explain": "Check: *so* = result, *because* = reason.",
+       "explain_ru": "Проверьте: *so* = результат, *because* = причина."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I opened the window ___ it was hot.",
+      "options": [
+       "so",
+       "or",
+       "because",
+       "but"
+      ],
+      "answer": 2,
+      "explain": "Reason.",
+      "explain_ru": "Причина."
+     },
+     {
+      "t": "choice",
+      "q": "It was hot, ___ I opened the window.",
+      "options": [
+       "so",
+       "but",
+       "or",
+       "because"
+      ],
+      "answer": 0,
+      "explain": "Result.",
+      "explain_ru": "Результат."
+     },
+     {
+      "t": "choice",
+      "q": "He's rich ___ not very happy.",
+      "options": [
+       "or",
+       "but",
+       "because",
+       "so"
+      ],
+      "answer": 1,
+      "explain": "Difference.",
+      "explain_ru": "Различие."
+     },
+     {
+      "t": "choice",
+      "q": "Hurry up, ___ we'll miss the train!",
+      "options": [
+       "because",
+       "but",
+       "so",
+       "or"
+      ],
+      "answer": 3,
+      "explain": "*or* = «а то», «иначе».",
+      "explain_ru": "*or* = «а то», «иначе»."
+     },
+     {
+      "t": "typed",
+      "q": "I'd like some bread ___ cheese, please.",
+      "answers": [
+       "and"
+      ],
+      "explain": "Both things.",
+      "explain_ru": "И то, и другое."
+     },
+     {
+      "t": "typed",
+      "q": "I haven't got any brothers ___ sisters.",
+      "answers": [
+       "or"
+      ],
+      "explain": "Negative → *or*.",
+      "explain_ru": "Отрицание → *or*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She was thirsty because she drank some water. (water = the result)",
+      "answers": [
+       "She was thirsty, so she drank some water."
+      ],
+      "explain": "Result → *so*.",
+      "explain_ru": "Результат → *so*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Because he was tired, so he went home.",
+      "answers": [
+       "Because he was tired, he went home.",
+       "He was tired, so he went home."
+      ],
+      "explain": "Only one word.",
+      "explain_ru": "Только одно слово."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-time",
+   "title": "Time Conjunctions",
+   "title_ru": "Союзы времени",
+   "desc": "Put events in order with when, while, before, after, until and as soon as.",
+   "desc_ru": "Порядок событий: when, while, before, after, until и as soon as.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "When did it happen?",
+     "h_ru": "Когда это было?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "Meaning",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Значение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*when*",
+         "at that moment",
+         "*When* I got home, the phone rang."
+        ],
+        [
+         "*while*",
+         "during that time",
+         "*While* I was cooking, he was laying the table."
+        ],
+        [
+         "*before*",
+         "earlier than",
+         "Wash your hands *before* you eat."
+        ],
+        [
+         "*after*",
+         "later than",
+         "*After* we had lunch, we slept."
+        ],
+        [
+         "*until / till*",
+         "up to that moment",
+         "Wait here *until* I come back."
+        ],
+        [
+         "*as soon as*",
+         "immediately when",
+         "Call me *as soon as* you arrive."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*when*",
+         "когда",
+         "*When* I got home, the phone rang."
+        ],
+        [
+         "*while*",
+         "пока, в то время как",
+         "*While* I was cooking, he was laying the table."
+        ],
+        [
+         "*before*",
+         "прежде чем",
+         "Wash your hands *before* you eat."
+        ],
+        [
+         "*after*",
+         "после того как",
+         "*After* we had lunch, we slept."
+        ],
+        [
+         "*until / till*",
+         "пока не",
+         "Wait here *until* I come back."
+        ],
+        [
+         "*as soon as*",
+         "как только",
+         "Call me *as soon as* you arrive."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The big rule: no will",
+     "h_ru": "Главное правило: без will",
+     "b": [
+      {
+       "t": "p",
+       "x": "When we talk about the future, we use the *present* after these words. *Will* goes only in the other part.",
+       "x_ru": "Когда говорим о будущем, после этих слов стоит *настоящее время*. *Will* только в другой части."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'll text you *when I get* there (not *when I will get*).",
+        "We won't start *until everyone is* here."
+       ],
+       "tr": [
+        "Я напишу тебе, когда доберусь.",
+        "Мы не начнём, пока все не придут."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "It's the same rule as with *if*: *If it rains, we'll stay.*",
+       "x_ru": "Это то же правило, что и с *if*: *If it rains, we'll stay.*"
+      }
+     ]
+    },
+    {
+     "h": "Until = «пока не»",
+     "h_ru": "Until = «пока не»",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian «пока не» has a «не», but *until* is already negative. Don't add *not*! *Wait until he comes* = Подожди, пока он не придёт.",
+       "x_ru": "В русском «пока не» есть «не», но *until* уже содержит его в себе. Не добавляйте *not*! *Wait until he comes* = Подожди, пока он не придёт."
+      }
+     ]
+    },
+    {
+     "h": "While or during?",
+     "h_ru": "While или during?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*While* + subject + verb: *while I was sleeping*. *During* + noun: *during the night*.",
+       "x_ru": "*While* + подлежащее + глагол: *while I was sleeping*. *During* + существительное: *during the night*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Before* I go to bed, I always check the door.",
+        "Last night, *while* I was brushing my teeth, I heard a noise.",
+        "I waited *until* it stopped. *As soon as* I opened the door, our cat ran in!"
+       ],
+       "tr": [
+        "Перед сном я всегда проверяю дверь.",
+        "Вчера вечером, пока я чистил зубы, я услышал шум.",
+        "Я подождал, пока он не стих. Как только я открыл дверь, вбежала наша кошка!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I'll call you when I will arrive.",
+         "I'll call you when I arrive.",
+         "No *will* after *when*.",
+         "После *when* нет *will*."
+        ],
+        [
+         "Wait until he doesn't come.",
+         "Wait until he comes.",
+         "*until* has no *not*.",
+         "С *until* нет *not*."
+        ],
+        [
+         "during I was sleeping",
+         "while I was sleeping",
+         "*while* + verb.",
+         "*while* + глагол."
+        ],
+        [
+         "As soon I saw him, I smiled.",
+         "As soon as I saw him, I smiled.",
+         "Two *as*.",
+         "Два *as*."
+        ],
+        [
+         "After I will eat, I'll go.",
+         "After I eat, I'll go.",
+         "Present after *after*.",
+         "После *after* настоящее."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*when, while, before, after, until, as soon as*.",
+        "Future: present after these words.",
+        "*until* without *not*.",
+        "*while* + verb, *during* + noun."
+       ],
+       "x_ru": [
+        "*when, while, before, after, until, as soon as*.",
+        "Будущее: после них настоящее время.",
+        "*until* без *not*.",
+        "*while* + глагол, *during* + существительное."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-time-p1",
+     "title": "Practice 1: Choose the word",
+     "title_ru": "Практика 1: Выберите слово",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Brush your teeth ___ you go to bed.",
+       "options": [
+        "while",
+        "until",
+        "before",
+        "as soon"
+       ],
+       "answer": 2,
+       "explain": "Teeth first, bed second.",
+       "explain_ru": "Сначала зубы, потом сон."
+      },
+      {
+       "t": "choice",
+       "q": "Stay in bed ___ you feel better.",
+       "options": [
+        "after",
+        "until",
+        "before that",
+        "while"
+       ],
+       "answer": 1,
+       "explain": "«Пока не» → *until*.",
+       "explain_ru": "«Пока не» → *until*."
+      },
+      {
+       "t": "choice",
+       "q": "My phone rang ___ I was having a shower.",
+       "options": [
+        "before",
+        "while",
+        "until",
+        "during"
+       ],
+       "answer": 1,
+       "explain": "Two actions at the same time.",
+       "explain_ru": "Два действия одновременно."
+      },
+      {
+       "t": "choice",
+       "q": "I'll tell him as soon as I ___ him.",
+       "options": [
+        "am see",
+        "will see",
+        "saw",
+        "see"
+       ],
+       "answer": 3,
+       "explain": "Present after *as soon as*.",
+       "explain_ru": "После *as soon as* настоящее."
+      },
+      {
+       "t": "choice",
+       "q": "___ the storm, we sat in the cellar.",
+       "options": [
+        "Until when",
+        "While",
+        "During",
+        "As soon as"
+       ],
+       "answer": 2,
+       "explain": "*during* + noun.",
+       "explain_ru": "*during* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "I'll make dinner when Dad ___ (come) home tonight.",
+       "answers": [
+        "comes"
+       ],
+       "explain": "No *will* after *when*.",
+       "explain_ru": "После *when* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "We won't eat until everybody ___ (be) at the table.",
+       "answers": [
+        "is"
+       ],
+       "explain": "Present after *until*.",
+       "explain_ru": "После *until* настоящее."
+      },
+      {
+       "t": "order",
+       "answer": "Call me as soon as the parcel arrives.",
+       "explain": "*as soon as* + present.",
+       "explain_ru": "*as soon as* + настоящее время."
+      }
+     ]
+    },
+    {
+     "id": "lw-time-p2",
+     "title": "Practice 2: Correct and translate",
+     "title_ru": "Практика 2: Исправляем и переводим",
+     "intro_ru": "Исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'll buy a house when I will be rich.",
+       "answers": [
+        "I'll buy a house when I'm rich.",
+        "I'll buy a house when I am rich.",
+        "I will buy a house when I am rich."
+       ],
+       "explain": "No *will* after *when*.",
+       "explain_ru": "После *when* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Don't open the box until I don't tell you.",
+       "answers": [
+        "Don't open the box until I tell you."
+       ],
+       "explain": "*until* without *not*.",
+       "explain_ru": "*until* без *not*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He fell asleep during he was reading.",
+       "answers": [
+        "He fell asleep while he was reading.",
+        "He fell asleep while reading."
+       ],
+       "explain": "*while* + verb.",
+       "explain_ru": "*while* + глагол."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the recipe with before, while, until or as soon as.\nHeat the oil ___ you put the onions in. Cook them ___ they are golden. ___ they are cooking, cut the tomatoes. Turn off the heat ___ the sauce is ready, or it will burn!",
+       "a": [
+        "before",
+        "until",
+        "While",
+        [
+         "as soon as",
+         "when"
+        ]
+       ],
+       "explain": "Order, up to the moment, same time, immediately.",
+       "explain_ru": "Порядок, до момента, одновременно, сразу."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я подожду, пока ты не закончишь.»",
+       "answers": [
+        "I'll wait until you finish.",
+        "I will wait until you finish.",
+        "I'll wait till you finish.",
+        "I'll wait until you've finished.",
+        "I'll wait until you are finished.",
+        "I'll wait until you have finished.",
+        "I'll wait until you're done."
+       ],
+       "ai": true,
+       "explain": "*until* + present.",
+       "explain_ru": "*until* + настоящее время."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Когда он позвонил, я спал.»",
+       "answers": [
+        "When he called, I was sleeping.",
+        "I was sleeping when he called.",
+        "When he phoned, I was sleeping.",
+        "When he called, I was asleep.",
+        "When he called I was sleeping.",
+        "I was asleep when he called.",
+        "When he rang, I was sleeping."
+       ],
+       "ai": true,
+       "explain": "*when* + past.",
+       "explain_ru": "*when* + прошедшее время."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about tomorrow or a normal day. Use before, after, while, until and as soon as.",
+       "model": "Before I leave the house, I'll water the plants. As soon as I get to school, I'll look for my scarf. After the lessons finish, we'll play volleyball. I'll stay at the library until it closes. I usually listen to music while I'm walking home.",
+       "explain": "Check: no *will* after these words.",
+       "explain_ru": "Проверьте: нет *will* после этих слов."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I'll stay here ___ the rain stops.",
+      "options": [
+       "during",
+       "while",
+       "before when",
+       "until"
+      ],
+      "answer": 3,
+      "explain": "«Пока не» → *until*.",
+      "explain_ru": "«Пока не» → *until*."
+     },
+     {
+      "t": "choice",
+      "q": "As soon as she ___ the letter tomorrow, she'll call us.",
+      "options": [
+       "gets",
+       "got",
+       "is get",
+       "will get"
+      ],
+      "answer": 0,
+      "explain": "Present for the future.",
+      "explain_ru": "Настоящее вместо будущего."
+     },
+     {
+      "t": "choice",
+      "q": "He broke his leg ___ he was skiing.",
+      "options": [
+       "as soon as",
+       "during",
+       "until",
+       "while"
+      ],
+      "answer": 3,
+      "explain": "*while* + past continuous.",
+      "explain_ru": "*while* + past continuous."
+     },
+     {
+      "t": "choice",
+      "q": "Look both ways ___ you cross the road.",
+      "options": [
+       "before",
+       "after",
+       "while",
+       "until"
+      ],
+      "answer": 0,
+      "explain": "Look first.",
+      "explain_ru": "Сначала посмотреть."
+     },
+     {
+      "t": "typed",
+      "q": "After the film ___ (finish), we'll go for a pizza.",
+      "answers": [
+       "finishes",
+       "has finished"
+      ],
+      "explain": "No *will* after *after*.",
+      "explain_ru": "После *after* нет *will*."
+     },
+     {
+      "t": "typed",
+      "q": "I was so tired that I fell asleep as ___ as I lay down.",
+      "answers": [
+       "soon"
+      ],
+      "explain": "*as soon as*.",
+      "explain_ru": "*as soon as*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We'll leave when the taxi will come.",
+      "answers": [
+       "We'll leave when the taxi comes.",
+       "We will leave when the taxi comes."
+      ],
+      "explain": "Present after *when*.",
+      "explain_ru": "После *when* настоящее."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She talked while the whole lesson.",
+      "answers": [
+       "She talked during the whole lesson.",
+       "She talked for the whole lesson.",
+       "She talked the whole lesson."
+      ],
+      "explain": "*during* + noun.",
+      "explain_ru": "*during* + существительное."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-although",
+   "title": "Although, Though and Even Though",
+   "title_ru": "Although, though и even though",
+   "desc": "Show contrast and surprise in one sentence.",
+   "desc_ru": "Показываем контраст и удивление в одном предложении.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "A surprising result",
+     "h_ru": "Неожиданный результат",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Although* means «хотя». One fact makes us expect something, but the opposite happens.",
+       "x_ru": "*Although* значит «хотя». Один факт заставляет ждать одного, а происходит другое."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Although* it was cold, he wasn't wearing a coat.",
+        "She passed the test *although* she hadn't studied."
+       ],
+       "tr": [
+        "Хотя было холодно, на нём не было пальто.",
+        "Она сдала тест, хотя не готовилась."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Three words, three styles",
+     "h_ru": "Три слова, три стиля",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "Style"
+       ],
+       "head_ru": [
+        "Слово",
+        "Стиль"
+       ],
+       "x": [
+        [
+         "*although*",
+         "neutral, good for writing"
+        ],
+        [
+         "*though*",
+         "everyday, speaking"
+        ],
+        [
+         "*even though*",
+         "stronger: «несмотря на то, что»"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*although*",
+         "нейтрально, хорошо для письма"
+        ],
+        [
+         "*though*",
+         "разговорно"
+        ],
+        [
+         "*even though*",
+         "сильнее: «несмотря на то, что»"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "After all three there is a *full sentence*: subject + verb.",
+       "x_ru": "После всех трёх идёт *полное предложение*: подлежащее + глагол."
+      }
+     ]
+    },
+    {
+     "h": "Though at the end",
+     "h_ru": "Though в конце",
+     "b": [
+      {
+       "t": "p",
+       "x": "In conversation *though* can stand at the end. It means «но, правда».",
+       "x_ru": "В разговоре *though* может стоять в конце. Значит «но, правда»."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The room was tiny. It was clean, *though*.",
+        "I didn't win. I had fun, *though*."
+       ],
+       "tr": [
+        "Комната была крошечной. Но чистой.",
+        "Я не выиграл. Правда, повеселился."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Never with but",
+     "h_ru": "Никогда с but",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian says «Хотя …, но …». English uses only *one* word: *Although* or *but*.",
+       "x_ru": "По-русски можно сказать «Хотя …, но …». В английском только *одно* слово: *Although* или *but*."
+      },
+      {
+       "t": "note",
+       "x": "Comma: *Although he's rich, he's not happy.* No comma when *although* is in the middle: *He's not happy although he's rich.*",
+       "x_ru": "Запятая: *Although he's rich, he's not happy.* Когда *although* в середине, запятая обычно не нужна: *He's not happy although he's rich.*"
+      }
+     ]
+    },
+    {
+     "h": "Even though or even if?",
+     "h_ru": "Even though или even if?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Even though* = it's a fact. *Even if* = maybe, we imagine it: *I'll go even if it rains* (perhaps it will rain, perhaps not).",
+       "x_ru": "*Even though* = это факт. *Even if* = возможно, представляем: *I'll go even if it rains* (может, дождь будет, а может, нет)."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Even though* my grandfather is 80, he rides a motorbike.",
+        "*Although* my grandmother worries, she's proud of him.",
+        "She never rides with him, *though*!"
+       ],
+       "tr": [
+        "Хотя моему дедушке 80, он ездит на мотоцикле.",
+        "Хотя бабушка волнуется, она им гордится.",
+        "Правда, она никогда с ним не ездит!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Although it was late, but we stayed.",
+         "Although it was late, we stayed.",
+         "Not *although* + *but*.",
+         "Не *although* + *but*."
+        ],
+        [
+         "Although the rain, we went out.",
+         "Although it was raining, we went out.",
+         "A full sentence after *although*.",
+         "После *although* полное предложение."
+        ],
+        [
+         "Even he was tired, he helped us.",
+         "Even though he was tired, he helped us.",
+         "*Even though*, not *even*.",
+         "*Even though*, а не *even*."
+        ],
+        [
+         "Although was tired, she smiled.",
+         "Although she was tired, she smiled.",
+         "You need a subject.",
+         "Нужно подлежащее."
+        ],
+        [
+         "I like it, but I won't buy it though it.",
+         "I like it. I won't buy it, though.",
+         "*though* stands last.",
+         "*though* стоит в конце."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*although / though / even though* + subject + verb.",
+        "No *but* in the same sentence.",
+        "*even though* is the strongest.",
+        "*…, though.* = «правда, но»."
+       ],
+       "x_ru": [
+        "*although / though / even though* + подлежащее + глагол.",
+        "Без *but* в том же предложении.",
+        "*even though* — самое сильное.",
+        "*…, though.* = «правда, но»."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-although-p1",
+     "title": "Practice 1: Contrast",
+     "title_ru": "Практика 1: Контраст",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ he's only five, he can read.",
+       "options": [
+        "Because",
+        "But",
+        "Although",
+        "So"
+       ],
+       "answer": 2,
+       "explain": "A surprise → *Although*.",
+       "explain_ru": "Удивление → *Although*."
+      },
+      {
+       "t": "choice",
+       "q": "She went swimming ___ the water was freezing.",
+       "options": [
+        "even though",
+        "even",
+        "because",
+        "so"
+       ],
+       "answer": 0,
+       "explain": "*even though* + sentence.",
+       "explain_ru": "*even though* + предложение."
+      },
+      {
+       "t": "choice",
+       "q": "Although the film was long, ___ .",
+       "options": [
+        "it wasn't boring",
+        "it was boring",
+        "so it was boring",
+        "but it wasn't boring"
+       ],
+       "answer": 0,
+       "explain": "No *but*, and a contrast.",
+       "explain_ru": "Без *but* и с контрастом."
+      },
+      {
+       "t": "choice",
+       "q": "The flat is expensive. I love the view, ___ .",
+       "options": [
+        "although",
+        "but",
+        "though",
+        "even though"
+       ],
+       "answer": 2,
+       "explain": "At the end → *though*.",
+       "explain_ru": "В конце → *though*."
+      },
+      {
+       "t": "choice",
+       "q": "I'll finish this race even ___ I have to walk! (maybe I'll have to)",
+       "options": [
+        "so",
+        "if",
+        "though",
+        "although"
+       ],
+       "answer": 1,
+       "explain": "Perhaps → *even if*.",
+       "explain_ru": "Возможно → *even if*."
+      },
+      {
+       "t": "typed",
+       "q": "Even ___ we were late, nobody was angry. (it's a fact)",
+       "answers": [
+        "though"
+       ],
+       "explain": "Fact → *even though*.",
+       "explain_ru": "Факт → *even though*."
+      },
+      {
+       "t": "typed",
+       "q": "___ I don't eat meat, I love the smell of a barbecue.",
+       "answers": [
+        "Although",
+        "Though",
+        "Even though"
+       ],
+       "explain": "Contrast.",
+       "explain_ru": "Контраст."
+      },
+      {
+       "t": "order",
+       "answer": "Although she was afraid she opened the door.",
+       "explain": "*Although* + sentence.",
+       "explain_ru": "*Although* + предложение."
+      }
+     ]
+    },
+    {
+     "id": "lw-although-p2",
+     "title": "Practice 2: Join and correct",
+     "title_ru": "Практика 2: Соединяем и исправляем",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Although he is short, but he plays basketball well.",
+       "answers": [
+        "Although he is short, he plays basketball well.",
+        "He is short, but he plays basketball well.",
+        "Although he's short, he plays basketball well."
+       ],
+       "explain": "One word only.",
+       "explain_ru": "Только одно слово."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Even I was full, I ate the cake.",
+       "answers": [
+        "Even though I was full, I ate the cake.",
+        "Although I was full, I ate the cake."
+       ],
+       "explain": "*Even though*.",
+       "explain_ru": "*Even though*."
+      },
+      {
+       "t": "typed",
+       "q": "Join with \"although\": He's a chef. He can't make tea! → ___ a chef, he can't make tea!",
+       "answers": [
+        "Although he's",
+        "Although he is"
+       ],
+       "explain": "*Although* + subject + verb.",
+       "explain_ru": "*Although* + подлежащее + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Change \"but\" to \"although\": It was raining, but they played. → They played ___ raining.",
+       "answers": [
+        "although it was"
+       ],
+       "explain": "*although* + the first fact.",
+       "explain_ru": "*although* + первый факт."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use because, although or though.\nA: How was the hotel?\nB: Lovely, ___ it was a bit noisy. We couldn't sleep ___ there was a disco downstairs.\nA: Oh no!\nB: The breakfast was great, ___ !",
+       "a": [
+        [
+         "although",
+         "though",
+         "even though"
+        ],
+        "because",
+        "though"
+       ],
+       "dlg": true,
+       "explain": "Contrast, reason, *though* at the end.",
+       "explain_ru": "Контраст, причина, *though* в конце."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Хотя было поздно, мы не устали.»",
+       "answers": [
+        "Although it was late, we weren't tired.",
+        "Though it was late, we weren't tired.",
+        "Even though it was late, we weren't tired.",
+        "Although it was late, we were not tired.",
+        "We weren't tired although it was late.",
+        "We weren't tired even though it was late.",
+        "Although it was late we weren't tired."
+       ],
+       "ai": true,
+       "explain": "No *but*.",
+       "explain_ru": "Без *but*."
+      },
+      {
+       "t": "write",
+       "q": "Write five surprising sentences about yourself, your family or your town. Use although, though (once at the end) and even though.",
+       "model": "Although I live near the sea, I can't swim. My sister loves horror films even though she can't sleep after them. Our town is small. It has three cinemas, though. Although my dad is a dentist, he eats a lot of sweets. I still have my first toy even though it has no ears.",
+       "explain": "Check: no *but* with *although*.",
+       "explain_ru": "Проверьте: нет *but* с *although*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ it was sunny, it wasn't warm.",
+      "options": [
+       "So",
+       "Because",
+       "Despite",
+       "Although"
+      ],
+      "answer": 3,
+      "explain": "*Although* + sentence.",
+      "explain_ru": "*Although* + предложение."
+     },
+     {
+      "t": "choice",
+      "q": "He didn't say sorry ___ he was wrong.",
+      "options": [
+       "even",
+       "so",
+       "because of",
+       "even though"
+      ],
+      "answer": 3,
+      "explain": "Fact, surprise.",
+      "explain_ru": "Факт, удивление."
+     },
+     {
+      "t": "choice",
+      "q": "Although I called him three times, ___ .",
+      "options": [
+       "so he didn't answer",
+       "he answered at once",
+       "but he didn't answer",
+       "he didn't answer"
+      ],
+      "answer": 3,
+      "explain": "Contrast without *but*.",
+      "explain_ru": "Контраст без *but*."
+     },
+     {
+      "t": "choice",
+      "q": "The exam was hard. I passed, ___ .",
+      "options": [
+       "even",
+       "though",
+       "even though",
+       "although"
+      ],
+      "answer": 1,
+      "explain": "At the end → *though*.",
+      "explain_ru": "В конце → *though*."
+     },
+     {
+      "t": "typed",
+      "q": "I still love him even ___ he makes me angry every day.",
+      "answers": [
+       "though"
+      ],
+      "explain": "Fact.",
+      "explain_ru": "Факт."
+     },
+     {
+      "t": "typed",
+      "q": "Join with \"although\": She's rich. She lives in one room. → Although ___ , she lives in one room.",
+      "answers": [
+       "she's rich",
+       "she is rich"
+      ],
+      "explain": "Subject + verb.",
+      "explain_ru": "Подлежащее + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Although the noise, the baby slept.",
+      "answers": [
+       "Although it was noisy, the baby slept.",
+       "Although there was noise, the baby slept.",
+       "Although there was a lot of noise, the baby slept.",
+       "Despite the noise, the baby slept.",
+       "In spite of the noise, the baby slept."
+      ],
+      "explain": "*although* + sentence.",
+      "explain_ru": "*although* + предложение."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Though I was angry, but I smiled.",
+      "answers": [
+       "Though I was angry, I smiled.",
+       "I was angry, but I smiled.",
+       "Although I was angry, I smiled."
+      ],
+      "explain": "One word only.",
+      "explain_ru": "Только одно слово."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-because-of",
+   "title": "Because vs Because Of",
+   "title_ru": "Because и because of",
+   "desc": "Learn what comes after because and what comes after because of.",
+   "desc_ru": "Что стоит после because, а что — после because of.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "One meaning, two patterns",
+     "h_ru": "Одно значение, две модели",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "because + sentence",
+        "because of + noun"
+       ],
+       "head_ru": [
+        "because + предложение",
+        "because of + существительное"
+       ],
+       "x": [
+        [
+         "*because it was raining*",
+         "*because of the rain*"
+        ],
+        [
+         "*because he was ill*",
+         "*because of his illness*"
+        ],
+        [
+         "*because the traffic was bad*",
+         "*because of the bad traffic*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*because it was raining*",
+         "*because of the rain*"
+        ],
+        [
+         "*because he was ill*",
+         "*because of his illness*"
+        ],
+        [
+         "*because the traffic was bad*",
+         "*because of the bad traffic*"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "We stopped *because the road was icy*.",
+        "We stopped *because of the ice*."
+       ],
+       "tr": [
+        "Мы остановились, потому что дорога обледенела.",
+        "Мы остановились из-за льда."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to choose",
+     "h_ru": "Как выбрать",
+     "b": [
+      {
+       "t": "p",
+       "x": "Look for a *verb*. If there is a subject and a verb after the gap, use *because*. If there is only a noun or a pronoun, use *because of*.",
+       "x_ru": "Ищите *глагол*. Если после пропуска есть подлежащее и глагол, нужен *because*. Если только существительное или местоимение — *because of*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I came back *because of you*.",
+        "I came back *because you asked* me."
+       ],
+       "tr": [
+        "Я вернулся из-за тебя.",
+        "Я вернулся, потому что ты попросил."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Russian helps: «потому что» = *because*, «из-за» = *because of*.",
+       "x_ru": "Русский помогает: «потому что» = *because*, «из-за» = *because of*."
+      }
+     ]
+    },
+    {
+     "h": "From a sentence to a noun",
+     "h_ru": "Из предложения в существительное",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "it was hot → the heat",
+        "he was late → his late arrival",
+        "she was afraid → her fear",
+        "it was dark → the darkness",
+        "it was noisy → the noise",
+        "it was foggy → the fog"
+       ],
+       "tr": [
+        "жара",
+        "опоздание",
+        "страх",
+        "темнота",
+        "шум",
+        "туман"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Other words for reason",
+     "h_ru": "Другие слова о причине",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*As* and *since* + sentence: *Since you're here, help me!*",
+        "*Due to* + noun, more formal: *closed due to illness*.",
+        "*That's why* + result: *I overslept. That's why I'm late.*"
+       ],
+       "x_ru": [
+        "*As* и *since* + предложение: *Since you're here, help me!*",
+        "*Due to* + существительное, формальнее: *closed due to illness*.",
+        "*That's why* + результат: *I overslept. That's why I'm late.*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Our flight was cancelled *because of* a volcano.",
+        "We were happy *because* we got one more day by the sea.",
+        "My boss wasn't happy *because of* that, though!"
+       ],
+       "tr": [
+        "Наш рейс отменили из-за вулкана.",
+        "Мы обрадовались, потому что получили ещё один день на море.",
+        "А вот мой начальник из-за этого не обрадовался!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "because of it was late",
+         "because it was late",
+         "A verb → *because*.",
+         "Есть глагол → *because*."
+        ],
+        [
+         "because the snow, we stayed",
+         "because of the snow, we stayed",
+         "A noun → *because of*.",
+         "Существительное → *because of*."
+        ],
+        [
+         "It happened because me.",
+         "It happened because of me.",
+         "A pronoun → *because of*.",
+         "Местоимение → *because of*."
+        ],
+        [
+         "because of I'm shy",
+         "because I'm shy",
+         "Subject + verb → *because*.",
+         "Подлежащее + глагол → *because*."
+        ],
+        [
+         "I overslept. That's because I'm late.",
+         "I overslept. That's why I'm late.",
+         "Result → *that's why*.",
+         "Результат → *that's why*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*because* + subject + verb.",
+        "*because of* + noun / pronoun.",
+        "«потому что» = *because*, «из-за» = *because of*.",
+        "*that's why* + result."
+       ],
+       "x_ru": [
+        "*because* + подлежащее + глагол.",
+        "*because of* + существительное / местоимение.",
+        "«потому что» = *because*, «из-за» = *because of*.",
+        "*that's why* + результат."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-because-of-p1",
+     "title": "Practice 1: Because or because of?",
+     "title_ru": "Практика 1: Because или because of?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The match was stopped ___ the fog.",
+       "answers": [
+        "because of",
+        "due to",
+        "owing to"
+       ],
+       "explain": "A noun → *because of*.",
+       "explain_ru": "Существительное → *because of*."
+      },
+      {
+       "t": "typed",
+       "q": "I didn't buy it ___ it was too small.",
+       "answers": [
+        "because",
+        "as",
+        "since"
+       ],
+       "explain": "A verb → *because*.",
+       "explain_ru": "Есть глагол → *because*."
+      },
+      {
+       "t": "typed",
+       "q": "She moved to Canada ___ her job.",
+       "answers": [
+        "because of",
+        "due to"
+       ],
+       "explain": "A noun.",
+       "explain_ru": "Существительное."
+      },
+      {
+       "t": "choice",
+       "q": "He couldn't see well ___ the sun was in his eyes.",
+       "options": [
+        "that's why",
+        "due to",
+        "because of",
+        "because"
+       ],
+       "answer": 3,
+       "explain": "*the sun was* → verb.",
+       "explain_ru": "*the sun was* → глагол."
+      },
+      {
+       "t": "choice",
+       "q": "We're late because of ___ !",
+       "options": [
+        "you are slow",
+        "you slept",
+        "you",
+        "your are"
+       ],
+       "answer": 2,
+       "explain": "Pronoun after *of*.",
+       "explain_ru": "После *of* местоимение."
+      },
+      {
+       "t": "choice",
+       "q": "I forgot my keys. ___ I'm sitting on the stairs.",
+       "options": [
+        "That's because",
+        "Because",
+        "Because of",
+        "That's why"
+       ],
+       "answer": 3,
+       "explain": "Result.",
+       "explain_ru": "Результат."
+      },
+      {
+       "t": "choice",
+       "q": "___ it's your birthday, you can choose the film.",
+       "options": [
+        "Since",
+        "Because of",
+        "Due to",
+        "That's why"
+       ],
+       "answer": 0,
+       "explain": "*Since* + sentence.",
+       "explain_ru": "*Since* + предложение."
+      },
+      {
+       "t": "order",
+       "answer": "The school was closed because of a broken heater.",
+       "explain": "*because of* + noun.",
+       "explain_ru": "*because of* + существительное."
+      }
+     ]
+    },
+    {
+     "id": "lw-because-of-p2",
+     "title": "Practice 2: Change it",
+     "title_ru": "Практика 2: Меняем",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Change: \"because it was hot\" → because of the ___",
+       "answers": [
+        "heat",
+        "hot weather"
+       ],
+       "explain": "*the heat*.",
+       "explain_ru": "*the heat*."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"because of the noise\" → because it was ___",
+       "answers": [
+        "noisy",
+        "loud"
+       ],
+       "explain": "*it was noisy*.",
+       "explain_ru": "*it was noisy*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I can't sleep because the mosquitoes.",
+       "answers": [
+        "I can't sleep because of the mosquitoes."
+       ],
+       "explain": "Noun → *because of*.",
+       "explain_ru": "Существительное → *because of*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He stayed at home because of he had a cold.",
+       "answers": [
+        "He stayed at home because he had a cold.",
+        "He stayed at home because of a cold.",
+        "He stayed at home because of his cold."
+       ],
+       "explain": "Verb → *because*.",
+       "explain_ru": "Глагол → *because*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the message with because, because of or that's why.\nSorry I missed your party! I couldn't come ___ my little brother. He was crying ___ he had toothache, and our parents were out. ___ I didn't answer your calls.",
+       "a": [
+        "because of",
+        "because",
+        "That's why"
+       ],
+       "explain": "Noun, sentence, result.",
+       "explain_ru": "Существительное, предложение, результат."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мы остались дома из-за дождя.»",
+       "answers": [
+        "We stayed at home because of the rain.",
+        "We stayed home because of the rain.",
+        "Because of the rain, we stayed at home.",
+        "Because of the rain we stayed at home.",
+        "Because of the rain, we stayed home.",
+        "We stayed at home because of rain."
+       ],
+       "ai": true,
+       "explain": "«Из-за» = *because of*.",
+       "explain_ru": "«Из-за» = *because of*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about things that went wrong and why. Use because, because of (twice), since and that's why.",
+       "model": "I was late yesterday because of the traffic. I didn't do well in the test because I was tired. Since my phone was dead, I couldn't call anyone. We lost the match because of me. I forgot my umbrella. That's why my shoes are wet.",
+       "explain": "Check: *because of* + noun.",
+       "explain_ru": "Проверьте: *because of* + существительное."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The picnic was moved inside ___ the wasps.",
+      "options": [
+       "that's why",
+       "since",
+       "because",
+       "because of"
+      ],
+      "answer": 3,
+      "explain": "Noun.",
+      "explain_ru": "Существительное."
+     },
+     {
+      "t": "choice",
+      "q": "I love winter ___ I love skating.",
+      "options": [
+       "due to",
+       "because of",
+       "because",
+       "that's why"
+      ],
+      "answer": 2,
+      "explain": "Verb.",
+      "explain_ru": "Глагол."
+     },
+     {
+      "t": "choice",
+      "q": "The train is delayed ___ snow on the line.",
+      "options": [
+       "due to",
+       "since",
+       "because",
+       "as"
+      ],
+      "answer": 0,
+      "explain": "*due to* + noun.",
+      "explain_ru": "*due to* + существительное."
+     },
+     {
+      "t": "choice",
+      "q": "I ate too much. ___ I feel ill.",
+      "options": [
+       "That's why",
+       "Because",
+       "Since",
+       "Because of"
+      ],
+      "answer": 0,
+      "explain": "Result.",
+      "explain_ru": "Результат."
+     },
+     {
+      "t": "typed",
+      "q": "They cancelled the trip because ___ his illness.",
+      "answers": [
+       "of"
+      ],
+      "explain": "*because of* + noun.",
+      "explain_ru": "*because of* + существительное."
+     },
+     {
+      "t": "typed",
+      "q": "She's famous because ___ her voice.",
+      "answers": [
+       "of"
+      ],
+      "explain": "*because of* + noun.",
+      "explain_ru": "*because of* + существительное."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We went inside because of it got dark.",
+      "answers": [
+       "We went inside because it got dark."
+      ],
+      "explain": "Verb → *because*.",
+      "explain_ru": "Глагол → *because*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'm tired because the long walk.",
+      "answers": [
+       "I'm tired because of the long walk.",
+       "I am tired because of the long walk."
+      ],
+      "explain": "Noun → *because of*.",
+      "explain_ru": "Существительное → *because of*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-despite",
+   "title": "Despite and In Spite Of",
+   "title_ru": "Despite и in spite of",
+   "desc": "Show contrast with a noun or an -ing form.",
+   "desc_ru": "Показываем контраст с существительным или формой на -ing.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "«Несмотря на»",
+     "h_ru": "«Несмотря на»",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Despite* and *in spite of* mean the same: «несмотря на». After them comes a *noun*, a *pronoun* or *-ing*.",
+       "x_ru": "*Despite* и *in spite of* значат одно и то же: «несмотря на». После них — *существительное*, *местоимение* или *-ing*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Despite the snow*, the planes were on time.",
+        "*In spite of being* shy, she sang on stage.",
+        "It was dangerous. He did it *in spite of that*."
+       ],
+       "tr": [
+        "Несмотря на снег, самолёты летали по расписанию.",
+        "Несмотря на застенчивость, она пела на сцене.",
+        "Это было опасно. Он всё равно это сделал."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Despite, although, but",
+     "h_ru": "Despite, although, but",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "After it",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Что после",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*although*",
+         "subject + verb",
+         "*Although he was tired*, he helped."
+        ],
+        [
+         "*despite / in spite of*",
+         "noun or *-ing*",
+         "*Despite being tired*, he helped."
+        ],
+        [
+         "*but*",
+         "second sentence",
+         "He was tired, *but* he helped."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*although*",
+         "подлежащее + глагол",
+         "*Although he was tired*, he helped."
+        ],
+        [
+         "*despite / in spite of*",
+         "существительное или *-ing*",
+         "*Despite being tired*, he helped."
+        ],
+        [
+         "*but*",
+         "второе предложение",
+         "He was tired, *but* he helped."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Despite* is one word and has *no of*. *In spite of* is three words and always has *of*.",
+       "x_ru": "*Despite* — одно слово, *без of*. *In spite of* — три слова, всегда с *of*."
+      }
+     ]
+    },
+    {
+     "h": "How to change a sentence",
+     "h_ru": "Как переделать предложение",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "with a noun: *Although it was cold* → *Despite the cold*",
+        "with *-ing*, if the subject is the same: *Although she felt ill* → *Despite feeling ill*",
+        "with *the fact that* + sentence: *Despite the fact that it was cold*"
+       ],
+       "x_ru": [
+        "с существительным: *Although it was cold* → *Despite the cold*",
+        "с *-ing*, если подлежащее то же: *Although she felt ill* → *Despite feeling ill*",
+        "с *the fact that* + предложение: *Despite the fact that it was cold*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Despite* his fear of heights, Oleg climbed the tower.",
+        "*In spite of* the clouds, he saw the whole city.",
+        "*Despite* shaking like a leaf, he took ten photos!",
+        "He came down with a big smile, *in spite of* everything.",
+        "His friends clapped, *despite the fact that* they had waited for an hour."
+       ],
+       "tr": [
+        "Несмотря на страх высоты, Олег поднялся на башню.",
+        "Несмотря на облака, он увидел весь город.",
+        "Хотя он дрожал как лист, он сделал десять фото!",
+        "Несмотря ни на что, он спустился с широкой улыбкой.",
+        "Друзья аплодировали, хотя прождали целый час."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Despite of the rain",
+         "Despite the rain",
+         "*Despite* without *of*.",
+         "*Despite* без *of*."
+        ],
+        [
+         "In spite the rain",
+         "In spite of the rain",
+         "*In spite of*.",
+         "*In spite of*."
+        ],
+        [
+         "Despite it was late, he called.",
+         "Although it was late, he called.",
+         "A verb → *although*.",
+         "Есть глагол → *although*."
+        ],
+        [
+         "Despite be ill, she came.",
+         "Despite being ill, she came.",
+         "*Despite* + *-ing*.",
+         "*Despite* + *-ing*."
+        ],
+        [
+         "Despite the cold, but we swam.",
+         "Despite the cold, we swam.",
+         "No *but*.",
+         "Без *but*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*despite* = *in spite of* + noun / *-ing*.",
+        "No *of* after *despite*.",
+        "*although* + full sentence.",
+        "*despite the fact that* + sentence."
+       ],
+       "x_ru": [
+        "*despite* = *in spite of* + существительное / *-ing*.",
+        "После *despite* нет *of*.",
+        "*although* + полное предложение.",
+        "*despite the fact that* + предложение."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-despite-p1",
+     "title": "Practice 1: Despite or although?",
+     "title_ru": "Практика 1: Despite или although?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ the bad weather, the concert was full.",
+       "options": [
+        "Although",
+        "Despite",
+        "In spite",
+        "Despite of"
+       ],
+       "answer": 1,
+       "explain": "Noun → *Despite*.",
+       "explain_ru": "Существительное → *Despite*."
+      },
+      {
+       "t": "choice",
+       "q": "___ the weather was bad, the concert was full.",
+       "options": [
+        "Despite of",
+        "Despite",
+        "In spite of",
+        "Although"
+       ],
+       "answer": 3,
+       "explain": "Verb → *Although*.",
+       "explain_ru": "Глагол → *Although*."
+      },
+      {
+       "t": "choice",
+       "q": "He finished the marathon despite ___ his foot.",
+       "options": [
+        "he hurt",
+        "hurting",
+        "to hurt",
+        "hurt"
+       ],
+       "answer": 1,
+       "explain": "*despite* + *-ing*.",
+       "explain_ru": "*despite* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "In spite ___ my advice, he sold the house.",
+       "options": [
+        "–",
+        "to",
+        "of",
+        "for"
+       ],
+       "answer": 2,
+       "explain": "*in spite of*.",
+       "explain_ru": "*in spite of*."
+      },
+      {
+       "t": "typed",
+       "q": "___ her age, my great-grandmother dances every Friday. (one word)",
+       "answers": [
+        "Despite"
+       ],
+       "explain": "Noun → *Despite*.",
+       "explain_ru": "Существительное → *Despite*."
+      },
+      {
+       "t": "typed",
+       "q": "Despite not ___ (know) the language, he made many friends.",
+       "answers": [
+        "knowing"
+       ],
+       "explain": "*not* + *-ing*.",
+       "explain_ru": "*not* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "We had a good time in ___ of the terrible food.",
+       "answers": [
+        "spite"
+       ],
+       "explain": "*in spite of*.",
+       "explain_ru": "*in spite of*."
+      },
+      {
+       "t": "order",
+       "answer": "Despite losing the match they were smiling.",
+       "explain": "*Despite* + *-ing*.",
+       "explain_ru": "*Despite* + *-ing*."
+      }
+     ]
+    },
+    {
+     "id": "lw-despite-p2",
+     "title": "Practice 2: Change and correct",
+     "title_ru": "Практика 2: Меняем и исправляем",
+     "intro_ru": "Исправление ошибок, пропуски, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Despite of the high price, people buy it.",
+       "answers": [
+        "Despite the high price, people buy it.",
+        "In spite of the high price, people buy it."
+       ],
+       "explain": "No *of* after *despite*.",
+       "explain_ru": "После *despite* нет *of*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Despite he is young, he has a lot of experience.",
+       "answers": [
+        "Although he is young, he has a lot of experience.",
+        "Despite being young, he has a lot of experience.",
+        "Although he's young, he has a lot of experience.",
+        "Even though he is young, he has a lot of experience.",
+        "Despite the fact that he is young, he has a lot of experience."
+       ],
+       "explain": "Verb → *although*.",
+       "explain_ru": "Глагол → *although*."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"Although she had a broken arm, she played.\" → Despite ___ a broken arm, she played.",
+       "answers": [
+        "having"
+       ],
+       "explain": "*Despite* + *-ing*.",
+       "explain_ru": "*Despite* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"Although it was noisy, he slept.\" → In spite of the ___ , he slept.",
+       "answers": [
+        "noise"
+       ],
+       "explain": "*the noise*.",
+       "explain_ru": "*the noise*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with despite, although or because.\n___ the shop was tiny, it was always full. People came ___ the owner told wonderful stories. ___ earning very little, she never raised her prices.",
+       "a": [
+        [
+         "Although",
+         "Though",
+         "Even though"
+        ],
+        "because",
+        "Despite"
+       ],
+       "explain": "Sentence, reason, *-ing*.",
+       "explain_ru": "Предложение, причина, *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Несмотря на дождь, мы играли в футбол.»",
+       "answers": [
+        "Despite the rain, we played football.",
+        "In spite of the rain, we played football.",
+        "We played football despite the rain.",
+        "We played football in spite of the rain.",
+        "Despite the rain we played football.",
+        "Despite the rain, we were playing football.",
+        "Despite the rain, we played soccer."
+       ],
+       "ai": true,
+       "explain": "*despite the rain*.",
+       "explain_ru": "*despite the rain*."
+      },
+      {
+       "t": "write",
+       "q": "Write about a person who did something difficult (5 sentences). Use despite, in spite of and although.",
+       "model": "My aunt opened a café in spite of having very little money. Although everybody told her it was a bad idea, she didn't stop. Despite the cold winter, she painted the walls herself. Despite working sixteen hours a day, she always smiled. Today there is a queue every morning.",
+       "explain": "Check: *despite* + noun or *-ing*.",
+       "explain_ru": "Проверьте: *despite* + существительное или *-ing*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ his injury, he won the race.",
+      "options": [
+       "In spite of",
+       "Despite of",
+       "Although",
+       "In spite"
+      ],
+      "answer": 0,
+      "explain": "Noun.",
+      "explain_ru": "Существительное."
+     },
+     {
+      "t": "choice",
+      "q": "She didn't thank us ___ we had helped her.",
+      "options": [
+       "because of",
+       "in spite of",
+       "despite",
+       "although"
+      ],
+      "answer": 3,
+      "explain": "Verb.",
+      "explain_ru": "Глагол."
+     },
+     {
+      "t": "choice",
+      "q": "Despite ___ a map, we got lost.",
+      "options": [
+       "we had",
+       "had",
+       "having",
+       "have"
+      ],
+      "answer": 2,
+      "explain": "*-ing*.",
+      "explain_ru": "*-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "Despite the ___ that he lies, people like him.",
+      "options": [
+       "fact",
+       "thing",
+       "truth",
+       "reason"
+      ],
+      "answer": 0,
+      "explain": "*despite the fact that*.",
+      "explain_ru": "*despite the fact that*."
+     },
+     {
+      "t": "typed",
+      "q": "He went to work ___ spite of his headache.",
+      "answers": [
+       "in"
+      ],
+      "explain": "*in spite of*.",
+      "explain_ru": "*in spite of*."
+     },
+     {
+      "t": "typed",
+      "q": "___ eating three bowls of soup, he was still hungry. (one word)",
+      "answers": [
+       "Despite"
+      ],
+      "explain": "*Despite* + *-ing*.",
+      "explain_ru": "*Despite* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: In spite the late hour, the children weren't sleepy.",
+      "answers": [
+       "In spite of the late hour, the children weren't sleepy.",
+       "Despite the late hour, the children weren't sleepy."
+      ],
+      "explain": "*in spite of*.",
+      "explain_ru": "*in spite of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Despite the pain, but she kept running.",
+      "answers": [
+       "Despite the pain, she kept running."
+      ],
+      "explain": "No *but*.",
+      "explain_ru": "Без *but*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-so-such",
+   "title": "So … That and Such … That",
+   "title_ru": "So … that и such … that",
+   "desc": "Use so … that and such … that to show a strong result.",
+   "desc_ru": "Показываем сильный результат: so … that и such … that.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "So strong that something happens",
+     "h_ru": "Настолько, что…",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use this structure when a quality is so strong that it has a *result*.",
+       "x_ru": "Эта конструкция нужна, когда качество настолько сильное, что есть *результат*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The suitcase was *so heavy that* I couldn't lift it.",
+        "It was *such a heavy suitcase that* I couldn't lift it."
+       ],
+       "tr": [
+        "Чемодан был такой тяжёлый, что я не мог его поднять.",
+        "Это был такой тяжёлый чемодан, что я не мог его поднять."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The patterns",
+     "h_ru": "Модели",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*so* + adjective + *that*",
+         "*so quiet that* I heard my watch"
+        ],
+        [
+         "*so* + adverb + *that*",
+         "drove *so fast that* we screamed"
+        ],
+        [
+         "*so many / much / few / little* + noun + *that*",
+         "*so many* bags *that* we took two taxis"
+        ],
+        [
+         "*such a/an* + adjective + singular noun + *that*",
+         "*such a long queue that* we left"
+        ],
+        [
+         "*such* + adjective + plural / uncountable + *that*",
+         "*such cold water that* nobody swam"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*so* + прилагательное + *that*",
+         "*so quiet that* I heard my watch"
+        ],
+        [
+         "*so* + наречие + *that*",
+         "drove *so fast that* we screamed"
+        ],
+        [
+         "*so many / much / few / little* + существительное + *that*",
+         "*so many* bags *that* we took two taxis"
+        ],
+        [
+         "*such a/an* + прилагательное + ед. число + *that*",
+         "*such a long queue that* we left"
+        ],
+        [
+         "*such* + прилагательное + мн. число / неисчисляемое + *that*",
+         "*such cold water that* nobody swam"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Is there a noun after the adjective? Yes → *such*. No → *so*. But *many, much, few, little* always go with *so*.",
+       "x_ru": "После прилагательного есть существительное? Да → *such*. Нет → *so*. Но с *many, much, few, little* всегда *so*."
+      }
+     ]
+    },
+    {
+     "h": "Without that",
+     "h_ru": "Без that",
+     "b": [
+      {
+       "t": "p",
+       "x": "In speaking we often drop *that*: *I was so tired I couldn't speak.*",
+       "x_ru": "В речи *that* часто опускают: *I was so tired I couldn't speak.*"
+      }
+     ]
+    },
+    {
+     "h": "So that is different!",
+     "h_ru": "So that — это другое!",
+     "b": [
+      {
+       "t": "p",
+       "x": "*So … that* shows a *result*. *So that* (together) shows a *purpose*: *I whispered so that nobody could hear me* = чтобы.",
+       "x_ru": "*So … that* показывает *результат*. *So that* (вместе) показывает *цель*: *I whispered so that nobody could hear me* = чтобы."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The new teacher spoke *so quietly that* nobody understood him.",
+        "But he drew *such funny pictures that* we all laughed.",
+        "We asked *so many questions that* he forgot to give us homework!"
+       ],
+       "tr": [
+        "Новый учитель говорил так тихо, что никто его не понял.",
+        "Но он рисовал такие смешные картинки, что мы все смеялись.",
+        "Мы задали так много вопросов, что он забыл задать домашнее задание!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "It was so cold day that…",
+         "It was such a cold day that…",
+         "A noun → *such a*.",
+         "Существительное → *such a*."
+        ],
+        [
+         "He was such tired that he fell asleep.",
+         "He was so tired that he fell asleep.",
+         "No noun → *so*.",
+         "Нет существительного → *so*."
+        ],
+        [
+         "such many people that",
+         "so many people that",
+         "*so* + *many*.",
+         "*so* + *many*."
+        ],
+        [
+         "It was very hot that I drank a litre.",
+         "It was so hot that I drank a litre.",
+         "*so … that*, not *very … that*.",
+         "*so … that*, а не *very … that*."
+        ],
+        [
+         "such a bad weather that",
+         "such bad weather that",
+         "*weather* is uncountable.",
+         "*weather* неисчисляемое."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*so* + adjective / adverb + *that*.",
+        "*such (a)* + adjective + noun + *that*.",
+        "*so many / much* + noun + *that*.",
+        "*so that* = чтобы."
+       ],
+       "x_ru": [
+        "*so* + прилагательное / наречие + *that*.",
+        "*such (a)* + прилагательное + существительное + *that*.",
+        "*so many / much* + существительное + *that*.",
+        "*so that* = чтобы."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-so-such-p1",
+     "title": "Practice 1: So or such?",
+     "title_ru": "Практика 1: So или such?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The box was ___ small that nobody saw it.",
+       "answers": [
+        "so"
+       ],
+       "explain": "No noun → *so*.",
+       "explain_ru": "Нет существительного → *so*."
+      },
+      {
+       "t": "typed",
+       "q": "It was ___ a strong wind that trees fell.",
+       "answers": [
+        "such"
+       ],
+       "explain": "Noun → *such a*.",
+       "explain_ru": "Существительное → *such a*."
+      },
+      {
+       "t": "typed",
+       "q": "He told ___ many lies that nobody believes him now.",
+       "answers": [
+        "so"
+       ],
+       "explain": "*so many*.",
+       "explain_ru": "*so many*."
+      },
+      {
+       "t": "choice",
+       "q": "They were ___ that I bought two pairs.",
+       "options": [
+        "so comfortable shoes",
+        "very comfortable shoes",
+        "such comfortable shoes",
+        "such a comfortable shoes"
+       ],
+       "answer": 2,
+       "explain": "Plural → *such*, no *a*.",
+       "explain_ru": "Мн. число → *such* без *a*."
+      },
+      {
+       "t": "choice",
+       "q": "She sings so ___ that people cry.",
+       "options": [
+        "beautifully",
+        "beauty",
+        "a beautiful",
+        "beautiful songs"
+       ],
+       "answer": 0,
+       "explain": "*so* + adverb.",
+       "explain_ru": "*so* + наречие."
+      },
+      {
+       "t": "choice",
+       "q": "The coffee was so strong ___ I couldn't sleep.",
+       "options": [
+        "what",
+        "that",
+        "as",
+        "than"
+       ],
+       "answer": 1,
+       "explain": "*so … that*.",
+       "explain_ru": "*so … that*."
+      },
+      {
+       "t": "choice",
+       "q": "I wrote it down ___ I wouldn't forget.",
+       "options": [
+        "so that",
+        "so much that",
+        "such that",
+        "that so"
+       ],
+       "answer": 0,
+       "explain": "Purpose → *so that*.",
+       "explain_ru": "Цель → *so that*."
+      },
+      {
+       "t": "order",
+       "answer": "It was such a good book that I read it twice.",
+       "explain": "*such a* + noun + *that*.",
+       "explain_ru": "*such a* + существительное + *that*."
+      }
+     ]
+    },
+    {
+     "id": "lw-so-such-p2",
+     "title": "Practice 2: Join and change",
+     "title_ru": "Практика 2: Соединяем и меняем",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Join: The bag was cheap. I bought three. → The bag was ___ I bought three.",
+       "answers": [
+        "so cheap that",
+        "so cheap"
+       ],
+       "explain": "*so* + adjective + *that*.",
+       "explain_ru": "*so* + прилагательное + *that*."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"The test was so easy that…\" → It was ___ easy test that…",
+       "answers": [
+        "such an"
+       ],
+       "explain": "*such an* before a vowel sound.",
+       "explain_ru": "*such an* перед гласным звуком."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: It was so terrible film that we left.",
+       "answers": [
+        "It was such a terrible film that we left.",
+        "The film was so terrible that we left."
+       ],
+       "explain": "Noun → *such a*.",
+       "explain_ru": "Существительное → *such a*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The music was very loud that my ears hurt.",
+       "answers": [
+        "The music was so loud that my ears hurt.",
+        "The music was so loud my ears hurt."
+       ],
+       "explain": "*so … that*.",
+       "explain_ru": "*so … that*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story with so, such or such a.\nIt was ___ hot day that the chocolate in my bag melted. I was ___ angry that I threw it away. A dog ate it ___ quickly that I couldn't stop him! His owner had ___ kind eyes that I told her the truth.",
+       "a": [
+        "such a",
+        "so",
+        "so",
+        "such"
+       ],
+       "explain": "Noun, adjective, adverb, plural noun.",
+       "explain_ru": "Существительное, прилагательное, наречие, мн. число."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я так устал, что уснул в автобусе.»",
+       "answers": [
+        "I was so tired that I fell asleep on the bus.",
+        "I was so tired I fell asleep on the bus.",
+        "I was so tired that I fell asleep in the bus.",
+        "I got so tired that I fell asleep on the bus."
+       ],
+       "ai": true,
+       "explain": "*so tired that*.",
+       "explain_ru": "*so tired that*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences with strong results. Use so … that three times and such … that twice.",
+       "model": "My brother is so tall that he can't stand up in our attic. The film was so sad that everyone cried. I ate so much ice cream that my tongue went blue. It was such a windy day that my hat flew into the river. They are such noisy neighbours that we know all their secrets.",
+       "explain": "Check: noun → *such*.",
+       "explain_ru": "Проверьте: есть существительное → *such*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "It was ___ long film that I fell asleep.",
+      "options": [
+       "such a",
+       "so",
+       "such",
+       "so a"
+      ],
+      "answer": 0,
+      "explain": "Singular noun.",
+      "explain_ru": "Ед. число."
+     },
+     {
+      "t": "choice",
+      "q": "He had ___ little money that he walked home.",
+      "options": [
+       "so",
+       "such",
+       "such a",
+       "very"
+      ],
+      "answer": 0,
+      "explain": "*so little*.",
+      "explain_ru": "*so little*."
+     },
+     {
+      "t": "choice",
+      "q": "It was ___ bad news that nobody spoke.",
+      "options": [
+       "so",
+       "such",
+       "so a",
+       "such a"
+      ],
+      "answer": 1,
+      "explain": "*news* is uncountable.",
+      "explain_ru": "*news* неисчисляемое."
+     },
+     {
+      "t": "choice",
+      "q": "She was so nervous ___ her hands shook.",
+      "options": [
+       "than",
+       "so",
+       "what",
+       "that"
+      ],
+      "answer": 3,
+      "explain": "*so … that*.",
+      "explain_ru": "*so … that*."
+     },
+     {
+      "t": "typed",
+      "q": "The lift was ___ slow that we took the stairs.",
+      "answers": [
+       "so"
+      ],
+      "explain": "Adjective.",
+      "explain_ru": "Прилагательное."
+     },
+     {
+      "t": "typed",
+      "q": "They're ___ good friends that they share everything.",
+      "answers": [
+       "such"
+      ],
+      "explain": "Plural noun.",
+      "explain_ru": "Мн. число."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He is such clever that he finished in five minutes.",
+      "answers": [
+       "He is so clever that he finished in five minutes.",
+       "He's so clever that he finished in five minutes.",
+       "He is so clever he finished in five minutes."
+      ],
+      "explain": "No noun → *so*.",
+      "explain_ru": "Нет существительного → *so*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: There were such many people that we couldn't move.",
+      "answers": [
+       "There were so many people that we couldn't move.",
+       "There were so many people we couldn't move."
+      ],
+      "explain": "*so many*.",
+      "explain_ru": "*so many*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-contrast",
+   "title": "Contrast and Concession",
+   "title_ru": "Контраст и уступка",
+   "desc": "Use whereas, while, however, nevertheless and other words to contrast ideas.",
+   "desc_ru": "Whereas, while, however, nevertheless и другие слова для контраста.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Two kinds of words",
+     "h_ru": "Два вида слов",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some words join two ideas *inside one sentence*. Others link *two sentences*. Punctuation is different!",
+       "x_ru": "Одни слова соединяют мысли *внутри одного предложения*. Другие связывают *два предложения*. Пунктуация разная!"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Inside one sentence",
+        "Between two sentences"
+       ],
+       "head_ru": [
+        "Внутри предложения",
+        "Между предложениями"
+       ],
+       "x": [
+        [
+         "*whereas, while, although, but*",
+         "*However, Nevertheless, On the other hand, In contrast*"
+        ],
+        [
+         "Cats sleep a lot, *whereas* horses sleep very little.",
+         "Cats sleep a lot. *However*, horses sleep very little."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*whereas, while, although, but*",
+         "*However, Nevertheless, On the other hand, In contrast*"
+        ],
+        [
+         "Cats sleep a lot, *whereas* horses sleep very little.",
+         "Cats sleep a lot. *However*, horses sleep very little."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Whereas and while",
+     "h_ru": "Whereas и while",
+     "b": [
+      {
+       "t": "p",
+       "x": "They compare two *different* facts: «в то время как», «тогда как». *Whereas* is more formal.",
+       "x_ru": "Они сравнивают два *разных* факта: «в то время как», «тогда как». *Whereas* формальнее."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "My sister loves crowds, *while* I prefer quiet places.",
+        "In 1900 most people lived in villages, *whereas* today most live in cities."
+       ],
+       "tr": [
+        "Моя сестра любит толпу, а я предпочитаю тихие места.",
+        "В 1900 году большинство людей жило в деревнях, тогда как сегодня — в городах."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "However and nevertheless",
+     "h_ru": "However и nevertheless",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*However* = «однако». Put a full stop or a semicolon before it and a comma after it.",
+        "*Nevertheless* = «тем не менее»: a surprising result.",
+        "*However* can also stand in the middle: *This plan, however, is expensive.*"
+       ],
+       "x_ru": [
+        "*However* = «однако». Перед ним точка или точка с запятой, после него запятая.",
+        "*Nevertheless* = «тем не менее»: неожиданный результат.",
+        "*However* может стоять и в середине: *This plan, however, is expensive.*"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Wrong: *It was late, however we stayed.* Right: *It was late. However, we stayed.*",
+       "x_ru": "Неверно: *It was late, however we stayed.* Верно: *It was late. However, we stayed.*"
+      }
+     ]
+    },
+    {
+     "h": "More contrast",
+     "h_ru": "Ещё контраст",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "on the one hand",
+        "on the other hand",
+        "in contrast",
+        "on the contrary",
+        "yet",
+        "unlike"
+       ],
+       "tr": [
+        "с одной стороны",
+        "с другой стороны",
+        "напротив",
+        "наоборот",
+        "однако, и всё же",
+        "в отличие от"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Unlike* his father, he can't cook.",
+        "The work was hard, *yet* she enjoyed it."
+       ],
+       "tr": [
+        "В отличие от отца, он не умеет готовить.",
+        "Работа была трудной, и всё же ей нравилось."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Online lessons are cheap. *However*, they need discipline.",
+        "In class you can ask questions, *whereas* a video can't answer you.",
+        "*Nevertheless*, millions of people learn this way."
+       ],
+       "tr": [
+        "Онлайн-уроки дёшевы. Однако нужна дисциплина.",
+        "В классе можно задать вопрос, тогда как видео вам не ответит.",
+        "Тем не менее так учатся миллионы людей."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "It rained, however we went.",
+         "It rained. However, we went.",
+         "A new sentence + comma.",
+         "Новое предложение + запятая."
+        ],
+        [
+         "However it was late, we stayed.",
+         "Although it was late, we stayed.",
+         "*However* doesn't join two parts here.",
+         "*However* здесь не соединяет части."
+        ],
+        [
+         "Unlike to me, he sings.",
+         "Unlike me, he sings.",
+         "*unlike* without *to*.",
+         "*unlike* без *to*."
+        ],
+        [
+         "In the other hand, it's cheap.",
+         "On the other hand, it's cheap.",
+         "*On the other hand*.",
+         "*On the other hand*."
+        ],
+        [
+         "He was ill. Nevertheless he was ill, he came.",
+         "He was ill. Nevertheless, he came.",
+         "Comma, then the surprise.",
+         "Запятая, затем неожиданность."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*whereas / while* inside one sentence.",
+        "*However, / Nevertheless,* start a new one.",
+        "Comma after *However*.",
+        "*unlike* + noun."
+       ],
+       "x_ru": [
+        "*whereas / while* внутри предложения.",
+        "*However, / Nevertheless,* начинают новое.",
+        "После *However* запятая.",
+        "*unlike* + существительное."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-contrast-p1",
+     "title": "Practice 1: Choose the link",
+     "title_ru": "Практика 1: Выберите связку",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Tom is very tidy, ___ his brother never cleans his room.",
+       "options": [
+        "unlike",
+        "nevertheless",
+        "whereas",
+        "however"
+       ],
+       "answer": 2,
+       "explain": "One sentence, two different facts.",
+       "explain_ru": "Одно предложение, два разных факта."
+      },
+      {
+       "t": "choice",
+       "q": "The phone is beautiful. ___ , the battery is weak.",
+       "options": [
+        "While",
+        "However",
+        "Whereas",
+        "Although"
+       ],
+       "answer": 1,
+       "explain": "New sentence + comma.",
+       "explain_ru": "Новое предложение + запятая."
+      },
+      {
+       "t": "choice",
+       "q": "Everyone said it was impossible. ___ , she did it.",
+       "options": [
+        "Nevertheless",
+        "Unlike",
+        "In spite",
+        "Whereas"
+       ],
+       "answer": 0,
+       "explain": "«Тем не менее».",
+       "explain_ru": "«Тем не менее»."
+      },
+      {
+       "t": "choice",
+       "q": "___ penguins, eagles can fly.",
+       "options": [
+        "Despite of",
+        "Unlike",
+        "However",
+        "Whereas"
+       ],
+       "answer": 1,
+       "explain": "*Unlike* + noun.",
+       "explain_ru": "*Unlike* + существительное."
+      },
+      {
+       "t": "choice",
+       "q": "What is wrong here? \"I like it, however it's too big.\"",
+       "options": [
+        "It needs \"whereas\" at the beginning.",
+        "Nothing is wrong.",
+        "It needs a full stop before \"however\" and a comma after it.",
+        "It needs \"but\" after \"however\"."
+       ],
+       "answer": 2,
+       "explain": "Full stop before, comma after.",
+       "explain_ru": "Точка до, запятая после."
+      },
+      {
+       "t": "typed",
+       "q": "On the one hand, dogs are fun. On the ___ hand, they need a lot of time.",
+       "answers": [
+        "other"
+       ],
+       "explain": "*On the other hand*.",
+       "explain_ru": "*On the other hand*."
+      },
+      {
+       "t": "typed",
+       "q": "She likes tea, ___ I like coffee. (w…)",
+       "answers": [
+        "while",
+        "whereas"
+       ],
+       "explain": "Two different facts.",
+       "explain_ru": "Два разных факта."
+      },
+      {
+       "t": "order",
+       "answer": "Some people love change whereas others are afraid of it.",
+       "explain": "*whereas* in the middle.",
+       "explain_ru": "*whereas* в середине."
+      }
+     ]
+    },
+    {
+     "id": "lw-contrast-p2",
+     "title": "Practice 2: In an essay",
+     "title_ru": "Практика 2: В эссе",
+     "intro_ru": "Исправление ошибок, пропуски, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: However the idea is good, it costs too much.",
+       "answers": [
+        "Although the idea is good, it costs too much.",
+        "Though the idea is good, it costs too much.",
+        "Even though the idea is good, it costs too much.",
+        "The idea is good. However, it costs too much.",
+        "The idea is good, but it costs too much."
+       ],
+       "explain": "*However* can't join two parts like this.",
+       "explain_ru": "*However* не может так соединять две части."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Unlike to my parents, I grew up in a city.",
+       "answers": [
+        "Unlike my parents, I grew up in a city."
+       ],
+       "explain": "*unlike* without *to*.",
+       "explain_ru": "*unlike* без *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Change \"Although\" to a new sentence: \"Although the hotel was old, it was comfortable.\" → The hotel was old. ___ , it was comfortable. (N…)",
+       "answers": [
+        "Nevertheless",
+        "Nonetheless"
+       ],
+       "explain": "A surprising result.",
+       "explain_ru": "Неожиданный результат."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the paragraph with However, whereas, On the other hand or unlike.\nCity life has many advantages. ___ , it can be lonely. In my village everyone says hello, ___ in the city I don't know my neighbours. ___ , there is always something to do here: ___ a village, a city never sleeps.",
+       "a": [
+        [
+         "However",
+         "On the other hand"
+        ],
+        [
+         "whereas",
+         "while",
+         "but"
+        ],
+        [
+         "On the other hand",
+         "However"
+        ],
+        "unlike"
+       ],
+       "explain": "New sentence, one sentence, new sentence, noun.",
+       "explain_ru": "Новое предложение, внутри предложения, новое предложение, существительное."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я люблю море, а мой брат любит горы. (while)»",
+       "answers": [
+        "I love the sea, while my brother loves the mountains.",
+        "I like the sea, while my brother likes the mountains.",
+        "I love the sea while my brother loves the mountains.",
+        "I love the sea, while my brother loves mountains.",
+        "I like the sea while my brother likes the mountains.",
+        "I like the sea, while my brother likes mountains."
+       ],
+       "ai": true,
+       "explain": "*while* for two different facts.",
+       "explain_ru": "*while* для двух разных фактов."
+      },
+      {
+       "t": "write",
+       "q": "Compare two things in 5–6 sentences: books and films, summer and winter, or cats and dogs. Use whereas or while, However, unlike and On the other hand.",
+       "model": "Books take a long time to finish, whereas a film is over in two hours. Unlike a film, a book lets you imagine every face. However, films have music, which can make a scene unforgettable. Reading is a quiet hobby. On the other hand, you can watch a film with friends. I love both!",
+       "explain": "Check the punctuation around *However*.",
+       "explain_ru": "Проверьте пунктуацию вокруг *However*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "He's a famous actor. ___ , he takes the bus to work.",
+      "options": [
+       "Although",
+       "Unlike",
+       "Nevertheless",
+       "Whereas"
+      ],
+      "answer": 2,
+      "explain": "Surprise in a new sentence.",
+      "explain_ru": "Неожиданность в новом предложении."
+     },
+     {
+      "t": "choice",
+      "q": "My room is cold, ___ my sister's is always warm.",
+      "options": [
+       "nevertheless",
+       "despite",
+       "whereas",
+       "however"
+      ],
+      "answer": 2,
+      "explain": "Inside one sentence.",
+      "explain_ru": "Внутри предложения."
+     },
+     {
+      "t": "choice",
+      "q": "___ most teenagers, Vera doesn't use social media.",
+      "options": [
+       "Unlike",
+       "Whereas",
+       "While",
+       "However"
+      ],
+      "answer": 0,
+      "explain": "*Unlike* + noun.",
+      "explain_ru": "*Unlike* + существительное."
+     },
+     {
+      "t": "choice",
+      "q": "The job is badly paid, ___ he loves it.",
+      "options": [
+       "unlike",
+       "nevertheless,",
+       "yet",
+       "however,"
+      ],
+      "answer": 2,
+      "explain": "*yet* = but.",
+      "explain_ru": "*yet* = but."
+     },
+     {
+      "t": "typed",
+      "q": "This plan, ___ , has one problem. (= однако)",
+      "answers": [
+       "however"
+      ],
+      "explain": "*however* in the middle.",
+      "explain_ru": "*however* в середине."
+     },
+     {
+      "t": "typed",
+      "q": "___ the other hand, it might be dangerous.",
+      "answers": [
+       "On"
+      ],
+      "explain": "*On the other hand*.",
+      "explain_ru": "*On the other hand*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: However he was angry, he said nothing.",
+      "answers": [
+       "Although he was angry, he said nothing.",
+       "Though he was angry, he said nothing.",
+       "Even though he was angry, he said nothing.",
+       "He was angry. However, he said nothing."
+      ],
+      "explain": "Two parts of one sentence → *Although*.",
+      "explain_ru": "Две части предложения → *Although*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: In the one hand, it's fast.",
+      "answers": [
+       "On the one hand, it's fast.",
+       "On the one hand, it is fast."
+      ],
+      "explain": "*On the one hand*.",
+      "explain_ru": "*On the one hand*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-cause-result-purpose",
+   "title": "Cause, Result and Purpose",
+   "title_ru": "Причина, результат и цель",
+   "desc": "Use therefore, consequently, so that, in order to and other links.",
+   "desc_ru": "Therefore, consequently, so that, in order to и другие связки.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Result: therefore, consequently",
+     "h_ru": "Результат: therefore, consequently",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Therefore*, *consequently* and *as a result* are formal words for «поэтому», «следовательно». They usually start a *new sentence*, with a comma after them.",
+       "x_ru": "*Therefore*, *consequently* и *as a result* — формальные «поэтому», «следовательно». Обычно они начинают *новое предложение*, после них запятая."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Sales fell. *Therefore*, the shop closed.",
+        "Nobody watered the plants. *As a result*, they died."
+       ],
+       "tr": [
+        "Продажи упали. Поэтому магазин закрылся.",
+        "Никто не поливал цветы. В результате они погибли."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*So* joins two parts of one sentence: *Sales fell, so the shop closed.*",
+       "x_ru": "*So* соединяет две части одного предложения: *Sales fell, so the shop closed.*"
+      }
+     ]
+    },
+    {
+     "h": "Purpose: чтобы",
+     "h_ru": "Цель: чтобы",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*to* + verb",
+         "I called *to say* hello."
+        ],
+        [
+         "*in order to* + verb (formal)",
+         "We left early *in order to avoid* traffic."
+        ],
+        [
+         "*in order not to* + verb",
+         "He whispered *in order not to wake* her."
+        ],
+        [
+         "*so that* + subject + can / will / could / would",
+         "Speak up *so that everyone can hear* you."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*to* + глагол",
+         "I called *to say* hello."
+        ],
+        [
+         "*in order to* + глагол (формально)",
+         "We left early *in order to avoid* traffic."
+        ],
+        [
+         "*in order not to* + глагол",
+         "He whispered *in order not to wake* her."
+        ],
+        [
+         "*so that* + подлежащее + can / will / could / would",
+         "Speak up *so that everyone can hear* you."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "To or so that?",
+     "h_ru": "To или so that?",
+     "b": [
+      {
+       "t": "p",
+       "x": "If *the same person* does both things, use *to*. If there is *another subject*, use *so that*.",
+       "x_ru": "Если оба действия делает *один человек*, берите *to*. Если есть *другое подлежащее* — *so that*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I bought a map *to find* the way. (I bought, I find)",
+        "I drew a map *so that they could find* the way. (I drew, they find)"
+       ],
+       "tr": [
+        "Я купил карту, чтобы найти дорогу.",
+        "Я нарисовал карту, чтобы они нашли дорогу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Cause: lead to, result in",
+     "h_ru": "Причина: lead to, result in",
+     "b": [
+      {
+       "t": "p",
+       "x": "These verbs are great for essays: cause → result.",
+       "x_ru": "Эти глаголы отлично подходят для эссе: причина → результат."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Stress can *lead to* health problems.",
+        "The storm *resulted in* two deaths."
+       ],
+       "tr": [
+        "Стресс может привести к проблемам со здоровьем.",
+        "Буря привела к гибели двух человек."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The town built bike lanes *so that* children could ride safely.",
+        "*As a result*, fewer parents drive to school.",
+        "*Consequently*, the air is cleaner."
+       ],
+       "tr": [
+        "Город построил велодорожки, чтобы дети могли ездить безопасно.",
+        "В результате меньше родителей возят детей на машине.",
+        "Следовательно, воздух стал чище."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I came for to help you.",
+         "I came to help you.",
+         "«Чтобы» + verb = *to*.",
+         "«Чтобы» + глагол = *to*."
+        ],
+        [
+         "I came for help you.",
+         "I came to help you.",
+         "Not *for* + verb.",
+         "Не *for* + глагол."
+        ],
+        [
+         "He was ill, therefore he stayed.",
+         "He was ill. Therefore, he stayed.",
+         "New sentence + comma.",
+         "Новое предложение + запятая."
+        ],
+        [
+         "I spoke slowly to he understood.",
+         "I spoke slowly so that he understood.",
+         "Another subject → *so that*.",
+         "Другое подлежащее → *so that*."
+        ],
+        [
+         "It can lead to be ill.",
+         "It can lead to illness.",
+         "*lead to* + noun.",
+         "*lead to* + существительное."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*Therefore, / Consequently, / As a result,* + result.",
+        "*to / in order to* + verb.",
+        "*so that* + subject + *can / could*.",
+        "*lead to, result in* + noun."
+       ],
+       "x_ru": [
+        "*Therefore, / Consequently, / As a result,* + результат.",
+        "*to / in order to* + глагол.",
+        "*so that* + подлежащее + *can / could*.",
+        "*lead to, result in* + существительное."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-cause-result-purpose-p1",
+     "title": "Practice 1: Result or purpose?",
+     "title_ru": "Практика 1: Результат или цель?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "He went to the shop ___ some milk.",
+       "options": [
+        "to buy",
+        "for buy",
+        "for to buy",
+        "so that buy"
+       ],
+       "answer": 0,
+       "explain": "Purpose → *to* + verb.",
+       "explain_ru": "Цель → *to* + глагол."
+      },
+      {
+       "t": "choice",
+       "q": "The factory closed. ___ , 200 people lost their jobs.",
+       "options": [
+        "In order to",
+        "As a result",
+        "So that",
+        "Whereas"
+       ],
+       "answer": 1,
+       "explain": "Result.",
+       "explain_ru": "Результат."
+      },
+      {
+       "t": "choice",
+       "q": "I'll leave the light on ___ you can see the steps.",
+       "options": [
+        "therefore",
+        "in order to",
+        "so that",
+        "to"
+       ],
+       "answer": 2,
+       "explain": "Another subject.",
+       "explain_ru": "Другое подлежащее."
+      },
+      {
+       "t": "choice",
+       "q": "Lack of water can ___ headaches.",
+       "options": [
+        "lead to",
+        "cause to",
+        "lead",
+        "result"
+       ],
+       "answer": 0,
+       "explain": "*lead to* + noun.",
+       "explain_ru": "*lead to* + существительное."
+      },
+      {
+       "t": "choice",
+       "q": "He wore a hat in order ___ be recognised.",
+       "options": [
+        "don't",
+        "not to",
+        "to not that",
+        "that not"
+       ],
+       "answer": 1,
+       "explain": "*in order not to*.",
+       "explain_ru": "*in order not to*."
+      },
+      {
+       "t": "typed",
+       "q": "She saved money in ___ to travel.",
+       "answers": [
+        "order"
+       ],
+       "explain": "*in order to*.",
+       "explain_ru": "*in order to*."
+      },
+      {
+       "t": "typed",
+       "q": "The accident resulted ___ a long delay.",
+       "answers": [
+        "in"
+       ],
+       "explain": "*result in*.",
+       "explain_ru": "*result in*."
+      },
+      {
+       "t": "order",
+       "answer": "Write clearly so that the teacher can read it.",
+       "explain": "*so that* + subject + *can*.",
+       "explain_ru": "*so that* + подлежащее + *can*."
+      }
+     ]
+    },
+    {
+     "id": "lw-cause-result-purpose-p2",
+     "title": "Practice 2: In an essay",
+     "title_ru": "Практика 2: В эссе",
+     "intro_ru": "Исправление ошибок, выбор ответа, пропуски, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, gap-fill, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I am writing for ask about the course.",
+       "answers": [
+        "I am writing to ask about the course.",
+        "I'm writing to ask about the course.",
+        "I am writing in order to ask about the course."
+       ],
+       "explain": "*to* + verb.",
+       "explain_ru": "*to* + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We closed the door to the dog didn't run away.",
+       "answers": [
+        "We closed the door so that the dog didn't run away.",
+        "We closed the door so that the dog wouldn't run away.",
+        "We closed the door so that the dog couldn't run away.",
+        "We closed the door so the dog didn't run away.",
+        "We closed the door so the dog wouldn't run away."
+       ],
+       "explain": "Another subject → *so that*.",
+       "explain_ru": "Другое подлежащее → *so that*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is best for an essay?",
+       "options": [
+        "Prices rose consequently, people bought less.",
+        "Prices rose, consequently people bought less.",
+        "Prices rose. Consequently people, bought less.",
+        "Prices rose. Consequently, people bought less."
+       ],
+       "answer": 3,
+       "explain": "Full stop before, comma after.",
+       "explain_ru": "Точка до, запятая после."
+      },
+      {
+       "t": "typed",
+       "q": "Change: \"He studied hard because he wanted to get a place.\" → He studied hard in order ___ a place.",
+       "answers": [
+        "to get"
+       ],
+       "explain": "*in order to* + verb.",
+       "explain_ru": "*in order to* + глагол."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the paragraph with so that, to, Therefore or lead to.\nMany pupils sleep too little. This can ___ poor results at school. ___ , some schools now start at nine ___ students can sleep longer. Teachers also use this hour ___ plan their lessons.",
+       "a": [
+        "lead to",
+        [
+         "Therefore",
+         "Consequently",
+         "As a result"
+        ],
+        [
+         "so that",
+         "so"
+        ],
+        [
+         "to",
+         "in order to"
+        ]
+       ],
+       "explain": "Cause, result, purpose, purpose.",
+       "explain_ru": "Причина, результат, цель, цель."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я позвонил, чтобы спросить тебя о погоде.»",
+       "answers": [
+        "I called to ask you about the weather.",
+        "I phoned to ask you about the weather.",
+        "I called in order to ask you about the weather.",
+        "I rang to ask you about the weather.",
+        "I called you to ask about the weather.",
+        "I phoned you to ask about the weather."
+       ],
+       "ai": true,
+       "explain": "*to* + verb.",
+       "explain_ru": "*to* + глагол."
+      },
+      {
+       "t": "write",
+       "q": "Write a short paragraph (5–6 sentences) about a change at your school or in your town: why it happened and what the results were. Use so that, in order to, as a result and lead to.",
+       "model": "Last year our school opened a small garden in order to teach us about food. Every class got its own corner so that everyone could take part. At first nobody was interested. Then the first strawberries appeared. As a result, half the school now comes early. Working outside can lead to better marks, our teacher says.",
+       "explain": "Check: purpose or result?",
+       "explain_ru": "Проверьте: цель или результат?"
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "She's saving money ___ a boat.",
+      "options": [
+       "for to buy",
+       "to buy",
+       "so that buy",
+       "for buy"
+      ],
+      "answer": 1,
+      "explain": "Purpose.",
+      "explain_ru": "Цель."
+     },
+     {
+      "t": "choice",
+      "q": "I gave him my number ___ he could call me.",
+      "options": [
+       "therefore",
+       "to",
+       "in order to",
+       "so that"
+      ],
+      "answer": 3,
+      "explain": "Another subject.",
+      "explain_ru": "Другое подлежащее."
+     },
+     {
+      "t": "choice",
+      "q": "The bridge is unsafe. ___ , it has been closed.",
+      "options": [
+       "In order",
+       "Whereas",
+       "Therefore",
+       "So that"
+      ],
+      "answer": 2,
+      "explain": "Result.",
+      "explain_ru": "Результат."
+     },
+     {
+      "t": "choice",
+      "q": "Smoking can ___ serious illness.",
+      "options": [
+       "lead",
+       "result to",
+       "result in",
+       "lead in"
+      ],
+      "answer": 2,
+      "explain": "*result in*.",
+      "explain_ru": "*result in*."
+     },
+     {
+      "t": "typed",
+      "q": "He tiptoed in order ___ to wake the baby. (negative)",
+      "answers": [
+       "not"
+      ],
+      "explain": "*in order not to*.",
+      "explain_ru": "*in order not to*."
+     },
+     {
+      "t": "typed",
+      "q": "It rained for a month. As a ___ , the river flooded the town.",
+      "answers": [
+       "result",
+       "consequence"
+      ],
+      "explain": "*As a result*.",
+      "explain_ru": "*As a result*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I went to London for learn English.",
+      "answers": [
+       "I went to London to learn English.",
+       "I went to London in order to learn English."
+      ],
+      "explain": "*to* + verb.",
+      "explain_ru": "*to* + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He repeated the question to we could hear it.",
+      "answers": [
+       "He repeated the question so that we could hear it.",
+       "He repeated the question so we could hear it."
+      ],
+      "explain": "*so that*.",
+      "explain_ru": "*so that*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-cohesion",
+   "title": "Advanced Linking and Cohesion",
+   "title_ru": "Связность длинного текста",
+   "desc": "Organise complex arguments and longer texts.",
+   "desc_ru": "Организуем сложные аргументы и длинные тексты.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "What is cohesion?",
+     "h_ru": "Что такое связность?",
+     "b": [
+      {
+       "t": "p",
+       "x": "A good text is like a path: the reader always knows where to step next. Linking words are *road signs*. But too many signs make the road ugly!",
+       "x_ru": "Хороший текст похож на тропу: читатель всегда знает, куда идти дальше. Связки — это *дорожные знаки*. Но слишком много знаков портят дорогу!"
+      }
+     ]
+    },
+    {
+     "h": "Signs for an essay",
+     "h_ru": "Знаки для эссе",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Job",
+        "Expressions"
+       ],
+       "head_ru": [
+        "Задача",
+        "Выражения"
+       ],
+       "x": [
+        [
+         "order",
+         "*First of all, Secondly, Finally*"
+        ],
+        [
+         "adding",
+         "*Moreover, Furthermore, In addition*"
+        ],
+        [
+         "example",
+         "*For instance, such as, in particular*"
+        ],
+        [
+         "explaining",
+         "*In other words, that is*"
+        ],
+        [
+         "admitting",
+         "*Admittedly, It is true that … but*"
+        ],
+        [
+         "ending",
+         "*In conclusion, To sum up, Overall*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "порядок",
+         "*First of all, Secondly, Finally*"
+        ],
+        [
+         "добавление",
+         "*Moreover, Furthermore, In addition*"
+        ],
+        [
+         "пример",
+         "*For instance, such as, in particular*"
+        ],
+        [
+         "объяснение",
+         "*In other words, that is*"
+        ],
+        [
+         "признание",
+         "*Admittedly, It is true that … but*"
+        ],
+        [
+         "итог",
+         "*In conclusion, To sum up, Overall*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Other ways to connect",
+     "h_ru": "Другие способы связи",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*This / these* + a summary noun: *Many shops closed. This change hurt the town.*",
+        "*Synonyms*: teenagers → young people → this age group.",
+        "*From old to new*: start with something the reader already knows, then add the new fact."
+       ],
+       "x_ru": [
+        "*This / these* + обобщающее слово: *Many shops closed. This change hurt the town.*",
+        "*Синонимы*: teenagers → young people → this age group.",
+        "*От известного к новому*: начните с того, что читатель уже знает, затем добавьте новое."
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Scientists tested *a new vaccine*. *The vaccine* worked well. *This success* surprised everyone."
+       ],
+       "tr": [
+        "Учёные испытали новую вакцину. Она хорошо сработала. Этот успех удивил всех."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Don't overdo it",
+     "h_ru": "Не перестарайтесь",
+     "b": [
+      {
+       "t": "p",
+       "x": "One or two linking expressions in a paragraph are enough. If every sentence starts with *Moreover* or *Furthermore*, the text sounds like a machine.",
+       "x_ru": "Одной-двух связок в абзаце достаточно. Если каждое предложение начинается с *Moreover* или *Furthermore*, текст звучит как робот."
+      },
+      {
+       "t": "note",
+       "x": "Choose by *meaning*, not by beauty: *moreover* adds a new argument, *however* turns to the other side, *therefore* gives a result.",
+       "x_ru": "Выбирайте по *смыслу*, а не по красоте: *moreover* добавляет аргумент, *however* поворачивает в другую сторону, *therefore* даёт результат."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Admittedly*, living alone is not always easy.",
+        "*This freedom*, however, teaches you a lot: *for instance*, how to plan your money.",
+        "*Overall*, it is an experience every student should have."
+       ],
+       "tr": [
+        "Надо признать, жить одному не всегда легко.",
+        "Однако эта свобода многому учит: например, как планировать деньги.",
+        "В целом это опыт, который нужен каждому студенту."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Moreover, but it is cheap.",
+         "Moreover, it is cheap.",
+         "One link is enough.",
+         "Одной связки достаточно."
+        ],
+        [
+         "For example such as apples",
+         "such as apples",
+         "*For example* or *such as*.",
+         "*For example* или *such as*."
+        ],
+        [
+         "In conclusion, another problem is…",
+         "Another problem is…",
+         "No new ideas in the conclusion.",
+         "В заключении нет новых идей."
+        ],
+        [
+         "At last, I want to say…",
+         "Finally, I want to say…",
+         "*At last* = наконец-то!",
+         "*At last* = наконец-то!"
+        ],
+        [
+         "In the other words",
+         "In other words",
+         "No *the*.",
+         "Без *the*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Choose a link by its job.",
+        "*This* + noun is an elegant link.",
+        "One or two expressions in a paragraph.",
+        "*Finally*, not *at last*."
+       ],
+       "x_ru": [
+        "Выбирайте связку по её задаче.",
+        "*This* + существительное — изящная связь.",
+        "Одна-две связки в абзаце.",
+        "*Finally*, а не *at last*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "lw-cohesion-p1",
+     "title": "Practice 1: Choose the right sign",
+     "title_ru": "Практика 1: Выберите знак",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The plan is cheap. ___ , it is easy to carry out.",
+       "options": [
+        "In conclusion",
+        "In other words",
+        "However",
+        "Moreover"
+       ],
+       "answer": 3,
+       "explain": "One more argument.",
+       "explain_ru": "Ещё один аргумент."
+      },
+      {
+       "t": "choice",
+       "q": "He never finishes what he starts. ___ , he is lazy.",
+       "options": [
+        "In other words",
+        "Secondly",
+        "For instance",
+        "However"
+       ],
+       "answer": 0,
+       "explain": "Explaining the same idea.",
+       "explain_ru": "Объясняем ту же мысль."
+      },
+      {
+       "t": "choice",
+       "q": "Some animals, ___ bears, sleep all winter.",
+       "options": [
+        "such as",
+        "that is",
+        "in particular as",
+        "for instance as"
+       ],
+       "answer": 0,
+       "explain": "Example → *such as*.",
+       "explain_ru": "Пример → *such as*."
+      },
+      {
+       "t": "choice",
+       "q": "___ , I'd like to thank my teacher. (the last point)",
+       "options": [
+        "Finally",
+        "At last",
+        "In the end of",
+        "Lastly of all that"
+       ],
+       "answer": 0,
+       "explain": "The last point → *Finally*.",
+       "explain_ru": "Последний пункт → *Finally*."
+      },
+      {
+       "t": "choice",
+       "q": "___ , the system is not perfect, but it works.",
+       "options": [
+        "Admittedly",
+        "Therefore",
+        "Moreover",
+        "For instance"
+       ],
+       "answer": 0,
+       "explain": "Admitting a weak point.",
+       "explain_ru": "Признаём слабое место."
+      },
+      {
+       "t": "typed",
+       "q": "The number of bees is falling. ___ problem affects all of us. (This / It)",
+       "answers": [
+        "This"
+       ],
+       "explain": "*This* + noun.",
+       "explain_ru": "*This* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "To ___ up, there are three good reasons to say yes.",
+       "answers": [
+        "sum"
+       ],
+       "explain": "*To sum up*.",
+       "explain_ru": "*To sum up*."
+      },
+      {
+       "t": "order",
+       "answer": "In addition this method saves a lot of time.",
+       "explain": "*In addition* + sentence.",
+       "explain_ru": "*In addition* + предложение."
+      }
+     ]
+    },
+    {
+     "id": "lw-cohesion-p2",
+     "title": "Practice 2: Build a paragraph",
+     "title_ru": "Практика 2: Строим абзац",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which sentence continues best? \"Our town has closed two libraries.\"",
+       "options": [
+        "In conclusion, however, books.",
+        "Moreover, libraries.",
+        "This decision has made many people angry.",
+        "At last, we like reading."
+       ],
+       "answer": 2,
+       "explain": "*This* + noun links the ideas.",
+       "explain_ru": "*This* + существительное связывает мысли."
+      },
+      {
+       "t": "choice",
+       "q": "What's wrong here? \"Moreover, it is fast. Furthermore, it is cheap. In addition, it is new.\"",
+       "options": [
+        "Too few linking words",
+        "Wrong tense",
+        "No subject",
+        "Too many linking words"
+       ],
+       "answer": 3,
+       "explain": "One or two are enough.",
+       "explain_ru": "Одной-двух достаточно."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: In the other words, nobody agreed.",
+       "answers": [
+        "In other words, nobody agreed."
+       ],
+       "explain": "No *the*.",
+       "explain_ru": "Без *the*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: There are many sports, for example such as tennis and judo.",
+       "answers": [
+        "There are many sports, such as tennis and judo.",
+        "There are many sports, for example tennis and judo.",
+        "There are many sports, for example, tennis and judo."
+       ],
+       "explain": "Only one of them.",
+       "explain_ru": "Только одно из них."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the essay with First of all, Moreover, However, For instance or Overall.\nShould children have pets? ___ , a pet teaches responsibility. ___ , a dog must be walked even when it's raining. ___ , animals help lonely children. ___ , pets cost money, and not every family can pay for a vet. ___ , I believe the advantages are greater.",
+       "a": [
+        "First of all",
+        "For instance",
+        "Moreover",
+        "However",
+        "Overall"
+       ],
+       "explain": "Order, example, adding, other side, conclusion.",
+       "explain_ru": "Порядок, пример, добавление, другая сторона, итог."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Другими словами, мы опоздали.»",
+       "answers": [
+        "In other words, we were late.",
+        "In other words, we are late.",
+        "In other words we were late.",
+        "In other words, we're late."
+       ],
+       "ai": true,
+       "explain": "*In other words*.",
+       "explain_ru": "*In other words*."
+      },
+      {
+       "t": "write",
+       "q": "Write one essay paragraph (6–7 sentences): \"Is it better to study alone or with friends?\" Use three or four linking expressions and one \"This + noun\".",
+       "model": "Some students prefer to study alone, but I believe that studying with friends works better. First of all, friends can explain things in simple words. For instance, my classmate helped me understand fractions with a pizza. This support makes difficult subjects less scary. Admittedly, a group can lose time on jokes. However, a clear plan solves this problem. Overall, learning together is both more useful and more fun.",
+       "explain": "Check: is every link there for a reason?",
+       "explain_ru": "Проверьте: у каждой связки есть причина?"
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The museum is free. ___ , it is open late.",
+      "options": [
+       "In other words",
+       "Nevertheless",
+       "Furthermore",
+       "However"
+      ],
+      "answer": 2,
+      "explain": "One more plus.",
+      "explain_ru": "Ещё один плюс."
+     },
+     {
+      "t": "choice",
+      "q": "Many fruits, ___ , lemons, are full of vitamin C.",
+      "options": [
+       "overall",
+       "for instance",
+       "in other words",
+       "such as"
+      ],
+      "answer": 1,
+      "explain": "Commas on both sides → *for instance*.",
+      "explain_ru": "Запятые с двух сторон → *for instance*."
+     },
+     {
+      "t": "choice",
+      "q": "___ , the advantages are greater than the problems. (the last sentence of an essay)",
+      "options": [
+       "For instance",
+       "Overall",
+       "Secondly",
+       "Moreover but"
+      ],
+      "answer": 1,
+      "explain": "Conclusion.",
+      "explain_ru": "Итог."
+     },
+     {
+      "t": "choice",
+      "q": "Ticket prices doubled. ___ surprised many passengers.",
+      "options": [
+       "That increases",
+       "This increase",
+       "These increase",
+       "It increase"
+      ],
+      "answer": 1,
+      "explain": "*This* + noun.",
+      "explain_ru": "*This* + существительное."
+     },
+     {
+      "t": "typed",
+      "q": "In ___ to being fast, the train is very comfortable.",
+      "answers": [
+       "addition"
+      ],
+      "explain": "*In addition to*.",
+      "explain_ru": "*In addition to*."
+     },
+     {
+      "t": "typed",
+      "q": "First of ___ , let me introduce myself.",
+      "answers": [
+       "all"
+      ],
+      "explain": "*First of all*.",
+      "explain_ru": "*First of all*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: At last, my third reason is the price.",
+      "answers": [
+       "Finally, my third reason is the price.",
+       "Lastly, my third reason is the price."
+      ],
+      "explain": "*At last* = наконец-то.",
+      "explain_ru": "*At last* = наконец-то."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: In conclusion to, I agree with the author.",
+      "answers": [
+       "In conclusion, I agree with the author.",
+       "To conclude, I agree with the author."
+      ],
+      "explain": "*In conclusion,*.",
+      "explain_ru": "*In conclusion,*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "linking-words-test-1",
+   "kind": "test",
+   "title": "Test 1: Simple Connections",
+   "title_ru": "Тест 1: простые связи",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction and text completion.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок и текст с пропусками.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "lw-basic",
+    "lw-time",
+    "lw-although"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "I don't have time ___ money for a holiday.",
+     "options": [
+      "or",
+      "because",
+      "but",
+      "so"
+     ],
+     "answer": 0,
+     "explain": "Negative → *or*.",
+     "explain_ru": "Отрицание → *or*."
+    },
+    {
+     "t": "choice",
+     "q": "The bus was full, ___ we took a taxi.",
+     "options": [
+      "because",
+      "so",
+      "or",
+      "although"
+     ],
+     "answer": 1,
+     "explain": "Result.",
+     "explain_ru": "Результат."
+    },
+    {
+     "t": "choice",
+     "q": "Turn off the light ___ you leave.",
+     "options": [
+      "until",
+      "so",
+      "before",
+      "during"
+     ],
+     "answer": 2,
+     "explain": "First the light.",
+     "explain_ru": "Сначала свет."
+    },
+    {
+     "t": "choice",
+     "q": "Don't get off the bus ___ it stops.",
+     "options": [
+      "after that",
+      "while",
+      "until",
+      "as soon as"
+     ],
+     "answer": 2,
+     "explain": "«Пока не» → *until*.",
+     "explain_ru": "«Пока не» → *until*."
+    },
+    {
+     "t": "choice",
+     "q": "___ she's only twelve, she's already at university.",
+     "options": [
+      "As soon as",
+      "Because",
+      "Although",
+      "Until"
+     ],
+     "answer": 2,
+     "explain": "Surprise.",
+     "explain_ru": "Удивление."
+    },
+    {
+     "t": "choice",
+     "q": "I'll cook ___ you're doing your homework.",
+     "options": [
+      "until that",
+      "while",
+      "during",
+      "or"
+     ],
+     "answer": 1,
+     "explain": "Same time.",
+     "explain_ru": "Одновременно."
+    },
+    {
+     "t": "typed",
+     "q": "I'm wearing two jumpers ___ I'm cold.",
+     "answers": [
+      "because",
+      "as",
+      "since"
+     ],
+     "explain": "Reason.",
+     "explain_ru": "Причина."
+    },
+    {
+     "t": "typed",
+     "q": "When the lesson ___ (end) today, we'll go to the park.",
+     "answers": [
+      "ends"
+     ],
+     "explain": "No *will* after *when*.",
+     "explain_ru": "После *when* нет *will*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Because I was late, so I ran.",
+     "answers": [
+      "Because I was late, I ran.",
+      "I was late, so I ran."
+     ],
+     "explain": "One word only.",
+     "explain_ru": "Только одно слово."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Although he has a car, but he walks to work.",
+     "answers": [
+      "Although he has a car, he walks to work.",
+      "He has a car, but he walks to work."
+     ],
+     "explain": "One word only.",
+     "explain_ru": "Только одно слово."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nI wanted a dog for years, ___ my parents said no. I asked them again and again ___ they finally agreed! We went to the shelter, and ___ I saw Bim, I knew he was mine. ___ he's old and has only three legs, he's the happiest dog I know.",
+     "a": [
+      "but",
+      "until",
+      [
+       "when",
+       "as soon as"
+      ],
+      [
+       "Although",
+       "Though",
+       "Even though"
+      ]
+     ],
+     "explain": "Difference, up to that moment, time, surprise.",
+     "explain_ru": "Различие, до того момента, время, удивление."
+    }
+   ]
+  },
+  {
+   "id": "linking-words-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Linking Words So Far",
+   "title_ru": "Промежуточный экзамен: связки, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "lw-basic",
+    "lw-time",
+    "lw-although",
+    "lw-because-of",
+    "lw-despite",
+    "lw-so-such"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "He speaks French ___ he grew up in Paris.",
+     "options": [
+      "because",
+      "or",
+      "because of",
+      "so"
+     ],
+     "answer": 0,
+     "explain": "Verb → *because*.",
+     "explain_ru": "Глагол → *because*."
+    },
+    {
+     "t": "choice",
+     "q": "The road was blocked ___ a fallen tree.",
+     "options": [
+      "so",
+      "because",
+      "because of",
+      "although"
+     ],
+     "answer": 2,
+     "explain": "Noun.",
+     "explain_ru": "Существительное."
+    },
+    {
+     "t": "choice",
+     "q": "We'll start as soon as the guests ___ .",
+     "options": [
+      "are arrive",
+      "arrived",
+      "will arrive",
+      "arrive"
+     ],
+     "answer": 3,
+     "explain": "Present for the future.",
+     "explain_ru": "Настоящее вместо будущего."
+    },
+    {
+     "t": "choice",
+     "q": "___ being afraid of dogs, she got a puppy.",
+     "options": [
+      "Even though",
+      "Because",
+      "Despite",
+      "Although"
+     ],
+     "answer": 2,
+     "explain": "*Despite* + *-ing*.",
+     "explain_ru": "*Despite* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "___ he's afraid of dogs, he works at a shelter.",
+     "options": [
+      "Even though",
+      "Despite",
+      "So",
+      "In spite of"
+     ],
+     "answer": 0,
+     "explain": "Verb.",
+     "explain_ru": "Глагол."
+    },
+    {
+     "t": "choice",
+     "q": "They're ___ that everyone wants them.",
+     "options": [
+      "such a cute kittens",
+      "very cute kittens",
+      "such cute kittens",
+      "so cute kittens"
+     ],
+     "answer": 2,
+     "explain": "Plural noun → *such*.",
+     "explain_ru": "Мн. число → *such*."
+    },
+    {
+     "t": "choice",
+     "q": "It was dark, ___ I used my torch.",
+     "options": [
+      "until",
+      "because",
+      "so",
+      "or"
+     ],
+     "answer": 2,
+     "explain": "Result.",
+     "explain_ru": "Результат."
+    },
+    {
+     "t": "choice",
+     "q": "I left my jacket at home. ___ I'm cold.",
+     "options": [
+      "That's why",
+      "Because",
+      "Until",
+      "Although"
+     ],
+     "answer": 0,
+     "explain": "Result.",
+     "explain_ru": "Результат."
+    },
+    {
+     "t": "typed",
+     "q": "I won't go to sleep ___ you tell me the end of the story.",
+     "answers": [
+      "until",
+      "till",
+      "unless"
+     ],
+     "explain": "«Пока не» → *until*.",
+     "explain_ru": "«Пока не» → *until*."
+    },
+    {
+     "t": "typed",
+     "q": "The questions were ___ hard that nobody passed.",
+     "answers": [
+      "so"
+     ],
+     "explain": "Adjective.",
+     "explain_ru": "Прилагательное."
+    },
+    {
+     "t": "typed",
+     "q": "The soup was cold. It tasted good, ___ . (= but)",
+     "answers": [
+      "though"
+     ],
+     "explain": "At the end → *though*.",
+     "explain_ru": "В конце → *though*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Despite of the traffic, we arrived early.",
+     "answers": [
+      "Despite the traffic, we arrived early.",
+      "In spite of the traffic, we arrived early."
+     ],
+     "explain": "No *of*.",
+     "explain_ru": "Без *of*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I'll give you the book when I will see you.",
+     "answers": [
+      "I'll give you the book when I see you.",
+      "I will give you the book when I see you."
+     ],
+     "explain": "No *will* after *when*.",
+     "explain_ru": "После *when* нет *will*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Although it was expensive, but she bought it.",
+     "answers": [
+      "Although it was expensive, she bought it.",
+      "It was expensive, but she bought it."
+     ],
+     "explain": "One word only.",
+     "explain_ru": "Только одно слово."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nLast summer we went camping, ___ it wasn't a normal trip. ___ we were putting up the tent, a cow came and ate our bread! We were ___ surprised that we just stood there. ___ of the cow, we had nothing to eat ___ Dad caught a fish.",
+     "a": [
+      "but",
+      [
+       "While",
+       "When"
+      ],
+      "so",
+      "Because",
+      "until"
+     ],
+     "explain": "Difference, same time, *so … that*, reason + noun, «пока не».",
+     "explain_ru": "Различие, одновременно, *so … that*, причина + существительное, «пока не»."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Несмотря на холод, дети гуляли на улице.»",
+     "answers": [
+      "Despite the cold, the children played outside.",
+      "In spite of the cold, the children played outside.",
+      "Despite the cold, the children were playing outside.",
+      "Despite the cold, the children walked outside.",
+      "Despite the cold, the children were walking outside.",
+      "The children played outside despite the cold.",
+      "Despite the cold, the children were outside.",
+      "Despite the cold, the kids were playing outside.",
+      "Despite the cold, the kids played outside.",
+      "In spite of the cold, the children were playing outside.",
+      "In spite of the cold, the children were walking outside."
+     ],
+     "ai": true,
+     "explain": "*despite the cold*.",
+     "explain_ru": "*despite the cold*."
+    }
+   ]
+  },
+  {
+   "id": "linking-words-final",
+   "kind": "final",
+   "title": "Final Exam: Conjunctions and Linking Words",
+   "title_ru": "Итоговый экзамен: союзы и слова-связки",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 9",
+   "afterLabel_ru": "После мини-темы 9",
+   "note": "Recommended after all 9 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (9). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "You can pay now ___ later.",
+     "options": [
+      "so",
+      "or",
+      "because",
+      "but"
+     ],
+     "answer": 1,
+     "explain": "Choice.",
+     "explain_ru": "Выбор."
+    },
+    {
+     "t": "choice",
+     "q": "I couldn't open the door ___ my hands were full.",
+     "options": [
+      "because",
+      "because of",
+      "so",
+      "despite"
+     ],
+     "answer": 0,
+     "explain": "Verb.",
+     "explain_ru": "Глагол."
+    },
+    {
+     "t": "choice",
+     "q": "The garden is dry ___ the hot summer.",
+     "options": [
+      "because of",
+      "so that",
+      "since",
+      "because"
+     ],
+     "answer": 0,
+     "explain": "Noun.",
+     "explain_ru": "Существительное."
+    },
+    {
+     "t": "choice",
+     "q": "I'll be at the gate when you ___ .",
+     "options": [
+      "will be arriving",
+      "will arrive",
+      "arrive",
+      "arrived"
+     ],
+     "answer": 2,
+     "explain": "Present after *when*.",
+     "explain_ru": "После *when* настоящее."
+    },
+    {
+     "t": "choice",
+     "q": "Keep stirring ___ the sugar melts.",
+     "options": [
+      "until",
+      "before when",
+      "while",
+      "during"
+     ],
+     "answer": 0,
+     "explain": "«Пока не».",
+     "explain_ru": "«Пока не»."
+    },
+    {
+     "t": "choice",
+     "q": "___ I had a ticket, they didn't let me in.",
+     "options": [
+      "Despite",
+      "Although",
+      "In spite of",
+      "However"
+     ],
+     "answer": 1,
+     "explain": "*Although* + sentence.",
+     "explain_ru": "*Although* + предложение."
+    },
+    {
+     "t": "choice",
+     "q": "___ having a ticket, I couldn't get in.",
+     "options": [
+      "However",
+      "Despite",
+      "Although",
+      "Even though"
+     ],
+     "answer": 1,
+     "explain": "*Despite* + *-ing*.",
+     "explain_ru": "*Despite* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "It was ___ boring lecture that three people fell asleep.",
+     "options": [
+      "so a",
+      "such a",
+      "so",
+      "such"
+     ],
+     "answer": 1,
+     "explain": "Singular noun.",
+     "explain_ru": "Ед. число."
+    },
+    {
+     "t": "choice",
+     "q": "Girls learned to sew, ___ boys worked in the fields.",
+     "options": [
+      "unlike",
+      "whereas",
+      "however",
+      "nevertheless"
+     ],
+     "answer": 1,
+     "explain": "Inside one sentence.",
+     "explain_ru": "Внутри предложения."
+    },
+    {
+     "t": "choice",
+     "q": "The test was cancelled. ___ , nobody got a mark.",
+     "options": [
+      "Whereas",
+      "In order to",
+      "As a result",
+      "So that"
+     ],
+     "answer": 2,
+     "explain": "Result.",
+     "explain_ru": "Результат."
+    },
+    {
+     "t": "choice",
+     "q": "She turned off the music ___ we could talk.",
+     "options": [
+      "therefore",
+      "in order to",
+      "so that",
+      "to"
+     ],
+     "answer": 2,
+     "explain": "Another subject → *so that*.",
+     "explain_ru": "Другое подлежащее → *so that*."
+    },
+    {
+     "t": "choice",
+     "q": "He has no experience. ___ , he is ready to learn. (the other side)",
+     "options": [
+      "However",
+      "For instance",
+      "Therefore",
+      "Moreover"
+     ],
+     "answer": 0,
+     "explain": "The other side.",
+     "explain_ru": "Другая сторона."
+    },
+    {
+     "t": "typed",
+     "q": "They talked ___ the whole flight. (during / while)",
+     "answers": [
+      "during"
+     ],
+     "explain": "*during* + noun.",
+     "explain_ru": "*during* + существительное."
+    },
+    {
+     "t": "typed",
+     "q": "I had ___ much homework that I missed the party.",
+     "answers": [
+      "so"
+     ],
+     "explain": "*so much*.",
+     "explain_ru": "*so much*."
+    },
+    {
+     "t": "typed",
+     "q": "I came early in ___ to get a good seat.",
+     "answers": [
+      "order"
+     ],
+     "explain": "*in order to*.",
+     "explain_ru": "*in order to*."
+    },
+    {
+     "t": "typed",
+     "q": "___ his sister, Max hates carrots. (= he is different from her)",
+     "answers": [
+      "Unlike"
+     ],
+     "explain": "*Unlike* + noun.",
+     "explain_ru": "*Unlike* + существительное."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He failed because of he didn't study.",
+     "answers": [
+      "He failed because he didn't study."
+     ],
+     "explain": "Verb → *because*.",
+     "explain_ru": "Глагол → *because*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: However it was snowing, they were playing tennis.",
+     "answers": [
+      "Although it was snowing, they were playing tennis.",
+      "Though it was snowing, they were playing tennis.",
+      "Even though it was snowing, they were playing tennis.",
+      "It was snowing. However, they were playing tennis.",
+      "It was snowing, but they were playing tennis."
+     ],
+     "explain": "Two parts of one sentence → *Although*.",
+     "explain_ru": "Две части предложения → *Although*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We stopped for eat something.",
+     "answers": [
+      "We stopped to eat something.",
+      "We stopped in order to eat something."
+     ],
+     "explain": "*to* + verb.",
+     "explain_ru": "*to* + глагол."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Despite he lost, he was smiling.",
+     "answers": [
+      "Although he lost, he was smiling.",
+      "Despite losing, he was smiling.",
+      "Even though he lost, he was smiling.",
+      "Although he had lost, he was smiling.",
+      "Despite the fact that he lost, he was smiling."
+     ],
+     "explain": "Verb → *although*.",
+     "explain_ru": "Глагол → *although*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text. Use one word in each gap.\nFast food is popular ___ it is cheap and quick. ___ , doctors say that we eat too much of it. In ___ to being salty, it is full of sugar. Eating it every day can ___ to serious problems. I'm not saying \"never\", ___ : one burger a month is fine!",
+     "a": [
+      [
+       "because",
+       "as",
+       "since"
+      ],
+      [
+       "However",
+       "Nevertheless"
+      ],
+      "addition",
+      "lead",
+      [
+       "though",
+       "however"
+      ]
+     ],
+     "explain": "Reason, other side, adding, result, *though* at the end.",
+     "explain_ru": "Причина, другая сторона, добавление, результат, *though* в конце."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Было так темно, что мы ничего не видели.»",
+     "answers": [
+      "It was so dark that we couldn't see anything.",
+      "It was so dark we couldn't see anything.",
+      "It was so dark that we saw nothing.",
+      "It was so dark that we didn't see anything.",
+      "It was so dark that we could see nothing.",
+      "It was so dark that we could not see anything."
+     ],
+     "ai": true,
+     "explain": "*so dark that*.",
+     "explain_ru": "*so dark that*."
+    },
+    {
+     "t": "write",
+     "q": "Write an essay paragraph (7–8 sentences): \"Should school start later?\" Give two reasons, one argument from the other side and a conclusion. Use at least five different linking words.",
+     "model": "In my opinion, school should start at nine. First of all, teenagers need more sleep because their bodies are still growing. As a result of early lessons, many of them can't concentrate. Moreover, it's dangerous to walk to school in the dark. Admittedly, a later start is difficult for parents who go to work early. However, schools could open a breakfast club so that nobody has to wait outside. Overall, although the change isn't easy, it would be good for everyone.",
+     "explain": "Check: reason, contrast, result, purpose and conclusion.",
+     "explain_ru": "Проверьте: причина, контраст, результат, цель и итог."
+    }
+   ]
+  }
+ ]
+}

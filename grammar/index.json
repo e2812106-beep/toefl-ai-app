@@ -1065,6 +1065,130 @@
           "level": "C1"
         }
       ]
+    },
+    {
+      "id": "linking-words",
+      "title": "Conjunctions and Linking Words",
+      "title_ru": "Союзы и слова-связки",
+      "desc": "And, because, although, despite, so that, however and more.",
+      "desc_ru": "And, because, although, despite, so that, however и другие.",
+      "icon": "list",
+      "file": "grammar/linking-words.json",
+      "lessons": [
+        {
+          "id": "lw-basic",
+          "title": "Basic Conjunctions",
+          "title_ru": "Основные союзы",
+          "level": "A1"
+        },
+        {
+          "id": "lw-time",
+          "title": "Time Conjunctions",
+          "title_ru": "Союзы времени",
+          "level": "A2"
+        },
+        {
+          "id": "lw-although",
+          "title": "Although, Though and Even Though",
+          "title_ru": "Although, though и even though",
+          "level": "B1"
+        },
+        {
+          "id": "lw-because-of",
+          "title": "Because vs Because Of",
+          "title_ru": "Because и because of",
+          "level": "B1"
+        },
+        {
+          "id": "lw-despite",
+          "title": "Despite and In Spite Of",
+          "title_ru": "Despite и in spite of",
+          "level": "B1"
+        },
+        {
+          "id": "lw-so-such",
+          "title": "So … That and Such … That",
+          "title_ru": "So … that и such … that",
+          "level": "B1"
+        },
+        {
+          "id": "lw-contrast",
+          "title": "Contrast and Concession",
+          "title_ru": "Контраст и уступка",
+          "level": "B2"
+        },
+        {
+          "id": "lw-cause-result-purpose",
+          "title": "Cause, Result and Purpose",
+          "title_ru": "Причина, результат и цель",
+          "level": "B2"
+        },
+        {
+          "id": "lw-cohesion",
+          "title": "Advanced Linking and Cohesion",
+          "title_ru": "Связность длинного текста",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "id": "inversion-emphasis",
+      "title": "Inversion, Emphasis and Advanced Structures",
+      "title_ru": "Инверсия, эмфаза и сложные конструкции",
+      "desc": "Emphatic do, cleft sentences, inversion, fronting and ellipsis.",
+      "desc_ru": "Усилительное do, расщеплённые предложения, инверсия, вынос вперёд и эллипсис.",
+      "icon": "flame",
+      "file": "grammar/inversion-emphasis.json",
+      "lessons": [
+        {
+          "id": "inv-emphatic-do",
+          "title": "Emphatic Do",
+          "title_ru": "Усилительное do",
+          "level": "B1"
+        },
+        {
+          "id": "inv-so-neither",
+          "title": "So and Neither",
+          "title_ru": "So и neither",
+          "level": "B1"
+        },
+        {
+          "id": "inv-cleft",
+          "title": "Cleft Sentences",
+          "title_ru": "Расщеплённые предложения",
+          "level": "B2"
+        },
+        {
+          "id": "inv-negative",
+          "title": "Negative Inversion",
+          "title_ru": "Инверсия после отрицательных слов",
+          "level": "B2"
+        },
+        {
+          "id": "inv-advanced",
+          "title": "Advanced Inversion",
+          "title_ru": "Сложная инверсия",
+          "level": "B2–C1"
+        },
+        {
+          "id": "inv-conditionals",
+          "title": "Inversion in Conditionals",
+          "title_ru": "Инверсия в условных предложениях",
+          "level": "C1"
+        },
+        {
+          "id": "inv-fronting",
+          "title": "Fronting and Emphasis",
+          "title_ru": "Вынос вперёд и эмфаза",
+          "level": "C1"
+        },
+        {
+          "id": "inv-ellipsis",
+          "title": "Ellipsis and Substitution",
+          "title_ru": "Эллипсис и замена",
+          "level": "C1"
+        }
+      ]
     }
   ]
 }
