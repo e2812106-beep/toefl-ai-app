@@ -1,0 +1,4960 @@
+{
+ "version": 1,
+ "id": "articles",
+ "title": "Articles",
+ "title_ru": "Артикли",
+ "desc": "Learn when to use a, an, the or no article at all, from the first basics to formal writing.",
+ "desc_ru": "Когда нужны a, an, the или вообще никакого артикля: от самых основ до формального письма.",
+ "icon": "doc",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "A, An and The",
+   "title_ru": "A, an и the",
+   "desc": "The basic choice: one of many, or the one we both know.",
+   "desc_ru": "Основной выбор: один из многих или тот самый, известный обоим.",
+   "lessons": [
+    "a-an",
+    "the-article",
+    "a-an-vs-the"
+   ],
+   "assess": "articles-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "No Article, Names and Places",
+   "title_ru": "Без артикля, названия и места",
+   "desc": "When to leave the article out, and what happens with countries, rivers and buildings.",
+   "desc_ru": "Когда артикль не нужен и что происходит со странами, реками и зданиями.",
+   "lessons": [
+    "zero-article",
+    "articles-geography",
+    "articles-institutions"
+   ],
+   "assess": "articles-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Abstract Nouns and Advanced Use",
+   "title_ru": "Абстрактные существительные и сложные случаи",
+   "desc": "General ideas and specific cases, fixed phrases and formal writing.",
+   "desc_ru": "Общие идеи и конкретные случаи, устойчивые выражения и формальное письмо.",
+   "lessons": [
+    "articles-abstract",
+    "articles-advanced"
+   ],
+   "assess": "articles-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "a-an",
+   "title": "A and An",
+   "title_ru": "A и an",
+   "desc": "One of many: first mentions, jobs and how the sound decides between a and an.",
+   "desc_ru": "Один из многих: первое упоминание, профессии и как звук решает, a или an.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "What a / an means",
+     "h_ru": "Что значит a / an",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian has no articles, so this topic is new for you. Start with one idea: *a / an* means *one, any one, not a special one*. The listener doesn't know which one yet.",
+       "x_ru": "В русском нет артиклей, поэтому эта тема для вас новая. Начните с одной идеи: *a / an* значит *один, какой-то, любой*. Собеседник ещё не знает, какой именно."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I have *a* dog.",
+        "There is *a* café near my house.",
+        "Can I have *an* apple?"
+       ],
+       "tr": [
+        "У меня есть собака.",
+        "Рядом с моим домом есть (какое-то) кафе.",
+        "Можно мне яблоко?"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Use *a / an* only with *one thing that you can count*: *a book, an egg*. Never with a plural (*books*) and not with things we don't count (*water, music*).",
+       "x_ru": "*A / an* ставим только с *одним предметом, который можно посчитать*: *a book, an egg*. Не ставим с множественным числом (*books*) и с тем, что не считают (*water, music*)."
+      }
+     ]
+    },
+    {
+     "h": "A or an? Listen to the sound",
+     "h_ru": "A или an? Слушайте звук",
+     "b": [
+      {
+       "t": "p",
+       "x": "The choice depends on the *first sound* of the next word, not the first letter.",
+       "x_ru": "Выбор зависит от *первого звука* следующего слова, а не от первой буквы."
+      },
+      {
+       "t": "table",
+       "head": [
+        "a + consonant sound",
+        "an + vowel sound"
+       ],
+       "head_ru": [
+        "a + согласный звук",
+        "an + гласный звук"
+       ],
+       "x": [
+        [
+         "*a* car, *a* house, *a* table",
+         "*an* apple, *an* egg, *an* orange"
+        ],
+        [
+         "*a* university /juː/, *a* European /jʊ/ city",
+         "*an* umbrella /ʌ/, *an* uncle /ʌ/"
+        ],
+        [
+         "*a* one-way ticket /w/",
+         "*an* hour /aʊ/, *an* honest man /ɒ/ (silent h)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*a* car, *a* house, *a* table",
+         "*an* apple, *an* egg, *an* orange"
+        ],
+        [
+         "*a* university /juː/, *a* European /jʊ/ city",
+         "*an* umbrella /ʌ/, *an* uncle /ʌ/"
+        ],
+        [
+         "*a* one-way ticket /w/",
+         "*an* hour /aʊ/, *an* honest man /ɒ/ (h не читается)"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The next word may be an adjective: *an umbrella* but *a red umbrella*; *a story* but *an interesting story*.",
+       "x_ru": "Следующим словом может быть прилагательное: *an umbrella*, но *a red umbrella*; *a story*, но *an interesting story*."
+      }
+     ]
+    },
+    {
+     "h": "When to use a / an",
+     "h_ru": "Когда нужен a / an",
+     "b": [
+      {
+       "t": "eg",
+       "label": "The first time you mention something",
+       "label_ru": "Когда упоминаете что-то в первый раз",
+       "x": [
+        "I saw *a* fox in the park this morning."
+       ],
+       "tr": [
+        "Сегодня утром я видел в парке лису."
+       ]
+      },
+      {
+       "t": "eg",
+       "label": "What somebody or something is, and jobs",
+       "label_ru": "Кем или чем кто-то является, профессии",
+       "x": [
+        "My sister is *a* doctor.",
+        "It's *a* mistake."
+       ],
+       "tr": [
+        "Моя сестра врач.",
+        "Это ошибка."
+       ]
+      },
+      {
+       "t": "eg",
+       "label": "With the meaning \"every\"",
+       "label_ru": "Со значением «в, каждый»",
+       "x": [
+        "I run three times *a* week.",
+        "It costs two dollars *a* kilo."
+       ],
+       "tr": [
+        "Я бегаю три раза в неделю.",
+        "Это стоит два доллара за килограмм."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Also after *What…!* and *such*: *What a day! It's such a good film.*",
+       "x_ru": "А также после *What…!* и *such*: *What a day! It's such a good film.*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian we say «Он студент» with no extra words. In English both *is* and *a* are necessary: *He is a student*. If you see one countable noun without *a, the, my, this…*, something is probably missing.",
+       "x_ru": "По-русски мы говорим «Он студент» без лишних слов. По-английски нужны и *is*, и *a*: *He is a student*. Если вы видите одно исчисляемое существительное без *a, the, my, this…*, скорее всего, чего-то не хватает."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "My brother is engineer.",
+         "My brother is an engineer.",
+         "Jobs need *a / an*.",
+         "С профессиями нужен *a / an*."
+        ],
+        [
+         "She has a old car.",
+         "She has an old car.",
+         "*Old* starts with a vowel sound.",
+         "*Old* начинается с гласного звука."
+        ],
+        [
+         "I waited for a hour.",
+         "I waited for an hour.",
+         "The *h* in *hour* is silent.",
+         "В слове *hour* буква *h* не читается."
+        ],
+        [
+         "He studies at an university.",
+         "He studies at a university.",
+         "*University* starts with the sound /j/.",
+         "*University* начинается со звука /j/."
+        ],
+        [
+         "I have a two cats.",
+         "I have two cats.",
+         "No *a* with a plural.",
+         "С множественным числом *a* не ставим."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*a / an* = one, not a known one.",
+        "*a* before a consonant sound, *an* before a vowel sound.",
+        "First mention, jobs, *twice a day*.",
+        "Only with singular countable nouns."
+       ],
+       "x_ru": [
+        "*a / an* = один, пока неизвестный.",
+        "*a* перед согласным звуком, *an* перед гласным.",
+        "Первое упоминание, профессии, *twice a day*.",
+        "Только с исчисляемыми существительными в единственном числе."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "a-an-p1",
+     "title": "Practice 1: A or an",
+     "title_ru": "Практика 1: A или an",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "My dad is ___ actor.",
+       "options": [
+        "a",
+        "the one",
+        "an",
+        "two"
+       ],
+       "answer": 2,
+       "explain": "Vowel sound: *an actor*.",
+       "explain_ru": "Гласный звук: *an actor*."
+      },
+      {
+       "t": "choice",
+       "q": "It was ___ useful lesson.",
+       "options": [
+        "an",
+        "a",
+        "one an",
+        "two"
+       ],
+       "answer": 1,
+       "explain": "*Useful* starts with /j/ → *a*.",
+       "explain_ru": "*Useful* начинается с /j/ → *a*."
+      },
+      {
+       "t": "typed",
+       "q": "We'll be there in half ___ hour.",
+       "answers": [
+        "an"
+       ],
+       "explain": "*Hour*: the *h* is silent.",
+       "explain_ru": "*Hour*: *h* не читается."
+      },
+      {
+       "t": "typed",
+       "q": "She is wearing ___ blue dress.",
+       "answers": [
+        "a"
+       ],
+       "explain": "*Blue* starts with a consonant sound.",
+       "explain_ru": "*Blue* начинается с согласного звука."
+      },
+      {
+       "t": "typed",
+       "q": "That's ___ easy question.",
+       "answers": [
+        "an"
+       ],
+       "explain": "*Easy* starts with a vowel sound.",
+       "explain_ru": "*Easy* начинается с гласного звука."
+      },
+      {
+       "t": "choice",
+       "q": "Which phrase is correct?",
+       "options": [
+        "a European country",
+        "an European country",
+        "an big country",
+        "a old country"
+       ],
+       "answer": 0,
+       "explain": "*European* starts with /j/ → *a*.",
+       "explain_ru": "*European* начинается с /j/ → *a*."
+      },
+      {
+       "t": "choice",
+       "q": "I brush my teeth twice ___ day.",
+       "options": [
+        "a",
+        "one the",
+        "in",
+        "an"
+       ],
+       "answer": 0,
+       "explain": "*Twice a day* = every day.",
+       "explain_ru": "*Twice a day* = каждый день."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with a or an.\nI live in ___ small flat. I have ___ cat, ___ old piano and ___ orange sofa.",
+       "a": [
+        "a",
+        "a",
+        "an",
+        "an"
+       ],
+       "explain": "Look at the next word: *small, cat, old, orange*.",
+       "explain_ru": "Смотрите на следующее слово: *small, cat, old, orange*."
+      }
+     ]
+    },
+    {
+     "id": "a-an-p2",
+     "title": "Practice 2: Errors, dialogue and translation",
+     "title_ru": "Практика 2: Ошибки, диалог и перевод",
+     "intro_ru": "Исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Her mother is teacher.",
+       "answers": [
+        "Her mother is a teacher."
+       ],
+       "explain": "A job needs *a*.",
+       "explain_ru": "С профессией нужен *a*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I have an new phone.",
+       "answers": [
+        "I have a new phone."
+       ],
+       "explain": "*New* starts with a consonant sound.",
+       "explain_ru": "*New* начинается с согласного звука."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We bought a tickets.",
+       "answers": [
+        "We bought tickets.",
+        "We bought a ticket.",
+        "We bought the tickets."
+       ],
+       "explain": "No *a* with a plural.",
+       "explain_ru": "С множественным числом *a* не ставим."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with a or an.\nA: What do you do?\nB: I'm ___ nurse. And you?\nA: I'm ___ artist, but I also work in ___ shop.\nB: What ___ interesting life!",
+       "a": [
+        "a",
+        "an",
+        "a",
+        "an"
+       ],
+       "dlg": true,
+       "explain": "Jobs, a first mention and *What an…!*",
+       "explain_ru": "Профессии, первое упоминание и *What an…!*"
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он студент.»",
+       "answers": [
+        "He is a student.",
+        "He's a student."
+       ],
+       "ai": true,
+       "explain": "*is* + *a* + job.",
+       "explain_ru": "*is* + *a* + кем является."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У неё есть брат.»",
+       "answers": [
+        "She has a brother.",
+        "She has got a brother.",
+        "She's got a brother."
+       ],
+       "ai": true,
+       "explain": "One, first mention → *a*.",
+       "explain_ru": "Один, первое упоминание → *a*."
+      },
+      {
+       "t": "write",
+       "q": "Write four sentences about Lena. Use a or an in each one.",
+       "pic": [
+        [
+         "👩‍💼",
+         "Lena"
+        ],
+        [
+         "🐕",
+         "pet"
+        ],
+        [
+         "🚗",
+         "transport"
+        ],
+        [
+         "🏠",
+         "home"
+        ]
+       ],
+       "model": "Lena is a manager. She has a big dog. She drives an old car. She lives in a house near a park.",
+       "explain": "Check: *a / an* before every single countable noun.",
+       "explain_ru": "Проверьте: *a / an* перед каждым исчисляемым существительным в единственном числе."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Can you lend me ___ umbrella?",
+      "options": [
+       "any a",
+       "a",
+       "an",
+       "one an"
+      ],
+      "answer": 2,
+      "explain": "Vowel sound: *an umbrella*.",
+      "explain_ru": "Гласный звук: *an umbrella*."
+     },
+     {
+      "t": "choice",
+      "q": "He's ___ honest person.",
+      "options": [
+       "a",
+       "some",
+       "the one",
+       "an"
+      ],
+      "answer": 3,
+      "explain": "The *h* in *honest* is silent.",
+      "explain_ru": "В слове *honest* буква *h* не читается."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "My aunt a dentist.",
+       "My aunt is an dentist.",
+       "My aunt is a dentist.",
+       "My aunt is dentist."
+      ],
+      "answer": 2,
+      "explain": "*is* + *a* + job.",
+      "explain_ru": "*is* + *a* + профессия."
+     },
+     {
+      "t": "choice",
+      "q": "The train goes sixty miles ___ hour.",
+      "options": [
+       "by",
+       "an",
+       "a",
+       "in"
+      ],
+      "answer": 1,
+      "explain": "*Miles an hour* = in every hour.",
+      "explain_ru": "*Miles an hour* = миль в час."
+     },
+     {
+      "t": "choice",
+      "q": "There are ___ in the garden.",
+      "options": [
+       "an flowers",
+       "a flowers",
+       "a flower",
+       "flowers"
+      ],
+      "answer": 3,
+      "explain": "Plural, no *a*.",
+      "explain_ru": "Множественное число без *a*."
+     },
+     {
+      "t": "typed",
+      "q": "I need ___ new jacket.",
+      "answers": [
+       "a"
+      ],
+      "explain": "Consonant sound: *new*.",
+      "explain_ru": "Согласный звук: *new*."
+     },
+     {
+      "t": "typed",
+      "q": "It's ___ unusual name.",
+      "answers": [
+       "an"
+      ],
+      "explain": "*Unusual* starts with the vowel sound /ʌ/.",
+      "explain_ru": "*Unusual* начинается с гласного звука /ʌ/."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She works in a office.",
+      "answers": [
+       "She works in an office."
+      ],
+      "explain": "*Office* starts with a vowel sound.",
+      "explain_ru": "*Office* начинается с гласного звука."
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-article",
+   "title": "The",
+   "title_ru": "Определённый артикль the",
+   "desc": "When the listener knows which one: second mentions, only one, and \"the … of …\".",
+   "desc_ru": "Когда собеседник знает, о чём речь: повторное упоминание, единственный предмет и «the … of …».",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "What the means",
+     "h_ru": "Что значит the",
+     "b": [
+      {
+       "t": "p",
+       "x": "*The* means «that one, you know which one». We use it when both the speaker and the listener can answer the question *Which one?*",
+       "x_ru": "*The* значит «тот самый, вы знаете какой». Он нужен, когда и говорящий, и слушающий могут ответить на вопрос *Какой именно?*"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Close *the* door, please. (the door of this room)",
+        "Where's *the* cat? (our cat)",
+        "I liked *the* film. (the film we saw)"
+       ],
+       "tr": [
+        "Закрой дверь, пожалуйста. (дверь этой комнаты)",
+        "Где кот? (наш кот)",
+        "Мне понравился фильм. (который мы посмотрели)"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*The* never changes. It works with one thing, with many things and with things we don't count: *the book, the books, the water*.",
+       "x_ru": "*The* не меняется. Он подходит и для одного предмета, и для многих, и для неисчисляемого: *the book, the books, the water*."
+      }
+     ]
+    },
+    {
+     "h": "Four reasons to use the",
+     "h_ru": "Четыре причины поставить the",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Reason",
+        "Example"
+       ],
+       "head_ru": [
+        "Причина",
+        "Пример"
+       ],
+       "x": [
+        [
+         "We've already mentioned it",
+         "I bought a cake. *The* cake was delicious."
+        ],
+        [
+         "The situation makes it clear",
+         "Can you pass *the* salt?"
+        ],
+        [
+         "There is only one",
+         "*the* sun, *the* sky, *the* world, *the* president"
+        ],
+        [
+         "We explain which one",
+         "*the* girl in the red coat, *the* end of the street"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Мы уже это упоминали",
+         "I bought a cake. *The* cake was delicious."
+        ],
+        [
+         "Ясно из ситуации",
+         "Can you pass *the* salt?"
+        ],
+        [
+         "Он единственный",
+         "*the* sun, *the* sky, *the* world, *the* president"
+        ],
+        [
+         "Мы поясняем, какой именно",
+         "*the* girl in the red coat, *the* end of the street"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Words that like the",
+     "h_ru": "Слова, которые любят the",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some words make a thing the only one, so they usually need *the*:",
+       "x_ru": "Некоторые слова делают предмет единственным, поэтому с ними обычно нужен *the*:"
+      },
+      {
+       "t": "chips",
+       "x": [
+        "the first",
+        "the last",
+        "the next",
+        "the same",
+        "the only",
+        "the best",
+        "the right (one)"
+       ],
+       "tr": [
+        "первый",
+        "последний",
+        "следующий (по порядку)",
+        "такой же",
+        "единственный",
+        "лучший",
+        "правильный"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She was *the first* person to arrive.",
+        "We have *the same* phone.",
+        "It's *the best* café in town."
+       ],
+       "tr": [
+        "Она пришла первой.",
+        "У нас одинаковые телефоны.",
+        "Это лучшее кафе в городе."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "We also use *the* in *the morning / the afternoon / the evening*, with instruments (*play the guitar*) and in *the cinema, the theatre, the internet*.",
+       "x_ru": "*The* также нужен в выражениях *the morning / the afternoon / the evening*, с музыкальными инструментами (*play the guitar*) и в *the cinema, the theatre, the internet*."
+      }
+     ]
+    },
+    {
+     "h": "How to say it",
+     "h_ru": "Как это произносится",
+     "b": [
+      {
+       "t": "p",
+       "x": "Before a consonant sound say /ðə/: *the book*. Before a vowel sound say /ði/: *the apple, the hour*. The spelling is always the same.",
+       "x_ru": "Перед согласным звуком говорим /ðə/: *the book*. Перед гласным — /ði/: *the apple, the hour*. Пишется всегда одинаково."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Sun is very hot today.",
+         "The sun is very hot today.",
+         "There is only one sun.",
+         "Солнце одно."
+        ],
+        [
+         "Open window, please.",
+         "Open the window, please.",
+         "We both know which window.",
+         "Оба знают, какое окно."
+        ],
+        [
+         "I bought a bag. A bag is black.",
+         "I bought a bag. The bag is black.",
+         "Second mention → *the*.",
+         "Второе упоминание → *the*."
+        ],
+        [
+         "She is best student in class.",
+         "She is the best student in the class.",
+         "*Best* needs *the*.",
+         "С *best* нужен *the*."
+        ],
+        [
+         "We live in a same street.",
+         "We live in the same street.",
+         "Always *the same*.",
+         "Всегда *the same*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*the* = we both know which one.",
+        "Second mention, a clear situation, the only one, an explanation.",
+        "*the first, the last, the same, the best, the only*.",
+        "The same form for singular, plural and uncountable nouns."
+       ],
+       "x_ru": [
+        "*the* = мы оба знаем, какой именно.",
+        "Повторное упоминание, ясная ситуация, единственный предмет, пояснение.",
+        "*the first, the last, the same, the best, the only*.",
+        "Одна форма для единственного, множественного числа и неисчисляемых."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "the-article-p1",
+     "title": "Practice 1: Why do we need the?",
+     "title_ru": "Практика 1: Зачем здесь the?",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I found a wallet and a phone. ___ wallet was empty.",
+       "options": [
+        "Some a",
+        "An",
+        "The",
+        "A"
+       ],
+       "answer": 2,
+       "explain": "Second mention → *the*.",
+       "explain_ru": "Второе упоминание → *the*."
+      },
+      {
+       "t": "choice",
+       "q": "___ moon is beautiful tonight.",
+       "options": [
+        "A",
+        "The",
+        "An",
+        "One"
+       ],
+       "answer": 1,
+       "explain": "There is only one moon.",
+       "explain_ru": "Луна одна."
+      },
+      {
+       "t": "choice",
+       "q": "Turn off ___ light before you leave the room.",
+       "options": [
+        "the",
+        "some a",
+        "an",
+        "a"
+       ],
+       "answer": 0,
+       "explain": "The light in this room.",
+       "explain_ru": "Свет в этой комнате."
+      },
+      {
+       "t": "choice",
+       "q": "Yuri Gagarin was ___ first person in space.",
+       "options": [
+        "an",
+        "a",
+        "the",
+        "one a"
+       ],
+       "answer": 2,
+       "explain": "*The first*.",
+       "explain_ru": "*The first*."
+      },
+      {
+       "t": "typed",
+       "q": "Who is ___ woman next to Peter?",
+       "answers": [
+        "the"
+       ],
+       "explain": "*Next to Peter* tells us which woman.",
+       "explain_ru": "*Next to Peter* поясняет, какая женщина."
+      },
+      {
+       "t": "typed",
+       "q": "I get up early in ___ morning.",
+       "answers": [
+        "the"
+       ],
+       "explain": "*In the morning*.",
+       "explain_ru": "*In the morning*."
+      },
+      {
+       "t": "choice",
+       "q": "Can you play ___ piano?",
+       "options": [
+        "in",
+        "an",
+        "a one",
+        "the"
+       ],
+       "answer": 3,
+       "explain": "Instruments: *play the piano*.",
+       "explain_ru": "Инструменты: *play the piano*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story with a or the.\nThere was ___ man in the street with ___ parrot. ___ parrot said \"Hello!\" to me, and ___ man laughed.",
+       "a": [
+        "a",
+        "a",
+        "The",
+        "the"
+       ],
+       "explain": "First mention *a*, second mention *the*.",
+       "explain_ru": "Первое упоминание — *a*, второе — *the*."
+      }
+     ]
+    },
+    {
+     "id": "the-article-p2",
+     "title": "Practice 2: Use the in real sentences",
+     "title_ru": "Практика 2: The в реальных предложениях",
+     "intro_ru": "Исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Who is only girl in your team?",
+       "answers": [
+        "Who is the only girl in your team?",
+        "Who's the only girl in your team?"
+       ],
+       "explain": "*The only*.",
+       "explain_ru": "*The only*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Earth goes round a sun.",
+       "answers": [
+        "The Earth goes round the sun.",
+        "The earth goes round the sun.",
+        "Earth goes round the sun."
+       ],
+       "explain": "There is only one sun.",
+       "explain_ru": "Солнце одно."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We went to a same school.",
+       "answers": [
+        "We went to the same school."
+       ],
+       "explain": "Always *the same*.",
+       "explain_ru": "Всегда *the same*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with a or the.\nA: Where are ___ car keys?\nB: On ___ table in the kitchen, next to your phone.\nA: Thanks. I want to buy ___ present for Mum.\nB: Try ___ new shop at the end of our street.",
+       "a": [
+        "the",
+        "the",
+        "a",
+        "the"
+       ],
+       "dlg": true,
+       "explain": "Known things → *the*; any present → *a*.",
+       "explain_ru": "Известные предметы → *the*; какой-то подарок → *a*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Закрой окно, пожалуйста.»",
+       "answers": [
+        "Close the window, please.",
+        "Please close the window.",
+        "Shut the window, please.",
+        "Please shut the window."
+       ],
+       "ai": true,
+       "explain": "The window in this room.",
+       "explain_ru": "Окно в этой комнате."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это лучший ресторан в городе.»",
+       "answers": [
+        "It's the best restaurant in the city.",
+        "It is the best restaurant in the city.",
+        "It's the best restaurant in town.",
+        "This is the best restaurant in the city.",
+        "This is the best restaurant in town.",
+        "It's the best restaurant in the town."
+       ],
+       "ai": true,
+       "explain": "*The best* + *in the city*.",
+       "explain_ru": "*The best* + *in the city*."
+      },
+      {
+       "t": "write",
+       "q": "Describe the room you are in now. Write three or four sentences with \"There is a…\" and then \"The … is…\".",
+       "model": "There is a desk near the window. The desk is old, but I love it. There is a lamp on the desk. The lamp is green. The walls are white.",
+       "explain": "First *a*, then *the* for the same thing.",
+       "explain_ru": "Сначала *a*, потом *the* для того же предмета."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "There's a spider in ___ bathroom!",
+      "options": [
+       "a one",
+       "some a",
+       "an",
+       "the"
+      ],
+      "answer": 3,
+      "explain": "The bathroom in this home.",
+      "explain_ru": "Ванная в этом доме."
+     },
+     {
+      "t": "choice",
+      "q": "I ordered a soup and a salad. ___ soup was cold.",
+      "options": [
+       "An",
+       "One a",
+       "A",
+       "The"
+      ],
+      "answer": 3,
+      "explain": "Second mention.",
+      "explain_ru": "Второе упоминание."
+     },
+     {
+      "t": "choice",
+      "q": "What's ___ name of your street?",
+      "options": [
+       "a",
+       "an",
+       "one",
+       "the"
+      ],
+      "answer": 3,
+      "explain": "*Of your street* explains which name.",
+      "explain_ru": "*Of your street* поясняет, какое название."
+     },
+     {
+      "t": "choice",
+      "q": "December is ___ last month of the year.",
+      "options": [
+       "a",
+       "the",
+       "an",
+       "one of"
+      ],
+      "answer": 1,
+      "explain": "*The last*.",
+      "explain_ru": "*The last*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "An sky is grey today.",
+       "The sky is grey today.",
+       "A sky is grey today.",
+       "Sky is grey today."
+      ],
+      "answer": 1,
+      "explain": "There is only one sky.",
+      "explain_ru": "Небо одно."
+     },
+     {
+      "t": "typed",
+      "q": "I like ___ red shoes in that shop window.",
+      "answers": [
+       "the"
+      ],
+      "explain": "*In that shop window* tells us which shoes.",
+      "explain_ru": "*In that shop window* поясняет, какие туфли."
+     },
+     {
+      "t": "typed",
+      "q": "We watched it on ___ internet.",
+      "answers": [
+       "the"
+      ],
+      "explain": "*On the internet*.",
+      "explain_ru": "*On the internet*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I met a boy and a girl. A girl was his sister.",
+      "answers": [
+       "I met a boy and a girl. The girl was his sister."
+      ],
+      "explain": "Second mention → *the*.",
+      "explain_ru": "Второе упоминание → *the*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "a-an-vs-the",
+   "title": "A/An vs The",
+   "title_ru": "A/an или the",
+   "desc": "First or second mention, any one or the one we know.",
+   "desc_ru": "Первое или второе упоминание, любой или тот самый.",
+   "level": "A1–A2",
+   "sections": [
+    {
+     "h": "One question decides",
+     "h_ru": "Всё решает один вопрос",
+     "b": [
+      {
+       "t": "p",
+       "x": "Before a noun, ask yourself: *Does the listener know which one I mean?*",
+       "x_ru": "Перед существительным спросите себя: *Знает ли собеседник, какой именно я имею в виду?*"
+      },
+      {
+       "t": "table",
+       "head": [
+        "No → a / an",
+        "Yes → the"
+       ],
+       "head_ru": [
+        "Нет → a / an",
+        "Да → the"
+       ],
+       "x": [
+        [
+         "I need *a* pen. (any pen)",
+         "I need *the* pen. (that special pen)"
+        ],
+        [
+         "She's reading *a* book. (I don't say which)",
+         "She's reading *the* book you gave her."
+        ],
+        [
+         "Let's find *a* restaurant.",
+         "Let's go to *the* restaurant on the corner."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I need *a* pen. (любая ручка)",
+         "I need *the* pen. (та самая ручка)"
+        ],
+        [
+         "She's reading *a* book. (не говорю какую)",
+         "She's reading *the* book you gave her."
+        ],
+        [
+         "Let's find *a* restaurant.",
+         "Let's go to *the* restaurant on the corner."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "From new to known",
+     "h_ru": "От нового к известному",
+     "b": [
+      {
+       "t": "p",
+       "x": "In a story, new things come with *a / an*. When they come back, they are known, so they get *the*.",
+       "x_ru": "В рассказе новые предметы появляются с *a / an*. Когда мы говорим о них снова, они уже известны, поэтому получают *the*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*A* man walked into *a* shop. *The* man was tall, and *the* shop was almost empty."
+       ],
+       "tr": [
+        "В магазин вошёл мужчина. Мужчина был высокий, а магазин почти пустой."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Sometimes the word is new, but the thing is a *part of something known*. Then we use *the* at once:",
+       "x_ru": "Иногда слово новое, но предмет — *часть чего-то известного*. Тогда сразу ставим *the*:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "We stayed in *a* hotel. *The* rooms were small, but *the* staff were kind.",
+        "I bought *a* bike, but *the* brakes don't work."
+       ],
+       "tr": [
+        "Мы жили в отеле. Номера были маленькие, но персонал был добрый.",
+        "Я купил велосипед, но тормоза не работают."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "One of a group or the only one",
+     "h_ru": "Один из группы или единственный",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "He's *a* student at my school. (one of many)",
+        "He's *the* head teacher of my school. (only one)",
+        "That's *a* good idea. / That's *the* best idea."
+       ],
+       "tr": [
+        "Он ученик моей школы. (один из многих)",
+        "Он директор моей школы. (он один)",
+        "Это хорошая идея. / Это лучшая идея."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "A description after the noun doesn't always mean *the*. *I met a girl from Spain* (you don't know her) but *I met the girl from flat 12* (there is only one, we both know).",
+       "x_ru": "Пояснение после существительного не всегда требует *the*. *I met a girl from Spain* (вы её не знаете), но *I met the girl from flat 12* (она одна, и мы оба это знаем)."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian often shows the difference with word order. «На столе лежит *книга*» (new, at the end) = *There is a book on the table*. «*Книга* лежит на столе» (known, at the start) = *The book is on the table*.",
+       "x_ru": "В русском эту разницу часто передаёт порядок слов. «На столе лежит *книга*» (новое, в конце) = *There is a book on the table*. «*Книга* лежит на столе» (известное, в начале) = *The book is on the table*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "There is the problem with my phone.",
+         "There is a problem with my phone.",
+         "*There is* introduces new things → *a*.",
+         "*There is* вводит новое → *a*."
+        ],
+        [
+         "I have the idea!",
+         "I have an idea!",
+         "The listener doesn't know it yet.",
+         "Собеседник о ней ещё не знает."
+        ],
+        [
+         "We saw a film. A film was boring.",
+         "We saw a film. The film was boring.",
+         "Now we know which film.",
+         "Теперь понятно, какой фильм."
+        ],
+        [
+         "My father is the driver. (just his job)",
+         "My father is a driver.",
+         "One of many drivers.",
+         "Один из многих водителей."
+        ],
+        [
+         "It's a biggest park in the city.",
+         "It's the biggest park in the city.",
+         "Only one is the biggest.",
+         "Самый большой только один."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "New for the listener → *a / an*.",
+        "Known, repeated or the only one → *the*.",
+        "Parts of a known thing → *the*: *a hotel … the rooms*.",
+        "*There is a…*, but *The… is…*"
+       ],
+       "x_ru": [
+        "Новое для собеседника → *a / an*.",
+        "Известное, повторное или единственное → *the*.",
+        "Части известного целого → *the*: *a hotel … the rooms*.",
+        "*There is a…*, но *The… is…*"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "a-an-vs-the-p1",
+     "title": "Practice 1: Choose a, an or the",
+     "title_ru": "Практика 1: Выберите a, an или the",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I'm looking for ___ job. Do you know anyone who needs a waiter?",
+       "options": [
+        "that one",
+        "an",
+        "a",
+        "the"
+       ],
+       "answer": 2,
+       "explain": "Any job, not a known one.",
+       "explain_ru": "Любая работа, не известная заранее."
+      },
+      {
+       "t": "choice",
+       "q": "Did you get ___ job you applied for?",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "some"
+       ],
+       "answer": 2,
+       "explain": "*You applied for* → a known job.",
+       "explain_ru": "*You applied for* → известная работа."
+      },
+      {
+       "t": "choice",
+       "q": "We rented a car, but ___ engine was very noisy.",
+       "options": [
+        "one",
+        "an",
+        "the",
+        "a"
+       ],
+       "answer": 2,
+       "explain": "Part of a known car.",
+       "explain_ru": "Часть известной машины."
+      },
+      {
+       "t": "choice",
+       "q": "There's ___ message for you on the desk.",
+       "options": [
+        "an",
+        "a",
+        "the",
+        "that"
+       ],
+       "answer": 1,
+       "explain": "*There is* + something new.",
+       "explain_ru": "*There is* + что-то новое."
+      },
+      {
+       "t": "typed",
+       "q": "She's ___ most talented singer I know.",
+       "answers": [
+        "the"
+       ],
+       "explain": "Only one is the most talented.",
+       "explain_ru": "Самая талантливая только одна."
+      },
+      {
+       "t": "typed",
+       "q": "He gave me ___ apple and a pear.",
+       "answers": [
+        "an"
+       ],
+       "explain": "First mention + vowel sound.",
+       "explain_ru": "Первое упоминание + гласный звук."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the story with a, an or the.\n___ old woman lived in ___ small house by the sea. Every day ___ woman fed the birds. One morning she found ___ ring on the beach. ___ ring was made of gold.",
+       "a": [
+        "An",
+        "a",
+        "the",
+        "a",
+        "The"
+       ],
+       "explain": "New → *a / an*; again → *the*.",
+       "explain_ru": "Новое → *a / an*; снова → *the*."
+      }
+     ]
+    },
+    {
+     "id": "a-an-vs-the-p2",
+     "title": "Practice 2: Meaning, errors and dialogue",
+     "title_ru": "Практика 2: Значение, ошибки и диалог",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Let's meet at the café.\" What does the speaker think?",
+       "options": [
+        "There are no cafés here.",
+        "You know which café.",
+        "Any café is fine.",
+        "You have never been to that café."
+       ],
+       "answer": 1,
+       "explain": "*The* = we both know.",
+       "explain_ru": "*The* = мы оба знаем."
+      },
+      {
+       "t": "choice",
+       "q": "\"I want to marry a doctor.\" What does it mean?",
+       "options": [
+        "Any person who is a doctor.",
+        "My own doctor.",
+        "One special doctor I know.",
+        "All doctors."
+       ],
+       "answer": 0,
+       "explain": "*A* = one of many.",
+       "explain_ru": "*A* = один из многих."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: There is the new student in our class.",
+       "answers": [
+        "There is a new student in our class.",
+        "There's a new student in our class."
+       ],
+       "explain": "*There is* + new information → *a*.",
+       "explain_ru": "*There is* + новая информация → *a*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Can you tell me a time?",
+       "answers": [
+        "Can you tell me the time?"
+       ],
+       "explain": "The time now: only one.",
+       "explain_ru": "Время сейчас одно."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with a, an or the.\nA: I've got ___ question. Is there ___ bank near here?\nB: Yes, go to ___ end of this street. ___ bank is next to the post office.",
+       "a": [
+        "a",
+        "a",
+        "the",
+        "The"
+       ],
+       "dlg": true,
+       "explain": "First *a bank*, then *the bank*.",
+       "explain_ru": "Сначала *a bank*, потом *the bank*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «На столе есть чашка. Чашка пустая.»",
+       "answers": [
+        "There is a cup on the table. The cup is empty.",
+        "There's a cup on the table. The cup is empty.",
+        "There is a cup on the table. The cup's empty."
+       ],
+       "ai": true,
+       "explain": "New → *a*, known → *the*.",
+       "explain_ru": "Новое → *a*, известное → *the*."
+      },
+      {
+       "t": "write",
+       "q": "Write a very short story (4–5 sentences). Start with \"A man found a box in the street.\"",
+       "model": "A man found a box in the street. The box was heavy. The man opened it and saw a small dog inside. The dog looked hungry, so the man took it home and gave it a sausage.",
+       "explain": "The first time *a / an*, then *the* or *it*.",
+       "explain_ru": "В первый раз *a / an*, потом *the* или *it*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "My sister is ___ vet. She loves animals.",
+      "options": [
+       "an",
+       "a",
+       "some",
+       "the"
+      ],
+      "answer": 1,
+      "explain": "Her job, one of many vets.",
+      "explain_ru": "Профессия, одна из многих."
+     },
+     {
+      "t": "choice",
+      "q": "Where did you put ___ milk I bought this morning?",
+      "options": [
+       "one",
+       "a",
+       "the",
+       "an"
+      ],
+      "answer": 2,
+      "explain": "*I bought this morning* → known milk.",
+      "explain_ru": "*I bought this morning* → известное молоко."
+     },
+     {
+      "t": "choice",
+      "q": "I read a story about a king. In ___ story, the king loses his crown.",
+      "options": [
+       "an",
+       "a",
+       "the",
+       "any"
+      ],
+      "answer": 2,
+      "explain": "Second mention.",
+      "explain_ru": "Второе упоминание."
+     },
+     {
+      "t": "choice",
+      "q": "Our school has ___ excellent library.",
+      "options": [
+       "the most",
+       "an",
+       "some",
+       "a"
+      ],
+      "answer": 1,
+      "explain": "New information + vowel sound.",
+      "explain_ru": "Новая информация + гласный звук."
+     },
+     {
+      "t": "choice",
+      "q": "The flat is nice, but ___ kitchen is tiny.",
+      "options": [
+       "the",
+       "an",
+       "one",
+       "a"
+      ],
+      "answer": 0,
+      "explain": "Part of the flat.",
+      "explain_ru": "Часть квартиры."
+     },
+     {
+      "t": "typed",
+      "q": "Who was ___ first president of the USA?",
+      "answers": [
+       "the"
+      ],
+      "explain": "*The first*.",
+      "explain_ru": "*The first*."
+     },
+     {
+      "t": "typed",
+      "q": "Would you like ___ sandwich?",
+      "answers": [
+       "a"
+      ],
+      "explain": "Any sandwich → *a*.",
+      "explain_ru": "Любой сэндвич → *a*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I have the good news and the idea.",
+      "answers": [
+       "I have good news and an idea.",
+       "I have some good news and an idea."
+      ],
+      "explain": "New for the listener; *news* is uncountable, so no *a*.",
+      "explain_ru": "Новое для собеседника; *news* — неисчисляемое, без *a*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "zero-article",
+   "title": "Zero Article",
+   "title_ru": "Нулевой артикль",
+   "desc": "General statements, uncountable nouns, names, meals, sports and languages.",
+   "desc_ru": "Общие высказывания, неисчисляемые существительные, имена, еда, спорт и языки.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "When nothing is the right answer",
+     "h_ru": "Когда правильный ответ — «ничего»",
+     "b": [
+      {
+       "t": "p",
+       "x": "Often a noun needs *no article at all*. This is called the *zero article*. It has one main meaning: we talk about something *in general*.",
+       "x_ru": "Часто перед существительным *артикль вообще не нужен*. Это называется *нулевой артикль*. Главное его значение — мы говорим о чём-то *в общем*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "In general (no article)",
+        "Specific (the)"
+       ],
+       "head_ru": [
+        "В общем (без артикля)",
+        "Конкретно (the)"
+       ],
+       "x": [
+        [
+         "*Dogs* are clever. (all dogs)",
+         "*The dogs* next door bark a lot."
+        ],
+        [
+         "I like *coffee*.",
+         "*The coffee* in this café is cold."
+        ],
+        [
+         "*Life* is short.",
+         "I read a book about *the life* of Mozart."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*Dogs* are clever. (все собаки)",
+         "*The dogs* next door bark a lot."
+        ],
+        [
+         "I like *coffee*.",
+         "*The coffee* in this café is cold."
+        ],
+        [
+         "*Life* is short.",
+         "I read a book about *the life* of Mozart."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "This works with *plural nouns* (*dogs, cars, people*) and *uncountable nouns* (*coffee, music, money, love*). A single countable noun can't stand alone: not *I like dog*, but *I like dogs*.",
+       "x_ru": "Так употребляются существительные *во множественном числе* (*dogs, cars, people*) и *неисчисляемые* (*coffee, music, money, love*). Одно исчисляемое существительное не может стоять без артикля: не *I like dog*, а *I like dogs*."
+      }
+     ]
+    },
+    {
+     "h": "Groups of words without an article",
+     "h_ru": "Группы слов без артикля",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Group",
+        "Example"
+       ],
+       "head_ru": [
+        "Группа",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Names of people",
+         "*Anna* lives here. *Doctor Smith* is busy."
+        ],
+        [
+         "Cities, most countries",
+         "She lives in *Paris*, in *France*."
+        ],
+        [
+         "Languages and subjects",
+         "I study *Spanish* and *biology*."
+        ],
+        [
+         "Meals",
+         "We have *lunch* at one."
+        ],
+        [
+         "Sports and games",
+         "He plays *tennis* and *chess*."
+        ],
+        [
+         "Days, months",
+         "See you on *Monday* / in *May*."
+        ],
+        [
+         "*by* + transport",
+         "I go *by bus* / *by car* / *on foot*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Имена людей",
+         "*Anna* lives here. *Doctor Smith* is busy."
+        ],
+        [
+         "Города, большинство стран",
+         "She lives in *Paris*, in *France*."
+        ],
+        [
+         "Языки и предметы",
+         "I study *Spanish* and *biology*."
+        ],
+        [
+         "Приёмы пищи",
+         "We have *lunch* at one."
+        ],
+        [
+         "Спорт и игры",
+         "He plays *tennis* and *chess*."
+        ],
+        [
+         "Дни, месяцы",
+         "See you on *Monday* / in *May*."
+        ],
+        [
+         "*by* + транспорт",
+         "I go *by bus* / *by car* / *on foot*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Compare: *play tennis* (sport, no article) but *play the piano* (instrument).",
+       "x_ru": "Сравните: *play tennis* (спорт, без артикля), но *play the piano* (инструмент)."
+      }
+     ]
+    },
+    {
+     "h": "Other words instead of an article",
+     "h_ru": "Другие слова вместо артикля",
+     "b": [
+      {
+       "t": "p",
+       "x": "If you already have *my, your, this, that, some, any, every* or *Anna's* before the noun, don't add an article: *my book* (not *the my book*).",
+       "x_ru": "Если перед существительным уже стоит *my, your, this, that, some, any, every* или *Anna's*, артикль не нужен: *my book* (не *the my book*)."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "When you say «все», «вообще», «как вид», choose *zero article + plural*: «Кошки любят молоко» = *Cats like milk*. Many learners add *the* here because it feels «more English». But *The cats like the milk* means *these cats* and *this milk*.",
+       "x_ru": "Если вы имеете в виду «все», «вообще», «как вид», выбирайте *множественное число без артикля*: «Кошки любят молоко» = *Cats like milk*. Многие добавляют здесь *the*, потому что так «более по-английски». Но *The cats like the milk* — это *эти* кошки и *это* молоко."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The people need the love.",
+         "People need love.",
+         "In general → no article.",
+         "В общем → без артикля."
+        ],
+        [
+         "I like cat.",
+         "I like cats.",
+         "A single noun can't stand alone.",
+         "Одно исчисляемое не стоит без артикля."
+        ],
+        [
+         "We had a dinner at seven.",
+         "We had dinner at seven.",
+         "Meals: no article.",
+         "Приёмы пищи — без артикля."
+        ],
+        [
+         "He speaks the English.",
+         "He speaks English.",
+         "Languages: no article.",
+         "Языки — без артикля."
+        ],
+        [
+         "She plays the football.",
+         "She plays football.",
+         "Sports: no article.",
+         "Спорт — без артикля."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "In general → plural or uncountable noun, no article.",
+        "No article: names, cities, languages, meals, sports, days, *by bus*.",
+        "No article after *my, this, some, every*.",
+        "A specific example → *the*: *the coffee in this cup*."
+       ],
+       "x_ru": [
+        "В общем → множественное число или неисчисляемое без артикля.",
+        "Без артикля: имена, города, языки, еда, спорт, дни, *by bus*.",
+        "Без артикля после *my, this, some, every*.",
+        "Конкретный случай → *the*: *the coffee in this cup*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "zero-article-p1",
+     "title": "Practice 1: The or nothing? (– means no article)",
+     "title_ru": "Практика 1: The или ничего? (– значит «без артикля»)",
+     "intro_ru": "Выбор ответа.",
+     "intro": "Multiple choice.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ money doesn't always make people happy.",
+       "options": [
+        "A",
+        "An",
+        "The",
+        "–"
+       ],
+       "answer": 3,
+       "explain": "Money in general.",
+       "explain_ru": "Деньги вообще."
+      },
+      {
+       "t": "choice",
+       "q": "___ money on the table is yours.",
+       "options": [
+        "The",
+        "A",
+        "–",
+        "An"
+       ],
+       "answer": 0,
+       "explain": "This specific money.",
+       "explain_ru": "Конкретные деньги."
+      },
+      {
+       "t": "choice",
+       "q": "What time do you have ___ breakfast?",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "answer": 3,
+       "explain": "Meals: no article.",
+       "explain_ru": "Приёмы пищи — без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "My grandmother speaks ___ .",
+       "options": [
+        "an Italian",
+        "Italian",
+        "a Italian language",
+        "the Italian"
+       ],
+       "answer": 1,
+       "explain": "Languages: no article.",
+       "explain_ru": "Языки — без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "___ are more dangerous than planes.",
+       "options": [
+        "The car",
+        "A cars",
+        "Car",
+        "Cars"
+       ],
+       "answer": 3,
+       "explain": "All cars → plural, no article.",
+       "explain_ru": "Все машины → множественное число без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "We went to Kyiv ___ .",
+       "options": [
+        "by a train",
+        "by the train",
+        "by train",
+        "on train"
+       ],
+       "answer": 2,
+       "explain": "*by* + transport, no article.",
+       "explain_ru": "*by* + транспорт без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "Do you play ___ or ___ ?",
+       "options": [
+        "the chess / the violin",
+        "chess / violin",
+        "the chess / violin",
+        "chess / the violin"
+       ],
+       "answer": 3,
+       "explain": "Games: no article; instruments: *the*.",
+       "explain_ru": "Игры — без артикля, инструменты — *the*."
+      }
+     ]
+    },
+    {
+     "id": "zero-article-p2",
+     "title": "Practice 2: Errors, meaning and translation",
+     "title_ru": "Практика 2: Ошибки, значение и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The children need the sleep and the good food to grow.",
+       "answers": [
+        "Children need sleep and good food to grow."
+       ],
+       "explain": "All children, in general → no articles.",
+       "explain_ru": "Все дети вообще → без артиклей."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I love listening to the music when I run.",
+       "answers": [
+        "I love listening to music when I run."
+       ],
+       "explain": "Music in general.",
+       "explain_ru": "Музыка вообще."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: This is the my favourite photo.",
+       "answers": [
+        "This is my favourite photo."
+       ],
+       "explain": "No article with *my*.",
+       "explain_ru": "С *my* артикль не нужен."
+      },
+      {
+       "t": "choice",
+       "q": "\"The students are noisy.\" Who is noisy?",
+       "options": [
+        "All students in the world.",
+        "Nobody we know.",
+        "The students we are talking about.",
+        "One student."
+       ],
+       "answer": 2,
+       "explain": "*The* = specific students.",
+       "explain_ru": "*The* = конкретные студенты."
+      },
+      {
+       "t": "choice",
+       "q": "\"Students are often tired.\" Who is tired?",
+       "options": [
+        "The students I told you about.",
+        "One student.",
+        "The students in this room only.",
+        "Students in general."
+       ],
+       "answer": 3,
+       "explain": "No article = in general.",
+       "explain_ru": "Без артикля = вообще."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я люблю шоколад.»",
+       "answers": [
+        "I love chocolate.",
+        "I like chocolate."
+       ],
+       "ai": true,
+       "explain": "Chocolate in general.",
+       "explain_ru": "Шоколад вообще."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Книги помогают людям думать.»",
+       "answers": [
+        "Books help people think.",
+        "Books help people to think."
+       ],
+       "ai": true,
+       "explain": "Books and people in general.",
+       "explain_ru": "Книги и люди вообще."
+      },
+      {
+       "t": "write",
+       "q": "What do you like and dislike? Write four or five sentences about food, animals, sports and school subjects.",
+       "model": "I love strawberries, but I don't like milk. Cats are my favourite animals. I play basketball twice a week. At school I like history, and I hate getting up for maths on Mondays.",
+       "explain": "Check: no *the* when you speak in general.",
+       "explain_ru": "Проверьте: без *the*, если говорите в общем."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ is good for your health.",
+      "options": [
+       "Swimming",
+       "A swimming",
+       "An swimming",
+       "The swimming"
+      ],
+      "answer": 0,
+      "explain": "An activity in general.",
+      "explain_ru": "Занятие вообще."
+     },
+     {
+      "t": "choice",
+      "q": "I don't eat ___ meat.",
+      "options": [
+       "–",
+       "a",
+       "an",
+       "the"
+      ],
+      "answer": 0,
+      "explain": "Meat in general.",
+      "explain_ru": "Мясо вообще."
+     },
+     {
+      "t": "choice",
+      "q": "___ in our kitchen is broken again.",
+      "options": [
+       "Fridge",
+       "Fridges",
+       "The fridge",
+       "A fridge of us"
+      ],
+      "answer": 2,
+      "explain": "A specific fridge.",
+      "explain_ru": "Конкретный холодильник."
+     },
+     {
+      "t": "choice",
+      "q": "Is ___ your favourite subject?",
+      "options": [
+       "an chemistry",
+       "chemistry",
+       "the chemistry",
+       "a chemistry"
+      ],
+      "answer": 1,
+      "explain": "School subjects: no article.",
+      "explain_ru": "Школьные предметы — без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "They usually have ___ at eight and then watch TV.",
+      "options": [
+       "a dinner",
+       "one dinner",
+       "the dinner",
+       "dinner"
+      ],
+      "answer": 3,
+      "explain": "Meals: no article.",
+      "explain_ru": "Приёмы пищи — без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence speaks about all tigers?",
+      "options": [
+       "These tigers are beautiful.",
+       "Tigers are beautiful.",
+       "The tigers are beautiful.",
+       "A few tigers are beautiful."
+      ],
+      "answer": 1,
+      "explain": "Plural without an article.",
+      "explain_ru": "Множественное число без артикля."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The life is full of the surprises.",
+      "answers": [
+       "Life is full of surprises."
+      ],
+      "explain": "General ideas → no article.",
+      "explain_ru": "Общие идеи → без артикля."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Phone is useful things.",
+      "answers": [
+       "Phones are useful things.",
+       "Phones are useful.",
+       "A phone is a useful thing."
+      ],
+      "explain": "In general: plural, no article.",
+      "explain_ru": "Вообще: множественное число без артикля."
+     }
+    ]
+   }
+  },
+  {
+   "id": "articles-geography",
+   "title": "Articles with Geographical Names",
+   "title_ru": "Артикли с географическими названиями",
+   "desc": "Countries, regions, rivers, seas, mountains, islands and cities.",
+   "desc_ru": "Страны, регионы, реки, моря, горы, острова и города.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "The main idea",
+     "h_ru": "Главная идея",
+     "b": [
+      {
+       "t": "p",
+       "x": "Most place names have *no article*, because a name is already unique: *Italy, Warsaw, Everest*. *The* appears in three main situations: with *water*, with *plural names* and with names that contain a *common noun* like *kingdom, republic, states*.",
+       "x_ru": "У большинства названий *артикля нет*, потому что имя уже уникально: *Italy, Warsaw, Everest*. *The* появляется в трёх основных случаях: с *водой*, с названиями во *множественном числе* и с названиями, где есть *обычное слово*: *kingdom, republic, states*."
+      }
+     ]
+    },
+    {
+     "h": "No article",
+     "h_ru": "Без артикля",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Type",
+        "Examples"
+       ],
+       "head_ru": [
+        "Тип",
+        "Примеры"
+       ],
+       "x": [
+        [
+         "Continents",
+         "*Africa, Asia, South America*"
+        ],
+        [
+         "Most countries",
+         "*Spain, Japan, Ukraine, Kazakhstan*"
+        ],
+        [
+         "Cities and towns",
+         "*London, Tashkent, New York*"
+        ],
+        [
+         "Single mountains",
+         "*Mount Everest, Elbrus, Mont Blanc*"
+        ],
+        [
+         "Single islands",
+         "*Cyprus, Crete, Sicily*"
+        ],
+        [
+         "Lakes with *Lake*",
+         "*Lake Baikal, Lake Como*"
+        ],
+        [
+         "Streets and squares",
+         "*Oxford Street, Red Square*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Континенты",
+         "*Africa, Asia, South America*"
+        ],
+        [
+         "Большинство стран",
+         "*Spain, Japan, Ukraine, Kazakhstan*"
+        ],
+        [
+         "Города",
+         "*London, Tashkent, New York*"
+        ],
+        [
+         "Отдельные горы",
+         "*Mount Everest, Elbrus, Mont Blanc*"
+        ],
+        [
+         "Отдельные острова",
+         "*Cyprus, Crete, Sicily*"
+        ],
+        [
+         "Озёра со словом *Lake*",
+         "*Lake Baikal, Lake Como*"
+        ],
+        [
+         "Улицы и площади",
+         "*Oxford Street, Red Square*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "With the",
+     "h_ru": "С артиклем the",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Type",
+        "Examples"
+       ],
+       "head_ru": [
+        "Тип",
+        "Примеры"
+       ],
+       "x": [
+        [
+         "Rivers and canals",
+         "*the Nile, the Danube, the Suez Canal*"
+        ],
+        [
+         "Seas and oceans",
+         "*the Black Sea, the Pacific (Ocean)*"
+        ],
+        [
+         "Mountain ranges",
+         "*the Alps, the Urals, the Caucasus*"
+        ],
+        [
+         "Groups of islands",
+         "*the Canary Islands, the Maldives*"
+        ],
+        [
+         "Deserts",
+         "*the Sahara, the Gobi (Desert)*"
+        ],
+        [
+         "Countries with a common noun",
+         "*the United Kingdom, the USA, the Czech Republic*"
+        ],
+        [
+         "Plural countries",
+         "*the Netherlands, the Philippines*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Реки и каналы",
+         "*the Nile, the Danube, the Suez Canal*"
+        ],
+        [
+         "Моря и океаны",
+         "*the Black Sea, the Pacific (Ocean)*"
+        ],
+        [
+         "Горные цепи",
+         "*the Alps, the Urals, the Caucasus*"
+        ],
+        [
+         "Группы островов",
+         "*the Canary Islands, the Maldives*"
+        ],
+        [
+         "Пустыни",
+         "*the Sahara, the Gobi (Desert)*"
+        ],
+        [
+         "Страны с обычным словом",
+         "*the United Kingdom, the USA, the Czech Republic*"
+        ],
+        [
+         "Страны во множественном числе",
+         "*the Netherlands, the Philippines*"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "A simple memory trick: *one* mountain, *one* island → no article. *Many* mountains, *many* islands → *the*.",
+       "x_ru": "Простая подсказка: *одна* гора, *один* остров → без артикля. *Много* гор, *много* островов → *the*."
+      }
+     ]
+    },
+    {
+     "h": "Regions and directions",
+     "h_ru": "Регионы и стороны света",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "They live in *the north* of Italy.",
+        "They live in *northern Italy*.",
+        "She works in *the Middle East*."
+       ],
+       "tr": [
+        "Они живут на севере Италии.",
+        "Они живут в Северной Италии.",
+        "Она работает на Ближнем Востоке."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Use *the* with a noun (*the south, the Far East*) and with *of* (*the west of Ireland*). With an adjective + name there is no article: *western Europe, central Asia*.",
+       "x_ru": "*The* нужен с существительным (*the south, the Far East*) и с *of* (*the west of Ireland*). Если перед названием стоит прилагательное, артикля нет: *western Europe, central Asia*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "She was born in the Germany.",
+         "She was born in Germany.",
+         "Most countries: no article.",
+         "Большинство стран — без артикля."
+        ],
+        [
+         "We swam in Black Sea.",
+         "We swam in the Black Sea.",
+         "Seas need *the*.",
+         "С морями нужен *the*."
+        ],
+        [
+         "They climbed the Everest.",
+         "They climbed Everest.",
+         "One mountain: no article.",
+         "Одна гора — без артикля."
+        ],
+        [
+         "He lives in USA.",
+         "He lives in the USA.",
+         "*States* is a common noun.",
+         "*States* — обычное слово."
+        ],
+        [
+         "We visited the Lake Baikal.",
+         "We visited Lake Baikal.",
+         "*Lake* + name: no article.",
+         "*Lake* + название — без артикля."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "No article: continents, most countries, cities, one mountain, one island, *Lake …*",
+        "*The*: rivers, seas, oceans, mountain ranges, island groups, deserts.",
+        "*The*: *the UK, the USA, the Netherlands, the … Republic*.",
+        "*the north of Spain*, but *northern Spain*."
+       ],
+       "x_ru": [
+        "Без артикля: континенты, большинство стран, города, одна гора, один остров, *Lake …*",
+        "*The*: реки, моря, океаны, горные цепи, группы островов, пустыни.",
+        "*The*: *the UK, the USA, the Netherlands, the … Republic*.",
+        "*the north of Spain*, но *northern Spain*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "articles-geography-p1",
+     "title": "Practice 1: The or no article? (– means no article)",
+     "title_ru": "Практика 1: The или без артикля? (– значит «без артикля»)",
+     "intro_ru": "Выбор ответа и текст с пропусками.",
+     "intro": "Multiple choice and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ Danube flows through four capital cities.",
+       "options": [
+        "A",
+        "–",
+        "An",
+        "The"
+       ],
+       "answer": 3,
+       "explain": "Rivers need *the*.",
+       "explain_ru": "С реками нужен *the*."
+      },
+      {
+       "t": "choice",
+       "q": "Have you ever been to ___ Brazil?",
+       "options": [
+        "an",
+        "–",
+        "a",
+        "the"
+       ],
+       "answer": 1,
+       "explain": "Most countries: no article.",
+       "explain_ru": "Большинство стран — без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "They spent their holiday in ___ .",
+       "options": [
+        "Canary Islands",
+        "the Canary Island",
+        "the Canary Islands",
+        "a Canary Islands"
+       ],
+       "answer": 2,
+       "explain": "Island groups need *the*.",
+       "explain_ru": "С группами островов нужен *the*."
+      },
+      {
+       "t": "choice",
+       "q": "___ is the highest mountain in Africa.",
+       "options": [
+        "Kilimanjaro",
+        "The Kilimanjaro",
+        "The Mount Kilimanjaro",
+        "A Kilimanjaro"
+       ],
+       "answer": 0,
+       "explain": "A single mountain: no article.",
+       "explain_ru": "Отдельная гора — без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "Amsterdam is the capital of ___ .",
+       "options": [
+        "Netherlands",
+        "the Netherlands",
+        "a Netherlands",
+        "the Netherland"
+       ],
+       "answer": 1,
+       "explain": "A plural name → *the*.",
+       "explain_ru": "Название во множественном числе → *the*."
+      },
+      {
+       "t": "choice",
+       "q": "We drove across ___ in an old jeep.",
+       "options": [
+        "the Sahara",
+        "a Sahara",
+        "the Sahara's",
+        "Sahara"
+       ],
+       "answer": 0,
+       "explain": "Deserts need *the*.",
+       "explain_ru": "С пустынями нужен *the*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Write the or – (a dash) for no article.\nLast summer we flew to ___ Italy. First we went walking in ___ Alps, then we swam in ___ Lake Garda. At the end we relaxed on ___ Sicily, by ___ Mediterranean Sea.",
+       "a": [
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        "the",
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        "the"
+       ],
+       "explain": "*The* only with the mountain range and the sea.",
+       "explain_ru": "*The* только с горной цепью и морем."
+      }
+     ]
+    },
+    {
+     "id": "articles-geography-p2",
+     "title": "Practice 2: Errors, sentences and translation",
+     "title_ru": "Практика 2: Ошибки, предложения и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My cousin studies in United Kingdom.",
+       "answers": [
+        "My cousin studies in the United Kingdom.",
+        "My cousin studies in the UK."
+       ],
+       "explain": "*Kingdom* → *the*.",
+       "explain_ru": "*Kingdom* → *the*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The Asia is the largest continent.",
+       "answers": [
+        "Asia is the largest continent."
+       ],
+       "explain": "Continents: no article.",
+       "explain_ru": "Континенты — без артикля."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: They live in a north of France.",
+       "answers": [
+        "They live in the north of France.",
+        "They live in northern France."
+       ],
+       "explain": "*the north of…*",
+       "explain_ru": "*the north of…*"
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Moscow stands on Moskva River.",
+       "answers": [
+        "Moscow stands on the Moskva River.",
+        "Moscow stands on the Moskva."
+       ],
+       "explain": "Rivers need *the*.",
+       "explain_ru": "С реками нужен *the*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "An Atlantic is smaller than a Pacific.",
+        "The Atlantic is smaller than the Pacific.",
+        "The Atlantic is smaller than Pacific.",
+        "Atlantic is smaller than Pacific."
+       ],
+       "answer": 1,
+       "explain": "Oceans need *the*, even without the word *Ocean*.",
+       "explain_ru": "С океанами нужен *the*, даже без слова *Ocean*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Нил — самая длинная река в Африке.»",
+       "answers": [
+        "The Nile is the longest river in Africa.",
+        "The Nile is Africa's longest river."
+       ],
+       "ai": true,
+       "explain": "*The Nile*, *the longest*, but *Africa*.",
+       "explain_ru": "*The Nile*, *the longest*, но *Africa*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about a country you know: where it is, its rivers or seas, mountains and cities.",
+       "model": "Georgia is in the Caucasus. It has a coast on the Black Sea. The capital is Tbilisi, and it stands on the Kura River. Mount Kazbek is one of the highest mountains in the country. In the south there is a border with Armenia.",
+       "explain": "Check *the* with rivers, seas and mountain ranges.",
+       "explain_ru": "Проверьте *the* с реками, морями и горными цепями."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The ship crossed ___ in ten days.",
+      "options": [
+       "Atlantic Ocean",
+       "the Atlantic Oceans",
+       "an Atlantic Ocean",
+       "the Atlantic Ocean"
+      ],
+      "answer": 3,
+      "explain": "Oceans need *the*.",
+      "explain_ru": "С океанами нужен *the*."
+     },
+     {
+      "t": "choice",
+      "q": "___ is an island in the Mediterranean.",
+      "options": [
+       "The Cyprus Island",
+       "The Cyprus",
+       "A Cyprus",
+       "Cyprus"
+      ],
+      "answer": 3,
+      "explain": "A single island: no article.",
+      "explain_ru": "Отдельный остров — без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "She grew up in ___ .",
+      "options": [
+       "a southern Spain",
+       "south of the Spain",
+       "southern Spain",
+       "the southern Spain"
+      ],
+      "answer": 2,
+      "explain": "Adjective + country: no article.",
+      "explain_ru": "Прилагательное + страна — без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "We stayed near ___ in Switzerland.",
+      "options": [
+       "a Lake Geneva",
+       "the Lake Geneva",
+       "Geneva the Lake",
+       "Lake Geneva"
+      ],
+      "answer": 3,
+      "explain": "*Lake* + name: no article.",
+      "explain_ru": "*Lake* + название — без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "___ are between France and Spain.",
+      "options": [
+       "A Pyrenees",
+       "The Pyrenees",
+       "The Pyrenee",
+       "Pyrenees"
+      ],
+      "answer": 1,
+      "explain": "A mountain range → *the*.",
+      "explain_ru": "Горная цепь → *the*."
+     },
+     {
+      "t": "choice",
+      "q": "He has an office on ___ in New York.",
+      "options": [
+       "a Fifth Avenue",
+       "Avenue the Fifth",
+       "the Fifth Avenue",
+       "Fifth Avenue"
+      ],
+      "answer": 3,
+      "explain": "Streets: no article.",
+      "explain_ru": "Улицы — без артикля."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We had a holiday in Maldives.",
+      "answers": [
+       "We had a holiday in the Maldives."
+      ],
+      "explain": "Island groups need *the*.",
+      "explain_ru": "С группами островов нужен *the*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The Tokyo is the capital of the Japan.",
+      "answers": [
+       "Tokyo is the capital of Japan."
+      ],
+      "explain": "Cities and most countries: no article.",
+      "explain_ru": "Города и большинство стран — без артикля."
+     }
+    ]
+   }
+  },
+  {
+   "id": "articles-institutions",
+   "title": "Articles with Institutions and Places",
+   "title_ru": "Артикли с учреждениями и местами",
+   "desc": "In hospital or in the hospital? School, prison, university, work, home and other places.",
+   "desc_ru": "In hospital или in the hospital? Школа, тюрьма, университет, работа, дом и другие места.",
+   "level": "B1–B2",
+   "sections": [
+    {
+     "h": "The purpose decides",
+     "h_ru": "Всё решает цель",
+     "b": [
+      {
+       "t": "p",
+       "x": "With some places English looks at the *reason* why a person is there. If the person uses the place for its *main purpose* (a pupil at school, a patient in hospital), we use *no article*. If we only think about the *building*, we use *the*.",
+       "x_ru": "С некоторыми местами английский смотрит на *причину*, по которой там находится человек. Если он использует место *по назначению* (ученик в школе, пациент в больнице), *артикля нет*. Если речь просто о *здании*, нужен *the*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Main purpose: no article",
+        "Just the building: the"
+       ],
+       "head_ru": [
+        "По назначению: без артикля",
+        "Просто здание: the"
+       ],
+       "x": [
+        [
+         "Tom is *at school*. (he's a pupil)",
+         "His mother is *at the school*. (to meet a teacher)"
+        ],
+        [
+         "Gran is *in hospital*. (she's ill)",
+         "I left my umbrella *at the hospital*."
+        ],
+        [
+         "He was *in prison* for a year. (a prisoner)",
+         "The electrician went *to the prison* to fix a lamp."
+        ],
+        [
+         "They go *to church* on Sundays.",
+         "We took photos of *the church*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Tom is *at school*. (он ученик)",
+         "His mother is *at the school*. (пришла к учителю)"
+        ],
+        [
+         "Gran is *in hospital*. (она болеет)",
+         "I left my umbrella *at the hospital*."
+        ],
+        [
+         "He was *in prison* for a year. (заключённый)",
+         "The electrician went *to the prison* to fix a lamp."
+        ],
+        [
+         "They go *to church* on Sundays.",
+         "We took photos of *the church*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "American English says *in the hospital* for a patient too. Both are correct, but don't mix styles in one text.",
+       "x_ru": "В американском английском о пациенте тоже говорят *in the hospital*. Верны оба варианта, но не смешивайте стили в одном тексте."
+      },
+      {
+       "t": "p",
+       "x": "The same words need normal articles in other meanings: *My city has a good university. The school in our street is new.*",
+       "x_ru": "В других значениях эти слова получают обычные артикли: *My city has a good university. The school in our street is new.*"
+      }
+     ]
+    },
+    {
+     "h": "Home, work, bed, class",
+     "h_ru": "Home, work, bed, class",
+     "b": [
+      {
+       "t": "p",
+       "x": "These words usually have no article in common phrases:",
+       "x_ru": "В частых выражениях эти слова обычно без артикля:"
+      },
+      {
+       "t": "chips",
+       "x": [
+        "at home",
+        "go home",
+        "at work",
+        "go to work",
+        "in bed",
+        "go to bed",
+        "in class",
+        "in town"
+       ],
+       "tr": [
+        "дома",
+        "идти домой",
+        "на работе",
+        "идти на работу",
+        "в постели",
+        "ложиться спать",
+        "на уроке",
+        "в городе"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Home* has no preposition after verbs of movement: *go home, come home* (not *go to home*).",
+       "x_ru": "После глаголов движения *home* идёт без предлога: *go home, come home* (не *go to home*)."
+      }
+     ]
+    },
+    {
+     "h": "Places that always take the",
+     "h_ru": "Места, с которыми всегда the",
+     "b": [
+      {
+       "t": "p",
+       "x": "Other public places normally have *the*, even when we don't mean one special building:",
+       "x_ru": "С другими общественными местами обычно стоит *the*, даже если мы не имеем в виду конкретное здание:"
+      },
+      {
+       "t": "chips",
+       "x": [
+        "the bank",
+        "the post office",
+        "the cinema",
+        "the theatre",
+        "the station",
+        "the airport",
+        "the doctor's",
+        "the supermarket",
+        "the gym"
+       ],
+       "tr": [
+        "банк",
+        "почта",
+        "кино",
+        "театр",
+        "вокзал",
+        "аэропорт",
+        "врач",
+        "супермаркет",
+        "спортзал"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'm going to *the bank*, then to *the dentist's*."
+       ],
+       "tr": [
+        "Я иду в банк, а потом к стоматологу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Names of buildings",
+     "h_ru": "Названия зданий",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "The",
+        "No article"
+       ],
+       "head_ru": [
+        "The",
+        "Без артикля"
+       ],
+       "x": [
+        [
+         "Hotels, theatres, cinemas, museums: *the Hilton, the Odeon, the British Museum*",
+         "Place name + airport, station, school, university: *Heathrow Airport, Oxford University*"
+        ],
+        [
+         "Names with *of*: *the University of Oxford, the Tower of London*",
+         "Shops and restaurants named after people: *Harrods, McDonald's*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Отели, театры, кинотеатры, музеи: *the Hilton, the Odeon, the British Museum*",
+         "Название места + аэропорт, вокзал, школа, университет: *Heathrow Airport, Oxford University*"
+        ],
+        [
+         "Названия с *of*: *the University of Oxford, the Tower of London*",
+         "Магазины и рестораны, названные по имени: *Harrods, McDonald's*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "My son is six. He goes to the school.",
+         "My son is six. He goes to school.",
+         "He is a pupil → no article.",
+         "Он ученик → без артикля."
+        ],
+        [
+         "I'm tired. I'm going to the home.",
+         "I'm tired. I'm going home.",
+         "*go home*, no *to the*.",
+         "*go home*, без *to the*."
+        ],
+        [
+         "She's at the work now.",
+         "She's at work now.",
+         "*at work*.",
+         "*at work*."
+        ],
+        [
+         "Let's go to cinema tonight.",
+         "Let's go to the cinema tonight.",
+         "*the cinema*.",
+         "*the cinema*."
+        ],
+        [
+         "He studies at University of Leeds.",
+         "He studies at the University of Leeds.",
+         "*The* in names with *of*.",
+         "*The* в названиях с *of*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Main purpose → no article: *in hospital, at school, in prison*.",
+        "Only the building → *the*.",
+        "*at home, at work, in bed, go home*.",
+        "*the cinema, the bank, the station*; *the University of…*"
+       ],
+       "x_ru": [
+        "По назначению → без артикля: *in hospital, at school, in prison*.",
+        "Только здание → *the*.",
+        "*at home, at work, in bed, go home*.",
+        "*the cinema, the bank, the station*; *the University of…*"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "articles-institutions-p1",
+     "title": "Practice 1: Purpose or building?",
+     "title_ru": "Практика 1: Назначение или здание?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Alex broke his leg and spent a week ___ . (British English)",
+       "options": [
+        "in a hospital's",
+        "at the hospitals",
+        "in hospital",
+        "to hospital"
+       ],
+       "answer": 2,
+       "explain": "A patient → no article.",
+       "explain_ru": "Пациент → без артикля."
+      },
+      {
+       "t": "choice",
+       "q": "The visitors waited outside ___ for the prisoners' families.",
+       "options": [
+        "the prison",
+        "a prison's",
+        "prison",
+        "prisons"
+       ],
+       "answer": 0,
+       "explain": "Just the building → *the*.",
+       "explain_ru": "Просто здание → *the*."
+      },
+      {
+       "t": "choice",
+       "q": "What time do your children go to ___ ?",
+       "options": [
+        "a bed",
+        "beds",
+        "the bed",
+        "bed"
+       ],
+       "answer": 3,
+       "explain": "*go to bed* = to sleep.",
+       "explain_ru": "*go to bed* = ложиться спать."
+      },
+      {
+       "t": "choice",
+       "q": "I need some cash. Is there time to go to ___ ?",
+       "options": [
+        "banks",
+        "bank",
+        "the bank",
+        "the banks of"
+       ],
+       "answer": 2,
+       "explain": "*the bank*.",
+       "explain_ru": "*the bank*."
+      },
+      {
+       "t": "choice",
+       "q": "She works at ___ , near Paris.",
+       "options": [
+        "Airport the Orly",
+        "Orly Airport",
+        "an Orly Airport",
+        "the Orly Airport"
+       ],
+       "answer": 1,
+       "explain": "Place name + airport: no article.",
+       "explain_ru": "Название + airport — без артикля."
+      },
+      {
+       "t": "typed",
+       "q": "I left my bag at work, so I went back to ___ office to get it.",
+       "answers": [
+        "the"
+       ],
+       "explain": "A specific building.",
+       "explain_ru": "Конкретное здание."
+      },
+      {
+       "t": "choice",
+       "q": "We're spending the night at ___ .",
+       "options": [
+        "Grand Hotel",
+        "the Grand Hotel",
+        "a Grand Hotel's",
+        "Grand the Hotel"
+       ],
+       "answer": 1,
+       "explain": "Hotels need *the*.",
+       "explain_ru": "С отелями нужен *the*."
+      }
+     ]
+    },
+    {
+     "id": "articles-institutions-p2",
+     "title": "Practice 2: Context, errors and translation",
+     "title_ru": "Практика 2: Контекст, ошибки и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Mr Reed is at the school.\" What do we understand?",
+       "options": [
+        "He is in the building, but he is not a pupil there.",
+        "He never went to school.",
+        "He is a pupil at that school.",
+        "He is studying at the moment."
+       ],
+       "answer": 0,
+       "explain": "*The* = just the building.",
+       "explain_ru": "*The* = просто здание."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: After work I went to the home and cooked dinner.",
+       "answers": [
+        "After work I went home and cooked dinner."
+       ],
+       "explain": "*go home*.",
+       "explain_ru": "*go home*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My brother is at the university, he studies law.",
+       "answers": [
+        "My brother is at university, he studies law.",
+        "My brother is at university. He studies law."
+       ],
+       "explain": "He is a student → no article.",
+       "explain_ru": "Он студент → без артикля."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We had lunch near Tower of London.",
+       "answers": [
+        "We had lunch near the Tower of London."
+       ],
+       "explain": "*The* in names with *of*.",
+       "explain_ru": "*The* в названиях с *of*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Write the or – (a dash) for no article.\nA: Is Mum at ___ home?\nB: No, she's still at ___ work. Then she's going to ___ supermarket.\nA: And Dad?\nB: He's in ___ bed. He has a cold.",
+       "a": [
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        "the",
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ]
+       ],
+       "dlg": true,
+       "explain": "*at home, at work, in bed* but *the supermarket*.",
+       "explain_ru": "*at home, at work, in bed*, но *the supermarket*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он дома или на работе?»",
+       "answers": [
+        "Is he at home or at work?",
+        "Is he home or at work?"
+       ],
+       "ai": true,
+       "explain": "No articles: *at home, at work*.",
+       "explain_ru": "Без артиклей: *at home, at work*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about your typical weekday: the places you go to and when you come home.",
+       "model": "I go to school at eight. After school I sometimes go to the gym or to the library. On Tuesdays my mum finds me at the swimming pool. I usually come home at six and go to bed at eleven.",
+       "explain": "Check: *school, home, bed* without an article; *the gym, the library*.",
+       "explain_ru": "Проверьте: *school, home, bed* без артикля; *the gym, the library*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The thief was sent to ___ for three years.",
+      "options": [
+       "prisons",
+       "a prison",
+       "prison",
+       "the prison"
+      ],
+      "answer": 2,
+      "explain": "The main purpose → no article.",
+      "explain_ru": "По назначению → без артикля."
+     },
+     {
+      "t": "choice",
+      "q": "There was a meeting for parents at ___ yesterday.",
+      "options": [
+       "a schools",
+       "the schools of",
+       "school's",
+       "the school"
+      ],
+      "answer": 3,
+      "explain": "Parents aren't pupils → *the school*.",
+      "explain_ru": "Родители не ученики → *the school*."
+     },
+     {
+      "t": "choice",
+      "q": "I don't feel well. I'm staying ___ today.",
+      "options": [
+       "in a bed",
+       "in bed",
+       "in the bed",
+       "on bed"
+      ],
+      "answer": 1,
+      "explain": "*in bed*.",
+      "explain_ru": "*in bed*."
+     },
+     {
+      "t": "choice",
+      "q": "They met at ___ .",
+      "options": [
+       "Museum British",
+       "a British Museum",
+       "the British Museum",
+       "British Museum"
+      ],
+      "answer": 2,
+      "explain": "Museums need *the*.",
+      "explain_ru": "С музеями нужен *the*."
+     },
+     {
+      "t": "choice",
+      "q": "He got a degree from ___ .",
+      "options": [
+       "a Harvard University",
+       "the Harvard University",
+       "Harvard University",
+       "University Harvard"
+      ],
+      "answer": 2,
+      "explain": "Name + *University*: no article.",
+      "explain_ru": "Название + *University* — без артикля."
+     },
+     {
+      "t": "typed",
+      "q": "Let's meet at ___ station at six.",
+      "answers": [
+       "the"
+      ],
+      "explain": "*the station*.",
+      "explain_ru": "*the station*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: What time did you get to home?",
+      "answers": [
+       "What time did you get home?"
+      ],
+      "explain": "No *to* with *home*.",
+      "explain_ru": "С *home* нет *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We often go to theatre in winter.",
+      "answers": [
+       "We often go to the theatre in winter."
+      ],
+      "explain": "*the theatre*.",
+      "explain_ru": "*the theatre*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "articles-abstract",
+   "title": "Articles with Abstract and General Nouns",
+   "title_ru": "Артикли с абстрактными и общими существительными",
+   "desc": "Freedom or the freedom, a knowledge of, the rich, the whale: general and specific meanings.",
+   "desc_ru": "Freedom или the freedom, a knowledge of, the rich, the whale: общее и конкретное значение.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Ideas in general",
+     "h_ru": "Идеи в общем смысле",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Abstract nouns* name things you can't touch: *love, freedom, education, success, history, nature, society*. In a general sense they take *no article*.",
+       "x_ru": "*Абстрактные существительные* называют то, чего нельзя коснуться: *love, freedom, education, success, history, nature, society*. В общем смысле они стоят *без артикля*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Education* changes *society*.",
+        "*Success* takes *time* and *patience*.",
+        "We must protect *nature*."
+       ],
+       "tr": [
+        "Образование меняет общество.",
+        "Успех требует времени и терпения.",
+        "Мы должны защищать природу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "When the becomes necessary",
+     "h_ru": "Когда нужен the",
+     "b": [
+      {
+       "t": "p",
+       "x": "*The* appears when we limit the idea: *whose* success? *which* freedom? The limit usually comes after the noun with *of…*, *that…* or *which…*.",
+       "x_ru": "*The* появляется, когда мы ограничиваем идею: *чей* успех? *какая* свобода? Ограничение обычно стоит после существительного: *of…*, *that…*, *which…*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "General",
+        "Limited"
+       ],
+       "head_ru": [
+        "В общем",
+        "Ограниченно"
+       ],
+       "x": [
+        [
+         "*History* repeats itself.",
+         "*The history of Rome* is fascinating."
+        ],
+        [
+         "*Freedom* is precious.",
+         "*the freedom to choose* your own career"
+        ],
+        [
+         "She studies *music*.",
+         "*the music that they played* at the wedding"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*History* repeats itself.",
+         "*The history of Rome* is fascinating."
+        ],
+        [
+         "*Freedom* is precious.",
+         "*the freedom to choose* your own career"
+        ],
+        [
+         "She studies *music*.",
+         "*the music that they played* at the wedding"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "An adjective alone doesn't limit an idea: *modern history, higher education, French cuisine* have no article. Compare: *18th-century music* but *the music of the 18th century*.",
+       "x_ru": "Одно прилагательное не ограничивает идею: *modern history, higher education, French cuisine* — без артикля. Сравните: *18th-century music*, но *the music of the 18th century*."
+      }
+     ]
+    },
+    {
+     "h": "When a / an is possible",
+     "h_ru": "Когда возможен a / an",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some abstract nouns take *a / an* when we mean *a kind of* or *an example of*, usually with an adjective or *of*:",
+       "x_ru": "Некоторые абстрактные существительные принимают *a / an*, когда мы имеем в виду *вид* или *пример*, обычно с прилагательным или *of*:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She has *a good knowledge of* Chinese.",
+        "He felt *a sudden fear*.",
+        "We need *a better understanding of* the problem."
+       ],
+       "tr": [
+        "Она хорошо знает китайский.",
+        "Он почувствовал внезапный страх.",
+        "Нам нужно лучше понять проблему."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "But these words never take *a / an*: *advice, information, progress, research, news, weather*: *What terrible weather!*",
+       "x_ru": "Но эти слова никогда не принимают *a / an*: *advice, information, progress, research, news, weather*: *What terrible weather!*"
+      }
+     ]
+    },
+    {
+     "h": "Three ways to speak about a whole group",
+     "h_ru": "Три способа сказать о целой группе",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Plural, no article (most common)",
+         "*Whales* are mammals."
+        ],
+        [
+         "*a / an* + singular (any member)",
+         "*A whale* needs a lot of food."
+        ],
+        [
+         "*the* + singular (species, inventions; formal)",
+         "*The whale* is in danger. *The computer* changed our lives."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Множественное число без артикля (чаще всего)",
+         "*Whales* are mammals."
+        ],
+        [
+         "*a / an* + единственное (любой представитель)",
+         "*A whale* needs a lot of food."
+        ],
+        [
+         "*the* + единственное (виды, изобретения; формально)",
+         "*The whale* is in danger. *The computer* changed our lives."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*The* + adjective means a group of people: *the rich, the poor, the elderly, the unemployed*. The verb is plural: *The rich are getting richer.*",
+       "x_ru": "*The* + прилагательное обозначает группу людей: *the rich, the poor, the elderly, the unemployed*. Глагол во множественном числе: *The rich are getting richer.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The happiness is more important than the money.",
+         "Happiness is more important than money.",
+         "General ideas: no article.",
+         "Общие идеи — без артикля."
+        ],
+        [
+         "She has good knowledge of history of art.",
+         "She has a good knowledge of the history of art.",
+         "*a knowledge of*, *the history of*.",
+         "*a knowledge of*, *the history of*."
+        ],
+        [
+         "They gave me a useful advice.",
+         "They gave me useful advice.",
+         "*Advice* never takes *a*.",
+         "*Advice* никогда не принимает *a*."
+        ],
+        [
+         "The poors need help.",
+         "The poor need help.",
+         "No *-s* on the adjective.",
+         "У прилагательного нет *-s*."
+        ],
+        [
+         "Invention of telephone changed the world.",
+         "The invention of the telephone changed the world.",
+         "*The … of…* and *the* + invention.",
+         "*The … of…* и *the* + изобретение."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "An idea in general → no article.",
+        "*The … of / that …* when the idea is limited.",
+        "*a knowledge of, a sudden fear*; never *an advice*.",
+        "*the whale, the computer* (type); *the rich* (people)."
+       ],
+       "x_ru": [
+        "Идея вообще → без артикля.",
+        "*The … of / that …*, когда идея ограничена.",
+        "*a knowledge of, a sudden fear*; но никогда *an advice*.",
+        "*the whale, the computer* (вид); *the rich* (люди)."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "articles-abstract-p1",
+     "title": "Practice 1: General or limited? (– means no article)",
+     "title_ru": "Практика 1: Общее или ограниченное? (– значит «без артикля»)",
+     "intro_ru": "Выбор ответа.",
+     "intro": "Multiple choice.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ honesty is the best policy.",
+       "options": [
+        "An",
+        "–",
+        "A",
+        "The"
+       ],
+       "answer": 1,
+       "explain": "An idea in general.",
+       "explain_ru": "Идея вообще."
+      },
+      {
+       "t": "choice",
+       "q": "I was surprised by ___ honesty of his answer.",
+       "options": [
+        "–",
+        "a",
+        "an",
+        "the"
+       ],
+       "answer": 3,
+       "explain": "Limited by *of his answer*.",
+       "explain_ru": "Ограничено: *of his answer*."
+      },
+      {
+       "t": "choice",
+       "q": "Applicants need ___ good knowledge of statistics.",
+       "options": [
+        "a",
+        "the",
+        "an",
+        "–"
+       ],
+       "answer": 0,
+       "explain": "*a good knowledge of*.",
+       "explain_ru": "*a good knowledge of*."
+      },
+      {
+       "t": "choice",
+       "q": "___ often live alone and need company.",
+       "options": [
+        "Elderly",
+        "The elderlies",
+        "The elderly",
+        "An elderly"
+       ],
+       "answer": 2,
+       "explain": "*the* + adjective = a group.",
+       "explain_ru": "*the* + прилагательное = группа."
+      },
+      {
+       "t": "choice",
+       "q": "He gave us ___ about the job.",
+       "options": [
+        "some useful information",
+        "an information",
+        "a useful information",
+        "useful informations"
+       ],
+       "answer": 0,
+       "explain": "*Information* never takes *a* or *-s*.",
+       "explain_ru": "*Information* не принимает *a* и *-s*."
+      },
+      {
+       "t": "choice",
+       "q": "___ was invented in the 15th century in Europe.",
+       "options": [
+        "Printing press",
+        "Printing presses are",
+        "The printing press",
+        "A printing press's"
+       ],
+       "answer": 2,
+       "explain": "*The* + an invention.",
+       "explain_ru": "*The* + изобретение."
+      },
+      {
+       "t": "choice",
+       "q": "She is interested in ___ .",
+       "options": [
+        "a modern art",
+        "modern art",
+        "the modern art",
+        "the modern arts of"
+       ],
+       "answer": 1,
+       "explain": "Adjective + abstract noun: no article.",
+       "explain_ru": "Прилагательное + абстрактное — без артикля."
+      }
+     ]
+    },
+    {
+     "id": "articles-abstract-p2",
+     "title": "Practice 2: Errors, meaning and translation",
+     "title_ru": "Практика 2: Ошибки, значение и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The science helps us understand the nature.",
+       "answers": [
+        "Science helps us understand nature.",
+        "Science helps us to understand nature."
+       ],
+       "explain": "Both are general.",
+       "explain_ru": "Оба слова в общем смысле."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Beauty of this place is amazing.",
+       "answers": [
+        "The beauty of this place is amazing."
+       ],
+       "explain": "*The … of…*",
+       "explain_ru": "*The … of…*"
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The unemployed needs more support.",
+       "answers": [
+        "The unemployed need more support."
+       ],
+       "explain": "A group of people → a plural verb.",
+       "explain_ru": "Группа людей → глагол во множественном числе."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is about one real animal?",
+       "options": [
+        "The elephant is the largest land animal.",
+        "An elephant can live for seventy years.",
+        "The elephant in this zoo is ill.",
+        "Elephants are intelligent."
+       ],
+       "answer": 2,
+       "explain": "*In this zoo* limits it.",
+       "explain_ru": "*In this zoo* ограничивает."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Write a, an, the or – (a dash) for no article.\n___ technology has changed ___ way we live. Many people believe that ___ smartphone is ___ most important invention of our time.",
+       "a": [
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ],
+        "the",
+        "the",
+        "the"
+       ],
+       "explain": "*Technology* in general, *the way we live*, *the* + an invention, *the most*.",
+       "explain_ru": "*Technology* вообще, *the way we live*, *the* + изобретение, *the most*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Время — деньги.»",
+       "answers": [
+        "Time is money."
+       ],
+       "ai": true,
+       "explain": "Two general ideas, no articles.",
+       "explain_ru": "Две общие идеи, без артиклей."
+      },
+      {
+       "t": "write",
+       "q": "Do you agree that money brings happiness? Write four or five sentences. Watch the articles with general ideas.",
+       "model": "I don't think money brings happiness, but it brings freedom. People with money can choose their work and travel. However, friendship and health are more important. The happiness that you feel with your family has no price.",
+       "explain": "General ideas without an article; *the* only when you limit them.",
+       "explain_ru": "Общие идеи без артикля; *the* — только если вы их ограничиваете."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ is not the same as wisdom.",
+      "options": [
+       "The knowledge",
+       "A knowledge",
+       "Knowledge",
+       "An knowledge"
+      ],
+      "answer": 2,
+      "explain": "An idea in general.",
+      "explain_ru": "Идея вообще."
+     },
+     {
+      "t": "choice",
+      "q": "___ of the 1960s is still popular.",
+      "options": [
+       "The music",
+       "A music",
+       "Music",
+       "Musics"
+      ],
+      "answer": 0,
+      "explain": "Limited by *of the 1960s*.",
+      "explain_ru": "Ограничено: *of the 1960s*."
+     },
+     {
+      "t": "choice",
+      "q": "We've made ___ this week.",
+      "options": [
+       "the great progresses",
+       "a great progress",
+       "great progress",
+       "great progresses"
+      ],
+      "answer": 2,
+      "explain": "*Progress* never takes *a*.",
+      "explain_ru": "*Progress* не принимает *a*."
+     },
+     {
+      "t": "choice",
+      "q": "A new hospital was built for ___ .",
+      "options": [
+       "the blinds",
+       "the blind",
+       "a blind",
+       "blinds"
+      ],
+      "answer": 1,
+      "explain": "*the* + adjective = blind people.",
+      "explain_ru": "*the* + прилагательное = незрячие люди."
+     },
+     {
+      "t": "choice",
+      "q": "In formal writing, \"___ is a dangerous animal\" means all tigers.",
+      "options": [
+       "The tiger",
+       "Tiger",
+       "Tigers",
+       "That tiger"
+      ],
+      "answer": 0,
+      "explain": "*The* + singular for a species.",
+      "explain_ru": "*The* + единственное число для вида."
+     },
+     {
+      "t": "typed",
+      "q": "He has ___ deep love of music.",
+      "answers": [
+       "a"
+      ],
+      "explain": "*a* + adjective + abstract noun + *of*.",
+      "explain_ru": "*a* + прилагательное + абстрактное + *of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The poverty is a serious problem in many countries.",
+      "answers": [
+       "Poverty is a serious problem in many countries."
+      ],
+      "explain": "In general → no article.",
+      "explain_ru": "Вообще → без артикля."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We were shocked by cost of living in London.",
+      "answers": [
+       "We were shocked by the cost of living in London."
+      ],
+      "explain": "*the cost of…*",
+      "explain_ru": "*the cost of…*"
+     }
+    ]
+   }
+  },
+  {
+   "id": "articles-advanced",
+   "title": "Advanced Article Usage",
+   "title_ru": "Сложные случаи употребления артиклей",
+   "desc": "Fixed expressions, formal writing, names with a / the and long noun phrases.",
+   "desc_ru": "Устойчивые выражения, формальное письмо, имена с a / the и длинные именные группы.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "When logic is not enough",
+     "h_ru": "Когда одной логики мало",
+     "b": [
+      {
+       "t": "p",
+       "x": "You know the main rules. At a high level, most mistakes come from *fixed expressions* and *long noun phrases*. Fixed expressions must be learned as whole pieces.",
+       "x_ru": "Основные правила вы уже знаете. На высоком уровне большинство ошибок связано с *устойчивыми выражениями* и *длинными именными группами*. Устойчивые выражения нужно учить целиком."
+      }
+     ]
+    },
+    {
+     "h": "Fixed expressions",
+     "h_ru": "Устойчивые выражения",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "No article",
+        "a / an",
+        "the"
+       ],
+       "head_ru": [
+        "Без артикля",
+        "a / an",
+        "the"
+       ],
+       "x": [
+        [
+         "*in fact, in general*",
+         "*as a result, as a rule*",
+         "*on the whole*"
+        ],
+        [
+         "*on purpose, by chance*",
+         "*in a hurry, at a loss*",
+         "*in the long run*"
+        ],
+        [
+         "*at first, at last*",
+         "*for a while, once in a while*",
+         "*at the same time*"
+        ],
+        [
+         "*in case of, on behalf of*",
+         "*have a look, take a seat*",
+         "*on the one hand… on the other (hand)*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*in fact, in general*",
+         "*as a result, as a rule*",
+         "*on the whole*"
+        ],
+        [
+         "*on purpose, by chance*",
+         "*in a hurry, at a loss*",
+         "*in the long run*"
+        ],
+        [
+         "*at first, at last*",
+         "*for a while, once in a while*",
+         "*at the same time*"
+        ],
+        [
+         "*in case of, on behalf of*",
+         "*have a look, take a seat*",
+         "*on the one hand… on the other (hand)*"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "One small word can change the meaning: *in case of fire* (if there is a fire) but *in the case of children* (when we speak about children). *Out of question* is wrong for «исключено»: say *out of the question*.",
+       "x_ru": "Одно маленькое слово меняет смысл: *in case of fire* (при пожаре), но *in the case of children* (если речь о детях). «Исключено» — это *out of the question*, а не *out of question*."
+      }
+     ]
+    },
+    {
+     "h": "A number of, the number of",
+     "h_ru": "A number of, the number of",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*A number of* students *are* absent. (= several; plural verb)",
+        "*The number of* students *is* growing. (= the figure; singular verb)"
+       ],
+       "tr": [
+        "Несколько студентов отсутствуют.",
+        "Число студентов растёт."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Articles with names",
+     "h_ru": "Артикли с именами",
+     "b": [
+      {
+       "t": "p",
+       "x": "A name can take an article when we mean something special:",
+       "x_ru": "Имя может получить артикль, если у него особое значение:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Значение"
+       ],
+       "x": [
+        [
+         "*the Browns*",
+         "the whole Brown family"
+        ],
+        [
+         "*a Mr Lee* phoned",
+         "somebody called Lee, I don't know him"
+        ],
+        [
+         "He's not *the Tom Hanks*!",
+         "not the famous one"
+        ],
+        [
+         "It's *a Picasso*.",
+         "a work by Picasso"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*the Browns*",
+         "вся семья Браунов"
+        ],
+        [
+         "*a Mr Lee* phoned",
+         "некий мистер Ли, я его не знаю"
+        ],
+        [
+         "He's not *the Tom Hanks*!",
+         "не тот самый, знаменитый"
+        ],
+        [
+         "It's *a Picasso*.",
+         "картина Пикассо"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Long noun phrases",
+     "h_ru": "Длинные именные группы",
+     "b": [
+      {
+       "t": "p",
+       "x": "In academic writing, find the *main noun* of the phrase first. The article belongs to it, even if many words stand between them.",
+       "x_ru": "В академическом письме сначала найдите *главное существительное* группы. Артикль относится к нему, даже если между ними много слов."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*The* rapidly growing *demand* for clean energy…",
+        "*A* recently published *study* of sleep…"
+       ],
+       "tr": [
+        "Быстро растущий спрос на чистую энергию…",
+        "Недавно опубликованное исследование сна…"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "With two nouns that make *one unit*, one article is enough: *the bread and butter, a cup and saucer*. With two different things, repeat it: *the writer and the publisher* (two people) but *the writer and publisher* (one person).",
+       "x_ru": "Для двух существительных, которые образуют *одно целое*, достаточно одного артикля: *a cup and saucer*. Для двух разных предметов артикль повторяют: *the writer and the publisher* (два человека), но *the writer and publisher* (один человек)."
+      }
+     ]
+    },
+    {
+     "h": "Roles, comparisons and headlines",
+     "h_ru": "Должности, сравнения и заголовки",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "A unique role after *become, elect, appoint, as* often has no article: *She was elected president. As manager, I agree.*",
+        "*The… the…*: *The more you read, the more you know.*",
+        "Headlines, notes and signs drop articles: *Man finds dog in lift*. Don't do this in essays."
+       ],
+       "x_ru": [
+        "Перед единственной должностью после *become, elect, appoint, as* артикль часто опускают: *She was elected president. As manager, I agree.*",
+        "*The… the…* («чем… тем…»): *The more you read, the more you know.*",
+        "В заголовках, заметках и на табличках артикли опускают: *Man finds dog in lift*. В эссе так делать нельзя."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "In the general, I agree with the author.",
+         "In general, I agree with the author.",
+         "Fixed phrase: *in general*.",
+         "Устойчивое выражение: *in general*."
+        ],
+        [
+         "As result, prices went up.",
+         "As a result, prices went up.",
+         "*as a result*.",
+         "*as a result*."
+        ],
+        [
+         "A number of cars on the roads is growing.",
+         "The number of cars on the roads is growing.",
+         "The figure → *the number*.",
+         "Число → *the number*."
+        ],
+        [
+         "More you practise, better you speak.",
+         "The more you practise, the better you speak.",
+         "*The… the…*",
+         "*The… the…*"
+        ],
+        [
+         "On one hand, it's cheap.",
+         "On the one hand, it's cheap.",
+         "*on the one hand*.",
+         "*on the one hand*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Learn phrases as wholes: *in fact, as a rule, in the long run*.",
+        "*a number of* + plural verb; *the number of* + singular verb.",
+        "*the Browns, a Mr Lee, a Picasso*.",
+        "In a long phrase find the main noun."
+       ],
+       "x_ru": [
+        "Учите выражения целиком: *in fact, as a rule, in the long run*.",
+        "*a number of* + глагол во мн. числе; *the number of* + глагол в ед. числе.",
+        "*the Browns, a Mr Lee, a Picasso*.",
+        "В длинной группе найдите главное существительное."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "articles-advanced-p1",
+     "title": "Practice 1: Fixed phrases",
+     "title_ru": "Практика 1: Устойчивые выражения",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The roads were icy. As ___ result, many flights were late.",
+       "options": [
+        "the",
+        "a",
+        "–",
+        "an"
+       ],
+       "answer": 1,
+       "explain": "*as a result*.",
+       "explain_ru": "*as a result*."
+      },
+      {
+       "t": "choice",
+       "q": "___ of tourists has doubled since 2010.",
+       "options": [
+        "A number",
+        "Number",
+        "An number",
+        "The number"
+       ],
+       "answer": 3,
+       "explain": "The figure + *has* → *the number*.",
+       "explain_ru": "Число + *has* → *the number*."
+      },
+      {
+       "t": "choice",
+       "q": "___ of experts have criticised the plan.",
+       "options": [
+        "A number",
+        "Numbers the",
+        "The number",
+        "Number"
+       ],
+       "answer": 0,
+       "explain": "*Several* + plural verb → *a number*.",
+       "explain_ru": "«Ряд» + глагол во мн. числе → *a number*."
+      },
+      {
+       "t": "choice",
+       "q": "Sorry, I can't talk. I'm in ___ .",
+       "options": [
+        "hurry",
+        "an hurry",
+        "a hurry",
+        "the hurry"
+       ],
+       "answer": 2,
+       "explain": "*in a hurry*.",
+       "explain_ru": "*in a hurry*."
+      },
+      {
+       "t": "choice",
+       "q": "He didn't do it by accident. He did it ___ .",
+       "options": [
+        "on purpose",
+        "on the purpose",
+        "on a purpose",
+        "in purpose"
+       ],
+       "answer": 0,
+       "explain": "*on purpose*.",
+       "explain_ru": "*on purpose*."
+      },
+      {
+       "t": "choice",
+       "q": "___ are coming to dinner: Paul, Jane and the kids.",
+       "options": [
+        "The Browns",
+        "Browns",
+        "The Brown",
+        "A Brown"
+       ],
+       "answer": 0,
+       "explain": "The whole family.",
+       "explain_ru": "Вся семья."
+      },
+      {
+       "t": "typed",
+       "q": "The older he gets, ___ kinder he becomes.",
+       "answers": [
+        "the"
+       ],
+       "explain": "*The… the…*",
+       "explain_ru": "*The… the…*"
+      }
+     ]
+    },
+    {
+     "id": "articles-advanced-p2",
+     "title": "Practice 2: Precision, errors and translation",
+     "title_ru": "Практика 2: Точность, ошибки и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: In long run, good habits save money.",
+       "answers": [
+        "In the long run, good habits save money.",
+        "In the long run good habits save money."
+       ],
+       "explain": "*in the long run*.",
+       "explain_ru": "*in the long run*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Buying a car now is out of question.",
+       "answers": [
+        "Buying a car now is out of the question."
+       ],
+       "explain": "*out of the question* = impossible.",
+       "explain_ru": "*out of the question* = исключено."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The recently published study shows an interesting results.",
+       "answers": [
+        "The recently published study shows interesting results.",
+        "A recently published study shows interesting results."
+       ],
+       "explain": "*Results* is plural: no *an*.",
+       "explain_ru": "*Results* — множественное число, без *an*."
+      },
+      {
+       "t": "choice",
+       "q": "\"The poet and translator was born in Riga.\" How many people is it about?",
+       "options": [
+        "three",
+        "one",
+        "two",
+        "We can't know."
+       ],
+       "answer": 1,
+       "explain": "One article + singular verb = one person.",
+       "explain_ru": "Один артикль + глагол в ед. числе = один человек."
+      },
+      {
+       "t": "choice",
+       "q": "\"A Mrs Green is here to see you.\" What does the speaker mean?",
+       "options": [
+        "The whole Green family is here.",
+        "She's the famous Mrs Green.",
+        "I don't know this woman.",
+        "She's my friend."
+       ],
+       "answer": 2,
+       "explain": "*A* + name = somebody called…",
+       "explain_ru": "*A* + имя = некая…"
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Write a, an, the or – (a dash) for no article.\nOn ___ whole, working from home saves time. On ___ other hand, it can be lonely. ___ number of studies show that people who meet their colleagues once in ___ while are happier. In ___ fact, even one day a week helps.",
+       "a": [
+        "the",
+        "the",
+        "A",
+        "a",
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ]
+       ],
+       "explain": "*on the whole, on the other hand, a number of, once in a while, in fact*.",
+       "explain_ru": "*on the whole, on the other hand, a number of, once in a while, in fact*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Чем больше я читаю, тем больше я понимаю.»",
+       "answers": [
+        "The more I read, the more I understand.",
+        "The more I read, the better I understand."
+       ],
+       "ai": true,
+       "explain": "*The more…, the more…*",
+       "explain_ru": "*The more…, the more…*"
+      },
+      {
+       "t": "write",
+       "q": "Write a short formal paragraph (4–6 sentences) about online education. Use at least three of these: in general, as a result, on the one hand, the number of, in the long run.",
+       "model": "The number of online courses has grown quickly in recent years. On the one hand, they give people the freedom to study anywhere. On the other hand, students need strong discipline. As a result, some learners give up after a few weeks. In the long run, however, I believe a mixture of online and classroom teaching works best.",
+       "explain": "Check each fixed phrase and the article of the main noun.",
+       "explain_ru": "Проверьте каждое устойчивое выражение и артикль главного существительного."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "In ___ , children learn languages faster than adults.",
+      "options": [
+       "general",
+       "a general",
+       "the general",
+       "an general"
+      ],
+      "answer": 0,
+      "explain": "*in general*.",
+      "explain_ru": "*in general*."
+     },
+     {
+      "t": "choice",
+      "q": "She was elected ___ of the club last week.",
+      "options": [
+       "the presidents",
+       "president",
+       "a president",
+       "presidents"
+      ],
+      "answer": 1,
+      "explain": "A unique role after *elect*: no article (or *the*).",
+      "explain_ru": "Единственная должность после *elect* — без артикля (или *the*)."
+     },
+     {
+      "t": "choice",
+      "q": "On the one hand it's far; on ___ hand it's quiet.",
+      "options": [
+       "the other",
+       "an other",
+       "another the",
+       "other"
+      ],
+      "answer": 0,
+      "explain": "*on the other hand*.",
+      "explain_ru": "*on the other hand*."
+     },
+     {
+      "t": "choice",
+      "q": "In ___ fire, use the stairs.",
+      "options": [
+       "a case of",
+       "the case of",
+       "case the",
+       "case of"
+      ],
+      "answer": 3,
+      "explain": "*in case of fire* = if there is a fire.",
+      "explain_ru": "*in case of fire* = при пожаре."
+     },
+     {
+      "t": "choice",
+      "q": "The museum has bought ___ . It cost millions.",
+      "options": [
+       "a Rembrandt",
+       "the Rembrandts of",
+       "an Rembrandt",
+       "Rembrandt"
+      ],
+      "answer": 0,
+      "explain": "A painting by Rembrandt.",
+      "explain_ru": "Картина Рембрандта."
+     },
+     {
+      "t": "typed",
+      "q": "The number of accidents ___ (have) fallen this year.",
+      "answers": [
+       "has"
+      ],
+      "explain": "*The number of* + singular verb.",
+      "explain_ru": "*The number of* + глагол в ед. числе."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: As the rule, we don't work on Fridays.",
+      "answers": [
+       "As a rule, we don't work on Fridays."
+      ],
+      "explain": "*as a rule*.",
+      "explain_ru": "*as a rule*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The sooner we start, sooner we finish.",
+      "answers": [
+       "The sooner we start, the sooner we finish.",
+       "The sooner we start, the sooner we'll finish."
+      ],
+      "explain": "*The… the…*",
+      "explain_ru": "*The… the…*"
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "articles-test-1",
+   "kind": "test",
+   "title": "Test 1: A, An and The",
+   "title_ru": "Тест 1: A, an и the",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "a-an",
+    "the-article",
+    "a-an-vs-the"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "He wants to be ___ astronaut.",
+     "options": [
+      "a",
+      "the",
+      "some",
+      "an"
+     ],
+     "answer": 3,
+     "explain": "Job + vowel sound.",
+     "explain_ru": "Профессия + гласный звук."
+    },
+    {
+     "t": "choice",
+     "q": "Please don't touch ___ paintings in this museum.",
+     "options": [
+      "one",
+      "an",
+      "the",
+      "a"
+     ],
+     "answer": 2,
+     "explain": "Known: *in this museum*.",
+     "explain_ru": "Известно: *in this museum*."
+    },
+    {
+     "t": "choice",
+     "q": "I've had ___ awful day.",
+     "options": [
+      "an",
+      "some",
+      "the",
+      "a"
+     ],
+     "answer": 0,
+     "explain": "Vowel sound: *awful*.",
+     "explain_ru": "Гласный звук: *awful*."
+    },
+    {
+     "t": "choice",
+     "q": "We need to be there in ___ hour and ___ half.",
+     "options": [
+      "the / a",
+      "a / a",
+      "an / an",
+      "an / a"
+     ],
+     "answer": 3,
+     "explain": "*An hour* (silent h), *a half*.",
+     "explain_ru": "*An hour* (h не читается), *a half*."
+    },
+    {
+     "t": "choice",
+     "q": "I bought a sofa, but ___ colour is wrong.",
+     "options": [
+      "an",
+      "one",
+      "a",
+      "the"
+     ],
+     "answer": 3,
+     "explain": "Part of a known thing.",
+     "explain_ru": "Свойство известного предмета."
+    },
+    {
+     "t": "choice",
+     "q": "Excuse me, is there ___ chemist's near here?",
+     "options": [
+      "the",
+      "a",
+      "some",
+      "an"
+     ],
+     "answer": 1,
+     "explain": "Any one, first mention.",
+     "explain_ru": "Любая, первое упоминание."
+    },
+    {
+     "t": "typed",
+     "q": "Mercury is ___ smallest planet.",
+     "answers": [
+      "the"
+     ],
+     "explain": "Only one is the smallest.",
+     "explain_ru": "Самая маленькая только одна."
+    },
+    {
+     "t": "typed",
+     "q": "It was ___ one-day trip.",
+     "answers": [
+      "a"
+     ],
+     "explain": "*One* starts with the sound /w/.",
+     "explain_ru": "*One* начинается со звука /w/."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: My best friend is lawyer.",
+     "answers": [
+      "My best friend is a lawyer."
+     ],
+     "explain": "A job needs *a*.",
+     "explain_ru": "С профессией нужен *a*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She lives on a second floor.",
+     "answers": [
+      "She lives on the second floor."
+     ],
+     "explain": "*The second floor*: only one.",
+     "explain_ru": "*The second floor*: он один."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with a, an or the.\nLast week we saw ___ play at ___ new theatre in Green Street, you know it. ___ actors were great, but ___ play was too long.",
+     "a": [
+      "a",
+      "the",
+      "The",
+      "the"
+     ],
+     "explain": "New play → *a*; a theatre you know, its actors and the second mention → *the*.",
+     "explain_ru": "Новый спектакль → *a*; известный театр, его актёры и второе упоминание → *the*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Я купил книгу. Книга очень интересная.»",
+     "answers": [
+      "I bought a book. The book is very interesting.",
+      "I have bought a book. The book is very interesting.",
+      "I've bought a book. The book is very interesting."
+     ],
+     "ai": true,
+     "explain": "*a book* → *the book*.",
+     "explain_ru": "*a book* → *the book*."
+    }
+   ]
+  },
+  {
+   "id": "articles-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Articles So Far",
+   "title_ru": "Промежуточный экзамен: артикли, часть 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "a-an",
+    "the-article",
+    "a-an-vs-the",
+    "zero-article",
+    "articles-geography",
+    "articles-institutions"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "I saw ___ accident on my way here.",
+     "options": [
+      "a",
+      "an",
+      "–",
+      "the"
+     ],
+     "answer": 1,
+     "explain": "First mention, vowel sound.",
+     "explain_ru": "Первое упоминание, гласный звук."
+    },
+    {
+     "t": "choice",
+     "q": "A bus and a taxi stopped outside. ___ taxi was for us.",
+     "options": [
+      "–",
+      "The",
+      "An",
+      "A"
+     ],
+     "answer": 1,
+     "explain": "Second mention → *the*.",
+     "explain_ru": "Второе упоминание → *the*."
+    },
+    {
+     "t": "choice",
+     "q": "___ is the study of living things.",
+     "options": [
+      "A biology",
+      "An biology",
+      "The biology",
+      "Biology"
+     ],
+     "answer": 3,
+     "explain": "School subjects: no article.",
+     "explain_ru": "Предметы — без артикля."
+    },
+    {
+     "t": "choice",
+     "q": "She plays ___ in an orchestra.",
+     "options": [
+      "violin",
+      "a violins",
+      "the violins of",
+      "the violin"
+     ],
+     "answer": 3,
+     "explain": "Instruments: *play the violin*.",
+     "explain_ru": "Инструменты: *play the violin*."
+    },
+    {
+     "t": "choice",
+     "q": "Did you travel through ___ or through ___ ?",
+     "options": [
+      "the Alps / Austria",
+      "the Alps / the Austria",
+      "Alps / Austria",
+      "Alps / the Austria"
+     ],
+     "answer": 0,
+     "explain": "Mountain range *the*, country no article.",
+     "explain_ru": "Горная цепь — *the*, страна — без артикля."
+    },
+    {
+     "t": "choice",
+     "q": "My little brother has just started ___ . He loves his teacher.",
+     "options": [
+      "an school",
+      "the school",
+      "school",
+      "a school"
+     ],
+     "answer": 2,
+     "explain": "He is a pupil → no article.",
+     "explain_ru": "Он ученик → без артикля."
+    },
+    {
+     "t": "choice",
+     "q": "___ I bought yesterday are sour.",
+     "options": [
+      "Lemons",
+      "The lemons",
+      "Lemon",
+      "A lemons"
+     ],
+     "answer": 1,
+     "explain": "*I bought yesterday* → specific.",
+     "explain_ru": "*I bought yesterday* → конкретные."
+    },
+    {
+     "t": "choice",
+     "q": "___ are sour, and bananas are sweet.",
+     "options": [
+      "Lemon",
+      "Lemons",
+      "A lemons",
+      "The lemons"
+     ],
+     "answer": 1,
+     "explain": "All lemons, like *bananas*: no article.",
+     "explain_ru": "Все лимоны, как и *bananas*: без артикля."
+    },
+    {
+     "t": "typed",
+     "q": "He works as ___ electrician.",
+     "answers": [
+      "an"
+     ],
+     "explain": "Job + vowel sound.",
+     "explain_ru": "Профессия + гласный звук."
+    },
+    {
+     "t": "typed",
+     "q": "They sailed down ___ Mississippi.",
+     "answers": [
+      "the"
+     ],
+     "explain": "Rivers need *the*.",
+     "explain_ru": "С реками нужен *the*."
+    },
+    {
+     "t": "typed",
+     "q": "This is ___ only key we have.",
+     "answers": [
+      "the"
+     ],
+     "explain": "*The only*.",
+     "explain_ru": "*The only*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We usually have a breakfast in the kitchen.",
+     "answers": [
+      "We usually have breakfast in the kitchen."
+     ],
+     "explain": "Meals: no article.",
+     "explain_ru": "Приёмы пищи — без артикля."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He moved to USA last year.",
+     "answers": [
+      "He moved to the USA last year.",
+      "He moved to the United States last year.",
+      "He moved to the US last year."
+     ],
+     "explain": "*the USA*.",
+     "explain_ru": "*the USA*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: There is the cat on our roof! I've never seen it before.",
+     "answers": [
+      "There is a cat on our roof! I've never seen it before.",
+      "There's a cat on our roof! I've never seen it before."
+     ],
+     "explain": "New information → *a*.",
+     "explain_ru": "Новая информация → *a*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text. Write a, an, the or – (a dash) for no article.\nMy friend Sofia lives in ___ old house in ___ north of Portugal. ___ house has ten rooms! Sofia loves ___ animals, so she has ___ horse and three dogs.",
+     "a": [
+      "an",
+      "the",
+      "The",
+      [
+       "–",
+       "-",
+       "—",
+       "no article",
+       "nothing"
+      ],
+      "a"
+     ],
+     "explain": "New, *the north of*, known, general, new.",
+     "explain_ru": "Новое, *the north of*, известное, общее, новое."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Собаки — друзья человека. Собака моего соседа очень умная.»",
+     "answers": [
+      "Dogs are people's friends. My neighbour's dog is very clever.",
+      "Dogs are man's best friends. My neighbour's dog is very clever.",
+      "Dogs are human friends. My neighbour's dog is very clever.",
+      "Dogs are people's friends. The dog of my neighbour is very clever.",
+      "Dogs are people's friends. My neighbor's dog is very smart.",
+      "Dogs are man's friends. My neighbour's dog is very clever."
+     ],
+     "ai": true,
+     "explain": "Dogs in general → no article; *my neighbour's* replaces the article.",
+     "explain_ru": "Собаки вообще → без артикля; *my neighbour's* заменяет артикль."
+    }
+   ]
+  },
+  {
+   "id": "articles-final",
+   "kind": "final",
+   "title": "Final Exam: Articles",
+   "title_ru": "Итоговый экзамен: артикли",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, dialogue completion, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, диалог, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after all 8 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (8). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "She's ___ only person who understands me.",
+     "options": [
+      "a",
+      "an",
+      "–",
+      "the"
+     ],
+     "answer": 3,
+     "explain": "*The only*.",
+     "explain_ru": "*The only*."
+    },
+    {
+     "t": "choice",
+     "q": "He has ___ MBA from a Spanish school.",
+     "options": [
+      "–",
+      "an",
+      "a",
+      "the"
+     ],
+     "answer": 1,
+     "explain": "The letter M sounds /em/ → *an*.",
+     "explain_ru": "Буква M читается /em/ → *an*."
+    },
+    {
+     "t": "choice",
+     "q": "We stopped at a petrol station because ___ tank was empty.",
+     "options": [
+      "a",
+      "the",
+      "an",
+      "–"
+     ],
+     "answer": 1,
+     "explain": "Part of a known car.",
+     "explain_ru": "Часть известной машины."
+    },
+    {
+     "t": "choice",
+     "q": "___ makes some people nervous.",
+     "options": [
+      "A flying",
+      "Flying",
+      "An flying",
+      "The flying"
+     ],
+     "answer": 1,
+     "explain": "An activity in general.",
+     "explain_ru": "Занятие вообще."
+    },
+    {
+     "t": "choice",
+     "q": "___ is the longest river in Europe.",
+     "options": [
+      "Volga",
+      "The Volga's",
+      "A Volga",
+      "The Volga"
+     ],
+     "answer": 3,
+     "explain": "Rivers need *the*.",
+     "explain_ru": "С реками нужен *the*."
+    },
+    {
+     "t": "choice",
+     "q": "They got married on ___ .",
+     "options": [
+      "a Crete",
+      "Crete the Island",
+      "Crete",
+      "the Crete"
+     ],
+     "answer": 2,
+     "explain": "A single island: no article.",
+     "explain_ru": "Отдельный остров — без артикля."
+    },
+    {
+     "t": "choice",
+     "q": "I visited my friend in hospital and then waited for a taxi in front of ___ .",
+     "options": [
+      "hospitals",
+      "hospital",
+      "a hospital's",
+      "the hospital"
+     ],
+     "answer": 3,
+     "explain": "Now just the building.",
+     "explain_ru": "Теперь просто здание."
+    },
+    {
+     "t": "choice",
+     "q": "___ should pay more taxes, he thinks.",
+     "options": [
+      "The riches",
+      "Rich",
+      "A rich",
+      "The rich"
+     ],
+     "answer": 3,
+     "explain": "*the* + adjective = a group.",
+     "explain_ru": "*the* + прилагательное = группа."
+    },
+    {
+     "t": "choice",
+     "q": "We need ___ on this question.",
+     "options": [
+      "a research",
+      "more research",
+      "more researches",
+      "a more research"
+     ],
+     "answer": 1,
+     "explain": "*Research* is uncountable.",
+     "explain_ru": "*Research* — неисчисляемое."
+    },
+    {
+     "t": "choice",
+     "q": "Come and sit by ___ fire.",
+     "options": [
+      "a one",
+      "–",
+      "an",
+      "the"
+     ],
+     "answer": 3,
+     "explain": "The fire in this room.",
+     "explain_ru": "Огонь в этой комнате."
+    },
+    {
+     "t": "typed",
+     "q": "I go to the dentist twice ___ year.",
+     "answers": [
+      "a"
+     ],
+     "explain": "*Twice a year*.",
+     "explain_ru": "*Twice a year*."
+    },
+    {
+     "t": "typed",
+     "q": "The film was ___ hour too long.",
+     "answers": [
+      "an"
+     ],
+     "explain": "*Hour*: silent *h*.",
+     "explain_ru": "*Hour*: *h* не читается."
+    },
+    {
+     "t": "typed",
+     "q": "___ Philippines are in South-East Asia.",
+     "answers": [
+      "The"
+     ],
+     "explain": "A plural name.",
+     "explain_ru": "Название во множественном числе."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Honesty of this man surprised everyone.",
+     "answers": [
+      "The honesty of this man surprised everyone.",
+      "This man's honesty surprised everyone."
+     ],
+     "explain": "*The … of…*",
+     "explain_ru": "*The … of…*"
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She goes to the bed at midnight.",
+     "answers": [
+      "She goes to bed at midnight."
+     ],
+     "explain": "*go to bed*.",
+     "explain_ru": "*go to bed*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I'd like to be pilot.",
+     "answers": [
+      "I'd like to be a pilot.",
+      "I would like to be a pilot."
+     ],
+     "explain": "Jobs need *a*.",
+     "explain_ru": "С профессиями нужен *a*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The Mount Elbrus is in Caucasus.",
+     "answers": [
+      "Mount Elbrus is in the Caucasus.",
+      "Elbrus is in the Caucasus."
+     ],
+     "explain": "One mountain: no article; a range: *the*.",
+     "explain_ru": "Одна гора — без артикля; горная цепь — *the*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He gave me a good advice.",
+     "answers": [
+      "He gave me good advice.",
+      "He gave me some good advice.",
+      "He gave me a piece of good advice.",
+      "He gave me a good piece of advice."
+     ],
+     "explain": "*Advice* never takes *a*.",
+     "explain_ru": "*Advice* не принимает *a*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue. Write a, an, the or – (a dash) for no article.\nA: How was ___ holiday you told me about?\nB: Fantastic! We went to ___ Croatia ___ by car.\nA: Did you swim in ___ Adriatic Sea?\nB: Every day! And we found ___ amazing little restaurant. ___ owner cooked for us himself.",
+     "a": [
+      "the",
+      [
+       "–",
+       "-",
+       "—",
+       "no article",
+       "nothing"
+      ],
+      [
+       "–",
+       "-",
+       "—",
+       "no article",
+       "nothing"
+      ],
+      "the",
+      "an",
+      "The"
+     ],
+     "dlg": true,
+     "explain": "Specific holiday, country, *by car*, sea, new, part of a known thing.",
+     "explain_ru": "Конкретный отпуск, страна, *by car*, море, новое, часть известного."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the essay. Write a, an, the or – (a dash) for no article.\n___ water is ___ basis of life. In ___ general, people in rich countries don't think about it, but ___ number of people without clean water is still very high. We need ___ better understanding of this problem.",
+     "a": [
+      [
+       "–",
+       "-",
+       "—",
+       "no article",
+       "nothing"
+      ],
+      "the",
+      [
+       "–",
+       "-",
+       "—",
+       "no article",
+       "nothing"
+      ],
+      "the",
+      "a"
+     ],
+     "explain": "General idea, *the basis of*, *in general*, *the number of*, *a better understanding of*.",
+     "explain_ru": "Общая идея, *the basis of*, *in general*, *the number of*, *a better understanding of*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Молоко в холодильнике. Я не пью молоко.»",
+     "answers": [
+      "The milk is in the fridge. I don't drink milk.",
+      "The milk's in the fridge. I don't drink milk."
+     ],
+     "ai": true,
+     "explain": "Specific milk → *the*; in general → no article.",
+     "explain_ru": "Конкретное молоко → *the*; вообще → без артикля."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Моя мама на работе, а папа дома.»",
+     "answers": [
+      "My mum is at work, and my dad is at home.",
+      "My mother is at work, and my father is at home.",
+      "My mom is at work, and my dad is at home.",
+      "My mum is at work and dad is at home.",
+      "My mum is at work, but my dad is at home."
+     ],
+     "ai": true,
+     "explain": "*at work, at home*.",
+     "explain_ru": "*at work, at home*."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about a trip you remember. Mention countries or cities, places, people and what you think about travelling in general.",
+     "model": "Two years ago we went to Spain. We stayed in a small hotel in the south of the country, near the Mediterranean Sea. The hotel had a garden, and the garden was full of cats. One day we visited the Alhambra. It was the most beautiful place I've ever seen. In general, I think travel teaches people patience.",
+     "explain": "Check: new → *a*, known → *the*, general → no article.",
+     "explain_ru": "Проверьте: новое → *a*, известное → *the*, общее → без артикля."
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,8 @@ function grItem(it, i) {
     const parts = grEm(q).split("___");
     let html = parts[0];
     for (let g = 1; g < parts.length; g++) html += grBox(i, g - 1, grAcc((it.a || [])[g - 1] || ""), ansLbl + ", " + grS("gap", "пропуск") + " " + g) + parts[g];
-    if (it.dlg) { const k = q.indexOf("\n"); return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q.slice(0, k))}</div><div class="gr-dlg">${grLines(html.slice(html.indexOf("\n") + 1))}</div><div class="gr-fb" hidden></div></div>`; }
+    if (it.dlg && !q.split("\n")[0].includes("___")) { const k = q.indexOf("\n"); return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q.slice(0, k))}</div><div class="gr-dlg">${grLines(html.slice(html.indexOf("\n") + 1))}</div><div class="gr-fb" hidden></div></div>`; }
+    if (it.dlg) return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grS("Complete the dialogue.", "Дополните диалог.")}</div><div class="gr-dlg">${grLines(html)}</div><div class="gr-fb" hidden></div></div>`; // no instruction line: the first line already has a gap
     return `<div class="gr-it" data-i="${i}"><div class="q">${grLines(`${i + 1}. ` + html)}</div><div class="gr-fb" hidden></div></div>`;
   }
   if (it.t === "order") return `<div class="gr-it" data-i="${i}"><div class="q">${i + 1}. ${grEm(q || grS("Put the words in the correct order.", "Расставьте слова в правильном порядке."))}</div><div class="gr-ord" data-i="${i}"><div class="gr-built" aria-label="${grS("Your sentence", "Ваше предложение")}"></div><div class="gr-bank"></div></div><div class="gr-fb" hidden></div></div>`;

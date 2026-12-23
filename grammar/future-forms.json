@@ -1,0 +1,5665 @@
+{
+ "version": 1,
+ "id": "future-forms",
+ "title": "Future Forms",
+ "title_ru": "Будущее время",
+ "desc": "Learn how to talk about the future: predictions, plans, arrangements, timetables and actions seen from a point in the future.",
+ "desc_ru": "Как говорить о будущем: прогнозы, планы, договорённости, расписания и действия, на которые мы смотрим из точки в будущем.",
+ "icon": "clock",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Will and Going To",
+   "title_ru": "Will и going to",
+   "desc": "The two most common ways to talk about the future.",
+   "desc_ru": "Два самых частых способа говорить о будущем.",
+   "lessons": [
+    "will-wont",
+    "going-to"
+   ],
+   "assess": "future-forms-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Arrangements and Timetables",
+   "title_ru": "Договорённости и расписания",
+   "desc": "Present tenses with a future meaning, and how to choose the right form.",
+   "desc_ru": "Настоящие времена со значением будущего и как выбрать нужную форму.",
+   "lessons": [
+    "pc-future",
+    "ps-timetables",
+    "future-comparison"
+   ],
+   "assess": "future-forms-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Future Continuous and Future Perfect",
+   "title_ru": "Future Continuous и Future Perfect",
+   "desc": "Actions in progress and actions finished at a point in the future.",
+   "desc_ru": "Действия в процессе и действия, завершённые к моменту в будущем.",
+   "lessons": [
+    "future-continuous",
+    "future-perfect"
+   ],
+   "assess": "future-forms-test-2"
+  },
+  {
+   "id": "block-4",
+   "title": "Looking Forward and Looking Back",
+   "title_ru": "Взгляд вперёд и назад",
+   "desc": "How long something will have lasted, and how the future looked from the past.",
+   "desc_ru": "Сколько времени продлится действие и как будущее выглядело из прошлого.",
+   "lessons": [
+    "future-perfect-continuous",
+    "future-in-the-past"
+   ],
+   "assess": "future-forms-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "will-wont",
+   "title": "Will and Won't",
+   "title_ru": "Will и won't",
+   "desc": "Predictions, quick decisions, promises, offers and simple facts about the future.",
+   "desc_ru": "Прогнозы, быстрые решения, обещания, предложения помощи и простые факты о будущем.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "What will is for",
+     "h_ru": "Для чего нужно will",
+     "b": [
+      {
+       "t": "p",
+       "x": "English has no single future tense. The most basic way to talk about the future is *will* + verb. We use it in five common situations.",
+       "x_ru": "В английском нет одного будущего времени. Самый простой способ сказать о будущем — *will* + глагол. Мы используем его в пяти частых ситуациях."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Use",
+        "Example"
+       ],
+       "head_ru": [
+        "Когда",
+        "Пример"
+       ],
+       "x": [
+        [
+         "A prediction (what you think)",
+         "I think it *will rain* later."
+        ],
+        [
+         "A decision made right now",
+         "The phone is ringing. I*'ll answer* it."
+        ],
+        [
+         "A promise",
+         "I *won't tell* anyone."
+        ],
+        [
+         "An offer",
+         "That looks heavy. I*'ll help* you."
+        ],
+        [
+         "A future fact",
+         "She *will be* ten in May."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Прогноз (ваше мнение)",
+         "I think it *will rain* later."
+        ],
+        [
+         "Решение, принятое прямо сейчас",
+         "The phone is ringing. I*'ll answer* it."
+        ],
+        [
+         "Обещание",
+         "I *won't tell* anyone."
+        ],
+        [
+         "Предложение помощи",
+         "That looks heavy. I*'ll help* you."
+        ],
+        [
+         "Факт о будущем",
+         "She *will be* ten in May."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *will* we use the base verb, without *to* and without *-s*. The form is the same for every person.",
+       "x_ru": "После *will* ставим начальную форму глагола, без *to* и без *-s*. Форма одинакова для всех лиц."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "She *will call* you. / She*'ll call* you."
+        ],
+        [
+         "Negative",
+         "They *won't come*. (= will not)"
+        ],
+        [
+         "Question",
+         "*Will* you *be* at home?"
+        ],
+        [
+         "Short answers",
+         "Yes, I *will*. / No, I *won't*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "She *will call* you. / She*'ll call* you."
+        ],
+        [
+         "Отрицание",
+         "They *won't come*. (= will not)"
+        ],
+        [
+         "Вопрос",
+         "*Will* you *be* at home?"
+        ],
+        [
+         "Краткие ответы",
+         "Yes, I *will*. / No, I *won't*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In speech we nearly always say *'ll*: *I'll, you'll, she'll, we'll*. But in a positive short answer use the full form: *Yes, I will* (not *Yes, I'll*).",
+       "x_ru": "В речи мы почти всегда говорим *'ll*: *I'll, you'll, she'll, we'll*. Но в утвердительном кратком ответе нужна полная форма: *Yes, I will* (не *Yes, I'll*)."
+      }
+     ]
+    },
+    {
+     "h": "Predictions",
+     "h_ru": "Прогнозы",
+     "b": [
+      {
+       "t": "p",
+       "x": "For predictions we often add words that show how sure we are: *I think, I'm sure, I expect, probably, maybe, perhaps*.",
+       "x_ru": "В прогнозах мы часто добавляем слова, которые показывают уверенность: *I think, I'm sure, I expect, probably, maybe, perhaps*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'm sure you*'ll love* this book.",
+        "She*'ll probably be* late.",
+        "*I don't think* he*'ll pass* the test."
+       ],
+       "tr": [
+        "Я уверен, тебе понравится эта книга.",
+        "Она, наверное, опоздает.",
+        "Думаю, он не сдаст тест."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Two word-order points. *Probably* goes after *will* but before *won't*: *He'll probably come. He probably won't come.* And we say *I don't think he will…*, not *I think he won't…*.",
+       "x_ru": "Два правила порядка слов. *Probably* стоит после *will*, но перед *won't*: *He'll probably come. He probably won't come.* И мы говорим *I don't think he will…*, а не *I think he won't…*."
+      }
+     ]
+    },
+    {
+     "h": "Decisions, promises and offers",
+     "h_ru": "Решения, обещания и предложения",
+     "b": [
+      {
+       "t": "eg",
+       "label": "Decisions at the moment of speaking",
+       "label_ru": "Решения в момент речи",
+       "x": [
+        "A: We don't have any milk. B: Really? I*'ll go* and buy some.",
+        "I'm tired. I think I*'ll go* to bed."
+       ],
+       "tr": [
+        "— У нас нет молока. — Правда? Я схожу и куплю.",
+        "Я устал. Пойду-ка я спать."
+       ]
+      },
+      {
+       "t": "eg",
+       "label": "Promises and offers",
+       "label_ru": "Обещания и предложения",
+       "x": [
+        "I*'ll pay* you back tomorrow, I promise.",
+        "Sit down. I*'ll make* the tea."
+       ],
+       "tr": [
+        "Я верну тебе деньги завтра, обещаю.",
+        "Садись. Я заварю чай."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "To offer help with a question, use *Shall I…?*: *Shall I open the window?* For a suggestion, use *Shall we…?*: *Shall we go for a walk?*",
+       "x_ru": "Чтобы предложить помощь в форме вопроса, используйте *Shall I…?*: *Shall I open the window?* Чтобы предложить сделать что-то вместе — *Shall we…?*: *Shall we go for a walk?*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian a quick decision or offer can sound like the present: «Я плачу!», «Я угощаю!». In English the present is wrong here. Say *I'll*: *I'll pay! I'll help you.*",
+       "x_ru": "По-русски быстрое решение или предложение может звучать в настоящем времени: «Я плачу!», «Я угощаю!». По-английски настоящее время здесь неверно. Говорите *I'll*: *I'll pay! I'll help you.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "She will calls you later.",
+         "She will call you later.",
+         "After *will*: base verb, no *-s*.",
+         "После *will* — начальная форма, без *-s*."
+        ],
+        [
+         "I will to help you.",
+         "I will help you.",
+         "No *to* after *will*.",
+         "После *will* нет *to*."
+        ],
+        [
+         "Wait, I help you with that box.",
+         "Wait, I'll help you with that box.",
+         "An offer now → *I'll*.",
+         "Предложение помощи → *I'll*."
+        ],
+        [
+         "I think he won't come.",
+         "I don't think he will come.",
+         "Put the negative in *I don't think*.",
+         "Отрицание ставим в *I don't think*."
+        ],
+        [
+         "Do you will be there?",
+         "Will you be there?",
+         "In a question *will* goes before the subject.",
+         "В вопросе *will* стоит перед подлежащим."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*will / won't* + base verb, the same for all persons.",
+        "Opinions about the future: *I think… will…*, *probably*.",
+        "Decisions made now, promises and offers: *I'll…*.",
+        "*Shall I…?* offers help, *Shall we…?* makes a suggestion."
+       ],
+       "x_ru": [
+        "*will / won't* + начальная форма, одинаково для всех лиц.",
+        "Мнение о будущем: *I think… will…*, *probably*.",
+        "Решения в момент речи, обещания, предложения: *I'll…*.",
+        "*Shall I…?* — предложение помощи, *Shall we…?* — предложение сделать что-то вместе."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "will-wont-p1",
+     "title": "Practice 1: Forms of will",
+     "title_ru": "Практика 1: Формы will",
+     "intro_ru": "Пропуски, выбор ответа и трансформация предложений.",
+     "intro": "Gap-fill, multiple choice and sentence transformation.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Don't worry. Everything ___ (be) fine.",
+       "answers": [
+        "will be"
+       ],
+       "explain": "*will* + base verb.",
+       "explain_ru": "*will* + начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "I promise I ___ (not / forget) your birthday.",
+       "answers": [
+        "won't forget",
+        "will not forget"
+       ],
+       "explain": "Negative promise: *won't* + base verb.",
+       "explain_ru": "Обещание с отрицанием: *won't* + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "My brother ___ eighteen next month.",
+       "options": [
+        "will be",
+        "will is",
+        "will to be",
+        "wills be"
+       ],
+       "answer": 0,
+       "explain": "*will* + *be* for every person.",
+       "explain_ru": "*will* + *be* для всех лиц."
+      },
+      {
+       "t": "choice",
+       "q": "___ you be at the meeting tomorrow?",
+       "options": [
+        "Shall to",
+        "Are",
+        "Do",
+        "Will"
+       ],
+       "answer": 3,
+       "explain": "Question: *Will* + subject + base verb.",
+       "explain_ru": "Вопрос: *Will* + подлежащее + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "It's cold in here. — I ___ the window.",
+       "options": [
+        "'ll close",
+        "closed",
+        "am close",
+        "close"
+       ],
+       "answer": 0,
+       "explain": "A decision made right now → *I'll*.",
+       "explain_ru": "Решение прямо сейчас → *I'll*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it negative: She will agree with us.",
+       "answers": [
+        "She won't agree with us.",
+        "She will not agree with us."
+       ],
+       "explain": "*will not* = *won't*.",
+       "explain_ru": "*will not* = *won't*."
+      },
+      {
+       "t": "typed",
+       "q": "Make a question: They will arrive on time. (…?)",
+       "answers": [
+        "Will they arrive on time?"
+       ],
+       "explain": "*Will* goes before *they*.",
+       "explain_ru": "*Will* ставим перед *they*."
+      },
+      {
+       "t": "typed",
+       "q": "___ I carry your bag? It looks heavy.",
+       "answers": [
+        "Shall"
+       ],
+       "explain": "*Shall I…?* = an offer.",
+       "explain_ru": "*Shall I…?* — предложение помощи."
+      }
+     ]
+    },
+    {
+     "id": "will-wont-p2",
+     "title": "Practice 2: Real situations",
+     "title_ru": "Практика 2: Реальные ситуации",
+     "intro_ru": "Выбор ответа, диалог, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, dialogue completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "A: I can't open this jar. B: Give it to me. ___",
+       "options": [
+        "I'll do it.",
+        "I'm do it.",
+        "I do it.",
+        "I will doing it."
+       ],
+       "answer": 0,
+       "explain": "An offer at the moment of speaking → *I'll*.",
+       "explain_ru": "Предложение помощи в момент речи → *I'll*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is the most natural?",
+       "options": [
+        "I don't think it will snow.",
+        "I think it won't to snow.",
+        "I think it doesn't will snow.",
+        "I don't think it snows tomorrow."
+       ],
+       "answer": 0,
+       "explain": "We make *think* negative: *I don't think it will…*",
+       "explain_ru": "Отрицание ставим при *think*: *I don't think it will…*"
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use will or won't and the verb.\nTom: I've lost my notes for the exam!\nAnna: Don't panic. I ___ (send) you mine.\nTom: Thanks! ___ (you / have) time tonight?\nAnna: Yes, I ___. I ___ (not / be) busy after six.",
+       "a": [
+        [
+         "'ll send",
+         "will send"
+        ],
+        "Will you have",
+        "will",
+        [
+         "won't be",
+         "will not be"
+        ]
+       ],
+       "dlg": true,
+       "explain": "Offer: *I'll send*. Short answer: *Yes, I will* (full form).",
+       "explain_ru": "Предложение: *I'll send*. Краткий ответ: *Yes, I will* (полная форма)."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He will to phone us tonight.",
+       "answers": [
+        "He will phone us tonight.",
+        "He'll phone us tonight."
+       ],
+       "explain": "No *to* after *will*.",
+       "explain_ru": "После *will* нет *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She will probably doesn't come.",
+       "answers": [
+        "She probably won't come.",
+        "She will probably not come.",
+        "She'll probably not come."
+       ],
+       "explain": "*Probably* goes before *won't*.",
+       "explain_ru": "*Probably* стоит перед *won't*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я думаю, она выиграет.»",
+       "answers": [
+        "I think she will win.",
+        "I think she'll win.",
+        "I think that she will win."
+       ],
+       "ai": true,
+       "explain": "A prediction: *I think* + *will*.",
+       "explain_ru": "Прогноз: *I think* + *will*."
+      },
+      {
+       "t": "write",
+       "q": "Your friend is moving to a new flat on Saturday. Write three or four sentences: offer help, make a promise and make a prediction.",
+       "model": "I'll help you with the boxes. I'll bring my car, so you won't need a taxi. I promise I won't be late. I'm sure you'll love the new flat!",
+       "explain": "Check: *will / won't* + base verb, no *to*.",
+       "explain_ru": "Проверьте: *will / won't* + начальная форма, без *to*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I'm sure you ___ the exam.",
+      "options": [
+       "will to pass",
+       "pass",
+       "will passed",
+       "will pass"
+      ],
+      "answer": 3,
+      "explain": "A prediction: *will* + base verb.",
+      "explain_ru": "Прогноз: *will* + начальная форма."
+     },
+     {
+      "t": "choice",
+      "q": "A: The bus has gone! B: OK, we ___ a taxi.",
+      "options": [
+       "will taking",
+       "took",
+       "take",
+       "'ll take"
+      ],
+      "answer": 3,
+      "explain": "A decision made now → *we'll*.",
+      "explain_ru": "Решение в момент речи → *we'll*."
+     },
+     {
+      "t": "choice",
+      "q": "He ___ come tonight. He's ill.",
+      "options": [
+       "won't probably to",
+       "probably won't",
+       "doesn't will probably",
+       "will probably doesn't"
+      ],
+      "answer": 1,
+      "explain": "*probably* + *won't*.",
+      "explain_ru": "*probably* + *won't*."
+     },
+     {
+      "t": "choice",
+      "q": "___ we order a pizza?",
+      "options": [
+       "Are",
+       "Shall",
+       "Will to",
+       "Do will"
+      ],
+      "answer": 1,
+      "explain": "*Shall we…?* makes a suggestion.",
+      "explain_ru": "*Shall we…?* — предложение сделать что-то вместе."
+     },
+     {
+      "t": "typed",
+      "q": "My parents ___ (not / be) angry, I promise.",
+      "answers": [
+       "won't be",
+       "will not be"
+      ],
+      "explain": "*won't* + *be*.",
+      "explain_ru": "*won't* + *be*."
+     },
+     {
+      "t": "typed",
+      "q": "Make a question: The shop will open early. (When…?)",
+      "answers": [
+       "When will the shop open?"
+      ],
+      "explain": "Question word + *will* + subject + verb.",
+      "explain_ru": "Вопросительное слово + *will* + подлежащее + глагол."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: You will likes this film.",
+      "answers": [
+       "You will like this film.",
+       "You'll like this film."
+      ],
+      "explain": "Base verb after *will*.",
+      "explain_ru": "После *will* — начальная форма."
+     },
+     {
+      "t": "typed",
+      "q": "A: Will she help us? B: Yes, she ___.",
+      "answers": [
+       "will"
+      ],
+      "explain": "Short answer: the full form *will*.",
+      "explain_ru": "Краткий ответ: полная форма *will*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "going-to",
+   "title": "Be Going To",
+   "title_ru": "Be going to",
+   "desc": "Plans, intentions and predictions based on what you can see now.",
+   "desc_ru": "Планы, намерения и прогнозы по тому, что видно сейчас.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "What going to is for",
+     "h_ru": "Для чего нужно going to",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use *be going to* + verb in two main situations. In both, the reason for the future is already here *now*.",
+       "x_ru": "Мы используем *be going to* + глагол в двух основных ситуациях. В обеих причина будущего события есть уже *сейчас*."
+      },
+      {
+       "t": "p",
+       "x": "*1. Plans and intentions.* You decided before the moment of speaking.",
+       "x_ru": "*1. Планы и намерения.* Вы решили это ещё до момента речи."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I*'m going to learn* Spanish this year.",
+        "We*'re going to buy* a new car. We've saved the money.",
+        "*Are* you *going to invite* Max?"
+       ],
+       "tr": [
+        "В этом году я собираюсь учить испанский.",
+        "Мы собираемся купить новую машину. Деньги мы накопили.",
+        "Ты собираешься пригласить Макса?"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*2. Predictions with evidence.* You can see, hear or feel now that something is coming.",
+       "x_ru": "*2. Прогноз по признакам.* Вы уже сейчас видите, слышите или чувствуете, что что-то произойдёт."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Look at those black clouds! It*'s going to rain*.",
+        "Be careful! You*'re going to fall*!",
+        "I feel terrible. I think I*'m going to be* sick."
+       ],
+       "tr": [
+        "Посмотри на эти чёрные тучи! Сейчас пойдёт дождь.",
+        "Осторожно! Ты сейчас упадёшь!",
+        "Мне плохо. Кажется, меня сейчас стошнит."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form: am / is / are + going to + verb",
+     "h_ru": "Форма: am / is / are + going to + глагол",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "I",
+        "he / she / it",
+        "you / we / they"
+       ],
+       "head_ru": [
+        "Form",
+        "I",
+        "he / she / it",
+        "you / we / they"
+       ],
+       "x": [
+        [
+         "Positive",
+         "I*'m going to work*.",
+         "She*'s going to work*.",
+         "They*'re going to work*."
+        ],
+        [
+         "Negative",
+         "I*'m not going to work*.",
+         "He *isn't going to work*.",
+         "We *aren't going to work*."
+        ],
+        [
+         "Question",
+         "*Am* I *going to work*?",
+         "*Is* she *going to work*?",
+         "*Are* you *going to work*?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "I*'m going to work*.",
+         "She*'s going to work*.",
+         "They*'re going to work*."
+        ],
+        [
+         "Отрицание",
+         "I*'m not going to work*.",
+         "He *isn't going to work*.",
+         "We *aren't going to work*."
+        ],
+        [
+         "Вопрос",
+         "*Am* I *going to work*?",
+         "*Is* she *going to work*?",
+         "*Are* you *going to work*?"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Short answers use only *be*: *Yes, I am. No, she isn't.*",
+       "x_ru": "В кратких ответах остаётся только *be*: *Yes, I am. No, she isn't.*"
+      },
+      {
+       "t": "note",
+       "x": "In songs and films you'll hear *gonna*: *I'm gonna call you.* It is only for speech. Don't write it in an essay or a formal e-mail.",
+       "x_ru": "В песнях и фильмах вы услышите *gonna*: *I'm gonna call you.* Это только разговорная форма. Не пишите её в эссе и официальных письмах."
+      }
+     ]
+    },
+    {
+     "h": "Going to and the verb go",
+     "h_ru": "Going to и глагол go",
+     "b": [
+      {
+       "t": "p",
+       "x": "With *go* and *come* people often shorten the sentence: *I'm going to go to the gym* → *I'm going to the gym*. Both are correct.",
+       "x_ru": "С глаголами *go* и *come* фразу часто сокращают: *I'm going to go to the gym* → *I'm going to the gym*. Оба варианта верны."
+      },
+      {
+       "t": "p",
+       "x": "Look at the word after *going to*. A verb means a plan; a place means movement.",
+       "x_ru": "Смотрите на слово после *going to*. Глагол — это план, место — это движение."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'm going to *cook*. (a plan)",
+        "I'm going to *the market*. (movement)"
+       ],
+       "tr": [
+        "Я собираюсь готовить.",
+        "Я иду на рынок."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Plans in the past",
+     "h_ru": "Несбывшиеся планы",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Was / were going to* means that a person had a plan, but usually it didn't happen.",
+       "x_ru": "*Was / were going to* значит, что у человека был план, но обычно он не осуществился."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I *was going to call* you, but my phone died."
+       ],
+       "tr": [
+        "Я собирался тебе позвонить, но телефон разрядился."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Going to* often matches «собираюсь», but English uses it much more often. When you talk about your plans for the evening, «вечером я посмотрю фильм» is usually *I'm going to watch a film*, not *I will watch a film*.",
+       "x_ru": "*Going to* часто соответствует слову «собираюсь», но в английском эта форма встречается намного чаще. Когда вы рассказываете о планах на вечер, «вечером я посмотрю фильм» — это обычно *I'm going to watch a film*, а не *I will watch a film*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I going to visit my aunt.",
+         "I'm going to visit my aunt.",
+         "Don't forget *am / is / are*.",
+         "Не забывайте *am / is / are*."
+        ],
+        [
+         "She is going to buys a house.",
+         "She is going to buy a house.",
+         "Base verb after *going to*.",
+         "После *going to* — начальная форма."
+        ],
+        [
+         "Do you going to help me?",
+         "Are you going to help me?",
+         "The question uses *be*, not *do*.",
+         "В вопросе нужно *be*, а не *do*."
+        ],
+        [
+         "We don't going to wait.",
+         "We aren't going to wait.",
+         "The negative uses *be + not*.",
+         "В отрицании нужно *be + not*."
+        ],
+        [
+         "Look! That child will fall!",
+         "Look! That child is going to fall!",
+         "You can see it coming → *going to*.",
+         "Видно, что это сейчас случится → *going to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*am / is / are + going to* + base verb.",
+        "A plan or intention you already have.",
+        "A prediction from what you see or feel now.",
+        "*was / were going to* = a plan that didn't happen."
+       ],
+       "x_ru": [
+        "*am / is / are + going to* + начальная форма.",
+        "План или намерение, которое уже есть.",
+        "Прогноз по тому, что вы видите или чувствуете сейчас.",
+        "*was / were going to* = план, который не осуществился."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "going-to-p1",
+     "title": "Practice 1: Forms of going to",
+     "title_ru": "Практика 1: Формы going to",
+     "intro_ru": "Пропуски, выбор ответа, трансформация предложений и порядок слов.",
+     "intro": "Gap-fill, multiple choice, sentence transformation and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "We ___ (paint) the kitchen this weekend.",
+       "answers": [
+        "are going to paint",
+        "'re going to paint"
+       ],
+       "explain": "*We* → *are going to* + base verb.",
+       "explain_ru": "*We* → *are going to* + начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "I ___ (not / eat) sweets this month.",
+       "answers": [
+        "am not going to eat",
+        "'m not going to eat"
+       ],
+       "explain": "Negative: *'m not going to*.",
+       "explain_ru": "Отрицание: *'m not going to*."
+      },
+      {
+       "t": "typed",
+       "q": "___ (she / apply) for that job?",
+       "answers": [
+        "Is she going to apply"
+       ],
+       "explain": "Question: *Is* + *she* + *going to* + verb.",
+       "explain_ru": "Вопрос: *Is* + *she* + *going to* + глагол."
+      },
+      {
+       "t": "choice",
+       "q": "They ___ going to move to Canada.",
+       "options": [
+        "is",
+        "will",
+        "do",
+        "are"
+       ],
+       "answer": 3,
+       "explain": "*They* → *are going to*.",
+       "explain_ru": "*They* → *are going to*."
+      },
+      {
+       "t": "choice",
+       "q": "Look at the time! We ___ late.",
+       "options": [
+        "are going be",
+        "are going to be",
+        "going to be",
+        "will going to be"
+       ],
+       "answer": 1,
+       "explain": "*are* + *going to* + *be*.",
+       "explain_ru": "*are* + *going to* + *be*."
+      },
+      {
+       "t": "choice",
+       "q": "What ___ do after school?",
+       "options": [
+        "do you going to",
+        "will you going to",
+        "are you going to",
+        "you are going to"
+       ],
+       "answer": 2,
+       "explain": "Question word + *are* + subject.",
+       "explain_ru": "Вопросительное слово + *are* + подлежащее."
+      },
+      {
+       "t": "typed",
+       "q": "Make it negative: He is going to sell his bike.",
+       "answers": [
+        "He isn't going to sell his bike.",
+        "He is not going to sell his bike.",
+        "He's not going to sell his bike."
+       ],
+       "explain": "*isn't going to* + base verb.",
+       "explain_ru": "*isn't going to* + начальная форма."
+      },
+      {
+       "t": "order",
+       "answer": "I'm going to look for a new job.",
+       "explain": "*I'm going to* + *look for* + the rest.",
+       "explain_ru": "*I'm going to* + *look for* + остальное."
+      }
+     ]
+    },
+    {
+     "id": "going-to-p2",
+     "title": "Practice 2: Plans, evidence and errors",
+     "title_ru": "Практика 2: Планы, признаки и ошибки",
+     "intro_ru": "Выбор ответа, диалог, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, dialogue completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The baby's face is red and he's making little noises. He ___ .",
+       "options": [
+        "going to cry",
+        "will crying",
+        "'s going to cry",
+        "cries"
+       ],
+       "answer": 2,
+       "explain": "You can see the signs now → *going to*.",
+       "explain_ru": "Признаки видны сейчас → *going to*."
+      },
+      {
+       "t": "choice",
+       "q": "I ___ you a message, but I fell asleep.",
+       "options": [
+        "will send",
+        "was going send",
+        "am going to send",
+        "was going to send"
+       ],
+       "answer": 3,
+       "explain": "A plan that didn't happen → *was going to*.",
+       "explain_ru": "План не осуществился → *was going to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with going to.\nMia: What ___ (you / do) in the summer?\nLeo: I ___ (work) in a café. And you?\nMia: My sister and I ___ (travel) around Georgia. We ___ (not / spend) much money.",
+       "a": [
+        "are you going to do",
+        [
+         "am going to work",
+         "'m going to work"
+        ],
+        "are going to travel",
+        [
+         "aren't going to spend",
+         "are not going to spend",
+         "'re not going to spend"
+        ]
+       ],
+       "dlg": true,
+       "explain": "All of these are plans: *be going to* + base verb.",
+       "explain_ru": "Всё это планы: *be going to* + начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Do you going to buy that jacket?",
+       "answers": [
+        "Are you going to buy that jacket?"
+       ],
+       "explain": "Question with *be*.",
+       "explain_ru": "Вопрос строится с *be*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My cousin is going to studies medicine.",
+       "answers": [
+        "My cousin is going to study medicine.",
+        "My cousin's going to study medicine."
+       ],
+       "explain": "Base verb: *study*.",
+       "explain_ru": "Начальная форма: *study*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мы собираемся продать машину.»",
+       "answers": [
+        "We are going to sell the car.",
+        "We're going to sell the car.",
+        "We are going to sell our car.",
+        "We're going to sell our car."
+       ],
+       "ai": true,
+       "explain": "A plan: *We're going to sell…*",
+       "explain_ru": "План: *We're going to sell…*"
+      },
+      {
+       "t": "write",
+       "q": "Write four sentences about your plans for next weekend. Include one thing you are not going to do.",
+       "model": "On Saturday I'm going to meet my friends in the park. We're going to play volleyball. In the evening I'm going to cook pasta. I'm not going to do any homework!",
+       "explain": "Check: *am / is / are* in every sentence and a base verb after *going to*.",
+       "explain_ru": "Проверьте: *am / is / are* в каждом предложении и начальная форма после *going to*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "My grandparents ___ visit us in June.",
+      "options": [
+       "is going to",
+       "are going to",
+       "do going to",
+       "going to"
+      ],
+      "answer": 1,
+      "explain": "*My grandparents* = they → *are going to*.",
+      "explain_ru": "*My grandparents* = they → *are going to*."
+     },
+     {
+      "t": "choice",
+      "q": "Watch out! That glass ___ off the table!",
+      "options": [
+       "will falling",
+       "falls",
+       "going to fall",
+       "is going to fall"
+      ],
+      "answer": 3,
+      "explain": "You can see it → *is going to*.",
+      "explain_ru": "Это видно → *is going to*."
+     },
+     {
+      "t": "choice",
+      "q": "A: Are you going to answer him? B: No, I ___.",
+      "options": [
+       "'m not",
+       "don't",
+       "won't going",
+       "not am"
+      ],
+      "answer": 0,
+      "explain": "Short answer with *be*.",
+      "explain_ru": "Краткий ответ с *be*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "She not is going to come.",
+       "She isn't going to come.",
+       "She isn't going come.",
+       "She doesn't going to come."
+      ],
+      "answer": 1,
+      "explain": "*isn't* + *going to* + base verb.",
+      "explain_ru": "*isn't* + *going to* + начальная форма."
+     },
+     {
+      "t": "typed",
+      "q": "I ___ (start) a blog. I've already chosen the name.",
+      "answers": [
+       "am going to start",
+       "'m going to start"
+      ],
+      "explain": "An intention you already have.",
+      "explain_ru": "Намерение уже есть."
+     },
+     {
+      "t": "typed",
+      "q": "Make a question: They are going to stay at a hotel. (Where…?)",
+      "answers": [
+       "Where are they going to stay?"
+      ],
+      "explain": "*Where* + *are* + *they*.",
+      "explain_ru": "*Where* + *are* + *they*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We going to have a party.",
+      "answers": [
+       "We are going to have a party.",
+       "We're going to have a party."
+      ],
+      "explain": "Don't forget *are*.",
+      "explain_ru": "Не забывайте *are*."
+     },
+     {
+      "t": "typed",
+      "q": "She ___ (go) to become a doctor, but she changed her mind.",
+      "answers": [
+       "was going"
+      ],
+      "explain": "*was going to* = an old plan.",
+      "explain_ru": "*was going to* = прежний план."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pc-future",
+   "title": "Present Continuous for Future Arrangements",
+   "title_ru": "Present Continuous для планов на будущее",
+   "desc": "How to talk about fixed personal arrangements: who, when and where.",
+   "desc_ru": "Как говорить о личных договорённостях: с кем, когда и где.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "A present form, a future meaning",
+     "h_ru": "Форма настоящего, значение будущего",
+     "b": [
+      {
+       "t": "p",
+       "x": "We often use the *Present Continuous* for the future when something is already *arranged*: you agreed it with another person, bought a ticket or booked a place. It is in your diary.",
+       "x_ru": "Мы часто используем *Present Continuous* для будущего, когда всё уже *организовано*: вы договорились с другим человеком, купили билет или забронировали место. Это записано в вашем календаре."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I*'m meeting* Olga at six. (We agreed.)",
+        "We*'re flying* to Rome on Friday. (We have tickets.)",
+        "She*'s seeing* the dentist tomorrow. (She has an appointment.)"
+       ],
+       "tr": [
+        "В шесть я встречаюсь с Ольгой.",
+        "В пятницу мы летим в Рим.",
+        "Завтра она идёт к стоматологу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Now or in the future?",
+     "h_ru": "Сейчас или в будущем?",
+     "b": [
+      {
+       "t": "p",
+       "x": "The form is the same as for an action happening now: *am / is / are + -ing*. The *time expression* or the situation shows that we mean the future.",
+       "x_ru": "Форма такая же, как для действия, которое происходит сейчас: *am / is / are + -ing*. На будущее указывает *обстоятельство времени* или ситуация."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Now",
+        "Future"
+       ],
+       "head_ru": [
+        "Сейчас",
+        "Будущее"
+       ],
+       "x": [
+        [
+         "Shh! I*'m working*.",
+         "I*'m working* on Saturday."
+        ],
+        [
+         "They*'re having* lunch.",
+         "They*'re having* lunch with us tomorrow."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Shh! I*'m working*.",
+         "I*'m working* on Saturday."
+        ],
+        [
+         "They*'re having* lunch.",
+         "They*'re having* lunch with us tomorrow."
+        ]
+       ]
+      },
+      {
+       "t": "chips",
+       "x": [
+        "tonight",
+        "tomorrow",
+        "on Monday",
+        "this weekend",
+        "next week",
+        "at 7.30",
+        "in June"
+       ],
+       "tr": [
+        "сегодня вечером",
+        "завтра",
+        "в понедельник",
+        "в эти выходные",
+        "на следующей неделе",
+        "в 7:30",
+        "в июне"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "If the listener doesn't know that you mean the future, add a time: *I'm playing tennis* (now?) → *I'm playing tennis on Sunday*.",
+       "x_ru": "Если собеседник не знает, что речь о будущем, добавьте время: *I'm playing tennis* (сейчас?) → *I'm playing tennis on Sunday*."
+      }
+     ]
+    },
+    {
+     "h": "Questions and negatives",
+     "h_ru": "Вопросы и отрицания",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "What *are* you *doing* tonight?",
+        "*Is* Peter *coming* to the party?",
+        "I*'m not working* next Monday."
+       ],
+       "tr": [
+        "Что ты делаешь сегодня вечером?",
+        "Питер придёт на вечеринку?",
+        "В следующий понедельник я не работаю."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*What are you doing on Saturday?* is the most natural way to ask about somebody's plans before you invite them.",
+       "x_ru": "*What are you doing on Saturday?* — самый естественный способ спросить о планах, прежде чем пригласить человека."
+      }
+     ]
+    },
+    {
+     "h": "What we can't use it for",
+     "h_ru": "Когда эта форма не подходит",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*Things nobody can arrange*, such as the weather: *It's going to rain tomorrow* or *It will rain tomorrow* (not *It is raining tomorrow*).",
+        "*Stative verbs* (*be, know, like, need*): *She will be 20 in May* (not *She is being 20*).",
+        "*An intention without an arrangement*: *I'm going to read more this year.*"
+       ],
+       "x_ru": [
+        "*То, о чём нельзя договориться*, например погода: *It's going to rain tomorrow* или *It will rain tomorrow* (не *It is raining tomorrow*).",
+        "*Глаголы состояния* (*be, know, like, need*): *She will be 20 in May* (не *She is being 20*).",
+        "*Намерение без договорённости*: *I'm going to read more this year.*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian does the same: «Завтра я *встречаюсь* с другом», «В пятницу мы *летим* в Рим». If the Russian present sounds natural for your plan, the English Present Continuous is usually right. Just don't use the Present Simple: *I meet my friend tomorrow* sounds wrong.",
+       "x_ru": "В русском так же: «Завтра я *встречаюсь* с другом», «В пятницу мы *летим* в Рим». Если для вашего плана по-русски естественно звучит настоящее время, то по-английски обычно подходит Present Continuous. Только не Present Simple: *I meet my friend tomorrow* звучит неправильно."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I meet my boss tomorrow at ten.",
+         "I'm meeting my boss tomorrow at ten.",
+         "A personal arrangement → *am meeting*.",
+         "Личная договорённость → *am meeting*."
+        ],
+        [
+         "What do you do tonight?",
+         "What are you doing tonight?",
+         "A question about plans → Present Continuous.",
+         "Вопрос о планах → Present Continuous."
+        ],
+        [
+         "It is snowing tomorrow.",
+         "It's going to snow tomorrow.",
+         "Nobody can arrange the weather.",
+         "О погоде нельзя договориться."
+        ],
+        [
+         "We having dinner with them on Sunday.",
+         "We're having dinner with them on Sunday.",
+         "Don't forget *are*.",
+         "Не забывайте *are*."
+        ],
+        [
+         "I will meet Dan at 5. We agreed yesterday.",
+         "I'm meeting Dan at 5. We agreed yesterday.",
+         "Already arranged → not *will*.",
+         "Уже договорились → не *will*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*am / is / are + -ing* + a future time.",
+        "For fixed arrangements: people, tickets, bookings, appointments.",
+        "*What are you doing tonight?* asks about plans.",
+        "Not for the weather and not with stative verbs."
+       ],
+       "x_ru": [
+        "*am / is / are + -ing* + указание на будущее.",
+        "Для договорённостей: встречи, билеты, брони, записи.",
+        "*What are you doing tonight?* — вопрос о планах.",
+        "Не для погоды и не с глаголами состояния."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pc-future-p1",
+     "title": "Practice 1: Arrangements",
+     "title_ru": "Практика 1: Договорённости",
+     "intro_ru": "Пропуски, выбор ответа, трансформация предложений и текст с пропусками.",
+     "intro": "Gap-fill, multiple choice, sentence transformation and text completion.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I ___ (have) lunch with my sister tomorrow.",
+       "answers": [
+        "am having",
+        "'m having"
+       ],
+       "explain": "Arrangement: *am* + *having*.",
+       "explain_ru": "Договорённость: *am* + *having*."
+      },
+      {
+       "t": "typed",
+       "q": "We ___ (not / go) out tonight. We're too tired.",
+       "answers": [
+        "aren't going",
+        "are not going",
+        "'re not going"
+       ],
+       "explain": "Negative: *aren't going*.",
+       "explain_ru": "Отрицание: *aren't going*."
+      },
+      {
+       "t": "typed",
+       "q": "What time ___ (Kate / arrive) on Friday?",
+       "answers": [
+        "is Kate arriving"
+       ],
+       "explain": "*is* + *Kate* + *arriving*.",
+       "explain_ru": "*is* + *Kate* + *arriving*."
+      },
+      {
+       "t": "choice",
+       "q": "The band ___ in our city next Saturday. I've got a ticket!",
+       "options": [
+        "is playing",
+        "plays is",
+        "will playing",
+        "playing"
+       ],
+       "answer": 0,
+       "explain": "*The band* = it → *is playing*.",
+       "explain_ru": "*The band* = it → *is playing*."
+      },
+      {
+       "t": "choice",
+       "q": "___ you doing anything on Sunday afternoon?",
+       "options": [
+        "Are",
+        "Will",
+        "Do",
+        "Is"
+       ],
+       "answer": 0,
+       "explain": "*Are you doing…?*",
+       "explain_ru": "*Are you doing…?*"
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is about the future?",
+       "options": [
+        "Look, it's snowing.",
+        "She's leaving on Tuesday.",
+        "She's talking on the phone.",
+        "They're sleeping now."
+       ],
+       "answer": 1,
+       "explain": "*On Tuesday* shows the future.",
+       "explain_ru": "*On Tuesday* указывает на будущее."
+      },
+      {
+       "t": "typed",
+       "q": "Make a question: You are meeting the manager at noon. (When…?)",
+       "answers": [
+        "When are you meeting the manager?"
+       ],
+       "explain": "*When* + *are* + *you* + *-ing*.",
+       "explain_ru": "*When* + *are* + *you* + *-ing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete Ann's diary story.\nOn Monday I ___ (see) the doctor. On Tuesday my parents ___ (come) to dinner, and on Friday we ___ (drive) to the lake.",
+       "a": [
+        [
+         "am seeing",
+         "'m seeing"
+        ],
+        "are coming",
+        [
+         "are driving",
+         "'re driving"
+        ]
+       ],
+       "explain": "All three are arranged.",
+       "explain_ru": "Обо всём этом договорились."
+      }
+     ]
+    },
+    {
+     "id": "pc-future-p2",
+     "title": "Practice 2: Invitations and errors",
+     "title_ru": "Практика 2: Приглашения и ошибки",
+     "intro_ru": "Диалог, выбор ответа, исправление ошибок, перевод и письменное задание.",
+     "intro": "Dialogue completion, multiple choice, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Complete the phone call.\nSam: What ___ (you / do) on Saturday evening?\nLiz: Nothing special. Why?\nSam: I ___ (have) a small party. My friends from work ___ (come).\nLiz: Great! ___ (you / cook)?\nSam: No, we ___ (order) pizza.",
+       "a": [
+        "are you doing",
+        [
+         "am having",
+         "'m having"
+        ],
+        "are coming",
+        "Are you cooking",
+        [
+         "are ordering",
+         "'re ordering"
+        ]
+       ],
+       "dlg": true,
+       "explain": "Sam has already arranged the party.",
+       "explain_ru": "Сэм уже всё организовал."
+      },
+      {
+       "t": "choice",
+       "q": "Choose the best sentence.",
+       "options": [
+        "It's being hot tomorrow.",
+        "It is hotting tomorrow.",
+        "It being hot tomorrow.",
+        "It's going to be hot tomorrow."
+       ],
+       "answer": 3,
+       "explain": "Weather can't be arranged, and *be* is stative.",
+       "explain_ru": "О погоде не договариваются, и *be* — глагол состояния."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I play football with Mark tomorrow evening.",
+       "answers": [
+        "I'm playing football with Mark tomorrow evening.",
+        "I am playing football with Mark tomorrow evening."
+       ],
+       "explain": "An arrangement → Present Continuous.",
+       "explain_ru": "Договорённость → Present Continuous."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: What do you do this weekend?",
+       "answers": [
+        "What are you doing this weekend?"
+       ],
+       "explain": "Asking about plans.",
+       "explain_ru": "Вопрос о планах."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Завтра я встречаюсь с Анной.»",
+       "answers": [
+        "I'm meeting Anna tomorrow.",
+        "I am meeting Anna tomorrow.",
+        "Tomorrow I'm meeting Anna.",
+        "Tomorrow I am meeting Anna.",
+        "I'm meeting Ann tomorrow.",
+        "I'm seeing Anna tomorrow."
+       ],
+       "ai": true,
+       "explain": "An arrangement: *I'm meeting*.",
+       "explain_ru": "Договорённость: *I'm meeting*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Они не придут сегодня вечером.»",
+       "answers": [
+        "They aren't coming tonight.",
+        "They are not coming tonight.",
+        "They're not coming tonight.",
+        "They aren't coming this evening.",
+        "They won't come tonight."
+       ],
+       "ai": true,
+       "explain": "*aren't coming* + a future time.",
+       "explain_ru": "*aren't coming* + указание на будущее."
+      },
+      {
+       "t": "write",
+       "q": "A friend asks: \"Are you free next week?\" Write three or four sentences about your arrangements and suggest a free day.",
+       "model": "I'm pretty busy next week. I'm seeing the dentist on Monday, and on Wednesday I'm having dinner with my aunt. On Thursday I'm working late. But I'm not doing anything on Friday. Shall we meet then?",
+       "explain": "Check: *am / is / are + -ing* and a day in each sentence.",
+       "explain_ru": "Проверьте: *am / is / are + -ing* и день недели в каждом предложении."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "We ___ to Berlin on Sunday. The tickets are on the table.",
+      "options": [
+       "fly tomorrow",
+       "flying",
+       "are flying",
+       "are fly"
+      ],
+      "answer": 2,
+      "explain": "Tickets bought → an arrangement.",
+      "explain_ru": "Билеты куплены → договорённость."
+     },
+     {
+      "t": "choice",
+      "q": "___ Nina coming with us tomorrow?",
+      "options": [
+       "Is",
+       "Does",
+       "Do",
+       "Are"
+      ],
+      "answer": 0,
+      "explain": "*Is Nina coming…?*",
+      "explain_ru": "*Is Nina coming…?*"
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is wrong?",
+      "options": [
+       "He's leaving next Monday.",
+       "We're moving next Monday.",
+       "I'm working next Monday.",
+       "It's raining next Monday."
+      ],
+      "answer": 3,
+      "explain": "Nobody can arrange rain: *It's going to rain*.",
+      "explain_ru": "О дожде нельзя договориться: *It's going to rain*."
+     },
+     {
+      "t": "choice",
+      "q": "I can't come at five. I ___ my dentist.",
+      "options": [
+       "see",
+       "saw",
+       "'m seeing",
+       "am see"
+      ],
+      "answer": 2,
+      "explain": "An appointment → *I'm seeing*.",
+      "explain_ru": "Запись к врачу → *I'm seeing*."
+     },
+     {
+      "t": "typed",
+      "q": "They ___ (get) married in July. The restaurant is booked.",
+      "answers": [
+       "are getting",
+       "'re getting"
+      ],
+      "explain": "*getting* with double *t*.",
+      "explain_ru": "*getting* с двойной *t*."
+     },
+     {
+      "t": "typed",
+      "q": "I ___ (not / teach) tomorrow. It's a holiday.",
+      "answers": [
+       "am not teaching",
+       "'m not teaching"
+      ],
+      "explain": "*'m not* + *-ing*.",
+      "explain_ru": "*'m not* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We having a meeting at three.",
+      "answers": [
+       "We are having a meeting at three.",
+       "We're having a meeting at three."
+      ],
+      "explain": "Don't forget *are*.",
+      "explain_ru": "Не забывайте *are*."
+     },
+     {
+      "t": "typed",
+      "q": "Make a question: He is staying with friends in London. (Who…with…?)",
+      "answers": [
+       "Who is he staying with in London?",
+       "Who is he staying with?",
+       "Who's he staying with in London?"
+      ],
+      "explain": "*Who* + *is he* + *staying with*.",
+      "explain_ru": "*Who* + *is he* + *staying with*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ps-timetables",
+   "title": "Present Simple for Timetables",
+   "title_ru": "Present Simple для расписаний",
+   "desc": "Trains, flights, lessons, films and official events.",
+   "desc_ru": "Поезда, рейсы, уроки, фильмы и официальные события.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "The timetable future",
+     "h_ru": "Будущее по расписанию",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *Present Simple* for a future event when its time comes from a *timetable or a programme*. You didn't choose the time, and you can't change it.",
+       "x_ru": "Мы используем *Present Simple* для будущего события, если его время взято из *расписания или программы*. Вы не выбирали это время и не можете его изменить."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The train *leaves* at 9.15 tomorrow.",
+        "The film *starts* in ten minutes.",
+        "Our course *finishes* on 30 May.",
+        "What time *does* the museum *open* on Sunday?"
+       ],
+       "tr": [
+        "Поезд отправляется завтра в 9:15.",
+        "Фильм начинается через десять минут.",
+        "Наш курс заканчивается 30 мая.",
+        "Во сколько музей открывается в воскресенье?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Typical verbs",
+     "h_ru": "Типичные глаголы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Only a small group of verbs is common here: verbs about *starting, finishing and travelling*.",
+       "x_ru": "Здесь встречается небольшая группа глаголов: о *начале, конце и движении транспорта*."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "start",
+        "begin",
+        "finish",
+        "end",
+        "open",
+        "close",
+        "leave",
+        "depart",
+        "arrive",
+        "land"
+       ],
+       "tr": [
+        "начинаться",
+        "начинаться",
+        "заканчиваться",
+        "заканчиваться",
+        "открываться",
+        "закрываться",
+        "отправляться",
+        "отправляться",
+        "прибывать",
+        "приземляться"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The verb *be* also works with dates and times: *The exam is on Friday. My lesson is at four tomorrow.*",
+       "x_ru": "Глагол *be* тоже используется с датами и временем: *The exam is on Friday. My lesson is at four tomorrow.*"
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "The form is the normal Present Simple: *-s* with *he / she / it*, and *do / does* in questions and negatives. A train, a film and a lesson are all *it*.",
+       "x_ru": "Форма обычная для Present Simple: *-s* с *he / she / it* и *do / does* в вопросах и отрицаниях. Поезд, фильм, урок — это всегда *it*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "The bus *leaves* at noon."
+        ],
+        [
+         "Negative",
+         "The shop *doesn't open* on Sunday."
+        ],
+        [
+         "Question",
+         "When *does* the lesson *end*?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "The bus *leaves* at noon."
+        ],
+        [
+         "Отрицание",
+         "The shop *doesn't open* on Sunday."
+        ],
+        [
+         "Вопрос",
+         "When *does* the lesson *end*?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Timetable or personal plan?",
+     "h_ru": "Расписание или личный план?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Ask yourself: is it the plan of the *train*, or the plan of a *person*?",
+       "x_ru": "Спросите себя: это план *поезда* или план *человека*?"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Timetable (Present Simple)",
+        "Personal arrangement (Present Continuous)"
+       ],
+       "head_ru": [
+        "Расписание (Present Simple)",
+        "Личная договорённость (Present Continuous)"
+       ],
+       "x": [
+        [
+         "My flight *leaves* at 7.",
+         "I*'m leaving* home at 5."
+        ],
+        [
+         "The concert *starts* at 8.",
+         "We*'re meeting* at 7.30."
+        ],
+        [
+         "The course *begins* in May.",
+         "She*'s starting* a new job in May."
+        ]
+       ],
+       "x_ru": [
+        [
+         "My flight *leaves* at 7.",
+         "I*'m leaving* home at 5."
+        ],
+        [
+         "The concert *starts* at 8.",
+         "We*'re meeting* at 7.30."
+        ],
+        [
+         "The course *begins* in May.",
+         "She*'s starting* a new job in May."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*I start work on Monday* is possible too, because the date is official. But for most personal plans choose the Present Continuous.",
+       "x_ru": "*I start work on Monday* тоже возможно, потому что дата официальная. Но для большинства личных планов выбирайте Present Continuous."
+      }
+     ]
+    },
+    {
+     "h": "After when, before, after, until",
+     "h_ru": "После when, before, after, until",
+     "b": [
+      {
+       "t": "p",
+       "x": "There is one more place where the Present Simple has a future meaning: after time words. We'll see it again in Conditionals.",
+       "x_ru": "Есть ещё один случай, когда Present Simple говорит о будущем: после слов времени. Мы вернёмся к нему в теме Conditionals."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'll call you *when I get* home. (not *when I will get*)",
+        "Wait here *until she comes* back."
+       ],
+       "tr": [
+        "Я позвоню тебе, когда приду домой.",
+        "Подожди здесь, пока она не вернётся."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The train leave at 9 tomorrow.",
+         "The train leaves at 9 tomorrow.",
+         "*The train* = it → *leaves*.",
+         "*The train* = it → *leaves*."
+        ],
+        [
+         "Is the bank open at nine tomorrow? — Yes, it opening at nine.",
+         "Yes, it opens at nine.",
+         "A timetable → Present Simple.",
+         "Расписание → Present Simple."
+        ],
+        [
+         "What time does the film starts?",
+         "What time does the film start?",
+         "After *does*: base verb.",
+         "После *does* — начальная форма."
+        ],
+        [
+         "I see my friends tonight.",
+         "I'm seeing my friends tonight.",
+         "A personal plan → Present Continuous.",
+         "Личный план → Present Continuous."
+        ],
+        [
+         "I'll text you when I will arrive.",
+         "I'll text you when I arrive.",
+         "No *will* after *when*.",
+         "После *when* нет *will*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Present Simple for timetables and programmes.",
+        "Verbs: *start, finish, open, close, leave, arrive*.",
+        "People's arrangements: Present Continuous.",
+        "After *when, before, after, until* use the present, not *will*."
+       ],
+       "x_ru": [
+        "Present Simple — для расписаний и программ.",
+        "Глаголы: *start, finish, open, close, leave, arrive*.",
+        "Договорённости людей: Present Continuous.",
+        "После *when, before, after, until* — настоящее время, а не *will*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "ps-timetables-p1",
+     "title": "Practice 1: Timetables",
+     "title_ru": "Практика 1: Расписания",
+     "intro_ru": "Пропуски, выбор ответа, трансформация предложений и порядок слов.",
+     "intro": "Gap-fill, multiple choice, sentence transformation and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The last bus ___ (leave) at 23.40 tonight.",
+       "answers": [
+        "leaves"
+       ],
+       "explain": "*The bus* = it → *leaves*.",
+       "explain_ru": "*The bus* = it → *leaves*."
+      },
+      {
+       "t": "typed",
+       "q": "The shops ___ (not / open) until ten tomorrow.",
+       "answers": [
+        "don't open",
+        "do not open"
+       ],
+       "explain": "*The shops* = they → *don't*.",
+       "explain_ru": "*The shops* = they → *don't*."
+      },
+      {
+       "t": "typed",
+       "q": "What time ___ (your plane / land)?",
+       "answers": [
+        "does your plane land"
+       ],
+       "explain": "*does* + subject + base verb.",
+       "explain_ru": "*does* + подлежащее + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "Hurry up! The match ___ in five minutes.",
+       "options": [
+        "is start",
+        "starts",
+        "start",
+        "starting"
+       ],
+       "answer": 1,
+       "explain": "Programme → *starts*.",
+       "explain_ru": "Программа → *starts*."
+      },
+      {
+       "t": "choice",
+       "q": "___ the gallery close early on Mondays?",
+       "options": [
+        "Do",
+        "Is",
+        "Will be",
+        "Does"
+       ],
+       "answer": 3,
+       "explain": "*Does* + it.",
+       "explain_ru": "*Does* + it."
+      },
+      {
+       "t": "choice",
+       "q": "The new term ___ on 9 January.",
+       "options": [
+        "is begin",
+        "begin",
+        "begins",
+        "beginning"
+       ],
+       "answer": 2,
+       "explain": "Official date → *begins*.",
+       "explain_ru": "Официальная дата → *begins*."
+      },
+      {
+       "t": "typed",
+       "q": "Make a question: The ferry arrives at 6.20. (When…?)",
+       "answers": [
+        "When does the ferry arrive?"
+       ],
+       "explain": "*When* + *does* + subject + *arrive*.",
+       "explain_ru": "*When* + *does* + подлежащее + *arrive*."
+      },
+      {
+       "t": "order",
+       "answer": "What time does your exam finish tomorrow?",
+       "explain": "Question word + *does* + subject + verb + time.",
+       "explain_ru": "Вопросительное слово + *does* + подлежащее + глагол + время."
+      }
+     ]
+    },
+    {
+     "id": "ps-timetables-p2",
+     "title": "Practice 2: Timetable or arrangement",
+     "title_ru": "Практика 2: Расписание или договорённость",
+     "intro_ru": "Выбор ответа, текст с пропусками, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, text completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "My train ___ at 8, so I ___ a taxi at 7.15. It's booked.",
+       "options": [
+        "is leave / take",
+        "leaves / takes",
+        "leaves / am taking",
+        "leave / am taking"
+       ],
+       "answer": 2,
+       "explain": "Train timetable + personal arrangement.",
+       "explain_ru": "Расписание поезда + личная договорённость."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "I has dinner with Ella tonight.",
+        "I having dinner with Ella tonight.",
+        "I'm having dinner with Ella tonight.",
+        "I have dinner with Ella tonight at 7, we agreed."
+       ],
+       "answer": 2,
+       "explain": "A personal arrangement → Present Continuous.",
+       "explain_ru": "Личная договорённость → Present Continuous."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the message. Use the Present Simple or the Present Continuous.\nHi! My plane ___ (land) at 14.10. My cousin ___ (meet) me at the airport, and we ___ (have) lunch together. The conference ___ (start) at five.",
+       "a": [
+        "lands",
+        "is meeting",
+        [
+         "are having",
+         "'re having"
+        ],
+        "starts"
+       ],
+       "explain": "Plane and conference: timetable. People: arrangements.",
+       "explain_ru": "Самолёт и конференция: расписание. Люди: договорённости."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: When does the museum opens on Saturday?",
+       "answers": [
+        "When does the museum open on Saturday?"
+       ],
+       "explain": "Base verb after *does*.",
+       "explain_ru": "После *does* — начальная форма."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Call me when you will get to the station.",
+       "answers": [
+        "Call me when you get to the station."
+       ],
+       "explain": "No *will* after *when*.",
+       "explain_ru": "После *when* нет *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Урок начинается завтра в девять.»",
+       "answers": [
+        "The lesson starts at nine tomorrow.",
+        "The lesson begins at nine tomorrow.",
+        "The lesson starts tomorrow at nine.",
+        "Tomorrow the lesson starts at nine.",
+        "The class starts at nine tomorrow."
+       ],
+       "ai": true,
+       "explain": "Timetable → *starts*.",
+       "explain_ru": "Расписание → *starts*."
+      },
+      {
+       "t": "write",
+       "q": "You are going on a day trip by train with a friend. Write a short message: train times, where you are meeting, and one personal plan for the day.",
+       "model": "Hi! Our train leaves at 8.30 and arrives at 10.05. We're meeting at the ticket office at 8.10. The castle opens at 11, and we're having lunch with my cousin at one. The last train leaves at 20.15.",
+       "explain": "Check: trains and opening times in the Present Simple, people's plans in the Present Continuous.",
+       "explain_ru": "Проверьте: поезда и часы работы — Present Simple, планы людей — Present Continuous."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The conference ___ at 9 a.m. next Tuesday.",
+      "options": [
+       "will starts",
+       "is start",
+       "start",
+       "starts"
+      ],
+      "answer": 3,
+      "explain": "Programme → *starts*.",
+      "explain_ru": "Программа → *starts*."
+     },
+     {
+      "t": "choice",
+      "q": "What time ___ tomorrow?",
+      "options": [
+       "does the bank opens",
+       "opens the bank",
+       "is the bank open up at",
+       "does the bank open"
+      ],
+      "answer": 3,
+      "explain": "*does* + subject + base verb.",
+      "explain_ru": "*does* + подлежащее + начальная форма."
+     },
+     {
+      "t": "choice",
+      "q": "I'll wait until the rain ___.",
+      "options": [
+       "stops",
+       "will stop",
+       "stop",
+       "is going to stop"
+      ],
+      "answer": 0,
+      "explain": "No future form after *until*.",
+      "explain_ru": "После *until* будущее время не ставим."
+     },
+     {
+      "t": "choice",
+      "q": "We ___ our friends at six, and the film begins at seven.",
+      "options": [
+       "meet are",
+       "meeting",
+       "meets",
+       "are meeting"
+      ],
+      "answer": 3,
+      "explain": "People's arrangement.",
+      "explain_ru": "Договорённость людей."
+     },
+     {
+      "t": "typed",
+      "q": "Flight 208 ___ (depart) from gate 4 in half an hour.",
+      "answers": [
+       "departs"
+      ],
+      "explain": "Timetable, *it* → *departs*.",
+      "explain_ru": "Расписание, *it* → *departs*."
+     },
+     {
+      "t": "typed",
+      "q": "The library ___ (not / close) until 8 p.m. today.",
+      "answers": [
+       "doesn't close",
+       "does not close"
+      ],
+      "explain": "*It* → *doesn't close*.",
+      "explain_ru": "*It* → *doesn't close*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The boat arrive at noon tomorrow.",
+      "answers": [
+       "The boat arrives at noon tomorrow."
+      ],
+      "explain": "Timetable → Present Simple, *the boat* = it → *arrives*.",
+      "explain_ru": "Расписание → Present Simple, *the boat* = it → *arrives*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'll make coffee when they will come.",
+      "answers": [
+       "I'll make coffee when they come.",
+       "I will make coffee when they come."
+      ],
+      "explain": "Present after *when*.",
+      "explain_ru": "После *when* — настоящее время."
+     }
+    ]
+   }
+  },
+  {
+   "id": "future-comparison",
+   "title": "Future Forms: Will vs Going To vs Present Continuous",
+   "title_ru": "Will, going to или Present Continuous",
+   "desc": "How to choose: quick decision, plan, evidence or arrangement.",
+   "desc_ru": "Как выбрать: быстрое решение, план, признаки или договорённость.",
+   "level": "A2–B1",
+   "sections": [
+    {
+     "h": "One future, several forms",
+     "h_ru": "Одно будущее, несколько форм",
+     "b": [
+      {
+       "t": "p",
+       "x": "Often more than one future form is possible. The choice shows *how the speaker sees the future*: as an idea that just appeared, a plan in the head or an arrangement in the diary.",
+       "x_ru": "Часто возможно несколько форм будущего. Выбор показывает, *как говорящий видит будущее*: как только что возникшую идею, план в голове или запись в календаре."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Question",
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Вопрос",
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Did I decide just now?",
+         "*will*",
+         "OK, I*'ll take* the blue one."
+        ],
+        [
+         "Did I decide before?",
+         "*going to*",
+         "I*'m going to change* jobs this year."
+        ],
+        [
+         "Is it agreed or booked?",
+         "*Present Continuous*",
+         "I*'m starting* my new job on Monday."
+        ],
+        [
+         "Is it in a timetable?",
+         "*Present Simple*",
+         "My shift *starts* at 8."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Решил только что?",
+         "*will*",
+         "OK, I*'ll take* the blue one."
+        ],
+        [
+         "Решил раньше?",
+         "*going to*",
+         "I*'m going to change* jobs this year."
+        ],
+        [
+         "Договорились, забронировано?",
+         "*Present Continuous*",
+         "I*'m starting* my new job on Monday."
+        ],
+        [
+         "Есть в расписании?",
+         "*Present Simple*",
+         "My shift *starts* at 8."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The life of a plan",
+     "h_ru": "Жизнь одного плана",
+     "b": [
+      {
+       "t": "p",
+       "x": "Watch how one idea moves through three forms:",
+       "x_ru": "Посмотрите, как одна идея проходит через три формы:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*A new idea:* That restaurant looks nice. I think I*'ll take* Mum there.",
+        "*An intention:* I*'m going to take* Mum to that restaurant.",
+        "*An arrangement:* I*'m taking* Mum to that restaurant on Friday. I've booked a table."
+       ],
+       "tr": [
+        "Симпатичный ресторан. Пожалуй, свожу туда маму.",
+        "Я собираюсь сводить маму в этот ресторан.",
+        "В пятницу веду маму в этот ресторан. Столик я заказал."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Predictions: opinion or evidence",
+     "h_ru": "Прогнозы: мнение или признаки",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "will: what I think or know",
+        "going to: what I can see now"
+       ],
+       "head_ru": [
+        "will: что я думаю или знаю",
+        "going to: что я вижу сейчас"
+       ],
+       "x": [
+        [
+         "I think our team *will win* the cup.",
+         "It's 5–0! We*'re going to win*!"
+        ],
+        [
+         "You*'ll feel* better tomorrow.",
+         "Your face is green. You*'re going to be* sick."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I think our team *will win* the cup.",
+         "It's 5–0! We*'re going to win*!"
+        ],
+        [
+         "You*'ll feel* better tomorrow.",
+         "Your face is green. You*'re going to be* sick."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "For general predictions both forms are often possible: *Prices will go up* / *Prices are going to go up*. Exams test the clear cases: *I think* → *will*; *Look!* → *going to*.",
+       "x_ru": "Для общих прогнозов часто подходят обе формы: *Prices will go up* / *Prices are going to go up*. На экзаменах проверяют явные случаи: *I think* → *will*; *Look!* → *going to*."
+      }
+     ]
+    },
+    {
+     "h": "Going to or Present Continuous for plans?",
+     "h_ru": "Going to или Present Continuous для планов?",
+     "b": [
+      {
+       "t": "p",
+       "x": "The difference is small, and both are often correct: *I'm going to see Tom tonight* / *I'm seeing Tom tonight*. The Present Continuous says that Tom knows about it. If nothing is arranged, only *going to* works: *I'm going to lose weight*, not *I'm losing weight next year*.",
+       "x_ru": "Разница небольшая, и часто верны оба варианта: *I'm going to see Tom tonight* / *I'm seeing Tom tonight*. Present Continuous говорит о том, что Том об этом знает. Если ничего не организовано, подходит только *going to*: *I'm going to lose weight*, а не *I'm losing weight next year*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "A: There's no bread. B: I'm going to get some. (decided now)",
+         "A: There's no bread. B: I'll get some.",
+         "A new decision → *will*.",
+         "Новое решение → *will*."
+        ],
+        [
+         "I will meet Kim tonight, we agreed yesterday.",
+         "I'm meeting Kim tonight, we agreed yesterday.",
+         "Arranged → Present Continuous.",
+         "Договорились → Present Continuous."
+        ],
+        [
+         "Look at the sky! It will rain.",
+         "Look at the sky! It's going to rain.",
+         "Evidence → *going to*.",
+         "Признаки → *going to*."
+        ],
+        [
+         "I promise I'm calling you.",
+         "I promise I'll call you.",
+         "A promise → *will*.",
+         "Обещание → *will*."
+        ],
+        [
+         "Next year I'm learning to be kinder.",
+         "Next year I'm going to learn to be kinder.",
+         "An intention, nothing arranged.",
+         "Намерение, ничего не организовано."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Decided now, promises, offers, opinions: *will*.",
+        "Decided earlier, visible evidence: *going to*.",
+        "Agreed or booked: Present Continuous.",
+        "Timetable: Present Simple."
+       ],
+       "x_ru": [
+        "Решено сейчас, обещания, предложения, мнения: *will*.",
+        "Решено раньше, видимые признаки: *going to*.",
+        "Договорились или забронировали: Present Continuous.",
+        "Расписание: Present Simple."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "future-comparison-p1",
+     "title": "Practice 1: Choose the best form",
+     "title_ru": "Практика 1: Выберите лучшую форму",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "A: This box is too heavy for me. B: Wait, I ___ you.",
+       "options": [
+        "help",
+        "'m helping",
+        "'m going help",
+        "'ll help"
+       ],
+       "answer": 3,
+       "explain": "An offer now → *will*.",
+       "explain_ru": "Предложение помощи → *will*."
+      },
+      {
+       "t": "choice",
+       "q": "I've bought the paint. I ___ my bedroom blue.",
+       "options": [
+        "paint",
+        "'m going to paint",
+        "'ll to paint",
+        "will painting"
+       ],
+       "answer": 1,
+       "explain": "Decided before (paint bought) → *going to*.",
+       "explain_ru": "Решено раньше (краска куплена) → *going to*."
+      },
+      {
+       "t": "choice",
+       "q": "She can't come on Tuesday. She ___ an interview at ten.",
+       "options": [
+        "'s having",
+        "'ll has",
+        "have",
+        "will having"
+       ],
+       "answer": 0,
+       "explain": "A fixed appointment → Present Continuous.",
+       "explain_ru": "Назначенная встреча → Present Continuous."
+      },
+      {
+       "t": "choice",
+       "q": "Oh no! That car isn't stopping! It ___ the tree!",
+       "options": [
+        "is hit",
+        "'s going to hit",
+        "hits",
+        "'ll hit, I think"
+       ],
+       "answer": 1,
+       "explain": "You see it now → *going to*.",
+       "explain_ru": "Видно сейчас → *going to*."
+      },
+      {
+       "t": "choice",
+       "q": "The boat trip ___ at 10 sharp, so don't be late.",
+       "options": [
+        "starts",
+        "starting",
+        "is going start",
+        "will starts"
+       ],
+       "answer": 0,
+       "explain": "Programme → Present Simple.",
+       "explain_ru": "Программа → Present Simple."
+      },
+      {
+       "t": "choice",
+       "q": "I don't know what to order... OK, I ___ the soup.",
+       "options": [
+        "'m having had",
+        "have",
+        "going to have",
+        "'ll have"
+       ],
+       "answer": 3,
+       "explain": "A decision at this moment.",
+       "explain_ru": "Решение в этот момент."
+      },
+      {
+       "t": "typed",
+       "q": "I think robots ___ (do) most of the housework in 2100.",
+       "answers": [
+        "will do",
+        "'ll do"
+       ],
+       "explain": "*I think* + a prediction → *will*.",
+       "explain_ru": "*I think* + прогноз → *will*."
+      }
+     ]
+    },
+    {
+     "id": "future-comparison-p2",
+     "title": "Practice 2: Dialogues, meaning and errors",
+     "title_ru": "Практика 2: Диалоги, значение и ошибки",
+     "intro_ru": "Диалог, выбор ответа, исправление ошибок, перевод и письменное задание.",
+     "intro": "Dialogue completion, multiple choice, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use will, going to or the Present Continuous.\nEva: Have you got any plans for tonight?\nNick: Yes, I ___ (meet) Paul at the cinema at 7. We've got tickets.\nEva: Oh, I'm so bored at home.\nNick: Come with us! I ___ (call) Paul right now and ask him to get another ticket.\nEva: Thanks! I promise I ___ (not / be) late.",
+       "a": [
+        [
+         "am meeting",
+         "'m meeting",
+         "am going to meet",
+         "'m going to meet"
+        ],
+        [
+         "'ll call",
+         "will call"
+        ],
+        [
+         "won't be",
+         "will not be"
+        ]
+       ],
+       "dlg": true,
+       "explain": "Arrangement, decision now, promise.",
+       "explain_ru": "Договорённость, решение сейчас, обещание."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'm seeing Laura on Thursday.\" What do we know?",
+       "options": [
+        "Laura and the speaker have agreed to meet.",
+        "The speaker has just had the idea.",
+        "The speaker isn't sure about it.",
+        "It is only a hope."
+       ],
+       "answer": 0,
+       "explain": "The Present Continuous shows an arrangement.",
+       "explain_ru": "Present Continuous говорит о договорённости."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'll buy some flowers for her.\" When did the speaker decide?",
+       "options": [
+        "before he woke up",
+        "last week",
+        "just now",
+        "when he booked them"
+       ],
+       "answer": 2,
+       "explain": "*I'll* = a decision at the moment of speaking.",
+       "explain_ru": "*I'll* = решение в момент речи."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Look! That man will jump!",
+       "answers": [
+        "Look! That man is going to jump!",
+        "Look! That man's going to jump!"
+       ],
+       "explain": "You can see it → *going to*.",
+       "explain_ru": "Это видно → *going to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I promise I'm paying you back tomorrow.",
+       "answers": [
+        "I promise I'll pay you back tomorrow.",
+        "I promise I will pay you back tomorrow."
+       ],
+       "explain": "A promise → *will*.",
+       "explain_ru": "Обещание → *will*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «— Звонит телефон. — Я отвечу.»",
+       "answers": [
+        "The phone is ringing. I'll answer it.",
+        "The phone's ringing. I'll answer it.",
+        "The phone is ringing. I'll get it.",
+        "The phone is ringing. — I'll answer it.",
+        "The phone is ringing. I will answer it.",
+        "The phone is ringing. I'll answer."
+       ],
+       "ai": true,
+       "explain": "A decision now: *I'll answer it*.",
+       "explain_ru": "Решение сейчас: *I'll answer it*."
+      },
+      {
+       "t": "write",
+       "q": "Write four sentences about your future: one arrangement, one intention, one prediction with \"I think\" and one promise to yourself.",
+       "model": "I'm starting a photography course on Monday. I'm going to take pictures of my city every week. I think I'll be good at it in a year. I won't give up after the first month!",
+       "explain": "Check that each form matches its meaning.",
+       "explain_ru": "Проверьте, что каждая форма соответствует значению."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "A: Did you call the bank? B: Oh, I forgot! I ___ them now.",
+      "options": [
+       "was calling",
+       "'m calling yesterday",
+       "call",
+       "'ll call"
+      ],
+      "answer": 3,
+      "explain": "A decision now → *will*.",
+      "explain_ru": "Решение сейчас → *will*."
+     },
+     {
+      "t": "choice",
+      "q": "We ___ our anniversary at the Italian restaurant on Saturday. The table is booked.",
+      "options": [
+       "celebrates",
+       "'ll celebrating",
+       "celebrate us",
+       "'re celebrating"
+      ],
+      "answer": 3,
+      "explain": "Booked → Present Continuous.",
+      "explain_ru": "Забронировано → Present Continuous."
+     },
+     {
+      "t": "choice",
+      "q": "I'm tired of this job. I ___ look for something new.",
+      "options": [
+       "'m",
+       "will to",
+       "going to",
+       "'m going to"
+      ],
+      "answer": 3,
+      "explain": "An intention → *going to*.",
+      "explain_ru": "Намерение → *going to*."
+     },
+     {
+      "t": "choice",
+      "q": "Listen to that dog! It ___ us!",
+      "options": [
+       "'ll to attack",
+       "is attack",
+       "'s going to attack",
+       "attacks tomorrow"
+      ],
+      "answer": 2,
+      "explain": "Evidence now → *going to*.",
+      "explain_ru": "Признаки сейчас → *going to*."
+     },
+     {
+      "t": "choice",
+      "q": "Which one is a promise?",
+      "options": [
+       "I'm meeting her at two.",
+       "I'll always help you.",
+       "My train leaves at six.",
+       "I'm going to the shop."
+      ],
+      "answer": 1,
+      "explain": "Promise → *will*.",
+      "explain_ru": "Обещание → *will*."
+     },
+     {
+      "t": "typed",
+      "q": "I'm sure she ___ (get) the job. She's the best candidate.",
+      "answers": [
+       "will get",
+       "'ll get"
+      ],
+      "explain": "Opinion with *I'm sure* → *will*.",
+      "explain_ru": "Мнение с *I'm sure* → *will*."
+     },
+     {
+      "t": "typed",
+      "q": "What time ___ (your course / finish) next Friday?",
+      "answers": [
+       "does your course finish"
+      ],
+      "explain": "Timetable → Present Simple.",
+      "explain_ru": "Расписание → Present Simple."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I will have dinner with Rob tonight. We arranged it last week.",
+      "answers": [
+       "I'm having dinner with Rob tonight. We arranged it last week.",
+       "I am having dinner with Rob tonight. We arranged it last week."
+      ],
+      "explain": "Arranged → Present Continuous.",
+      "explain_ru": "Договорились → Present Continuous."
+     }
+    ]
+   }
+  },
+  {
+   "id": "future-continuous",
+   "title": "Future Continuous",
+   "title_ru": "Future Continuous",
+   "desc": "Actions that will be in progress at a particular time in the future.",
+   "desc_ru": "Действия, которые будут в процессе в определённый момент в будущем.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "In the middle of an action",
+     "h_ru": "В середине действия",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *Future Continuous* for an action that will be *in progress* at a certain moment in the future. It starts before that moment and continues after it.",
+       "x_ru": "*Future Continuous* используется для действия, которое будет *в процессе* в определённый момент в будущем. Оно начнётся до этого момента и продолжится после него."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "At 10 tomorrow I*'ll be sitting* in an exam.",
+        "This time next week we*'ll be lying* on the beach.",
+        "Don't call at eight. She*'ll be putting* the children to bed."
+       ],
+       "tr": [
+        "Завтра в 10 я буду сидеть на экзамене.",
+        "Через неделю в это время мы будем лежать на пляже.",
+        "Не звони в восемь. Она будет укладывать детей."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Imagine a photo taken in the future. The Future Continuous describes what is happening *in the photo*.",
+       "x_ru": "Представьте фотографию, сделанную в будущем. Future Continuous описывает то, что происходит *на этом снимке*."
+      }
+     ]
+    },
+    {
+     "h": "Form: will be + -ing",
+     "h_ru": "Форма: will be + -ing",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "I*'ll be working* at nine."
+        ],
+        [
+         "Negative",
+         "He *won't be working* at nine."
+        ],
+        [
+         "Question",
+         "*Will* you *be working* at nine?"
+        ],
+        [
+         "Short answers",
+         "Yes, I *will*. / No, I *won't*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "I*'ll be working* at nine."
+        ],
+        [
+         "Отрицание",
+         "He *won't be working* at nine."
+        ],
+        [
+         "Вопрос",
+         "*Will* you *be working* at nine?"
+        ],
+        [
+         "Краткие ответы",
+         "Yes, I *will*. / No, I *won't*."
+        ]
+       ]
+      },
+      {
+       "t": "chips",
+       "x": [
+        "at this time tomorrow",
+        "this time next week",
+        "at midnight",
+        "in ten years' time",
+        "when you arrive",
+        "all day tomorrow"
+       ],
+       "tr": [
+        "завтра в это время",
+        "через неделю в это время",
+        "в полночь",
+        "через десять лет",
+        "когда ты приедешь",
+        "завтра весь день"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Future Simple or Future Continuous?",
+     "h_ru": "Future Simple или Future Continuous?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Future Simple",
+        "Future Continuous"
+       ],
+       "head_ru": [
+        "Future Simple",
+        "Future Continuous"
+       ],
+       "x": [
+        [
+         "I*'ll cook* dinner when you come. (you come, then I start)",
+         "I*'ll be cooking* dinner when you come. (I'm in the middle of it)"
+        ],
+        [
+         "We*'ll watch* the match. (a decision)",
+         "We*'ll be watching* the match at 8. (in progress at 8)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I*'ll cook* dinner when you come. (вы придёте, потом я начну)",
+         "I*'ll be cooking* dinner when you come. (я буду в процессе)"
+        ],
+        [
+         "We*'ll watch* the match. (решение)",
+         "We*'ll be watching* the match at 8. (в процессе в 8)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Two more useful uses",
+     "h_ru": "Ещё два полезных случая",
+     "b": [
+      {
+       "t": "p",
+       "x": "*A polite question about plans.* *Will you be using the car tonight?* only asks about your plan. It puts no pressure on the other person, so it is a polite way to start a request.",
+       "x_ru": "*Вежливый вопрос о планах.* *Will you be using the car tonight?* — только вопрос о ваших планах. Он не давит на собеседника, поэтому с него удобно начать просьбу."
+      },
+      {
+       "t": "p",
+       "x": "*Something that will happen anyway*, as part of the normal course of events: *I'll be passing the post office, so I can send your letter.*",
+       "x_ru": "*То, что и так произойдёт* в обычном ходе событий: *I'll be passing the post office, so I can send your letter.*"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Will* you *be seeing* Marta today? Could you give her this?"
+       ],
+       "tr": [
+        "Ты увидишь сегодня Марту? Можешь передать ей это?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Remember the stative verbs",
+     "h_ru": "Помните о глаголах состояния",
+     "b": [
+      {
+       "t": "p",
+       "x": "Verbs like *know, need, want, be, have (= own)* normally don't take *-ing*: *I'll need a coat* (not *I'll be needing*), *She'll know tomorrow*.",
+       "x_ru": "Глаголы *know, need, want, be, have (= владеть)* обычно не принимают *-ing*: *I'll need a coat* (не *I'll be needing*), *She'll know tomorrow*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "At six I will driving home.",
+         "At six I will be driving home.",
+         "Don't lose *be*.",
+         "Не теряйте *be*."
+        ],
+        [
+         "This time tomorrow we will fly over the ocean.",
+         "This time tomorrow we will be flying over the ocean.",
+         "In progress at that moment.",
+         "В процессе в этот момент."
+        ],
+        [
+         "Will be you working on Sunday?",
+         "Will you be working on Sunday?",
+         "Only *will* goes before the subject.",
+         "Перед подлежащим стоит только *will*."
+        ],
+        [
+         "I'll be knowing the answer tomorrow.",
+         "I'll know the answer tomorrow.",
+         "*Know* is stative.",
+         "*Know* — глагол состояния."
+        ],
+        [
+         "I'll be waiting when you will arrive.",
+         "I'll be waiting when you arrive.",
+         "Present after *when*.",
+         "После *when* — настоящее время."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*will be* + verb-*ing*.",
+        "In progress at a future moment: *at 5 tomorrow, this time next week*.",
+        "*Will you be -ing…?* asks politely about plans.",
+        "After *when* use the present: *when you arrive*."
+       ],
+       "x_ru": [
+        "*will be* + глагол-*ing*.",
+        "В процессе в момент в будущем: *at 5 tomorrow, this time next week*.",
+        "*Will you be -ing…?* — вежливый вопрос о планах.",
+        "После *when* — настоящее: *when you arrive*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "future-continuous-p1",
+     "title": "Practice 1: Forms of the Future Continuous",
+     "title_ru": "Практика 1: Формы Future Continuous",
+     "intro_ru": "Пропуски, выбор ответа, трансформация предложений и порядок слов.",
+     "intro": "Gap-fill, multiple choice, sentence transformation and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "This time tomorrow I ___ (fly) to Tokyo.",
+       "answers": [
+        "will be flying",
+        "'ll be flying"
+       ],
+       "explain": "*will be* + *flying*.",
+       "explain_ru": "*will be* + *flying*."
+      },
+      {
+       "t": "typed",
+       "q": "They ___ (not / sleep) at eleven. They always go to bed late.",
+       "answers": [
+        "won't be sleeping",
+        "will not be sleeping"
+       ],
+       "explain": "*won't be* + *-ing*.",
+       "explain_ru": "*won't be* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "___ (you / use) the computer this evening?",
+       "answers": [
+        "Will you be using"
+       ],
+       "explain": "*Will* + *you* + *be using*.",
+       "explain_ru": "*Will* + *you* + *be using*."
+      },
+      {
+       "t": "choice",
+       "q": "At nine tomorrow the students ___ their final test.",
+       "options": [
+        "will be write",
+        "are be writing",
+        "will writing",
+        "will be writing"
+       ],
+       "answer": 3,
+       "explain": "*will be* + *-ing*.",
+       "explain_ru": "*will be* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "Don't phone Ben between two and four. He ___ football.",
+       "options": [
+        "'ll playing",
+        "plays be",
+        "will be play",
+        "'ll be playing"
+       ],
+       "answer": 3,
+       "explain": "In progress between two and four.",
+       "explain_ru": "В процессе с двух до четырёх."
+      },
+      {
+       "t": "choice",
+       "q": "What ___ in five years' time?",
+       "options": [
+        "you will be doing",
+        "will be you doing",
+        "will you be doing",
+        "will you doing"
+       ],
+       "answer": 2,
+       "explain": "*will* + subject + *be* + *-ing*.",
+       "explain_ru": "*will* + подлежащее + *be* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it negative: She will be working all weekend.",
+       "answers": [
+        "She won't be working all weekend.",
+        "She will not be working all weekend."
+       ],
+       "explain": "*won't be working*.",
+       "explain_ru": "*won't be working*."
+      },
+      {
+       "t": "order",
+       "answer": "We will be driving home at midnight.",
+       "explain": "Subject + *will be* + *-ing* + place + time.",
+       "explain_ru": "Подлежащее + *will be* + *-ing* + место + время."
+      }
+     ]
+    },
+    {
+     "id": "future-continuous-p2",
+     "title": "Practice 2: Meaning, dialogue and errors",
+     "title_ru": "Практика 2: Значение, диалог и ошибки",
+     "intro_ru": "Выбор ответа, диалог, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, dialogue completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"When you come, we'll be having dinner.\" What does it mean?",
+       "options": [
+        "Dinner will be finished.",
+        "There won't be any dinner.",
+        "Dinner will start before you come.",
+        "Dinner will start after you come."
+       ],
+       "answer": 2,
+       "explain": "The Future Continuous: you arrive in the middle of dinner.",
+       "explain_ru": "Future Continuous: вы придёте в середине ужина."
+      },
+      {
+       "t": "choice",
+       "q": "Which question is the politest way to start a request?",
+       "options": [
+        "Are you go to the chemist's?",
+        "Will you be going past the chemist's today?",
+        "You must go to the chemist's, right?",
+        "Go to the chemist's today!"
+       ],
+       "answer": 1,
+       "explain": "It only asks about plans.",
+       "explain_ru": "Это лишь вопрос о планах."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use the Future Continuous.\nJane: Can I call you at three tomorrow?\nRob: Not at three, I ___ (drive) to the airport.\nJane: And at five? ___ (you / wait) for your flight?\nRob: Yes, call me then. I ___ (not / do) anything important.",
+       "a": [
+        [
+         "will be driving",
+         "'ll be driving"
+        ],
+        "Will you be waiting",
+        [
+         "won't be doing",
+         "will not be doing"
+        ]
+       ],
+       "dlg": true,
+       "explain": "In progress at three and at five.",
+       "explain_ru": "В процессе в три и в пять."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: This time next month I will living in Madrid.",
+       "answers": [
+        "This time next month I will be living in Madrid.",
+        "This time next month I'll be living in Madrid."
+       ],
+       "explain": "*will be living*.",
+       "explain_ru": "*will be living*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He will be needing a visa for this trip. He doesn't have one.",
+       "answers": [
+        "He will need a visa for this trip. He doesn't have one.",
+        "He'll need a visa for this trip. He doesn't have one."
+       ],
+       "explain": "*Need* is stative → *will need*.",
+       "explain_ru": "*Need* — глагол состояния → *will need*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Завтра в это время мы будем плавать в море.»",
+       "answers": [
+        "This time tomorrow we will be swimming in the sea.",
+        "This time tomorrow we'll be swimming in the sea.",
+        "At this time tomorrow we will be swimming in the sea.",
+        "At this time tomorrow we'll be swimming in the sea.",
+        "Tomorrow at this time we will be swimming in the sea.",
+        "We'll be swimming in the sea this time tomorrow."
+       ],
+       "ai": true,
+       "explain": "In progress at a future moment.",
+       "explain_ru": "В процессе в момент в будущем."
+      },
+      {
+       "t": "write",
+       "q": "What will you be doing at three different times tomorrow (morning, afternoon, evening)? Write three or four sentences.",
+       "model": "At eight in the morning I'll be having breakfast. At two I'll be sitting in a maths lesson. At nine in the evening I won't be studying. I'll be watching a series with my sister.",
+       "explain": "Check: *will be* + *-ing* and an exact time.",
+       "explain_ru": "Проверьте: *will be* + *-ing* и точное время."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "At midnight on 31 December millions of people ___ .",
+      "options": [
+       "will celebrating",
+       "will be celebrate",
+       "celebrate will",
+       "will be celebrating"
+      ],
+      "answer": 3,
+      "explain": "In progress at midnight.",
+      "explain_ru": "В процессе в полночь."
+     },
+     {
+      "t": "choice",
+      "q": "I'll cook something when you ___ home.",
+      "options": [
+       "will be coming",
+       "are come",
+       "come",
+       "will come"
+      ],
+      "answer": 2,
+      "explain": "Present after *when*.",
+      "explain_ru": "После *when* — настоящее время."
+     },
+     {
+      "t": "choice",
+      "q": "___ be working late tonight?",
+      "options": [
+       "You will be",
+       "Do you",
+       "Will you",
+       "Are you"
+      ],
+      "answer": 2,
+      "explain": "*Will you be working…?*",
+      "explain_ru": "*Will you be working…?*"
+     },
+     {
+      "t": "choice",
+      "q": "You can't use the hall at six. The choir ___ there.",
+      "options": [
+       "will be singing",
+       "singing",
+       "sings be",
+       "will singing"
+      ],
+      "answer": 0,
+      "explain": "In progress at six.",
+      "explain_ru": "В процессе в шесть."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "I'll needing your help tomorrow.",
+       "I need will your help tomorrow.",
+       "I'll be need your help tomorrow.",
+       "I'll need your help tomorrow."
+      ],
+      "answer": 3,
+      "explain": "*Need* is stative.",
+      "explain_ru": "*Need* — глагол состояния."
+     },
+     {
+      "t": "typed",
+      "q": "This time next year she ___ (study) at university.",
+      "answers": [
+       "will be studying",
+       "'ll be studying"
+      ],
+      "explain": "*will be studying*.",
+      "explain_ru": "*will be studying*."
+     },
+     {
+      "t": "typed",
+      "q": "We ___ (not / stay) in a hotel this summer, so don't look for us there.",
+      "answers": [
+       "won't be staying",
+       "will not be staying"
+      ],
+      "explain": "*won't be* + *-ing*.",
+      "explain_ru": "*won't be* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: What will be you doing at noon?",
+      "answers": [
+       "What will you be doing at noon?"
+      ],
+      "explain": "Subject after *will*.",
+      "explain_ru": "Подлежащее после *will*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "future-perfect",
+   "title": "Future Perfect",
+   "title_ru": "Future Perfect",
+   "desc": "Actions that will be completed before a certain time in the future.",
+   "desc_ru": "Действия, которые завершатся до определённого момента в будущем.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Finished before a future moment",
+     "h_ru": "Завершено до момента в будущем",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *Future Perfect* when we stand at a point in the future and look *back*. By that point, the action will already be complete.",
+       "x_ru": "*Future Perfect* нужен, когда мы мысленно встаём в точку в будущем и смотрим *назад*. К этому моменту действие уже будет завершено."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*By Friday* I *will have finished* the report.",
+        "*By the time* you get home, the children *will have gone* to bed.",
+        "*In June* they *will have been* married for ten years."
+       ],
+       "tr": [
+        "К пятнице я закончу отчёт.",
+        "К тому времени, как ты придёшь домой, дети уже лягут спать.",
+        "В июне будет десять лет, как они женаты."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Form: will have + past participle",
+     "h_ru": "Форма: will have + третья форма",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "She *will have left* by then."
+        ],
+        [
+         "Negative",
+         "She *won't have left* by then."
+        ],
+        [
+         "Question",
+         "*Will* she *have left* by then?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "She *will have left* by then."
+        ],
+        [
+         "Отрицание",
+         "She *won't have left* by then."
+        ],
+        [
+         "Вопрос",
+         "*Will* she *have left* by then?"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "It is always *have*, never *has*, because it follows *will*: *He will have arrived*.",
+       "x_ru": "Всегда *have*, а не *has*, потому что слово стоит после *will*: *He will have arrived*."
+      }
+     ]
+    },
+    {
+     "h": "By, by the time, in",
+     "h_ru": "By, by the time, in",
+     "b": [
+      {
+       "t": "p",
+       "x": "The Future Perfect nearly always comes with a *deadline*:",
+       "x_ru": "Future Perfect почти всегда стоит вместе со *сроком*:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Expression",
+        "Example"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*by* + time",
+         "*by* Monday, *by* 2040, *by* the end of the week"
+        ],
+        [
+         "*by the time* + Present Simple",
+         "*by the time* we arrive"
+        ],
+        [
+         "*in* + period + *'s / s' time*",
+         "*in* two years' time"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*by* + время",
+         "*by* Monday, *by* 2040, *by* the end of the week"
+        ],
+        [
+         "*by the time* + Present Simple",
+         "*by the time* we arrive"
+        ],
+        [
+         "*in* + период + *'s / s' time*",
+         "*in* two years' time"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*By* means «not later than». Compare: *I'll do it on Friday* (that day) and *I'll have done it by Friday* (Friday or earlier).",
+       "x_ru": "*By* значит «не позже чем». Сравните: *I'll do it on Friday* (в этот день) и *I'll have done it by Friday* (в пятницу или раньше)."
+      }
+     ]
+    },
+    {
+     "h": "Compare three futures",
+     "h_ru": "Сравните три формы",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "At eight o'clock…"
+       ],
+       "head_ru": [
+        "Форма",
+        "At eight o'clock…"
+       ],
+       "x": [
+        [
+         "Future Simple",
+         "I*'ll have* dinner. (It starts at eight.)"
+        ],
+        [
+         "Future Continuous",
+         "I*'ll be having* dinner. (I'm in the middle.)"
+        ],
+        [
+         "Future Perfect",
+         "I*'ll have had* dinner. (It's finished.)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Future Simple",
+         "I*'ll have* dinner. (Начнётся в восемь.)"
+        ],
+        [
+         "Future Continuous",
+         "I*'ll be having* dinner. (Буду в процессе.)"
+        ],
+        [
+         "Future Perfect",
+         "I*'ll have had* dinner. (Уже закончу.)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian has no special form here: «К пятнице я *закончу*» and «Я *закончу* в пятницу» use the same verb. In English the word «к» (*by*) with a deadline is your signal to use *will have done*.",
+       "x_ru": "В русском нет особой формы: «К пятнице я *закончу*» и «Я *закончу* в пятницу» — один и тот же глагол. В английском предлог «к» (*by*) со сроком — сигнал, что нужно *will have done*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "By 2030 she will has graduated.",
+         "By 2030 she will have graduated.",
+         "Always *have* after *will*.",
+         "После *will* всегда *have*."
+        ],
+        [
+         "By tomorrow I will finish the book.",
+         "By tomorrow I will have finished the book.",
+         "*By* + a deadline → Future Perfect.",
+         "*By* + срок → Future Perfect."
+        ],
+        [
+         "By the time you will come, we will have eaten.",
+         "By the time you come, we will have eaten.",
+         "Present after *by the time*.",
+         "После *by the time* — настоящее время."
+        ],
+        [
+         "They will have wrote the test.",
+         "They will have written the test.",
+         "Past participle: *written*.",
+         "Третья форма: *written*."
+        ],
+        [
+         "Until Friday I will have done it.",
+         "By Friday I will have done it.",
+         "A deadline is *by*, not *until*.",
+         "Срок — это *by*, а не *until*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*will have* + past participle (*done, gone, written*).",
+        "Complete before a deadline: *by Friday, by the time…*",
+        "After *by the time* use the Present Simple.",
+        "*At eight I'll have eaten* = dinner is over by eight."
+       ],
+       "x_ru": [
+        "*will have* + третья форма (*done, gone, written*).",
+        "Завершено до срока: *by Friday, by the time…*",
+        "После *by the time* — Present Simple.",
+        "*At eight I'll have eaten* = к восьми ужин уже закончен."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "future-perfect-p1",
+     "title": "Practice 1: Forms of the Future Perfect",
+     "title_ru": "Практика 1: Формы Future Perfect",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "By next summer he ___ (save) enough money for a car.",
+       "answers": [
+        "will have saved",
+        "'ll have saved"
+       ],
+       "explain": "*will have* + participle.",
+       "explain_ru": "*will have* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "We ___ (not / finish) by six. We need two more hours.",
+       "answers": [
+        "won't have finished",
+        "will not have finished"
+       ],
+       "explain": "*won't have* + participle.",
+       "explain_ru": "*won't have* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "___ (they / arrive) by lunchtime?",
+       "answers": [
+        "Will they have arrived"
+       ],
+       "explain": "*Will* + subject + *have arrived*.",
+       "explain_ru": "*Will* + подлежащее + *have arrived*."
+      },
+      {
+       "t": "choice",
+       "q": "By the end of the course you ___ 500 new words.",
+       "options": [
+        "will have learned",
+        "will have learn",
+        "will has learned",
+        "will learned"
+       ],
+       "answer": 0,
+       "explain": "*will have learned*.",
+       "explain_ru": "*will have learned*."
+      },
+      {
+       "t": "choice",
+       "q": "By the time the film ___, it will be midnight.",
+       "options": [
+        "ends",
+        "will have ended",
+        "will end",
+        "ended"
+       ],
+       "answer": 0,
+       "explain": "Present Simple after *by the time*.",
+       "explain_ru": "После *by the time* — Present Simple."
+      },
+      {
+       "t": "choice",
+       "q": "She will have ___ all her exams by June.",
+       "options": [
+        "took",
+        "taken",
+        "take",
+        "taking"
+       ],
+       "answer": 1,
+       "explain": "Participle: *taken*.",
+       "explain_ru": "Третья форма: *taken*."
+      },
+      {
+       "t": "choice",
+       "q": "The bank closes at five. It's 4.55 and we're far away. When we get there, it ___ .",
+       "options": [
+        "has closing",
+        "closes have",
+        "will closing",
+        "will have closed"
+       ],
+       "answer": 3,
+       "explain": "Closed before we get there.",
+       "explain_ru": "Закроется до нашего прихода."
+      },
+      {
+       "t": "order",
+       "answer": "By tomorrow evening I will have read the book.",
+       "answers": [
+        "By tomorrow evening I will have read the book.",
+        "I will have read the book by tomorrow evening."
+       ],
+       "explain": "*will have read* + the deadline with *by*.",
+       "explain_ru": "*will have read* + срок с *by*."
+      }
+     ]
+    },
+    {
+     "id": "future-perfect-p2",
+     "title": "Practice 2: Meaning, errors and translation",
+     "title_ru": "Практика 2: Значение, ошибки и перевод",
+     "intro_ru": "Выбор ответа, текст с пропусками, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, text completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"At 7 I'll have cooked dinner.\" What does it mean?",
+       "options": [
+        "I'll start cooking at 7.",
+        "I'll be in the middle of cooking at 7.",
+        "Dinner will be ready before 7 or at 7.",
+        "I'm cooking now."
+       ],
+       "answer": 2,
+       "explain": "The Future Perfect: finished by that time.",
+       "explain_ru": "Future Perfect: к этому моменту закончено."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text about a new bridge. Use the Future Perfect.\nBy March the workers ___ (build) the first part. By June they ___ (use) more than 5,000 tonnes of steel. But they ___ (not / complete) the bridge by the end of the year.",
+       "a": [
+        "will have built",
+        [
+         "will have used",
+         "'ll have used"
+        ],
+        [
+         "won't have completed",
+         "will not have completed"
+        ]
+       ],
+       "explain": "*By* + a deadline → *will have* + participle.",
+       "explain_ru": "*By* + срок → *will have* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: By the time she will wake up, we will have left.",
+       "answers": [
+        "By the time she wakes up, we will have left.",
+        "By the time she wakes up, we'll have left."
+       ],
+       "explain": "Present after *by the time*.",
+       "explain_ru": "После *by the time* — настоящее время."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He will have forgot about it by tomorrow.",
+       "answers": [
+        "He will have forgotten about it by tomorrow.",
+        "He'll have forgotten about it by tomorrow."
+       ],
+       "explain": "Participle: *forgotten*.",
+       "explain_ru": "Третья форма: *forgotten*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I will have paid the money until Monday.",
+       "answers": [
+        "I will have paid the money by Monday.",
+        "I'll have paid the money by Monday."
+       ],
+       "explain": "Deadline → *by*.",
+       "explain_ru": "Срок → *by*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «К вечеру мы закончим работу.»",
+       "answers": [
+        "By the evening we will have finished the work.",
+        "We will have finished the work by the evening.",
+        "We'll have finished the work by the evening.",
+        "By evening we will have finished the work.",
+        "We will have finished work by the evening.",
+        "We will have finished the work by evening.",
+        "By this evening we will have finished the work."
+       ],
+       "ai": true,
+       "explain": "«К» + a deadline → *by* + Future Perfect.",
+       "explain_ru": "«К» + срок → *by* + Future Perfect."
+      },
+      {
+       "t": "write",
+       "q": "What will you have done by the end of next year? Write three or four sentences about your goals.",
+       "model": "By the end of next year I'll have passed the TOEFL exam. I'll have applied to three universities. I'll have read at least ten books in English. I won't have learned to drive, because I'm too young.",
+       "explain": "Check: *by* + a deadline and *will have* + participle.",
+       "explain_ru": "Проверьте: *by* + срок и *will have* + третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "By 2050 the population ___ to ten billion.",
+      "options": [
+       "will have grown",
+       "will has grown",
+       "will have grew",
+       "will grown"
+      ],
+      "answer": 0,
+      "explain": "*will have* + *grown*.",
+      "explain_ru": "*will have* + *grown*."
+     },
+     {
+      "t": "choice",
+      "q": "By the time we ___ to the station, the train will have left.",
+      "options": [
+       "will have got",
+       "got",
+       "will get",
+       "get"
+      ],
+      "answer": 3,
+      "explain": "Present after *by the time*.",
+      "explain_ru": "После *by the time* — настоящее время."
+     },
+     {
+      "t": "choice",
+      "q": "At ten the film ___ , so we can talk then. It ends at half past nine.",
+      "options": [
+       "will have finished",
+       "will be finish",
+       "finishes have",
+       "will finishing"
+      ],
+      "answer": 0,
+      "explain": "Finished before ten.",
+      "explain_ru": "Закончится до десяти."
+     },
+     {
+      "t": "choice",
+      "q": "Which preposition gives a deadline? \"I'll have sent it ___ Tuesday.\"",
+      "options": [
+       "since",
+       "for",
+       "until",
+       "by"
+      ],
+      "answer": 3,
+      "explain": "*By* = not later than.",
+      "explain_ru": "*By* = не позже чем."
+     },
+     {
+      "t": "choice",
+      "q": "___ the painting by the weekend?",
+      "options": [
+       "Will you finished",
+       "Will have you finished",
+       "Will you have finished",
+       "Have you will finished"
+      ],
+      "answer": 2,
+      "explain": "*Will* + subject + *have* + participle.",
+      "explain_ru": "*Will* + подлежащее + *have* + третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "I hope they ___ (repair) the lift by tomorrow.",
+      "answers": [
+       "will have repaired",
+       "'ll have repaired"
+      ],
+      "explain": "Deadline with *by*.",
+      "explain_ru": "Срок с *by*."
+     },
+     {
+      "t": "typed",
+      "q": "She ___ (not / write) the essay by noon. She hasn't even started!",
+      "answers": [
+       "won't have written",
+       "will not have written"
+      ],
+      "explain": "*won't have written*.",
+      "explain_ru": "*won't have written*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: By next week he will has sold the house.",
+      "answers": [
+       "By next week he will have sold the house.",
+       "By next week he'll have sold the house."
+      ],
+      "explain": "Always *have* after *will*.",
+      "explain_ru": "После *will* всегда *have*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "future-perfect-continuous",
+   "title": "Future Perfect Continuous",
+   "title_ru": "Future Perfect Continuous",
+   "desc": "How long an activity will have lasted by a certain point in the future.",
+   "desc_ru": "Сколько времени действие будет длиться к определённому моменту в будущем.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "How long by then?",
+     "h_ru": "Как долго к тому моменту?",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use the *Future Perfect Continuous* to say *how long* an action will have been going on when we reach a point in the future. The action started earlier and is often still in progress.",
+       "x_ru": "*Future Perfect Continuous* показывает, *как долго* будет длиться действие к определённому моменту в будущем. Действие началось раньше и часто ещё продолжается."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*By May* I *will have been working* here *for five years*.",
+        "*At six o'clock* we *will have been driving for ten hours*.",
+        "*By the time* he retires, he *will have been teaching for forty years*."
+       ],
+       "tr": [
+        "В мае будет пять лет, как я здесь работаю.",
+        "В шесть часов будет десять часов, как мы едем.",
+        "К выходу на пенсию он проработает учителем сорок лет."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "You need two things: a *point in the future* (*by May*) and a *length of time* (*for five years*). Without the length of time we normally choose another form.",
+       "x_ru": "Нужны две вещи: *момент в будущем* (*by May*) и *длительность* (*for five years*). Без длительности обычно выбирают другую форму."
+      }
+     ]
+    },
+    {
+     "h": "Form: will have been + -ing",
+     "h_ru": "Форма: will have been + -ing",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "She *will have been studying* for six hours."
+        ],
+        [
+         "Negative",
+         "They *won't have been waiting* long."
+        ],
+        [
+         "Question",
+         "How long *will* you *have been living* here?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "She *will have been studying* for six hours."
+        ],
+        [
+         "Отрицание",
+         "They *won't have been waiting* long."
+        ],
+        [
+         "Вопрос",
+         "How long *will* you *have been living* here?"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Nothing changes from person to person: *will have been* is the same for *I, she* and *they*.",
+       "x_ru": "Форма не меняется по лицам: *will have been* одинаково для *I, she* и *they*."
+      }
+     ]
+    },
+    {
+     "h": "Future Perfect or Future Perfect Continuous?",
+     "h_ru": "Future Perfect или Future Perfect Continuous?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Future Perfect: the result",
+        "Future Perfect Continuous: the length"
+       ],
+       "head_ru": [
+        "Future Perfect: результат",
+        "Future Perfect Continuous: длительность"
+       ],
+       "x": [
+        [
+         "By noon I *will have written* three letters. (how many)",
+         "By noon I *will have been writing* for four hours. (how long)"
+        ],
+        [
+         "He *will have painted* the house by Friday. (finished)",
+         "He *will have been painting* for a week. (activity)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "By noon I *will have written* three letters. (сколько штук)",
+         "By noon I *will have been writing* for four hours. (как долго)"
+        ],
+        [
+         "He *will have painted* the house by Friday. (готово)",
+         "He *will have been painting* for a week. (процесс)"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "With stative verbs we use only the Future Perfect: *In July we will have known each other for ten years* (not *will have been knowing*).",
+       "x_ru": "С глаголами состояния используем только Future Perfect: *In July we will have known each other for ten years* (не *will have been knowing*)."
+      }
+     ]
+    },
+    {
+     "h": "Explaining a future result",
+     "h_ru": "Объяснение будущего состояния",
+     "b": [
+      {
+       "t": "p",
+       "x": "This tense can also give the reason for a situation in the future:",
+       "x_ru": "Это время также объясняет причину будущей ситуации:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She'll be tired when she arrives because she*'ll have been travelling* all night."
+       ],
+       "tr": [
+        "Она приедет уставшей, потому что всю ночь будет в дороге."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How often do you need it?",
+     "h_ru": "Часто ли оно нужно?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Not often. In conversation people often say it more simply: *I've worked here for nearly five years* or *It'll be five years in May*. But you should recognise the form in texts and be able to use it for anniversaries, careers and long projects.",
+       "x_ru": "Нечасто. В разговоре люди обычно говорят проще: *I've worked here for nearly five years* или *It'll be five years in May*. Но нужно узнавать эту форму в текстах и уметь использовать её, говоря о годовщинах, карьере и долгих проектах."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "By June I will have been work here for a year.",
+         "By June I will have been working here for a year.",
+         "*been* + *-ing*.",
+         "*been* + *-ing*."
+        ],
+        [
+         "By June I will be working here for a year.",
+         "By June I will have been working here for a year.",
+         "*for a year* by June → *have been*.",
+         "*for a year* к июню → *have been*."
+        ],
+        [
+         "By noon I will have been writing five e-mails.",
+         "By noon I will have written five e-mails.",
+         "A number of results → Future Perfect.",
+         "Количество результатов → Future Perfect."
+        ],
+        [
+         "We will have been knowing her for years.",
+         "We will have known her for years.",
+         "Stative verb.",
+         "Глагол состояния."
+        ],
+        [
+         "By then he will has been waiting for an hour.",
+         "By then he will have been waiting for an hour.",
+         "*have* after *will*.",
+         "После *will* — *have*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*will have been* + verb-*ing* + *for…*",
+        "It answers *How long by then?*",
+        "How many / finished → Future Perfect.",
+        "Stative verbs → Future Perfect: *will have known*."
+       ],
+       "x_ru": [
+        "*will have been* + глагол-*ing* + *for…*",
+        "Отвечает на вопрос «Как долго к тому моменту?»",
+        "Сколько штук / закончено → Future Perfect.",
+        "Глаголы состояния → Future Perfect: *will have known*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "future-perfect-continuous-p1",
+     "title": "Practice 1: Forms",
+     "title_ru": "Практика 1: Формы",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "By eight o'clock they ___ (play) chess for five hours.",
+       "answers": [
+        "will have been playing",
+        "'ll have been playing"
+       ],
+       "explain": "*will have been* + *-ing*.",
+       "explain_ru": "*will have been* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "In September she ___ (teach) at our school for twenty years.",
+       "answers": [
+        "will have been teaching",
+        "'ll have been teaching"
+       ],
+       "explain": "Length: *for twenty years*.",
+       "explain_ru": "Длительность: *for twenty years*."
+      },
+      {
+       "t": "typed",
+       "q": "He ___ (not / sleep) for long when the alarm rings at five.",
+       "answers": [
+        "won't have been sleeping",
+        "will not have been sleeping"
+       ],
+       "explain": "*won't have been* + *-ing*.",
+       "explain_ru": "*won't have been* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "How long ___ English by the time you take the exam?",
+       "options": [
+        "will you been studying",
+        "you will have been studying",
+        "will you have been studying",
+        "will have you been studying"
+       ],
+       "answer": 2,
+       "explain": "*will* + subject + *have been* + *-ing*.",
+       "explain_ru": "*will* + подлежащее + *have been* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "By midnight the band ___ for three hours.",
+       "options": [
+        "will been playing",
+        "will have been play",
+        "will have been playing",
+        "will has been playing"
+       ],
+       "answer": 2,
+       "explain": "*will have been playing*.",
+       "explain_ru": "*will have been playing*."
+      },
+      {
+       "t": "choice",
+       "q": "In May we ___ each other for ten years.",
+       "options": [
+        "will know been",
+        "will have known",
+        "will have been knowing",
+        "will be knowing"
+       ],
+       "answer": 1,
+       "explain": "*Know* is stative.",
+       "explain_ru": "*Know* — глагол состояния."
+      },
+      {
+       "t": "order",
+       "answer": "By Friday it will have been raining for a week.",
+       "answers": [
+        "By Friday it will have been raining for a week.",
+        "It will have been raining for a week by Friday."
+       ],
+       "explain": "*it will have been raining* + *for a week*.",
+       "explain_ru": "*it will have been raining* + *for a week*."
+      }
+     ]
+    },
+    {
+     "id": "future-perfect-continuous-p2",
+     "title": "Practice 2: How long or how many",
+     "title_ru": "Практика 2: Как долго или сколько",
+     "intro_ru": "Выбор ответа, текст с пропусками, исправление ошибок, перевод и письменное задание.",
+     "intro": "Multiple choice, text completion, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "By the end of the day the doctor ___ thirty patients.",
+       "options": [
+        "will seeing",
+        "will have seen",
+        "will be seen by",
+        "will have been seeing"
+       ],
+       "answer": 1,
+       "explain": "*Thirty* = how many → Future Perfect.",
+       "explain_ru": "*Thirty* = сколько → Future Perfect."
+      },
+      {
+       "t": "choice",
+       "q": "By the end of the day the doctor ___ for twelve hours.",
+       "options": [
+        "will have been worked",
+        "will be worked",
+        "will working",
+        "will have been working"
+       ],
+       "answer": 3,
+       "explain": "*For twelve hours* = how long.",
+       "explain_ru": "*For twelve hours* = как долго."
+      },
+      {
+       "t": "choice",
+       "q": "Why will Tim be so dirty at six? Because he ___ the car.",
+       "options": [
+        "will have been repairing",
+        "will been repairing",
+        "will repairs",
+        "will have been repair"
+       ],
+       "answer": 0,
+       "explain": "The activity explains the result.",
+       "explain_ru": "Процесс объясняет результат."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Use the Future Perfect or the Future Perfect Continuous.\nNext month Rosa ___ (run) her bakery for ten years. By then she ___ (bake) more than a million loaves. She ___ (get up) at 4 a.m. for a whole decade!",
+       "a": [
+        "will have been running",
+        [
+         "will have baked",
+         "'ll have baked"
+        ],
+        [
+         "will have been getting up",
+         "'ll have been getting up"
+        ]
+       ],
+       "explain": "How long → Continuous; how many → Future Perfect.",
+       "explain_ru": "Как долго → Continuous; сколько → Future Perfect."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: By July I will be living here for three years.",
+       "answers": [
+        "By July I will have been living here for three years.",
+        "By July I'll have been living here for three years.",
+        "By July I will have lived here for three years."
+       ],
+       "explain": "*for three years* by July → *will have been living*.",
+       "explain_ru": "*for three years* к июлю → *will have been living*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «В июне будет год, как я учу испанский.»",
+       "answers": [
+        "In June I will have been learning Spanish for a year.",
+        "In June I will have been studying Spanish for a year.",
+        "In June I'll have been learning Spanish for a year.",
+        "By June I will have been learning Spanish for a year.",
+        "By June I will have been studying Spanish for a year.",
+        "I will have been learning Spanish for a year in June."
+       ],
+       "ai": true,
+       "explain": "A point (*June*) + a length (*for a year*).",
+       "explain_ru": "Момент (*June*) + длительность (*for a year*)."
+      },
+      {
+       "t": "write",
+       "q": "How long will you have been doing these things by the end of this year? Write three sentences about your studies, a hobby or your home.",
+       "model": "By the end of this year I'll have been studying English for six years. I'll have been playing the guitar for almost two years. We'll have been living in our flat for a long time, about twelve years.",
+       "explain": "Check: *by* + a time, *will have been* + *-ing*, *for* + a length.",
+       "explain_ru": "Проверьте: *by* + время, *will have been* + *-ing*, *for* + длительность."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "By ten o'clock we ___ for the bus for an hour.",
+      "options": [
+       "will have been wait",
+       "will be waited",
+       "will have been waiting",
+       "will waiting"
+      ],
+      "answer": 2,
+      "explain": "*will have been waiting*.",
+      "explain_ru": "*will have been waiting*."
+     },
+     {
+      "t": "choice",
+      "q": "By Friday she ___ all the invitations.",
+      "options": [
+       "will be send",
+       "will sent",
+       "will have been sending all",
+       "will have sent"
+      ],
+      "answer": 3,
+      "explain": "A finished result → Future Perfect.",
+      "explain_ru": "Готовый результат → Future Perfect."
+     },
+     {
+      "t": "choice",
+      "q": "By 2030 they ___ the company for fifty years.",
+      "options": [
+       "will be owning",
+       "will have been owning",
+       "will own been",
+       "will have owned"
+      ],
+      "answer": 3,
+      "explain": "*Own* is stative.",
+      "explain_ru": "*Own* — глагол состояния."
+     },
+     {
+      "t": "choice",
+      "q": "Which part is needed in this tense?",
+      "options": [
+       "the word \"now\"",
+       "an exact number of finished things",
+       "a length of time, such as \"for two hours\"",
+       "the word \"yesterday\""
+      ],
+      "answer": 2,
+      "explain": "It shows how long.",
+      "explain_ru": "Оно показывает, как долго."
+     },
+     {
+      "t": "typed",
+      "q": "When he wins, he ___ (train) for this race for eight months.",
+      "answers": [
+       "will have been training",
+       "'ll have been training"
+      ],
+      "explain": "Length by that moment.",
+      "explain_ru": "Длительность к этому моменту."
+     },
+     {
+      "t": "typed",
+      "q": "How long ___ (they / travel) when they reach India?",
+      "answers": [
+       "will they have been travelling",
+       "will they have been traveling"
+      ],
+      "explain": "*will* + *they* + *have been* + *-ing*.",
+      "explain_ru": "*will* + *they* + *have been* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: At noon I will have been write for three hours.",
+      "answers": [
+       "At noon I will have been writing for three hours.",
+       "At noon I'll have been writing for three hours."
+      ],
+      "explain": "*been writing*.",
+      "explain_ru": "*been writing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: By tonight he will have been drinking six cups of coffee.",
+      "answers": [
+       "By tonight he will have drunk six cups of coffee.",
+       "By tonight he'll have drunk six cups of coffee."
+      ],
+      "explain": "*Six cups* = how many → *will have drunk*.",
+      "explain_ru": "*Six cups* = сколько → *will have drunk*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "future-in-the-past",
+   "title": "Future in the Past",
+   "title_ru": "Будущее в прошедшем",
+   "desc": "Would, was going to and was about to: the future seen from a past moment.",
+   "desc_ru": "Would, was going to и was about to: будущее, увиденное из прошлого.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "The future, seen from the past",
+     "h_ru": "Будущее, увиденное из прошлого",
+     "b": [
+      {
+       "t": "p",
+       "x": "Sometimes we tell a story about the past and want to mention something that was still *in the future at that time*. We move each future form one step back.",
+       "x_ru": "Иногда мы рассказываем о прошлом и хотим упомянуть то, что *тогда было ещё в будущем*. Каждую форму будущего мы сдвигаем на шаг назад."
+      },
+      {
+       "t": "table",
+       "head": [
+        "From now",
+        "From the past"
+       ],
+       "head_ru": [
+        "Из настоящего",
+        "Из прошлого"
+       ],
+       "x": [
+        [
+         "I think he *will* win.",
+         "I thought he *would* win."
+        ],
+        [
+         "I*'m going to* call her.",
+         "I *was going to* call her."
+        ],
+        [
+         "We*'re leaving* at six.",
+         "We *were leaving* at six, so we packed quickly."
+        ],
+        [
+         "The show *is about to* start.",
+         "The show *was about to* start."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I think he *will* win.",
+         "I thought he *would* win."
+        ],
+        [
+         "I*'m going to* call her.",
+         "I *was going to* call her."
+        ],
+        [
+         "We*'re leaving* at six.",
+         "We *were leaving* at six, so we packed quickly."
+        ],
+        [
+         "The show *is about to* start.",
+         "The show *was about to* start."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Would",
+     "h_ru": "Would",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Would* is the past of *will*. We often use it after verbs like *said, thought, knew, hoped, promised*.",
+       "x_ru": "*Would* — прошедшая форма от *will*. Часто стоит после глаголов *said, thought, knew, hoped, promised*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She *promised* she *would call*.",
+        "I *knew* it *wouldn't be* easy.",
+        "In 1990 he met Clara, who *would* later *become* his wife."
+       ],
+       "tr": [
+        "Она обещала, что позвонит.",
+        "Я знал, что будет нелегко.",
+        "В 1990 году он познакомился с Кларой, которая позже станет его женой."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The last example is typical of biographies and history: *would* tells us what happened later.",
+       "x_ru": "Последний пример типичен для биографий и исторических текстов: *would* сообщает, что случилось потом."
+      }
+     ]
+    },
+    {
+     "h": "Was / were going to",
+     "h_ru": "Was / were going to",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use it for a past plan or intention. Very often the plan *failed* or changed, and the sentence continues with *but*.",
+       "x_ru": "Так говорят о плане или намерении в прошлом. Очень часто план *не осуществился*, и предложение продолжается с *but*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "We *were going to have* a picnic, but it rained.",
+        "I *wasn't going to say* anything, but I had to."
+       ],
+       "tr": [
+        "Мы собирались устроить пикник, но пошёл дождь.",
+        "Я не собирался ничего говорить, но пришлось."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Was about to and was supposed to",
+     "h_ru": "Was about to и was supposed to",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Meaning",
+        "Example"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Значение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*was about to*",
+         "a moment before the action",
+         "I *was about to* leave when he called."
+        ],
+        [
+         "*was supposed to*",
+         "it was the plan or a duty",
+         "The bus *was supposed to* come at 8."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*was about to*",
+         "за мгновение до действия",
+         "I *was about to* leave when he called."
+        ],
+        [
+         "*was supposed to*",
+         "так было запланировано",
+         "The bus *was supposed to* come at 8."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Learn the pattern *was about to… when…*: *I was just about to go to bed when somebody knocked.* It makes stories sound natural.",
+       "x_ru": "Выучите модель *was about to… when…*: *I was just about to go to bed when somebody knocked.* С ней рассказы звучат естественно."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian keeps the future: «Она сказала, что *позвонит*». English moves it back: *She said she would call*, not *She said she will call*. Whenever the main verb is in the past, check the second verb.",
+       "x_ru": "Русский язык сохраняет будущее: «Она сказала, что *позвонит*». Английский сдвигает его назад: *She said she would call*, а не *She said she will call*. Если главный глагол в прошедшем, проверьте второй глагол."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I thought it will be cheaper.",
+         "I thought it would be cheaper.",
+         "Past main verb → *would*.",
+         "Главный глагол в прошедшем → *would*."
+        ],
+        [
+         "I was going to called you.",
+         "I was going to call you.",
+         "Base verb after *going to*.",
+         "После *going to* — начальная форма."
+        ],
+        [
+         "He was about leaving when I came.",
+         "He was about to leave when I came.",
+         "*about to* + base verb.",
+         "*about to* + начальная форма."
+        ],
+        [
+         "We would have a picnic, but it rained.",
+         "We were going to have a picnic, but it rained.",
+         "A plan that failed → *was / were going to*.",
+         "Несбывшийся план → *was / were going to*."
+        ],
+        [
+         "She promised that she calls me later.",
+         "She promised that she would call me later.",
+         "*would* for the later action.",
+         "*would* для более позднего действия."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*will* → *would*; *am going to* → *was going to*.",
+        "*would* after *said, thought, knew, promised*.",
+        "*was going to* = a plan, often one that failed.",
+        "*was about to… when…* = just before something."
+       ],
+       "x_ru": [
+        "*will* → *would*; *am going to* → *was going to*.",
+        "*would* после *said, thought, knew, promised*.",
+        "*was going to* = план, часто несбывшийся.",
+        "*was about to… when…* = за мгновение до чего-то."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "future-in-the-past-p1",
+     "title": "Practice 1: From now to the past",
+     "title_ru": "Практика 1: Из настоящего в прошлое",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Put it in the past: I think she will agree. → I thought she ___ agree.",
+       "answers": [
+        "would",
+        "'d"
+       ],
+       "explain": "*will* → *would*.",
+       "explain_ru": "*will* → *would*."
+      },
+      {
+       "t": "typed",
+       "q": "We ___ (go) to buy that flat, but the price went up.",
+       "answers": [
+        "were going"
+       ],
+       "explain": "*We* → *were going to*.",
+       "explain_ru": "*We* → *were going to*."
+      },
+      {
+       "t": "choice",
+       "q": "They promised they ___ late.",
+       "options": [
+        "wouldn't",
+        "aren't",
+        "wouldn't be",
+        "won't been"
+       ],
+       "answer": 2,
+       "explain": "Past main verb → *wouldn't be*.",
+       "explain_ru": "Главный глагол в прошедшем → *wouldn't be*."
+      },
+      {
+       "t": "choice",
+       "q": "I was just about ___ the door when it opened.",
+       "options": [
+        "knock on",
+        "to knock on",
+        "to knocking on",
+        "knocking on"
+       ],
+       "answer": 1,
+       "explain": "*about to* + base verb.",
+       "explain_ru": "*about to* + начальная форма."
+      },
+      {
+       "t": "choice",
+       "q": "He moved to Vienna, where he ___ his greatest music.",
+       "options": [
+        "will write",
+        "is going to write",
+        "writes would",
+        "would write"
+       ],
+       "answer": 3,
+       "explain": "*would* = later in the past.",
+       "explain_ru": "*would* = позже в прошлом."
+      },
+      {
+       "t": "choice",
+       "q": "The match was ___ start at 3, but the referee was ill.",
+       "options": [
+        "suppose to",
+        "supposed to",
+        "about",
+        "supposed"
+       ],
+       "answer": 1,
+       "explain": "*was supposed to* = planned.",
+       "explain_ru": "*was supposed to* = было запланировано."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite in the past: \"It will rain.\" → We knew that it ___ .",
+       "answers": [
+        "would rain"
+       ],
+       "explain": "*will rain* → *would rain*.",
+       "explain_ru": "*will rain* → *would rain*."
+      }
+     ]
+    },
+    {
+     "id": "future-in-the-past-p2",
+     "title": "Practice 2: Stories, errors and translation",
+     "title_ru": "Практика 2: Рассказы, ошибки и перевод",
+     "intro_ru": "Текст с пропусками, выбор ответа, исправление ошибок, перевод и письменное задание.",
+     "intro": "Text completion, multiple choice, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Complete the story. Use would, was going to or was about to.\nLast Friday I ___ (stay) at home and rest: that was my plan. My friend said she ___ (bring) a film. I ___ just ___ (open) the door for her when the lights went out!",
+       "a": [
+        "was going to stay",
+        [
+         "would bring",
+         "'d bring",
+         "was going to bring"
+        ],
+        "was",
+        "about to open"
+       ],
+       "explain": "A plan, her words, and the moment before an action.",
+       "explain_ru": "План, её слова и мгновение до действия."
+      },
+      {
+       "t": "choice",
+       "q": "\"I was going to buy it, but…\" What probably happened?",
+       "options": [
+        "I'm buying it now.",
+        "I bought it yesterday.",
+        "I bought two.",
+        "I didn't buy it."
+       ],
+       "answer": 3,
+       "explain": "*was going to… but* = the plan failed.",
+       "explain_ru": "*was going to… but* = план не осуществился."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She said she will help us.",
+       "answers": [
+        "She said she would help us.",
+        "She said she'd help us."
+       ],
+       "explain": "*said* → *would*.",
+       "explain_ru": "*said* → *would*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I was about to calling you!",
+       "answers": [
+        "I was about to call you!"
+       ],
+       "explain": "*about to call*.",
+       "explain_ru": "*about to call*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: They was going to emigrate, but they stayed.",
+       "answers": [
+        "They were going to emigrate, but they stayed."
+       ],
+       "explain": "*They* → *were*.",
+       "explain_ru": "*They* → *were*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я знал, что ты придёшь.»",
+       "answers": [
+        "I knew you would come.",
+        "I knew that you would come.",
+        "I knew you'd come.",
+        "I knew that you'd come."
+       ],
+       "ai": true,
+       "explain": "*knew* → *would come*.",
+       "explain_ru": "*knew* → *would come*."
+      },
+      {
+       "t": "write",
+       "q": "Write three or four sentences about a plan that went wrong. Use \"was / were going to\", \"thought… would\" and \"but\".",
+       "model": "Last summer we were going to go camping by the lake. I thought the weather would be perfect, but it rained for three days. We were about to go home when the sun came out. In the end, we stayed for a week.",
+       "explain": "Check: the past forms *was going to, would, was about to*.",
+       "explain_ru": "Проверьте формы: *was going to, would, was about to*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I thought the test ___ difficult, but it was easy.",
+      "options": [
+       "would been",
+       "is going to be",
+       "will be",
+       "would be"
+      ],
+      "answer": 3,
+      "explain": "*thought* → *would be*.",
+      "explain_ru": "*thought* → *would be*."
+     },
+     {
+      "t": "choice",
+      "q": "Sorry, what did you say? I ___ ask the same question!",
+      "options": [
+       "was going to",
+       "was go to",
+       "would going to",
+       "am going to have"
+      ],
+      "answer": 0,
+      "explain": "A past intention.",
+      "explain_ru": "Намерение в прошлом."
+     },
+     {
+      "t": "choice",
+      "q": "The plane was ___ take off when the pilot saw smoke.",
+      "options": [
+       "supposed",
+       "about",
+       "about to",
+       "going"
+      ],
+      "answer": 2,
+      "explain": "*was about to* + verb.",
+      "explain_ru": "*was about to* + глагол."
+     },
+     {
+      "t": "choice",
+      "q": "Einstein was born in 1879. He ___ one of the most famous scientists in history.",
+      "options": [
+       "is becoming",
+       "would become",
+       "will become",
+       "would became"
+      ],
+      "answer": 1,
+      "explain": "*would* for later events in a biography.",
+      "explain_ru": "*would* для более поздних событий в биографии."
+     },
+     {
+      "t": "choice",
+      "q": "The parcel ___ arrive on Monday, but it's Thursday and it isn't here.",
+      "options": [
+       "is about",
+       "would to",
+       "was suppose to",
+       "was supposed to"
+      ],
+      "answer": 3,
+      "explain": "*was supposed to* = that was the plan.",
+      "explain_ru": "*was supposed to* = так планировалось."
+     },
+     {
+      "t": "typed",
+      "q": "He hoped that nobody ___ (notice) his mistake.",
+      "answers": [
+       "would notice",
+       "'d notice"
+      ],
+      "explain": "*hoped* → *would*.",
+      "explain_ru": "*hoped* → *would*."
+     },
+     {
+      "t": "typed",
+      "q": "I ___ (not / go) to tell you, but you should know.",
+      "answers": [
+       "wasn't going",
+       "was not going"
+      ],
+      "explain": "*wasn't going to tell*.",
+      "explain_ru": "*wasn't going to tell*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We knew that they won't agree.",
+      "answers": [
+       "We knew that they wouldn't agree.",
+       "We knew that they would not agree.",
+       "We knew they wouldn't agree."
+      ],
+      "explain": "*won't* → *wouldn't*.",
+      "explain_ru": "*won't* → *wouldn't*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "future-forms-test-1",
+   "kind": "test",
+   "title": "Test 1: Will and Going To",
+   "title_ru": "Тест 1: Will и going to",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 2",
+   "afterLabel_ru": "После мини-темы 2",
+   "note": "Recommended after mini-topics 1–2. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–2. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "will-wont",
+    "going-to"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "A: I'm hungry. B: Sit down. I ___ you a sandwich.",
+     "options": [
+      "'m make",
+      "going to make",
+      "make",
+      "'ll make"
+     ],
+     "answer": 3,
+     "explain": "An offer now → *I'll*.",
+     "explain_ru": "Предложение помощи → *I'll*."
+    },
+    {
+     "t": "choice",
+     "q": "We've already decided. We ___ get married in autumn.",
+     "options": [
+      "'ll to",
+      "'re going to",
+      "will going to",
+      "going to"
+     ],
+     "answer": 1,
+     "explain": "Already decided → *going to*.",
+     "explain_ru": "Уже решено → *going to*."
+    },
+    {
+     "t": "choice",
+     "q": "I ___ think he will like this gift.",
+     "options": [
+      "not",
+      "won't",
+      "don't",
+      "am not"
+     ],
+     "answer": 2,
+     "explain": "*I don't think he will…*",
+     "explain_ru": "*I don't think he will…*"
+    },
+    {
+     "t": "choice",
+     "q": "Listen to that engine! The car ___ stop.",
+     "options": [
+      "going to",
+      "is going to",
+      "does going to",
+      "will to"
+     ],
+     "answer": 1,
+     "explain": "Evidence now → *is going to*.",
+     "explain_ru": "Признаки сейчас → *is going to*."
+    },
+    {
+     "t": "choice",
+     "q": "___ I turn on the light for you?",
+     "options": [
+      "Do will",
+      "Am",
+      "Shall",
+      "Going"
+     ],
+     "answer": 2,
+     "explain": "*Shall I…?* = an offer.",
+     "explain_ru": "*Shall I…?* — предложение помощи."
+    },
+    {
+     "t": "typed",
+     "q": "I promise I ___ (not / be) late again.",
+     "answers": [
+      "won't be",
+      "will not be"
+     ],
+     "explain": "A promise → *won't*.",
+     "explain_ru": "Обещание → *won't*."
+    },
+    {
+     "t": "typed",
+     "q": "What ___ (you / wear) to the wedding? Have you decided?",
+     "answers": [
+      "are you going to wear"
+     ],
+     "explain": "A question about a plan.",
+     "explain_ru": "Вопрос о плане."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She is going to calls the doctor.",
+     "answers": [
+      "She is going to call the doctor.",
+      "She's going to call the doctor."
+     ],
+     "explain": "Base verb after *going to*.",
+     "explain_ru": "После *going to* — начальная форма."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He will to be a great teacher.",
+     "answers": [
+      "He will be a great teacher.",
+      "He'll be a great teacher."
+     ],
+     "explain": "No *to* after *will*.",
+     "explain_ru": "После *will* нет *to*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nMy brother has a plan: he ___ (run) a marathon next spring. He bought new shoes yesterday. I'm sure he ___ (finish) it, but he probably ___ (not / win)!",
+     "a": [
+      [
+       "is going to run",
+       "'s going to run"
+      ],
+      [
+       "will finish",
+       "'ll finish"
+      ],
+      [
+       "won't win",
+       "will not win"
+      ]
+     ],
+     "explain": "A plan: *going to*. Opinions: *will*.",
+     "explain_ru": "План: *going to*. Мнение: *will*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Смотри! Сейчас пойдёт снег.»",
+     "answers": [
+      "Look! It's going to snow.",
+      "Look! It is going to snow.",
+      "Look, it's going to snow."
+     ],
+     "ai": true,
+     "explain": "Evidence now → *going to*.",
+     "explain_ru": "Признаки сейчас → *going to*."
+    }
+   ]
+  },
+  {
+   "id": "future-forms-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Choosing a Future Form",
+   "title_ru": "Промежуточный экзамен: выбор формы будущего",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 5",
+   "afterLabel_ru": "После мини-темы 5",
+   "note": "Recommended after mini-topics 1–5. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–5. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "will-wont",
+    "going-to",
+    "pc-future",
+    "ps-timetables",
+    "future-comparison"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "A: I'm cold. B: I ___ you my jacket.",
+     "options": [
+      "'m giving had",
+      "going to give",
+      "give",
+      "'ll give"
+     ],
+     "answer": 3,
+     "explain": "An offer → *I'll*.",
+     "explain_ru": "Предложение помощи → *I'll*."
+    },
+    {
+     "t": "choice",
+     "q": "They ___ a baby in March. Everyone is so happy.",
+     "options": [
+      "are going to have",
+      "will to have",
+      "are have",
+      "going to have"
+     ],
+     "answer": 0,
+     "explain": "You can already know it → *going to*.",
+     "explain_ru": "Об этом уже известно → *going to*."
+    },
+    {
+     "t": "choice",
+     "q": "What ___ on Friday night? Do you want to go out?",
+     "options": [
+      "are you doing",
+      "will you doing",
+      "you do",
+      "do you"
+     ],
+     "answer": 0,
+     "explain": "Asking about plans.",
+     "explain_ru": "Вопрос о планах."
+    },
+    {
+     "t": "choice",
+     "q": "The museum ___ on Mondays, so let's go on Sunday.",
+     "options": [
+      "isn't open up",
+      "not opens",
+      "don't open",
+      "doesn't open"
+     ],
+     "answer": 3,
+     "explain": "Timetable, *it* → *doesn't*.",
+     "explain_ru": "Расписание, *it* → *doesn't*."
+    },
+    {
+     "t": "choice",
+     "q": "I ___ probably be at home all day.",
+     "options": [
+      "going to",
+      "am",
+      "do",
+      "will"
+     ],
+     "answer": 3,
+     "explain": "*will probably* + verb.",
+     "explain_ru": "*will probably* + глагол."
+    },
+    {
+     "t": "choice",
+     "q": "She was ___ call you, but she lost your number.",
+     "options": [
+      "going to",
+      "will",
+      "going",
+      "go to"
+     ],
+     "answer": 0,
+     "explain": "A plan that didn't happen.",
+     "explain_ru": "План не осуществился."
+    },
+    {
+     "t": "choice",
+     "q": "I'll phone you as soon as I ___ the results.",
+     "options": [
+      "getting",
+      "am going to get",
+      "get",
+      "will get"
+     ],
+     "answer": 2,
+     "explain": "Present after *as soon as*.",
+     "explain_ru": "После *as soon as* — настоящее время."
+    },
+    {
+     "t": "choice",
+     "q": "___ we meet at the station?",
+     "options": [
+      "Do will",
+      "Going",
+      "Are",
+      "Shall"
+     ],
+     "answer": 3,
+     "explain": "*Shall we…?* = a suggestion.",
+     "explain_ru": "*Shall we…?* — предложение."
+    },
+    {
+     "t": "typed",
+     "q": "Look at that waiter! He ___ (drop) all those plates!",
+     "answers": [
+      "is going to drop",
+      "'s going to drop"
+     ],
+     "explain": "Evidence → *going to*.",
+     "explain_ru": "Признаки → *going to*."
+    },
+    {
+     "t": "typed",
+     "q": "My flight ___ (arrive) at midnight, so don't wait up.",
+     "answers": [
+      "arrives"
+     ],
+     "explain": "Timetable → *arrives*.",
+     "explain_ru": "Расписание → *arrives*."
+    },
+    {
+     "t": "typed",
+     "q": "I ___ (have) lunch with a client at one tomorrow. It's in my diary.",
+     "answers": [
+      "am having",
+      "'m having"
+     ],
+     "explain": "Arrangement → Present Continuous.",
+     "explain_ru": "Договорённость → Present Continuous."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Do you going to apply for the course?",
+     "answers": [
+      "Are you going to apply for the course?"
+     ],
+     "explain": "*Are you going to…?*",
+     "explain_ru": "*Are you going to…?*"
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: It is raining tomorrow, I think.",
+     "answers": [
+      "I think it will rain tomorrow.",
+      "It will rain tomorrow, I think.",
+      "It's going to rain tomorrow, I think.",
+      "I think it's going to rain tomorrow."
+     ],
+     "explain": "Weather can't be arranged.",
+     "explain_ru": "О погоде нельзя договориться."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Wait for me until I will finish.",
+     "answers": [
+      "Wait for me until I finish."
+     ],
+     "explain": "No *will* after *until*.",
+     "explain_ru": "После *until* нет *will*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the e-mail.\nHi Dad! My train ___ (leave) at 6.05 tomorrow morning. Uncle Ben ___ (drive) me to the station. I'm sure I ___ (sleep) all the way! I ___ (call) you when I ___ (arrive), I promise.",
+     "a": [
+      "leaves",
+      [
+       "is driving",
+       "'s driving",
+       "is going to drive"
+      ],
+      [
+       "will sleep",
+       "'ll sleep"
+      ],
+      [
+       "will call",
+       "'ll call"
+      ],
+      "arrive"
+     ],
+     "explain": "Timetable, arrangement, prediction, promise; present after *when*.",
+     "explain_ru": "Расписание, договорённость, прогноз, обещание; после *when* — настоящее."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Что ты собираешься ему сказать?»",
+     "answers": [
+      "What are you going to tell him?",
+      "What are you going to say to him?"
+     ],
+     "ai": true,
+     "explain": "A question about an intention.",
+     "explain_ru": "Вопрос о намерении."
+    }
+   ]
+  },
+  {
+   "id": "future-forms-test-2",
+   "kind": "test",
+   "title": "Test 2: Future Continuous and Future Perfect",
+   "title_ru": "Тест 2: Future Continuous и Future Perfect",
+   "desc": "10 mixed questions on this block: multiple choice, gap-fill, error correction and text completion.",
+   "desc_ru": "Смешанные вопросы (10) по этому блоку: выбор ответа, пропуски, исправление ошибок и текст с пропусками.",
+   "afterLabel": "After mini-topic 7",
+   "afterLabel_ru": "После мини-темы 7",
+   "note": "Recommended after mini-topics 6–7. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 6–7. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "future-continuous",
+    "future-perfect"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "Don't come at noon. We ___ lunch.",
+     "options": [
+      "'ll have been had",
+      "'ll be having",
+      "'ll having",
+      "have be"
+     ],
+     "answer": 1,
+     "explain": "In progress at noon.",
+     "explain_ru": "В процессе в полдень."
+    },
+    {
+     "t": "choice",
+     "q": "Come at two. By then we ___ lunch.",
+     "options": [
+      "'ll be finish",
+      "'ll have finished",
+      "finish have",
+      "'ll finishing"
+     ],
+     "answer": 1,
+     "explain": "Complete by two.",
+     "explain_ru": "Завершено к двум."
+    },
+    {
+     "t": "choice",
+     "q": "This time next Friday I ___ in a tent.",
+     "options": [
+      "sleep",
+      "'ll be sleeping",
+      "'ll have sleep",
+      "'ll sleeping"
+     ],
+     "answer": 1,
+     "explain": "In progress at that moment.",
+     "explain_ru": "В процессе в этот момент."
+    },
+    {
+     "t": "choice",
+     "q": "By the time Dad ___, the cake will have disappeared.",
+     "options": [
+      "will be coming back",
+      "comes back",
+      "came back",
+      "will come back"
+     ],
+     "answer": 1,
+     "explain": "Present Simple after *by the time*.",
+     "explain_ru": "После *by the time* — Present Simple."
+    },
+    {
+     "t": "choice",
+     "q": "Will you ___ the printer this afternoon? I need it for a minute.",
+     "options": [
+      "have use",
+      "to use",
+      "be using",
+      "using"
+     ],
+     "answer": 2,
+     "explain": "A polite question about plans.",
+     "explain_ru": "Вежливый вопрос о планах."
+    },
+    {
+     "t": "typed",
+     "q": "Hurry! By the time we get to the airport, the plane ___ (take) off.",
+     "answers": [
+      "will have taken"
+     ],
+     "explain": "Finished before we get there.",
+     "explain_ru": "Завершится до нашего приезда."
+    },
+    {
+     "t": "typed",
+     "q": "At 3 a.m. the nurses ___ (still / work).",
+     "answers": [
+      "will still be working",
+      "'ll still be working"
+     ],
+     "explain": "*still* goes after *will*.",
+     "explain_ru": "*still* стоит после *will*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: By Sunday I will read all three chapters.",
+     "answers": [
+      "By Sunday I will have read all three chapters.",
+      "By Sunday I'll have read all three chapters."
+     ],
+     "explain": "*By* + a deadline → Future Perfect.",
+     "explain_ru": "*By* + срок → Future Perfect."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: At this time tomorrow she will taking her driving test.",
+     "answers": [
+      "At this time tomorrow she will be taking her driving test.",
+      "At this time tomorrow she'll be taking her driving test."
+     ],
+     "explain": "*will be taking*.",
+     "explain_ru": "*will be taking*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text. Use the Future Continuous or the Future Perfect.\nTomorrow is moving day. At nine I ___ (pack) the last boxes. By noon the movers ___ (take) everything to the new flat. At six we ___ (sit) on the floor and ___ (eat) pizza!",
+     "a": [
+      [
+       "will be packing",
+       "'ll be packing"
+      ],
+      "will have taken",
+      [
+       "will be sitting",
+       "'ll be sitting"
+      ],
+      [
+       "eating",
+       "will be eating"
+      ]
+     ],
+     "explain": "*At nine, at six* → in progress; *by noon* → finished.",
+     "explain_ru": "*At nine, at six* → в процессе; *by noon* → завершено."
+    }
+   ]
+  },
+  {
+   "id": "future-forms-final",
+   "kind": "final",
+   "title": "Final Exam: Future Forms",
+   "title_ru": "Итоговый экзамен: формы будущего",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, sentence transformation, error correction, dialogue completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, трансформация предложений, исправление ошибок, диалог, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 9",
+   "afterLabel_ru": "После мини-темы 9",
+   "note": "Recommended after all 9 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (9). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "A: The kettle is boiling. B: I ___ the tea.",
+     "options": [
+      "make",
+      "'ll make",
+      "was making",
+      "'m make"
+     ],
+     "answer": 1,
+     "explain": "A decision now → *I'll*.",
+     "explain_ru": "Решение сейчас → *I'll*."
+    },
+    {
+     "t": "choice",
+     "q": "We ___ our house. The sign is already in the garden.",
+     "options": [
+      "sell going",
+      "going to sell",
+      "'re going to sell",
+      "'ll to sell"
+     ],
+     "answer": 2,
+     "explain": "A plan → *going to*.",
+     "explain_ru": "План → *going to*."
+    },
+    {
+     "t": "choice",
+     "q": "I ___ Professor Hill at noon tomorrow. It's in my calendar.",
+     "options": [
+      "'m seeing",
+      "'m see",
+      "saw",
+      "see will"
+     ],
+     "answer": 0,
+     "explain": "Appointment → Present Continuous.",
+     "explain_ru": "Назначенная встреча → Present Continuous."
+    },
+    {
+     "t": "choice",
+     "q": "The gates ___ at 10 a.m. on the day of the concert.",
+     "options": [
+      "open",
+      "opening",
+      "opens",
+      "are open up at"
+     ],
+     "answer": 0,
+     "explain": "Programme, *the gates* = they → *open*.",
+     "explain_ru": "Программа, *the gates* = they → *open*."
+    },
+    {
+     "t": "choice",
+     "q": "This time on Sunday we ___ through the forest.",
+     "options": [
+      "walk",
+      "'ll have walk",
+      "'ll walking",
+      "'ll be walking"
+     ],
+     "answer": 3,
+     "explain": "In progress at that moment.",
+     "explain_ru": "В процессе в этот момент."
+    },
+    {
+     "t": "choice",
+     "q": "By the end of the month I ___ all my debts.",
+     "options": [
+      "'ll have paid",
+      "'ll paying",
+      "'ll be pay",
+      "have pay"
+     ],
+     "answer": 0,
+     "explain": "*By* → Future Perfect.",
+     "explain_ru": "*By* → Future Perfect."
+    },
+    {
+     "t": "choice",
+     "q": "By December he ___ on this novel for three years.",
+     "options": [
+      "will working",
+      "will be working since",
+      "will have been working",
+      "will have been work"
+     ],
+     "answer": 2,
+     "explain": "*For three years* by December.",
+     "explain_ru": "*For three years* к декабрю."
+    },
+    {
+     "t": "choice",
+     "q": "I knew you ___ me.",
+     "options": [
+      "wouldn't forget",
+      "won't forget",
+      "wouldn't forgot",
+      "don't will forget"
+     ],
+     "answer": 0,
+     "explain": "*knew* → *wouldn't*.",
+     "explain_ru": "*knew* → *wouldn't*."
+    },
+    {
+     "t": "choice",
+     "q": "By the time the guests ___, the food will be cold.",
+     "options": [
+      "will have arrived",
+      "arrived",
+      "arrive",
+      "will arrive"
+     ],
+     "answer": 2,
+     "explain": "Present after *by the time*.",
+     "explain_ru": "После *by the time* — настоящее время."
+    },
+    {
+     "t": "choice",
+     "q": "Look at him! He's so pale. He ___ faint.",
+     "options": [
+      "will be",
+      "'s going to",
+      "'ll to",
+      "is about"
+     ],
+     "answer": 1,
+     "explain": "Evidence now.",
+     "explain_ru": "Признаки сейчас."
+    },
+    {
+     "t": "typed",
+     "q": "I don't think she ___ (accept) the offer.",
+     "answers": [
+      "will accept",
+      "'ll accept"
+     ],
+     "explain": "*I don't think* + *will*.",
+     "explain_ru": "*I don't think* + *will*."
+    },
+    {
+     "t": "typed",
+     "q": "At 2 p.m. tomorrow the team ___ (travel) to Milan.",
+     "answers": [
+      "will be travelling",
+      "will be traveling"
+     ],
+     "explain": "In progress at 2 p.m.",
+     "explain_ru": "В процессе в 14:00."
+    },
+    {
+     "t": "typed",
+     "q": "We ___ (not / finish) dinner by seven. Come at eight.",
+     "answers": [
+      "won't have finished",
+      "will not have finished"
+     ],
+     "explain": "*by seven* → Future Perfect.",
+     "explain_ru": "*by seven* → Future Perfect."
+    },
+    {
+     "t": "typed",
+     "q": "I ___ (be) about to go out when it started to snow.",
+     "answers": [
+      "was"
+     ],
+     "explain": "*was about to… when…*",
+     "explain_ru": "*was about to… when…*"
+    },
+    {
+     "t": "typed",
+     "q": "Make a question: You are going to study law. (What…?)",
+     "answers": [
+      "What are you going to study?"
+     ],
+     "explain": "*What* + *are you going to*.",
+     "explain_ru": "*What* + *are you going to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: By 2035 they will have build a base on the Moon.",
+     "answers": [
+      "By 2035 they will have built a base on the Moon.",
+      "By 2035 they'll have built a base on the Moon."
+     ],
+     "explain": "Participle: *built*.",
+     "explain_ru": "Третья форма: *built*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I'll tell him when I will see him.",
+     "answers": [
+      "I'll tell him when I see him.",
+      "I will tell him when I see him."
+     ],
+     "explain": "Present after *when*.",
+     "explain_ru": "После *when* — настоящее время."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: What do you do tomorrow evening?",
+     "answers": [
+      "What are you doing tomorrow evening?",
+      "What are you going to do tomorrow evening?"
+     ],
+     "explain": "Asking about plans.",
+     "explain_ru": "Вопрос о планах."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He said he will be back soon.",
+     "answers": [
+      "He said he would be back soon.",
+      "He said he'd be back soon."
+     ],
+     "explain": "*said* → *would*.",
+     "explain_ru": "*said* → *would*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue. Use the best future form.\nOla: What time ___ (your train / leave) tomorrow?\nMax: At 7.10. Kate ___ (drive) me to the station, we arranged it yesterday.\nOla: So early! I ___ (still / sleep) at seven.\nMax: I ___ (send) you a photo from the beach, I promise!",
+     "a": [
+      "does your train leave",
+      [
+       "is driving",
+       "'s driving",
+       "is going to drive"
+      ],
+      [
+       "will still be sleeping",
+       "'ll still be sleeping"
+      ],
+      [
+       "will send",
+       "'ll send"
+      ]
+     ],
+     "dlg": true,
+     "explain": "Timetable, arrangement, in progress, promise.",
+     "explain_ru": "Расписание, договорённость, процесс, обещание."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «К понедельнику она прочитает книгу.»",
+     "answers": [
+      "She will have read the book by Monday.",
+      "By Monday she will have read the book.",
+      "She'll have read the book by Monday.",
+      "By Monday she'll have read the book."
+     ],
+     "ai": true,
+     "explain": "«К» + a deadline → Future Perfect.",
+     "explain_ru": "«К» + срок → Future Perfect."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Мы собирались позвонить тебе, но забыли.»",
+     "answers": [
+      "We were going to call you, but we forgot.",
+      "We were going to call you but forgot.",
+      "We were going to call you, but forgot.",
+      "We were going to phone you, but we forgot."
+     ],
+     "ai": true,
+     "explain": "A failed plan: *were going to*.",
+     "explain_ru": "Несбывшийся план: *were going to*."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about your life in the next ten years. Use at least four different future forms.",
+     "model": "I'm finishing school in June. After that I'm going to study engineering. I think I'll live in a big city, but I won't forget my home town. In five years I'll be working for an international company. By the time I'm thirty, I'll have visited at least ten countries. In ten years I'll have been speaking English for twenty years!",
+     "explain": "Check: arrangement, plan, prediction, *will be -ing*, *by… will have done*.",
+     "explain_ru": "Проверьте: договорённость, план, прогноз, *will be -ing*, *by… will have done*."
+    }
+   ]
+  }
+ ]
+}

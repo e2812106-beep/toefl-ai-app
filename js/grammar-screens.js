@@ -75,7 +75,7 @@ async function grMenu() {
 <button class="tl" id="gk">${ico("ai")}<b>${grS("Check my sentence", "Проверить предложение")}</b><span>${grS("Write your own sentences, AI checks the grammar", "Напишите свои предложения, ИИ проверит грамматику")}</span></button>
 <button class="tl" id="gx">${ico("exam")}<b>${grS("Grammar exam", "Экзамен")}</b><span>${grExamSub(id)}</span></button>
 </div></div>
-<div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2></div><div class="hchips gr-more">${idx.topics.filter((x) => x.id !== id).map((x) => `<button data-tp="${esc(x.id)}">${esc(grF(x, "title"))}</button>`).join("")}${["Future forms", "Articles", "Conditionals"].map((x) => `<span>${x} · ${grS("soon", "скоро")}</span>`).join("")}</div></div>
+<div><div class="sh2"><h2>${grS("More topics", "Другие темы")}</h2></div><div class="hchips gr-more">${idx.topics.filter((x) => x.id !== id).map((x) => `<button data-tp="${esc(x.id)}">${esc(grF(x, "title"))}</button>`).join("")}</div></div>
 </div>`;
   wire();
   const c = document.getElementById("grc");
@@ -188,7 +188,7 @@ async function grTopic(id) {
     const a = as.find((x) => x.id === aid); if (!a) return "";
     const has = grAsHas(a), s = grAsStatus(a), ok = grRec(a.id) && grRec(a.id).ok, fin = a.kind === "final", lk = has && grLockBy(d, a);
     const info = has ? grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов") + (a.minutes ? ` · ~${a.minutes} ${grS("min", "мин")}` : "") + " · " : "";
-    return `<button class="gr-mt as${fin ? " fin" : ""}${ok ? " done" : ""}${has && !lk ? "" : " off"}" data-a="${esc(a.id)}"${has && !lk ? "" : " disabled"}><span class="num" aria-hidden="true">${ok ? "✓" : lk ? ico("lock") : fin ? "F" : "M"}</span><span class="bx"><b>${esc(grF(a, "title"))}</b><span class="s ${s.c}">${info}${lk ? esc(grLockText(lk)) : s.t}</span></span></button>`;
+    return `<button class="gr-mt as${fin ? " fin" : ""}${ok ? " done" : ""}${has && !lk ? "" : " off"}" data-a="${esc(a.id)}"${has && !lk ? "" : " disabled"}><span class="num" aria-hidden="true">${ok ? "✓" : lk ? ico("lock") : fin ? "F" : a.kind === "test" ? "T" : "M"}</span><span class="bx"><b>${esc(grF(a, "title"))}</b><span class="s ${s.c}">${info}${lk ? esc(grLockText(lk)) : s.t}</span></span></button>`;
   };
   const blockCard = (bl, k) => {
     const bls = bl.lessons.map((x) => ls.find((l) => l.id === x)).filter(Boolean), bd = bls.filter(grDone).length;
