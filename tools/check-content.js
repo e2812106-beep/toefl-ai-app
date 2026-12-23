@@ -145,6 +145,10 @@ function checkAcademic() {
     if (!Array.isArray(w.examples) || !w.examples.length) warn(f, k + ": no examples");
     else if (!w.examples.some((e) => ctx.prGap(e, w.word))) warn(f, k + ": no example contains the word (Fill the gap can't use it)");
     if (!Array.isArray(w.forms)) err(f, k + ": forms should be a list (it can be empty)");
+    else w.forms.forEach((x) => {
+      for (const y of ["w", "pos", "ru"]) if (!has(x[y])) err(f, `${k}, form ${x.w || "?"}: no ${y}`);
+      if (x.f !== undefined && !(Array.isArray(x.f) && x.f.every(has))) err(f, `${k}, form ${x.w}: f (other forms) should be a list of words`);
+    });
   });
   return (j.words || []).length;
 }

@@ -35,7 +35,7 @@ tests/                   The saved tests: reading.json, listening.json, build-se
 audio/v2/                All recordings (Kokoro text-to-speech): listening/testN/, speaking/testN/, plan/
 exam-guide.json          Text of the TOEFL Exam guide
 plan.json                Content of the 8-week plan (16 original topics of 12 words, final test of 48). Talks and conversations are in audio/v2/plan/
-academic-words.json      Academic Word List entries (180 words so far: sublists 1–3)
+academic-words.json      Academic Word List entries (all 570 word families, sublists 1–10). `forms` = the word family (`w`, `pos`, `ru`); a form can have `f`, a list of its other forms (accessed, accesses…, British spellings)
 topic-packs.json         Topic packs: 10 themed TOEFL word lists of 12 words (id, title, desc, words: word, pos, ru, example, example_ru)
 grammar/index.json       List of grammar topics and lesson titles (used by the library and search)
 grammar/present-tenses.json   Full content of one grammar topic: lessons, practice, tests, assessments
@@ -78,7 +78,7 @@ tools/check-content.js   Content checker: `node tools/check-content.js` checks e
 | `js/writing.js` | Writing practice: `writingMenu` is one screen with three tabs (`wTab`: `bs` / `em` / `ds`; `bsMenu`, `emMenu`, `dsMenu` open it on that tab; `wHow` is the "How this task works" page), Build a Sentence (`bsRun`, `bsCheck`), Write an E-mail (`emRun`), Academic Discussion (`dsRun`) |
 | `js/templates.js` | The Writing templates page (`wtPage`, text in `WRT`) and the Speaking templates page (`stPage`, text in `SPT`) |
 | `js/speaking.js` | Mock exam → Speaking Section: the saved Speaking tests (`speakTests` grid, `spTest` page with the two parts), `loadSP`, `spPlay` / `spStop` (plays one recording from `audio/`). The parts run in `asRepeat` / `asInterview` (`js/ai-listen-speak.js`) with the recordings passed as `o` |
-| `js/academic.js` | Shows `academic-words.json`: the list of sublists (`acadLists`), *Practise Sublist N* (`acadPractice`: the 5 More practice exercises on one sublist's words, see `pgSrc` in `js/practice-games.js`), one sublist (`acadList`, with the learned circles, `alToggle`) and the word page (`acadWord`: examples with the word in bold, word family, Save and Mark as learned buttons fixed above the tab bar, `.in-acts`) |
+| `js/academic.js` | Shows `academic-words.json`: the list of sublists (`acadLists`), *Practise Sublist N* (`acadPractice`: the 5 More practice exercises on one sublist's words, see `pgSrc` in `js/practice-games.js`), one sublist (`acadList`, with the learned circles, `alToggle`) and the word page (`acadWord`: every word can be tapped, `awPop` shows a family word's translation from the file without AI; examples with the word in bold, word family, Save and Mark as learned buttons fixed above the tab bar, `.in-acts`) |
 | `js/streak.js` | Daily streak: `skMark()` records today's tasks, `streakPage` shows the streak, best streak, today's checklist and a calendar |
 | `js/home.js` | Today (`home`) and Profile (`profile`) screens, score estimate (`scores`, `testBand`), exam goal (`goalPage`), *Continue* (`lastNote`, `contInfo`), word of the day, My progress |
 | `js/account.js` | Sign in, sign out, syncing progress with the cloud (`syncNow`), the warning bar when a cloud save fails (`syncBar`), keeping the saved data under the Worker's 200,000-character limit (`slimDoc`), syncing the "boxes" (`XB`, `xNote`, see below), the daily AI allowance bar |

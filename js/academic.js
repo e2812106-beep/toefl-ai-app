@@ -6,7 +6,7 @@ const saveAL=()=>{lsSet("toefl_academic",JSON.stringify({learned:AL}));changed()
 const isL=id=>Object.prototype.hasOwnProperty.call(AL,id);
 async function loadAcad(){
  if(AW)return AW;
- const r=await fetch("academic-words.json?v=3");
+ const r=await fetch("academic-words.json?v=4");
  if(!r.ok)throw new Error("http "+r.status);
  const j=await r.json();
  if(!j||!Array.isArray(j.words))throw new Error("bad data");
@@ -89,14 +89,28 @@ async function acadList(n){
 // play button, translation and definition, the examples (the word in bold), the word family, and two buttons
 // fixed above the tab bar: Save (adds it to My words) and Mark as learned / Learned (same data as the list's circle).
 const AW_ICON={bm:`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>`,ck:`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`};
+// Every word here can be tapped: the word itself, the word family and its other forms (data-aw, awPop: the translation
+// comes from academic-words.json, so it is instant and uses no AI), and the definition and examples (wrap: the usual AI popup).
+let awNow=null; // the word page on screen: {w, n, paint}, for awPop
+// The popup for a word of the family. data-aw = "form number", or "form number.other form number" (see f in academic-words.json).
+function awPop(sp){
+ closePop();if(!awNow)return;
+ const {w,n}=awNow,[i,j]=sp.dataset.aw.split("."),f=i==="h"?{w:w.word,pos:w.pos,ru:w.ru}:w.forms[+i];if(!f)return;
+ sp.classList.add("on");
+ const txt=sp.textContent,base=j==null?txt:f.w,ex=w.examples.find(e=>prGap(e,txt))||"",saved=hasV(base); // prGap is in js/practice.js
+ const p=document.createElement("div");p.className="pop";p.id="pop";document.body.appendChild(p);
+ p.innerHTML=`<div class="muted">${esc(f.pos)}${j==null?"":` \u00B7 a form of <i>${esc(base)}</i>`}</div><b>${esc(txt)}</b><div class="tr">${esc(f.ru)}</div>${ex?`<p style="margin:8px 0">${esc(ex)}</p>`:""}<button class="btn" id="sv" style="margin-top:8px"${saved?" disabled":""}>${saved?"Saved \u2713":"Save to vocabulary"}</button>`;
+ document.getElementById("sv").onclick=e=>{if(!hasV(base)){V.push({word:base,pos:f.pos,translation:f.ru.slice(0,60),example:ex,example_ru:"",src:"Academic list \u00B7 Sublist "+n});saveV();skMark("w")}e.target.textContent="Saved \u2713";e.target.disabled=true;if(awNow&&awNow.w===w)awNow.paint()};
+ place(p,sp);
+}
 function acadWord(n,k){
  const ws=(AW||[]).filter(w=>w.sublist==n),w=ws[k];
  if(!w){swap(()=>acadList(n));return}
  scrollTo(0,0);
- const fm=[w.word,...w.forms.map(f=>f.w)];
- const fam=w.forms.map(f=>`<div class="in-fr"><b>${esc(f.w)}</b><span>${esc(f.pos)}</span>${f.ru?`<span class="in-fru">${esc(f.ru)}</span>`:""}</div>`).join("");
+ const fm=[w.word,...w.forms.flatMap(f=>[f.w,...(f.f||[])]),...(w.word.includes("-")?w.word.split("-"):[])],tap=(t,a)=>`<span class="w" tabindex="0" role="button" data-aw="${a}">${esc(t)}</span>`;
+ const fam=w.forms.map((f,i)=>`<div class="in-fr"><b>${f.w.split(" / ").map(t=>tap(t,i)).join(" / ")}</b><span>${esc(f.pos)}</span>${f.ru?`<span class="in-fru">${esc(f.ru)}</span>`:""}</div>${f.f&&f.f.length?`<p class="in-ff">${f.f.map((t,j)=>tap(t,i+"."+j)).join(", ")}</p>`:""}`).join("");
  app.innerHTML=`<div class="pg"><div class="in-head"><div class="in-top"><button class="in-back" data-back aria-label="Back">${inIcon("back")}</button><span>Sublist ${n} \u00B7 ${k+1} of ${ws.length}</span></div></div>
- <div class="wc in-wd"><div class="in-wh"><div><h1>${esc(w.word)}</h1><p class="muted">${esc(w.pos)}</p></div><button class="in-say" id="aws" aria-label="Play ${esc(w.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(w.ru)}</p><p style="margin:0">${esc(w.def)}</p></div>
+ <div class="wc in-wd"><div class="in-wh"><div><h1>${tap(w.word,"h")}</h1><p class="muted">${esc(w.pos)}</p></div><button class="in-say" id="aws" aria-label="Play ${esc(w.word)}">${inIcon("sound")}</button></div><p class="in-wru">${esc(w.ru)}</p><p style="margin:0">${wrap(w.def)}</p></div>
  ${w.examples.length?`<div class="in-wsec"><h2 class="in-lab">${w.examples.length>1?"Examples":"Example"}</h2><div class="lc">${w.examples.map(x=>`<p class="in-ex">${wrapHi(x,fm)}</p>`).join("")}</div></div>`:""}
  ${w.forms.length?`<div class="in-wsec"><h2 class="in-lab">Word family</h2><div class="lc">${fam}</div></div>`:""}
  ${k<ws.length-1?`<button class="lnk in-nx" id="nx">Next word: ${esc(ws[k+1].word)} \u203A</button>`:""}
@@ -109,6 +123,7 @@ function acadWord(n,k){
   sv.innerHTML=AW_ICON.bm+(S?"Saved":"Save");sv.disabled=S;sv.classList.toggle("on",S)};
  ml.onclick=()=>{alToggle(w.id);paint()};
  sv.onclick=()=>{if(hasV(w.word))return;V.push({word:w.word,pos:w.pos,translation:w.ru.slice(0,60),example:w.examples[0]||"",example_ru:"",src:"Academic list \u00B7 Sublist "+n});saveV();skMark("w");paint()};
+ awNow={w,n,paint};
  paint();
 }
 

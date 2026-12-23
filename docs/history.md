@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### Academic Word List sublists 4–10 and tappable family words (2026-12-23)
+Eldar sent the words of sublists 4–10 (390 word families). Claude grouped every word into its family and wrote the Russian translations, definitions and two original example sentences for each family, in the same format as sublists 1–3. Simple forms (accessed, accesses, British spellings) are in a new optional field `f` under the family word they belong to. On the word page, the word, its family and the other forms can now be tapped: `awPop` shows the translation from the file, with *Save to vocabulary*. The words of the definition open the usual AI popup. `place()` opens a popup above the word when the fixed buttons would hide it. The content checker also checks the family words.
+
 ### CLAUDE.md and ROADMAP.md made shorter (2026-12-22)
 `CLAUDE.md` loads in every session, so it now holds only the rules, the traps, how to test and deploy, and a map. The details moved to `docs/` and `worker/README.md`. `ROADMAP.md` keeps only what is true now; the finished story moved here. No app code changed.
 

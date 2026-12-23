@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-22, **`CLAUDE.md` and this file made shorter; the details moved to `docs/`**. No app code changed._
+_Last updated: 2026-12-23, **Academic Word List finished: sublists 4–10 added (all 570 word families), and every word on an academic word page can be tapped**._
 
 ---
 
@@ -23,7 +23,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud) and Speaking |
 | **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
 | **Grammar** | Three topics, all with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), each with midterms and a final. Random practice, Check my sentence (AI), Grammar exam. |
-| **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (sublists 1–3 of 10, 180 words, with practice) |
+| **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
 | **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy |
 | **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-12; on 2026-12-22 the live code and `worker/worker.js` were the same. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
@@ -36,7 +36,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 |---|---|---|
 | **Big testing round** (under way) | Eldar goes through [the testing list](https://claude.ai/artifact/LajbcMc7seprxAg6EM3zVB): 11 parts, on an Android phone and a laptop. It replaces separate phone checks after each feature. Claude already tested the rest on the live site on 2026-12-16 (the start of the list says what). Not covered: a real iPhone. | Eldar tests and reports; Claude fixes |
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
-| **Academic Word List, sublists 4–10** | Content only. Add the words to `academic-words.json` (`id, sublist, word, pos, ru, def, examples, forms`); the screens open a sublist by themselves once its words are there. | Eldar (send the sublists) |
+| **Read through sublists 4–10** (optional) | Eldar sent the words; Claude wrote the translations, definitions and examples (2026-12-23). A teacher's eye on the Russian is welcome. | Eldar |
 | **Read the Word Order lessons** | Live since 2026-12-08, built from Eldar's Russian material. The English version is a translation, and exercises were added. Look especially at the fixes listed under "Word Order topic" in the old decisions log (`docs/history.md`). (Optional step 10.4 of the testing list.) | Eldar |
 | **Private repository and new hosting** | See the launch plan in section 3. Not before Eldar says so. | Eldar (say when) |
 
@@ -87,7 +87,7 @@ The big steps from now to selling the app, in this order:
 ### Words
 - **No English voice on the phone:** the listening card then needs "Can't listen now? Show the word".
 - **Words added by hand have no example sentence**, so at the typing level they are asked as "type the English for this Russian".
-- **Wrong options are only as good as the saved words and the Academic list** (sublists 1–3): a student with very few words may get typing tasks earlier.
+- **Wrong options are only as good as the saved words and the Academic list**: a student with very few words may get typing tasks earlier.
 - **Words that sound the same** (*their* / *there*): *Hear and choose* can't tell them apart, and *Dictation* marks the other spelling wrong (the Russian meaning can be shown).
 - **Build a sentence** (Words) accepts only the order of the example, even when another order is also good English.
 - **Words saved from the Academic list have no Russian example**, because `academic-words.json` has no `ex_ru` field. Words saved before 2026-12-04 have no source.
@@ -142,6 +142,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **"Learned" = a 16-day review gap** (`LEARNED_DAYS`), because that is the longest gap.
 - **Academic and pack practice:** the learned circles never change by themselves; a mistake drops a level only if the word is also in My words.
 - **A student can edit a saved word's translation and example**, not the English word.
+- **Academic list:** headwords use American spelling; British spellings are listed as other forms. Tapping a family word shows the saved translation (no AI allowance used); words in definitions and examples use the normal AI popup (2026-12-23).
 - **The academic word page keeps its small "Next word" link.**
 
 **App**
