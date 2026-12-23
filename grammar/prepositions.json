@@ -1,0 +1,5162 @@
+{
+ "version": 1,
+ "id": "prepositions",
+ "title": "Prepositions",
+ "title_ru": "Предлоги",
+ "desc": "Learn to say where, when and in which direction, and which preposition follows a word.",
+ "desc_ru": "Как сказать где, когда и куда, и какой предлог нужен после слова.",
+ "icon": "target",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Place, Time and Movement",
+   "title_ru": "Место, время и движение",
+   "desc": "Where, when and in which direction.",
+   "desc_ru": "Где, когда и куда.",
+   "lessons": [
+    "prep-place",
+    "prep-time",
+    "prep-movement"
+   ],
+   "assess": "prepositions-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Prepositions After Words",
+   "title_ru": "Предлоги после слов",
+   "desc": "Afraid of, depend on, reason for: learn them as pairs.",
+   "desc_ru": "Afraid of, depend on, reason for: учим парами.",
+   "lessons": [
+    "prep-adjectives",
+    "prep-verbs",
+    "prep-nouns"
+   ],
+   "assess": "prepositions-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Formal and Fixed Prepositions",
+   "title_ru": "Формальные и устойчивые предлоги",
+   "desc": "Longer expressions and subtle choices.",
+   "desc_ru": "Длинные выражения и тонкие различия.",
+   "lessons": [
+    "prep-complex",
+    "prep-advanced"
+   ],
+   "assess": "prepositions-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "prep-place",
+   "title": "Prepositions of Place",
+   "title_ru": "Предлоги места",
+   "desc": "In, on, at, under, above, next to, between and others.",
+   "desc_ru": "In, on, at, under, above, next to, between и другие.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Three main words",
+     "h_ru": "Три главных слова",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Preposition",
+        "Idea",
+        "Examples"
+       ],
+       "head_ru": [
+        "Предлог",
+        "Идея",
+        "Примеры"
+       ],
+       "x": [
+        [
+         "*in*",
+         "inside something",
+         "*in* the box, *in* the kitchen, *in* Moscow"
+        ],
+        [
+         "*on*",
+         "on a surface, it touches",
+         "*on* the table, *on* the wall, *on* the floor"
+        ],
+        [
+         "*at*",
+         "at a point",
+         "*at* the bus stop, *at* the door, *at* work"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*in*",
+         "внутри чего-то",
+         "*in* the box, *in* the kitchen, *in* Moscow"
+        ],
+        [
+         "*on*",
+         "на поверхности, касается",
+         "*on* the table, *on* the wall, *on* the floor"
+        ],
+        [
+         "*at*",
+         "в точке, у чего-то",
+         "*at* the bus stop, *at* the door, *at* work"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The keys are *in* my bag.",
+        "There's a picture *on* the wall.",
+        "I'm waiting *at* the station."
+       ],
+       "tr": [
+        "Ключи в моей сумке.",
+        "На стене картина.",
+        "Я жду на вокзале."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "More words for place",
+     "h_ru": "Другие слова о месте",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "under",
+        "above",
+        "next to",
+        "between",
+        "behind",
+        "in front of",
+        "opposite",
+        "near",
+        "among"
+       ],
+       "tr": [
+        "под",
+        "над",
+        "рядом с",
+        "между (двумя)",
+        "за, позади",
+        "перед",
+        "напротив",
+        "недалеко от",
+        "среди"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The cat is *under* the bed.",
+        "The bank is *between* the café *and* the school.",
+        "She's sitting *next to* me."
+       ],
+       "tr": [
+        "Кошка под кроватью.",
+        "Банк между кафе и школой.",
+        "Она сидит рядом со мной."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Say *next to* but *near* without *to*: *near the park*.",
+       "x_ru": "Говорим *next to*, но *near* без *to*: *near the park*."
+      }
+     ]
+    },
+    {
+     "h": "Fixed phrases",
+     "h_ru": "Устойчивые выражения",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "at",
+        "in",
+        "on"
+       ],
+       "head_ru": [
+        "at",
+        "in",
+        "on"
+       ],
+       "x": [
+        [
+         "at home",
+         "in bed",
+         "on the left / right"
+        ],
+        [
+         "at school",
+         "in hospital",
+         "on the second floor"
+        ],
+        [
+         "at a party",
+         "in the photo",
+         "on the bus / train"
+        ],
+        [
+         "at the top",
+         "in the sky",
+         "on the Internet"
+        ]
+       ],
+       "x_ru": [
+        [
+         "at home",
+         "in bed",
+         "on the left / right"
+        ],
+        [
+         "at school",
+         "in hospital",
+         "on the second floor"
+        ],
+        [
+         "at a party",
+         "in the photo",
+         "on the bus / train"
+        ],
+        [
+         "at the top",
+         "in the sky",
+         "on the Internet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In or at?",
+     "h_ru": "In или at?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*In* = inside the building. *At* = the place where something happens: *I'm in the cinema* (inside it), *I'm at the cinema* (I'm watching a film).",
+       "x_ru": "*In* = внутри здания. *At* = место, где что-то происходит: *I'm in the cinema* (внутри), *I'm at the cinema* (смотрю фильм)."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Don't translate «в» and «на» word for word. «На кухне» = *in the kitchen*, «на картинке» = *in the picture*, «на улице Мира» = *in / on Mira Street*, «на работе» = *at work*.",
+       "x_ru": "Не переводите «в» и «на» дословно. «На кухне» = *in the kitchen*, «на картинке» = *in the picture*, «на улице Мира» = *in / on Mira Street*, «на работе» = *at work*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "This is my room. My bed is *next to* the window.",
+        "There's a lamp *on* the desk and a rug *in front of* the bed.",
+        "My books are *in* a box *under* the desk."
+       ],
+       "tr": [
+        "Это моя комната. Моя кровать рядом с окном.",
+        "На столе лампа, а перед кроватью коврик.",
+        "Мои книги в коробке под столом."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I'm in home.",
+         "I'm at home.",
+         "Fixed: *at home*.",
+         "Устойчиво: *at home*."
+        ],
+        [
+         "She's on the kitchen.",
+         "She's in the kitchen.",
+         "A room → *in*.",
+         "Комната → *in*."
+        ],
+        [
+         "There is a man on the photo.",
+         "There is a man in the photo.",
+         "*in the photo*.",
+         "*in the photo*."
+        ],
+        [
+         "We live near to the park.",
+         "We live near the park.",
+         "*near* without *to*.",
+         "*near* без *to*."
+        ],
+        [
+         "He is waiting on the bus stop.",
+         "He is waiting at the bus stop.",
+         "A point → *at*.",
+         "Точка → *at*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*in* = inside; *on* = surface; *at* = point.",
+        "*at home, at work, at school*.",
+        "*in the picture, in bed, on the bus*.",
+        "*between* two; *among* many."
+       ],
+       "x_ru": [
+        "*in* = внутри; *on* = поверхность; *at* = точка.",
+        "*at home, at work, at school*.",
+        "*in the picture, in bed, on the bus*.",
+        "*between* — между двумя; *among* — среди многих."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-place-p1",
+     "title": "Practice 1: In, on or at?",
+     "title_ru": "Практика 1: In, on или at?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "There's some milk ___ the fridge. (in / on / at)",
+       "answers": [
+        "in"
+       ],
+       "explain": "Inside → *in*.",
+       "explain_ru": "Внутри → *in*."
+      },
+      {
+       "t": "typed",
+       "q": "Your phone is ___ the table. (in / on / at)",
+       "answers": [
+        "on"
+       ],
+       "explain": "Surface → *on*.",
+       "explain_ru": "Поверхность → *on*."
+      },
+      {
+       "t": "typed",
+       "q": "Is Mum ___ home? (in / on / at)",
+       "answers": [
+        "at"
+       ],
+       "explain": "Fixed: *at home*.",
+       "explain_ru": "Устойчиво: *at home*."
+      },
+      {
+       "t": "choice",
+       "q": "Our flat is ___ the third floor.",
+       "options": [
+        "to",
+        "at",
+        "on",
+        "in"
+       ],
+       "answer": 2,
+       "explain": "*on the … floor*.",
+       "explain_ru": "*on the … floor*."
+      },
+      {
+       "t": "choice",
+       "q": "Who's the girl ___ this picture?",
+       "options": [
+        "at",
+        "in",
+        "on",
+        "from"
+       ],
+       "answer": 1,
+       "explain": "*in the picture*.",
+       "explain_ru": "*in the picture*."
+      },
+      {
+       "t": "choice",
+       "q": "The dog is sleeping ___ the table. I can only see its tail.",
+       "options": [
+        "between",
+        "above",
+        "on",
+        "under"
+       ],
+       "answer": 3,
+       "explain": "Below the table → *under*.",
+       "explain_ru": "Ниже стола → *under*."
+      },
+      {
+       "t": "choice",
+       "q": "The chemist's is ___ the bank and the post office.",
+       "options": [
+        "among",
+        "between",
+        "opposite to",
+        "next"
+       ],
+       "answer": 1,
+       "explain": "Two things → *between*.",
+       "explain_ru": "Два предмета → *between*."
+      },
+      {
+       "t": "order",
+       "answer": "There is a tall tree in front of our house.",
+       "explain": "*in front of*.",
+       "explain_ru": "*in front of*."
+      }
+     ]
+    },
+    {
+     "id": "prep-place-p2",
+     "title": "Practice 2: Where is it?",
+     "title_ru": "Практика 2: Где это?",
+     "intro_ru": "Исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My grandmother is on hospital.",
+       "answers": [
+        "My grandmother is in hospital.",
+        "My grandmother is in the hospital."
+       ],
+       "explain": "*in hospital*.",
+       "explain_ru": "*in hospital*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He is sitting next me.",
+       "answers": [
+        "He is sitting next to me."
+       ],
+       "explain": "*next to*.",
+       "explain_ru": "*next to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Let's meet on the entrance.",
+       "answers": [
+        "Let's meet at the entrance."
+       ],
+       "explain": "A point → *at*.",
+       "explain_ru": "Точка → *at*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the phone call with in, on or at.\nA: Hi! Where are you?\nB: I'm ___ the bus. I'll be there in five minutes. And you?\nA: I'm already ___ the café. I'm sitting ___ the corner, ___ the left.",
+       "a": [
+        "on",
+        [
+         "in",
+         "at"
+        ],
+        "in",
+        "on"
+       ],
+       "dlg": true,
+       "explain": "*on the bus, in the corner, on the left*.",
+       "explain_ru": "*on the bus, in the corner, on the left*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Кошка под столом.»",
+       "answers": [
+        "The cat is under the table.",
+        "The cat's under the table.",
+        "The cat is under the desk."
+       ],
+       "ai": true,
+       "explain": "*under the table*.",
+       "explain_ru": "*under the table*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я на работе.»",
+       "answers": [
+        "I'm at work.",
+        "I am at work."
+       ],
+       "ai": true,
+       "explain": "*at work*.",
+       "explain_ru": "*at work*."
+      },
+      {
+       "t": "write",
+       "q": "Describe your kitchen, classroom or favourite café in five sentences. Say where things are.",
+       "model": "Our kitchen is small. There's a round table in the middle, and a clock on the wall above it. The fridge is next to the door. My cat usually sleeps under the table. There are flowers in a vase on the windowsill.",
+       "explain": "Use at least five different prepositions.",
+       "explain_ru": "Используйте не менее пяти разных предлогов."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "She lives ___ Rome.",
+      "options": [
+       "in",
+       "at",
+       "on",
+       "to"
+      ],
+      "answer": 0,
+      "explain": "A city → *in*.",
+      "explain_ru": "Город → *in*."
+     },
+     {
+      "t": "choice",
+      "q": "There's a spider ___ the ceiling!",
+      "options": [
+       "on",
+       "in",
+       "at",
+       "among"
+      ],
+      "answer": 0,
+      "explain": "A surface → *on*.",
+      "explain_ru": "Поверхность → *on*."
+     },
+     {
+      "t": "choice",
+      "q": "I met him ___ a party.",
+      "options": [
+       "at",
+       "above",
+       "to",
+       "on"
+      ],
+      "answer": 0,
+      "explain": "*at a party*.",
+      "explain_ru": "*at a party*."
+     },
+     {
+      "t": "choice",
+      "q": "The school is ___ the park, on the other side of the street.",
+      "options": [
+       "between",
+       "under",
+       "opposite",
+       "in front"
+      ],
+      "answer": 2,
+      "explain": "The other side → *opposite*.",
+      "explain_ru": "Другая сторона → *opposite*."
+     },
+     {
+      "t": "typed",
+      "q": "He's still ___ bed. (in / on / at)",
+      "answers": [
+       "in"
+      ],
+      "explain": "*in bed*.",
+      "explain_ru": "*in bed*."
+     },
+     {
+      "t": "typed",
+      "q": "The answers are ___ the end of the book. (in / on / at)",
+      "answers": [
+       "at"
+      ],
+      "explain": "*at the end of*.",
+      "explain_ru": "*at the end of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The children are playing on the garden.",
+      "answers": [
+       "The children are playing in the garden."
+      ],
+      "explain": "*in the garden*.",
+      "explain_ru": "*in the garden*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: My house is near from the sea.",
+      "answers": [
+       "My house is near the sea."
+      ],
+      "explain": "*near* alone.",
+      "explain_ru": "Просто *near*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-time",
+   "title": "Prepositions of Time",
+   "title_ru": "Предлоги времени",
+   "desc": "In, on, at and other prepositions that say when.",
+   "desc_ru": "In, on, at и другие предлоги, которые говорят когда.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "From big to small",
+     "h_ru": "От большого к маленькому",
+     "b": [
+      {
+       "t": "p",
+       "x": "Think of three sizes of time.",
+       "x_ru": "Представьте три размера времени."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Preposition",
+        "Time",
+        "Examples"
+       ],
+       "head_ru": [
+        "Предлог",
+        "Время",
+        "Примеры"
+       ],
+       "x": [
+        [
+         "*in*",
+         "long: years, seasons, months, parts of the day",
+         "*in* 2026, *in* summer, *in* May, *in* the morning"
+        ],
+        [
+         "*on*",
+         "days and dates",
+         "*on* Monday, *on* 5 May, *on* my birthday"
+        ],
+        [
+         "*at*",
+         "exact time",
+         "*at* six o'clock, *at* noon, *at* midnight"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*in*",
+         "длинное: годы, сезоны, месяцы, части дня",
+         "*in* 2026, *in* summer, *in* May, *in* the morning"
+        ],
+        [
+         "*on*",
+         "дни и даты",
+         "*on* Monday, *on* 5 May, *on* my birthday"
+        ],
+        [
+         "*at*",
+         "точное время",
+         "*at* six o'clock, *at* noon, *at* midnight"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Phrases to remember",
+     "h_ru": "Запомните",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Russian"
+       ],
+       "head_ru": [
+        "Выражение",
+        "По-русски"
+       ],
+       "x": [
+        [
+         "*at night*",
+         "ночью"
+        ],
+        [
+         "*at the weekend* (British) / *on the weekend* (American)",
+         "на выходных"
+        ],
+        [
+         "*at Christmas*",
+         "на Рождество"
+        ],
+        [
+         "*at the moment*",
+         "в данный момент"
+        ],
+        [
+         "*on Friday morning*",
+         "в пятницу утром"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*at night*",
+         "ночью"
+        ],
+        [
+         "*at the weekend* (British) / *on the weekend* (American)",
+         "на выходных"
+        ],
+        [
+         "*at Christmas*",
+         "на Рождество"
+        ],
+        [
+         "*at the moment*",
+         "в данный момент"
+        ],
+        [
+         "*on Friday morning*",
+         "в пятницу утром"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*In the morning*, but *on Monday morning*: a day → *on*.",
+       "x_ru": "*In the morning*, но *on Monday morning*: есть день → *on*."
+      }
+     ]
+    },
+    {
+     "h": "No preposition!",
+     "h_ru": "Без предлога!",
+     "b": [
+      {
+       "t": "p",
+       "x": "Before *this, last, next, every, today, tomorrow, yesterday* there is *no* preposition: *See you next Monday. I went there last summer.*",
+       "x_ru": "Перед *this, last, next, every, today, tomorrow, yesterday* предлог *не* нужен: *See you next Monday. I went there last summer.*"
+      }
+     ]
+    },
+    {
+     "h": "How long?",
+     "h_ru": "Как долго?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Word",
+        "Example"
+       ],
+       "head_ru": [
+        "Слово",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*for* + period",
+         "I lived there *for two years*."
+        ],
+        [
+         "*from … to*",
+         "The shop is open *from nine to six*."
+        ],
+        [
+         "*during* + noun",
+         "He slept *during the film*."
+        ],
+        [
+         "*until / till*",
+         "I'll stay *until Sunday*."
+        ],
+        [
+         "*by* = not later than",
+         "Finish it *by Friday*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*for* + период",
+         "I lived there *for two years*."
+        ],
+        [
+         "*from … to*",
+         "The shop is open *from nine to six*."
+        ],
+        [
+         "*during* + существительное",
+         "He slept *during the film*."
+        ],
+        [
+         "*until / till*",
+         "I'll stay *until Sunday*."
+        ],
+        [
+         "*by* = не позже",
+         "Finish it *by Friday*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*In* can also mean «через»: *I'll be back in ten minutes.*",
+       "x_ru": "*In* может значить и «через»: *I'll be back in ten minutes.*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I was born *in* 2009, *on* 14 February.",
+        "*In* summer we get up *at* ten, but *in* September school starts *at* half past eight.",
+        "*On* Sunday evenings I prepare for the week."
+       ],
+       "tr": [
+        "Я родился в 2009 году, 14 февраля.",
+        "Летом мы встаём в десять, а в сентябре уроки начинаются в полдевятого.",
+        "Воскресными вечерами я готовлюсь к неделе."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I was born at 2008.",
+         "I was born in 2008.",
+         "A year → *in*.",
+         "Год → *in*."
+        ],
+        [
+         "See you in Monday.",
+         "See you on Monday.",
+         "A day → *on*.",
+         "День → *on*."
+        ],
+        [
+         "We met on last Friday.",
+         "We met last Friday.",
+         "No preposition with *last*.",
+         "С *last* нет предлога."
+        ],
+        [
+         "I work at the morning.",
+         "I work in the morning.",
+         "*in the morning*.",
+         "*in the morning*."
+        ],
+        [
+         "I'll come after ten minutes. (через)",
+         "I'll come in ten minutes.",
+         "«Через» = *in*.",
+         "«Через» = *in*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*in* + month, year, season; *on* + day; *at* + hour.",
+        "*at night, at the weekend*.",
+        "*last, next, this, every*: no preposition.",
+        "*in ten minutes* = через десять минут."
+       ],
+       "x_ru": [
+        "*in* + месяц, год, сезон; *on* + день; *at* + час.",
+        "*at night, at the weekend*.",
+        "*last, next, this, every*: без предлога.",
+        "*in ten minutes* = через десять минут."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-time-p1",
+     "title": "Practice 1: When?",
+     "title_ru": "Практика 1: Когда?",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The lesson starts ___ nine o'clock. (in / on / at)",
+       "answers": [
+        "at"
+       ],
+       "explain": "Exact time → *at*.",
+       "explain_ru": "Точное время → *at*."
+      },
+      {
+       "t": "typed",
+       "q": "It often snows ___ January. (in / on / at)",
+       "answers": [
+        "in"
+       ],
+       "explain": "A month → *in*.",
+       "explain_ru": "Месяц → *in*."
+      },
+      {
+       "t": "typed",
+       "q": "We play football ___ Saturdays. (in / on / at)",
+       "answers": [
+        "on"
+       ],
+       "explain": "A day → *on*.",
+       "explain_ru": "День → *on*."
+      },
+      {
+       "t": "choice",
+       "q": "What do you do ___ Friday evenings?",
+       "options": [
+        "in",
+        "on",
+        "at",
+        "by"
+       ],
+       "answer": 1,
+       "explain": "A day + part of the day → *on*.",
+       "explain_ru": "День + часть дня → *on*."
+      },
+      {
+       "t": "choice",
+       "q": "Owls hunt ___ night.",
+       "options": [
+        "in",
+        "for",
+        "at",
+        "on"
+       ],
+       "answer": 2,
+       "explain": "*at night*.",
+       "explain_ru": "*at night*."
+      },
+      {
+       "t": "choice",
+       "q": "I saw her ___ week.",
+       "options": [
+        "on last",
+        "at last",
+        "in last",
+        "last"
+       ],
+       "answer": 3,
+       "explain": "No preposition with *last*.",
+       "explain_ru": "С *last* нет предлога."
+      },
+      {
+       "t": "choice",
+       "q": "Wait here! I'll be back ___ five minutes.",
+       "options": [
+        "in",
+        "at",
+        "on",
+        "after"
+       ],
+       "answer": 0,
+       "explain": "«Через» = *in*.",
+       "explain_ru": "«Через» = *in*."
+      },
+      {
+       "t": "order",
+       "answer": "The concert is on the third of June.",
+       "explain": "A date → *on*.",
+       "explain_ru": "Дата → *on*."
+      }
+     ]
+    },
+    {
+     "id": "prep-time-p2",
+     "title": "Practice 2: Dates, plans and errors",
+     "title_ru": "Практика 2: Даты, планы и ошибки",
+     "intro_ru": "Исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My birthday is in 12 April.",
+       "answers": [
+        "My birthday is on 12 April.",
+        "My birthday is on the 12th of April."
+       ],
+       "explain": "A date → *on*.",
+       "explain_ru": "Дата → *on*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'll call you at next Tuesday.",
+       "answers": [
+        "I'll call you next Tuesday.",
+        "I will call you next Tuesday."
+       ],
+       "explain": "No preposition with *next*.",
+       "explain_ru": "С *next* нет предлога."
+      },
+      {
+       "t": "choice",
+       "q": "You must bring the book back ___ Friday: Friday is the last possible day.",
+       "options": [
+        "during",
+        "until",
+        "by",
+        "for"
+       ],
+       "answer": 2,
+       "explain": "Not later than → *by*.",
+       "explain_ru": "Не позже → *by*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the message.\nHi Leo! My train arrives ___ Thursday ___ 7.15 ___ the evening. I'll stay with you ___ three days, so I'm going home ___ Sunday. I haven't seen you since we met ___ 2023!",
+       "a": [
+        "on",
+        "at",
+        "in",
+        "for",
+        "on",
+        "in"
+       ],
+       "explain": "Day, hour, part of the day, period, day, year.",
+       "explain_ru": "День, час, часть дня, период, день, год."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Увидимся в понедельник утром.»",
+       "answers": [
+        "See you on Monday morning.",
+        "I'll see you on Monday morning.",
+        "See you Monday morning."
+       ],
+       "ai": true,
+       "explain": "*on Monday morning*.",
+       "explain_ru": "*on Monday morning*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Летом мы ездим к морю.»",
+       "answers": [
+        "In summer we go to the sea.",
+        "In summer we go to the seaside.",
+        "We go to the seaside in summer.",
+        "We go to the sea in summer.",
+        "In the summer we go to the sea.",
+        "In summer, we travel to the sea."
+       ],
+       "ai": true,
+       "explain": "*in summer*.",
+       "explain_ru": "*in summer*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about important times in your life or your week: a birthday, a holiday, the start of school, a favourite time of day.",
+       "model": "My birthday is on 3 March. I started school in 2015. On weekdays I get up at seven, but at the weekend I sleep until ten. In winter I go skating every Friday evening. My favourite time is late at night, when the house is quiet.",
+       "explain": "Check: *in, on, at* or no preposition.",
+       "explain_ru": "Проверьте: *in, on, at* или без предлога."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Mozart was born ___ 1756.",
+      "options": [
+       "on",
+       "in",
+       "at",
+       "by"
+      ],
+      "answer": 1,
+      "explain": "A year → *in*.",
+      "explain_ru": "Год → *in*."
+     },
+     {
+      "t": "choice",
+      "q": "Are you free ___ the weekend?",
+      "options": [
+       "in",
+       "at",
+       "to",
+       "from"
+      ],
+      "answer": 1,
+      "explain": "*at the weekend*.",
+      "explain_ru": "*at the weekend*."
+     },
+     {
+      "t": "choice",
+      "q": "The party is ___ 31 December.",
+      "options": [
+       "during",
+       "at",
+       "on",
+       "in"
+      ],
+      "answer": 2,
+      "explain": "A date → *on*.",
+      "explain_ru": "Дата → *on*."
+     },
+     {
+      "t": "choice",
+      "q": "We watch the news ___ evening.",
+      "options": [
+       "on every",
+       "every",
+       "at every",
+       "in every"
+      ],
+      "answer": 1,
+      "explain": "No preposition with *every*.",
+      "explain_ru": "С *every* нет предлога."
+     },
+     {
+      "t": "typed",
+      "q": "I studied ___ four hours yesterday. (how long?)",
+      "answers": [
+       "for"
+      ],
+      "explain": "A period → *for*.",
+      "explain_ru": "Период → *for*."
+     },
+     {
+      "t": "typed",
+      "q": "The library is open from ten ___ eight.",
+      "answers": [
+       "to",
+       "till",
+       "until"
+      ],
+      "explain": "*from … to*.",
+      "explain_ru": "*from … to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We have lunch in noon.",
+      "answers": [
+       "We have lunch at noon."
+      ],
+      "explain": "Exact time → *at*.",
+      "explain_ru": "Точное время → *at*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She phoned me on yesterday.",
+      "answers": [
+       "She phoned me yesterday."
+      ],
+      "explain": "No preposition.",
+      "explain_ru": "Без предлога."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-movement",
+   "title": "Prepositions of Movement",
+   "title_ru": "Предлоги движения",
+   "desc": "To, into, onto, across, through and related forms.",
+   "desc_ru": "To, into, onto, across, through и другие.",
+   "level": "A1–A2",
+   "sections": [
+    {
+     "h": "Where to?",
+     "h_ru": "Куда?",
+     "b": [
+      {
+       "t": "p",
+       "x": "These prepositions show *direction*: something moves from one place to another.",
+       "x_ru": "Эти предлоги показывают *направление*: что-то движется из одного места в другое."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Place: where?",
+        "Movement: where to?"
+       ],
+       "head_ru": [
+        "Место: где?",
+        "Движение: куда?"
+       ],
+       "x": [
+        [
+         "She's *in* the room.",
+         "She's going *into* the room."
+        ],
+        [
+         "The cat is *on* the roof.",
+         "The cat jumped *onto* the roof."
+        ],
+        [
+         "We're *at* the station.",
+         "We're going *to* the station."
+        ]
+       ],
+       "x_ru": [
+        [
+         "She's *in* the room.",
+         "She's going *into* the room."
+        ],
+        [
+         "The cat is *on* the roof.",
+         "The cat jumped *onto* the roof."
+        ],
+        [
+         "We're *at* the station.",
+         "We're going *to* the station."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The main words",
+     "h_ru": "Главные слова",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "to",
+        "into",
+        "out of",
+        "onto",
+        "off",
+        "across",
+        "through",
+        "along",
+        "past",
+        "over",
+        "around",
+        "up",
+        "down",
+        "from",
+        "towards"
+       ],
+       "tr": [
+        "к, в (место назначения)",
+        "внутрь",
+        "из",
+        "на (поверхность)",
+        "с (поверхности)",
+        "через (на другую сторону)",
+        "сквозь",
+        "вдоль",
+        "мимо",
+        "над, через",
+        "вокруг",
+        "вверх",
+        "вниз",
+        "из, от",
+        "по направлению к"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "He walked *across* the street.",
+        "The train goes *through* a tunnel.",
+        "We walked *along* the river.",
+        "She ran *past* me without a word."
+       ],
+       "tr": [
+        "Он перешёл улицу.",
+        "Поезд едет через туннель.",
+        "Мы шли вдоль реки.",
+        "Она пробежала мимо меня, не сказав ни слова."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Across or through?",
+     "h_ru": "Across или through?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "across: from one side to the other",
+        "through: inside something, in and out"
+       ],
+       "head_ru": [
+        "across: с одной стороны на другую",
+        "through: сквозь, внутри чего-то"
+       ],
+       "x": [
+        [
+         "*across* the road, *across* the river",
+         "*through* the forest, *through* the door"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*across* the road, *across* the river",
+         "*through* the forest, *through* the door"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Russian «через» is both! Ask: is it a flat surface (*across*) or a space around you (*through*)?",
+       "x_ru": "Русское «через» — это и то, и другое! Спросите: это плоская поверхность (*across*) или пространство вокруг вас (*through*)?"
+      }
+     ]
+    },
+    {
+     "h": "Go home, arrive at",
+     "h_ru": "Go home, arrive at",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "No *to* with *home, here, there*: *go home, come here*.",
+        "*Arrive in* a city or country, *arrive at* a station or building. Never *arrive to*!",
+        "*Get into* a car, but *get on* a bus, a train or a plane. *Get out of* a car, *get off* a bus."
+       ],
+       "x_ru": [
+        "Без *to* с *home, here, there*: *go home, come here*.",
+        "*Arrive in* — город или страна, *arrive at* — вокзал или здание. Никогда *arrive to*!",
+        "*Get into* a car, но *get on* a bus, a train, a plane. *Get out of* a car, *get off* a bus."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Go *out of* the station and walk *along* Park Street.",
+        "Go *past* the church and *across* the bridge.",
+        "Then go *up* the stairs *to* the old gate."
+       ],
+       "tr": [
+        "Выйдите из вокзала и идите по Парк-стрит.",
+        "Пройдите мимо церкви и через мост.",
+        "Затем поднимитесь по лестнице к старым воротам."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I'm going to home.",
+         "I'm going home.",
+         "No *to* with *home*.",
+         "С *home* нет *to*."
+        ],
+        [
+         "We arrived to London.",
+         "We arrived in London.",
+         "A city → *arrive in*.",
+         "Город → *arrive in*."
+        ],
+        [
+         "She went in Italy last year.",
+         "She went to Italy last year.",
+         "Direction → *to*.",
+         "Направление → *to*."
+        ],
+        [
+         "They walked through the bridge.",
+         "They walked across the bridge.",
+         "From side to side → *across*.",
+         "С одной стороны на другую → *across*."
+        ],
+        [
+         "He got out the car.",
+         "He got out of the car.",
+         "*out of*.",
+         "*out of*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*to* = destination; *into* = inside.",
+        "*across* a surface, *through* a space.",
+        "*go home*, no *to*.",
+        "*arrive in / at*, never *to*."
+       ],
+       "x_ru": [
+        "*to* = место назначения; *into* = внутрь.",
+        "*across* — по поверхности, *through* — сквозь пространство.",
+        "*go home*, без *to*.",
+        "*arrive in / at*, никогда *to*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-movement-p1",
+     "title": "Practice 1: Which way?",
+     "title_ru": "Практика 1: Какой путь?",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "We went ___ Spain by car.",
+       "options": [
+        "in",
+        "into the",
+        "at",
+        "to"
+       ],
+       "answer": 3,
+       "explain": "Destination → *to*.",
+       "explain_ru": "Место назначения → *to*."
+      },
+      {
+       "t": "choice",
+       "q": "The frog jumped ___ the water.",
+       "options": [
+        "off",
+        "across to",
+        "at",
+        "into"
+       ],
+       "answer": 3,
+       "explain": "Inside → *into*.",
+       "explain_ru": "Внутрь → *into*."
+      },
+      {
+       "t": "choice",
+       "q": "Look both ways before you walk ___ the road.",
+       "options": [
+        "into",
+        "across",
+        "along to",
+        "through"
+       ],
+       "answer": 1,
+       "explain": "The other side → *across*.",
+       "explain_ru": "Другая сторона → *across*."
+      },
+      {
+       "t": "choice",
+       "q": "The bird flew in ___ the open window.",
+       "options": [
+        "across",
+        "onto",
+        "through",
+        "along"
+       ],
+       "answer": 2,
+       "explain": "*through the window*.",
+       "explain_ru": "*through the window*."
+      },
+      {
+       "t": "choice",
+       "q": "What time did you arrive ___ the airport?",
+       "options": [
+        "at",
+        "into",
+        "on",
+        "to"
+       ],
+       "answer": 0,
+       "explain": "A building → *arrive at*.",
+       "explain_ru": "Здание → *arrive at*."
+      },
+      {
+       "t": "typed",
+       "q": "He fell ___ his bike and hurt his knee. (off / out)",
+       "answers": [
+        "off"
+       ],
+       "explain": "From a surface → *off*.",
+       "explain_ru": "С поверхности → *off*."
+      },
+      {
+       "t": "typed",
+       "q": "She took a coin out ___ her pocket.",
+       "answers": [
+        "of"
+       ],
+       "explain": "*out of*.",
+       "explain_ru": "*out of*."
+      },
+      {
+       "t": "order",
+       "answer": "We walked along the beach for an hour.",
+       "explain": "*along the beach*.",
+       "explain_ru": "*along the beach*."
+      }
+     ]
+    },
+    {
+     "id": "prep-movement-p2",
+     "title": "Practice 2: Directions and errors",
+     "title_ru": "Практика 2: Направления и ошибки",
+     "intro_ru": "Исправление ошибок, текст с пропусками, выбор ответа, перевод и письменное задание.",
+     "intro": "Error correction, text completion, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: After the film we went to home.",
+       "answers": [
+        "After the film we went home."
+       ],
+       "explain": "*go home*.",
+       "explain_ru": "*go home*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: When did they arrive to Paris?",
+       "answers": [
+        "When did they arrive in Paris?"
+       ],
+       "explain": "A city → *arrive in*.",
+       "explain_ru": "Город → *arrive in*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the directions with across, past, up or into.\nGo ___ the hill to the top. Walk ___ the old mill, don't stop there. Then go ___ the wooden bridge, and you'll see a small shop. Go ___ the shop and ask for Mr Hill.",
+       "a": [
+        "up",
+        "past",
+        [
+         "across",
+         "over"
+        ],
+        "into"
+       ],
+       "explain": "Up, by, to the other side, inside.",
+       "explain_ru": "Вверх, мимо, на другую сторону, внутрь."
+      },
+      {
+       "t": "choice",
+       "q": "You're on the bus, and this is your stop. What do you do?",
+       "options": [
+        "get off the bus",
+        "get into the bus",
+        "get down of the bus",
+        "get out the bus"
+       ],
+       "answer": 0,
+       "explain": "*get off* a bus.",
+       "explain_ru": "*get off* a bus."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мы шли через лес.»",
+       "answers": [
+        "We walked through the forest.",
+        "We were walking through the forest.",
+        "We went through the forest.",
+        "We walked through the woods.",
+        "We were walking through the woods."
+       ],
+       "ai": true,
+       "explain": "Around you → *through*.",
+       "explain_ru": "Вокруг вас → *through*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он вышел из комнаты.»",
+       "answers": [
+        "He went out of the room.",
+        "He walked out of the room.",
+        "He came out of the room.",
+        "He left the room."
+       ],
+       "ai": true,
+       "explain": "*out of*.",
+       "explain_ru": "*out of*."
+      },
+      {
+       "t": "write",
+       "q": "Describe the way from your home to your school, work or a favourite shop in five sentences.",
+       "model": "I go out of my house and walk down the hill. I go past the bakery and across a busy street. Then I walk through a small park and along the canal. At the end I go up some steps to the school gate. In winter I run into the building because it's so cold!",
+       "explain": "Use at least five prepositions of movement.",
+       "explain_ru": "Используйте не менее пяти предлогов движения."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Can you swim ___ this river?",
+      "options": [
+       "past to",
+       "into",
+       "across",
+       "onto"
+      ],
+      "answer": 2,
+      "explain": "The other side.",
+      "explain_ru": "Другая сторона."
+     },
+     {
+      "t": "choice",
+      "q": "She got ___ the taxi and said the address.",
+      "options": [
+       "on",
+       "into",
+       "to",
+       "onto"
+      ],
+      "answer": 1,
+      "explain": "A car → *get into*.",
+      "explain_ru": "Машина → *get into*."
+     },
+     {
+      "t": "choice",
+      "q": "The thief ran ___ the house with a bag. We saw him leave!",
+      "options": [
+       "into out",
+       "out of",
+       "from out",
+       "off of"
+      ],
+      "answer": 1,
+      "explain": "*out of*.",
+      "explain_ru": "*out of*."
+     },
+     {
+      "t": "choice",
+      "q": "We drove ___ the tunnel with the lights on.",
+      "options": [
+       "over",
+       "across",
+       "through",
+       "onto"
+      ],
+      "answer": 2,
+      "explain": "Inside, in and out.",
+      "explain_ru": "Сквозь."
+     },
+     {
+      "t": "typed",
+      "q": "The Earth goes ___ the Sun. (= in a circle)",
+      "answers": [
+       "around",
+       "round"
+      ],
+      "explain": "*around*.",
+      "explain_ru": "*around*."
+     },
+     {
+      "t": "typed",
+      "q": "The president arrived ___ Tokyo last night.",
+      "answers": [
+       "in"
+      ],
+      "explain": "A city → *in*.",
+      "explain_ru": "Город → *in*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I want to go in Greece.",
+      "answers": [
+       "I want to go to Greece."
+      ],
+      "explain": "Direction → *to*.",
+      "explain_ru": "Направление → *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Put your coat off the hook, please. (you are hanging it up)",
+      "answers": [
+       "Put your coat on the hook, please.",
+       "Hang your coat on the hook, please.",
+       "Put your coat onto the hook, please."
+      ],
+      "explain": "*on the hook*.",
+      "explain_ru": "*on the hook*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-adjectives",
+   "title": "Prepositions After Adjectives",
+   "title_ru": "Предлоги после прилагательных",
+   "desc": "Common combinations such as interested in and afraid of.",
+   "desc_ru": "Частые сочетания: interested in, afraid of и другие.",
+   "level": "A2–B1",
+   "sections": [
+    {
+     "h": "Learn them as one word",
+     "h_ru": "Учите как одно слово",
+     "b": [
+      {
+       "t": "p",
+       "x": "Many adjectives have «their own» preposition. There is no logic, so learn the pair: not *afraid*, but *afraid of*.",
+       "x_ru": "У многих прилагательных есть «свой» предлог. Логики нет, поэтому учите пару: не *afraid*, а *afraid of*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Preposition",
+        "Adjectives"
+       ],
+       "head_ru": [
+        "Предлог",
+        "Прилагательные"
+       ],
+       "x": [
+        [
+         "*of*",
+         "afraid, proud, tired, full, fond, jealous, scared"
+        ],
+        [
+         "*in*",
+         "interested"
+        ],
+        [
+         "*at*",
+         "good, bad, clever, surprised, angry (at/with)"
+        ],
+        [
+         "*about*",
+         "worried, excited, happy, sorry, crazy"
+        ],
+        [
+         "*with*",
+         "angry, pleased, bored, busy, happy"
+        ],
+        [
+         "*for*",
+         "famous, ready, late, responsible, good/bad (for health)"
+        ],
+        [
+         "*to*",
+         "married, similar, kind, rude, used"
+        ],
+        [
+         "*from*",
+         "different"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*of*",
+         "afraid, proud, tired, full, fond, jealous, scared"
+        ],
+        [
+         "*in*",
+         "interested"
+        ],
+        [
+         "*at*",
+         "good, bad, clever, surprised, angry (at/with)"
+        ],
+        [
+         "*about*",
+         "worried, excited, happy, sorry, crazy"
+        ],
+        [
+         "*with*",
+         "angry, pleased, bored, busy, happy"
+        ],
+        [
+         "*for*",
+         "famous, ready, late, responsible, good/bad (for health)"
+        ],
+        [
+         "*to*",
+         "married, similar, kind, rude, used"
+        ],
+        [
+         "*from*",
+         "different"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I'm *afraid of* spiders.",
+        "Italy is *famous for* its food.",
+        "She is *married to* a doctor.",
+        "Your answer is *different from* mine."
+       ],
+       "tr": [
+        "Я боюсь пауков.",
+        "Италия знаменита своей кухней.",
+        "Она замужем за врачом.",
+        "Твой ответ отличается от моего."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "One adjective, two prepositions",
+     "h_ru": "Одно прилагательное, два предлога",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pair",
+        "Example"
+       ],
+       "head_ru": [
+        "Пара",
+        "Пример"
+       ],
+       "x": [
+        [
+         "good *at* (skill)",
+         "He's *good at* chess."
+        ],
+        [
+         "good *for* (health)",
+         "Apples are *good for* you."
+        ],
+        [
+         "angry *with* a person",
+         "I'm *angry with* you."
+        ],
+        [
+         "angry *about* a thing",
+         "She's *angry about* the delay."
+        ]
+       ],
+       "x_ru": [
+        [
+         "good *at* (умение)",
+         "He's *good at* chess."
+        ],
+        [
+         "good *for* (польза)",
+         "Apples are *good for* you."
+        ],
+        [
+         "angry *with* + человек",
+         "I'm *angry with* you."
+        ],
+        [
+         "angry *about* + ситуация",
+         "She's *angry about* the delay."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After the preposition use a noun, a pronoun or *-ing*: *I'm tired of waiting.*",
+       "x_ru": "После предлога — существительное, местоимение или *-ing*: *I'm tired of waiting.*"
+      }
+     ]
+    },
+    {
+     "h": "Questions",
+     "h_ru": "Вопросы",
+     "b": [
+      {
+       "t": "p",
+       "x": "The preposition stays at the end: *What are you afraid of? What is this town famous for?*",
+       "x_ru": "Предлог остаётся в конце: *What are you afraid of? What is this town famous for?*"
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My brother is *crazy about* football, but he's *bad at* maths.",
+        "Mum is *worried about* his exam.",
+        "He says he's *ready for* it.",
+        "She was *surprised at* his calm voice, because he's usually *scared of* tests.",
+        "Now the whole family is *proud of* him."
+       ],
+       "tr": [
+        "Мой брат без ума от футбола, но плох в математике.",
+        "Мама волнуется из-за его экзамена.",
+        "Он говорит, что готов к нему.",
+        "Её удивил его спокойный голос, ведь обычно он боится контрольных.",
+        "Теперь вся семья им гордится."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I'm interested about art.",
+         "I'm interested in art.",
+         "*interested in*.",
+         "*interested in*."
+        ],
+        [
+         "She is married with a pilot.",
+         "She is married to a pilot.",
+         "*married to*.",
+         "*married to*."
+        ],
+        [
+         "He is good in tennis.",
+         "He is good at tennis.",
+         "A skill → *at*.",
+         "Умение → *at*."
+        ],
+        [
+         "I'm not afraid from dogs.",
+         "I'm not afraid of dogs.",
+         "*afraid of*.",
+         "*afraid of*."
+        ],
+        [
+         "My bag is similar with yours.",
+         "My bag is similar to yours.",
+         "*similar to*.",
+         "*similar to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Learn adjective + preposition together.",
+        "*afraid of, interested in, good at, famous for, married to*.",
+        "Preposition + noun or *-ing*.",
+        "In questions: at the end."
+       ],
+       "x_ru": [
+        "Учите прилагательное вместе с предлогом.",
+        "*afraid of, interested in, good at, famous for, married to*.",
+        "Предлог + существительное или *-ing*.",
+        "В вопросах: в конце."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-adjectives-p1",
+     "title": "Practice 1: Find the pair",
+     "title_ru": "Практика 1: Найдите пару",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "She's very proud ___ her daughter.",
+       "answers": [
+        "of"
+       ],
+       "explain": "*proud of*.",
+       "explain_ru": "*proud of*."
+      },
+      {
+       "t": "typed",
+       "q": "Are you interested ___ history?",
+       "answers": [
+        "in"
+       ],
+       "explain": "*interested in*.",
+       "explain_ru": "*interested in*."
+      },
+      {
+       "t": "typed",
+       "q": "Switzerland is famous ___ its chocolate.",
+       "answers": [
+        "for"
+       ],
+       "explain": "*famous for*.",
+       "explain_ru": "*famous for*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm really bad ___ remembering names.",
+       "answers": [
+        "at"
+       ],
+       "explain": "*bad at*.",
+       "explain_ru": "*bad at*."
+      },
+      {
+       "t": "choice",
+       "q": "My parents were pleased ___ my marks.",
+       "options": [
+        "to",
+        "with",
+        "from",
+        "of"
+       ],
+       "answer": 1,
+       "explain": "*pleased with*.",
+       "explain_ru": "*pleased with*."
+      },
+      {
+       "t": "choice",
+       "q": "Too much salt is bad ___ you.",
+       "options": [
+        "for",
+        "at",
+        "with",
+        "to"
+       ],
+       "answer": 0,
+       "explain": "Health → *bad for*.",
+       "explain_ru": "Здоровье → *bad for*."
+      },
+      {
+       "t": "choice",
+       "q": "Her life in Peru was very different ___ her life in Oslo.",
+       "options": [
+        "from",
+        "of",
+        "for",
+        "with"
+       ],
+       "answer": 0,
+       "explain": "*different from*.",
+       "explain_ru": "*different from*."
+      },
+      {
+       "t": "choice",
+       "q": "What are you so worried ___ ?",
+       "options": [
+        "at",
+        "with",
+        "about",
+        "of"
+       ],
+       "answer": 2,
+       "explain": "*worried about*.",
+       "explain_ru": "*worried about*."
+      }
+     ]
+    },
+    {
+     "id": "prep-adjectives-p2",
+     "title": "Practice 2: Errors and translation",
+     "title_ru": "Практика 2: Ошибки и перевод",
+     "intro_ru": "Исправление ошибок, диалог, порядок слов, перевод и письменное задание.",
+     "intro": "Error correction, dialogue completion, word order, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I'm sorry of being late.",
+       "answers": [
+        "I'm sorry for being late.",
+        "I'm sorry about being late."
+       ],
+       "explain": "*sorry for / about*.",
+       "explain_ru": "*sorry for / about*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My aunt is married with an actor.",
+       "answers": [
+        "My aunt is married to an actor."
+       ],
+       "explain": "*married to*.",
+       "explain_ru": "*married to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: Are you ready ___ the party?\nB: Nearly. I'm still busy ___ the cake. Are you angry ___ me?\nA: No, but I'm tired ___ waiting!",
+       "a": [
+        "for",
+        "with",
+        [
+         "with",
+         "at"
+        ],
+        "of"
+       ],
+       "dlg": true,
+       "explain": "*ready for, busy with, angry with, tired of*.",
+       "explain_ru": "*ready for, busy with, angry with, tired of*."
+      },
+      {
+       "t": "order",
+       "answer": "What is your city famous for?",
+       "explain": "The preposition is at the end.",
+       "explain_ru": "Предлог в конце."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я боюсь высоты.»",
+       "answers": [
+        "I'm afraid of heights.",
+        "I am afraid of heights.",
+        "I'm scared of heights.",
+        "I am scared of heights."
+       ],
+       "ai": true,
+       "explain": "*afraid of*.",
+       "explain_ru": "*afraid of*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он хорошо играет в шахматы. (good)»",
+       "answers": [
+        "He's good at chess.",
+        "He is good at chess.",
+        "He's good at playing chess.",
+        "He is good at playing chess."
+       ],
+       "ai": true,
+       "explain": "*good at*.",
+       "explain_ru": "*good at*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about yourself or a friend with good at, interested in, afraid of, proud of and tired of.",
+       "model": "I'm good at drawing, but I'm terrible at singing. I'm interested in old maps. My friend Lena is afraid of thunder. I'm proud of my collection of stamps. We're both tired of studying for exams!",
+       "explain": "Check the prepositions.",
+       "explain_ru": "Проверьте предлоги."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "This box is full ___ old toys.",
+      "options": [
+       "of",
+       "with",
+       "from",
+       "by"
+      ],
+      "answer": 0,
+      "explain": "*full of*.",
+      "explain_ru": "*full of*."
+     },
+     {
+      "t": "choice",
+      "q": "Be kind ___ animals.",
+      "options": [
+       "at",
+       "to",
+       "for",
+       "with"
+      ],
+      "answer": 1,
+      "explain": "*kind to*.",
+      "explain_ru": "*kind to*."
+     },
+     {
+      "t": "choice",
+      "q": "The children are excited ___ the trip.",
+      "options": [
+       "about",
+       "from",
+       "in",
+       "to"
+      ],
+      "answer": 0,
+      "explain": "*excited about*.",
+      "explain_ru": "*excited about*."
+     },
+     {
+      "t": "choice",
+      "q": "Who's responsible ___ the tickets?",
+      "options": [
+       "of",
+       "for",
+       "to",
+       "about"
+      ],
+      "answer": 1,
+      "explain": "*responsible for*.",
+      "explain_ru": "*responsible for*."
+     },
+     {
+      "t": "typed",
+      "q": "Your handwriting is similar ___ mine.",
+      "answers": [
+       "to"
+      ],
+      "explain": "*similar to*.",
+      "explain_ru": "*similar to*."
+     },
+     {
+      "t": "typed",
+      "q": "My little sister is jealous ___ the new baby.",
+      "answers": [
+       "of"
+      ],
+      "explain": "*jealous of*.",
+      "explain_ru": "*jealous of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'm afraid from the dark.",
+      "answers": [
+       "I'm afraid of the dark.",
+       "I am afraid of the dark."
+      ],
+      "explain": "*afraid of*.",
+      "explain_ru": "*afraid of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She's very good in languages.",
+      "answers": [
+       "She's very good at languages.",
+       "She is very good at languages."
+      ],
+      "explain": "*good at*.",
+      "explain_ru": "*good at*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-verbs",
+   "title": "Prepositions After Verbs",
+   "title_ru": "Предлоги после глаголов",
+   "desc": "Common combinations such as depend on and believe in.",
+   "desc_ru": "Частые сочетания: depend on, believe in и другие.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Verb + preposition",
+     "h_ru": "Глагол + предлог",
+     "b": [
+      {
+       "t": "p",
+       "x": "With many verbs the preposition is part of the pattern. In Russian it is often *different*, or there is none.",
+       "x_ru": "У многих глаголов предлог — часть модели. В русском он часто *другой* или его нет совсем."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Preposition",
+        "Verbs"
+       ],
+       "head_ru": [
+        "Предлог",
+        "Глаголы"
+       ],
+       "x": [
+        [
+         "*on*",
+         "depend, rely, concentrate, insist, spend (money)"
+        ],
+        [
+         "*for*",
+         "wait, look, ask, pay, apologise, apply"
+        ],
+        [
+         "*to*",
+         "listen, belong, talk, happen, explain … to"
+        ],
+        [
+         "*at*",
+         "look, laugh, smile, shout, arrive"
+        ],
+        [
+         "*in*",
+         "believe, succeed, arrive, take part"
+        ],
+        [
+         "*of*",
+         "think, dream, consist, remind … of"
+        ],
+        [
+         "*about*",
+         "think, worry, talk, dream, complain"
+        ],
+        [
+         "*with*",
+         "agree, argue, deal"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*on*",
+         "depend, rely, concentrate, insist, spend (money)"
+        ],
+        [
+         "*for*",
+         "wait, look, ask, pay, apologise, apply"
+        ],
+        [
+         "*to*",
+         "listen, belong, talk, happen, explain … to"
+        ],
+        [
+         "*at*",
+         "look, laugh, smile, shout, arrive"
+        ],
+        [
+         "*in*",
+         "believe, succeed, arrive, take part"
+        ],
+        [
+         "*of*",
+         "think, dream, consist, remind … of"
+        ],
+        [
+         "*about*",
+         "think, worry, talk, dream, complain"
+        ],
+        [
+         "*with*",
+         "agree, argue, deal"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "It *depends on* the weather.",
+        "This book *belongs to* Ira.",
+        "The team *consists of* six people.",
+        "*Listen to* me!"
+       ],
+       "tr": [
+        "Это зависит от погоды.",
+        "Эта книга принадлежит Ире.",
+        "Команда состоит из шести человек.",
+        "Послушай меня!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Look and its friends",
+     "h_ru": "Look и его друзья",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Verb",
+        "Russian"
+       ],
+       "head_ru": [
+        "Глагол",
+        "По-русски"
+       ],
+       "x": [
+        [
+         "look *at*",
+         "смотреть на"
+        ],
+        [
+         "look *for*",
+         "искать"
+        ],
+        [
+         "look *after*",
+         "присматривать за"
+        ],
+        [
+         "look *forward to*",
+         "ждать с нетерпением"
+        ]
+       ],
+       "x_ru": [
+        [
+         "look *at*",
+         "смотреть на"
+        ],
+        [
+         "look *for*",
+         "искать"
+        ],
+        [
+         "look *after*",
+         "присматривать за"
+        ],
+        [
+         "look *forward to*",
+         "ждать с нетерпением"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Verbs without a preposition",
+     "h_ru": "Глаголы без предлога",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some verbs have *no* preposition in English, although Russian has one!",
+       "x_ru": "У некоторых глаголов в английском *нет* предлога, хотя в русском он есть!"
+      },
+      {
+       "t": "chips",
+       "x": [
+        "enter the room",
+        "answer the question",
+        "phone / call a friend",
+        "marry somebody",
+        "discuss a plan",
+        "play chess"
+       ],
+       "tr": [
+        "войти в комнату",
+        "ответить на вопрос",
+        "позвонить другу",
+        "жениться на ком-то",
+        "обсудить план",
+        "играть в шахматы"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Discuss about* is a very common mistake: say *discuss the plan* or *talk about the plan*.",
+       "x_ru": "*Discuss about* — очень частая ошибка: говорите *discuss the plan* или *talk about the plan*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I'm *waiting for* a bus and *listening to* music.",
+        "An old man *smiles at* me and *asks for* help with his phone.",
+        "He *reminds* me *of* my grandfather.",
+        "I *look at* the screen and *explain* everything *to* him slowly.",
+        "He *thanks* me *for* my time, and then my bus leaves without me!"
+       ],
+       "tr": [
+        "Я жду автобус и слушаю музыку.",
+        "Пожилой мужчина улыбается мне и просит помочь с телефоном.",
+        "Он напоминает мне моего дедушку.",
+        "Я смотрю на экран и медленно всё ему объясняю.",
+        "Он благодарит меня за потраченное время, и тут мой автобус уезжает без меня!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "It depends from you.",
+         "It depends on you.",
+         "*depend on*.",
+         "*depend on*."
+        ],
+        [
+         "I'm waiting you.",
+         "I'm waiting for you.",
+         "*wait for*.",
+         "*wait for*."
+        ],
+        [
+         "She listens music.",
+         "She listens to music.",
+         "*listen to*.",
+         "*listen to*."
+        ],
+        [
+         "We discussed about the film.",
+         "We discussed the film.",
+         "No preposition.",
+         "Без предлога."
+        ],
+        [
+         "Explain me this rule.",
+         "Explain this rule to me.",
+         "*explain … to*.",
+         "*explain … to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*depend on, wait for, listen to, look at, belong to*.",
+        "*look at / for / after*: three meanings.",
+        "No preposition: *enter, answer, call, marry, discuss*.",
+        "*explain something to somebody*."
+       ],
+       "x_ru": [
+        "*depend on, wait for, listen to, look at, belong to*.",
+        "*look at / for / after*: три значения.",
+        "Без предлога: *enter, answer, call, marry, discuss*.",
+        "*explain something to somebody*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-verbs-p1",
+     "title": "Practice 1: Verb and preposition",
+     "title_ru": "Практика 1: Глагол и предлог",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Who does this umbrella belong ___ ?",
+       "answers": [
+        "to"
+       ],
+       "explain": "*belong to*.",
+       "explain_ru": "*belong to*."
+      },
+      {
+       "t": "typed",
+       "q": "I can't concentrate ___ my work with this noise.",
+       "answers": [
+        "on"
+       ],
+       "explain": "*concentrate on*.",
+       "explain_ru": "*concentrate on*."
+      },
+      {
+       "t": "typed",
+       "q": "Do you believe ___ ghosts?",
+       "answers": [
+        "in"
+       ],
+       "explain": "*believe in*.",
+       "explain_ru": "*believe in*."
+      },
+      {
+       "t": "choice",
+       "q": "I've lost my glasses. Can you help me look ___ them?",
+       "options": [
+        "after",
+        "to",
+        "for",
+        "at"
+       ],
+       "answer": 2,
+       "explain": "*look for* = искать.",
+       "explain_ru": "*look for* = искать."
+      },
+      {
+       "t": "choice",
+       "q": "Could you look ___ my cat while I'm away?",
+       "options": [
+        "forward",
+        "for",
+        "at",
+        "after"
+       ],
+       "answer": 3,
+       "explain": "*look after* = присматривать.",
+       "explain_ru": "*look after* = присматривать."
+      },
+      {
+       "t": "choice",
+       "q": "I completely agree ___ you.",
+       "options": [
+        "for",
+        "on",
+        "to you",
+        "with"
+       ],
+       "answer": 3,
+       "explain": "*agree with* a person.",
+       "explain_ru": "*agree with* + человек."
+      },
+      {
+       "t": "choice",
+       "q": "How much did you pay ___ this jacket?",
+       "options": [
+        "to",
+        "at",
+        "on",
+        "for"
+       ],
+       "answer": 3,
+       "explain": "*pay for*.",
+       "explain_ru": "*pay for*."
+      },
+      {
+       "t": "order",
+       "answer": "It depends on how much time we have.",
+       "explain": "*depend on*.",
+       "explain_ru": "*depend on*."
+      }
+     ]
+    },
+    {
+     "id": "prep-verbs-p2",
+     "title": "Practice 2: With or without?",
+     "title_ru": "Практика 2: С предлогом или без?",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which verb needs NO preposition?",
+       "options": [
+        "discuss",
+        "listen",
+        "wait",
+        "depend"
+       ],
+       "answer": 0,
+       "explain": "*discuss the plan*.",
+       "explain_ru": "*discuss the plan*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She answered to my question.",
+       "answers": [
+        "She answered my question."
+       ],
+       "explain": "*answer* without a preposition.",
+       "explain_ru": "*answer* без предлога."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Can you explain me this word?",
+       "answers": [
+        "Can you explain this word to me?",
+        "Can you explain this word?"
+       ],
+       "explain": "*explain … to me*.",
+       "explain_ru": "*explain … to me*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the letter.\nDear Sir, I am writing to complain ___ my order. I waited ___ it for a month, and when it came, the box was empty! I asked ___ my money back, but nobody replied. I hope we can deal ___ this problem soon.",
+       "a": [
+        "about",
+        "for",
+        "for",
+        "with"
+       ],
+       "explain": "*complain about, wait for, ask for, deal with*.",
+       "explain_ru": "*complain about, wait for, ask for, deal with*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я ищу свои ключи.»",
+       "answers": [
+        "I'm looking for my keys.",
+        "I am looking for my keys."
+       ],
+       "ai": true,
+       "explain": "*look for*.",
+       "explain_ru": "*look for*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это зависит от цены.»",
+       "answers": [
+        "It depends on the price.",
+        "That depends on the price."
+       ],
+       "ai": true,
+       "explain": "*depend on*.",
+       "explain_ru": "*depend on*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences with these verbs: wait for, listen to, depend on, dream of, spend … on.",
+       "model": "I often wait for my sister after school. While I'm waiting, I listen to podcasts. My weekend plans depend on the weather. I dream of buying a good camera. I spend too much money on snacks!",
+       "explain": "Check the prepositions.",
+       "explain_ru": "Проверьте предлоги."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Don't laugh ___ me!",
+      "options": [
+       "on",
+       "from",
+       "at",
+       "to"
+      ],
+      "answer": 2,
+      "explain": "*laugh at*.",
+      "explain_ru": "*laugh at*."
+     },
+     {
+      "t": "choice",
+      "q": "What happened ___ your arm?",
+      "options": [
+       "at",
+       "on",
+       "with to",
+       "to"
+      ],
+      "answer": 3,
+      "explain": "*happen to*.",
+      "explain_ru": "*happen to*."
+     },
+     {
+      "t": "choice",
+      "q": "She's applied ___ a job in a museum.",
+      "options": [
+       "for",
+       "about",
+       "at",
+       "on"
+      ],
+      "answer": 0,
+      "explain": "*apply for*.",
+      "explain_ru": "*apply for*."
+     },
+     {
+      "t": "choice",
+      "q": "Water consists ___ hydrogen and oxygen.",
+      "options": [
+       "in",
+       "from",
+       "with",
+       "of"
+      ],
+      "answer": 3,
+      "explain": "*consist of*.",
+      "explain_ru": "*consist of*."
+     },
+     {
+      "t": "typed",
+      "q": "This song reminds me ___ last summer.",
+      "answers": [
+       "of"
+      ],
+      "explain": "*remind … of*.",
+      "explain_ru": "*remind … of*."
+     },
+     {
+      "t": "typed",
+      "q": "He spends all his money ___ computer games.",
+      "answers": [
+       "on"
+      ],
+      "explain": "*spend on*.",
+      "explain_ru": "*spend on*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We entered in the building.",
+      "answers": [
+       "We entered the building."
+      ],
+      "explain": "No preposition.",
+      "explain_ru": "Без предлога."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I listen the radio every morning.",
+      "answers": [
+       "I listen to the radio every morning."
+      ],
+      "explain": "*listen to*.",
+      "explain_ru": "*listen to*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-nouns",
+   "title": "Prepositions After Nouns",
+   "title_ru": "Предлоги после существительных",
+   "desc": "Common combinations such as reason for and solution to.",
+   "desc_ru": "Частые сочетания: reason for, solution to и другие.",
+   "level": "B1–B2",
+   "sections": [
+    {
+     "h": "Nouns have their pairs too",
+     "h_ru": "У существительных тоже есть пары",
+     "b": [
+      {
+       "t": "p",
+       "x": "These pairs are very useful in essays, because we often write about reasons, problems and results.",
+       "x_ru": "Эти пары очень полезны в эссе: там мы часто пишем о причинах, проблемах и результатах."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Preposition",
+        "Nouns"
+       ],
+       "head_ru": [
+        "Предлог",
+        "Существительные"
+       ],
+       "x": [
+        [
+         "*for*",
+         "reason, need, demand, respect, responsibility, recipe"
+        ],
+        [
+         "*of*",
+         "cause, example, advantage, lack, photo, number"
+        ],
+        [
+         "*to*",
+         "solution, answer, key, damage, attitude, reaction"
+        ],
+        [
+         "*in*",
+         "increase, rise, fall, change, interest, difference"
+        ],
+        [
+         "*on*",
+         "effect, influence, advice, information (on/about)"
+        ],
+        [
+         "*between*",
+         "difference, relationship, connection"
+        ],
+        [
+         "*with*",
+         "problem, relationship, contact"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*for*",
+         "reason, need, demand, respect, responsibility, recipe"
+        ],
+        [
+         "*of*",
+         "cause, example, advantage, lack, photo, number"
+        ],
+        [
+         "*to*",
+         "solution, answer, key, damage, attitude, reaction"
+        ],
+        [
+         "*in*",
+         "increase, rise, fall, change, interest, difference"
+        ],
+        [
+         "*on*",
+         "effect, influence, advice, information (on/about)"
+        ],
+        [
+         "*between*",
+         "difference, relationship, connection"
+        ],
+        [
+         "*with*",
+         "problem, relationship, contact"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "What's the *reason for* the delay?",
+        "We need a *solution to* this problem.",
+        "There was a *rise in* prices.",
+        "Music has a strong *effect on* people."
+       ],
+       "tr": [
+        "В чём причина задержки?",
+        "Нам нужно решение этой проблемы.",
+        "Произошёл рост цен.",
+        "Музыка сильно влияет на людей."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Easy to mix up",
+     "h_ru": "Легко перепутать",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pair",
+        "Example"
+       ],
+       "head_ru": [
+        "Пара",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*reason for*, but *cause of*",
+         "the *cause of* the fire"
+        ],
+        [
+         "*rise in* + what changes",
+         "a *rise in* sales"
+        ],
+        [
+         "*rise of* + number",
+         "a *rise of* 5%"
+        ],
+        [
+         "*affect* (verb), no preposition",
+         "It *affects* us."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*reason for*, но *cause of*",
+         "the *cause of* the fire"
+        ],
+        [
+         "*rise in* + что меняется",
+         "a *rise in* sales"
+        ],
+        [
+         "*rise of* + число",
+         "a *rise of* 5%"
+        ],
+        [
+         "*affect* (глагол), без предлога",
+         "It *affects* us."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The noun and its verb can be different: *an influence on* somebody, but *to influence* somebody; *an answer to* a question, but *to answer* a question.",
+       "x_ru": "Существительное и глагол могут отличаться: *an influence on* somebody, но *to influence* somebody; *an answer to* a question, но *to answer* a question."
+      }
+     ]
+    },
+    {
+     "h": "Preposition + noun",
+     "h_ru": "Предлог + существительное",
+     "b": [
+      {
+       "t": "p",
+       "x": "Here the preposition comes *before* the noun.",
+       "x_ru": "Здесь предлог стоит *перед* существительным."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "by mistake",
+        "by chance",
+        "on purpose",
+        "in danger",
+        "on holiday",
+        "for example",
+        "in general",
+        "at first"
+       ],
+       "tr": [
+        "по ошибке",
+        "случайно",
+        "нарочно",
+        "в опасности",
+        "в отпуске",
+        "например",
+        "в целом",
+        "сначала"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "There has been an *increase in* the *number of* tourists.",
+        "This has a bad *effect on* the old town.",
+        "The mayor sees no quick *solution to* the problem."
+       ],
+       "tr": [
+        "Число туристов выросло.",
+        "Это плохо влияет на старый город.",
+        "Мэр не видит быстрого решения проблемы."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "the solution of the problem",
+         "the solution to the problem",
+         "*solution to*.",
+         "*solution to*."
+        ],
+        [
+         "a rise of prices",
+         "a rise in prices",
+         "What changes → *in*.",
+         "Что меняется → *in*."
+        ],
+        [
+         "the reason of my visit",
+         "the reason for my visit",
+         "*reason for*.",
+         "*reason for*."
+        ],
+        [
+         "TV has a big influence to children.",
+         "TV has a big influence on children.",
+         "*influence on*.",
+         "*influence on*."
+        ],
+        [
+         "I did it by purpose.",
+         "I did it on purpose.",
+         "*on purpose*.",
+         "*on purpose*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*reason for, cause of, solution to, effect on, rise in*.",
+        "*a rise in prices*, but *a rise of 5%*.",
+        "*by mistake, on purpose, by chance*.",
+        "Useful for essays."
+       ],
+       "x_ru": [
+        "*reason for, cause of, solution to, effect on, rise in*.",
+        "*a rise in prices*, но *a rise of 5%*.",
+        "*by mistake, on purpose, by chance*.",
+        "Полезно для эссе."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-nouns-p1",
+     "title": "Practice 1: Noun pairs",
+     "title_ru": "Практика 1: Пары существительных",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I don't know the answer ___ this question.",
+       "answers": [
+        "to"
+       ],
+       "explain": "*answer to*.",
+       "explain_ru": "*answer to*."
+      },
+      {
+       "t": "typed",
+       "q": "What's the difference ___ a crocodile and an alligator?",
+       "answers": [
+        "between"
+       ],
+       "explain": "*difference between*.",
+       "explain_ru": "*difference between*."
+      },
+      {
+       "t": "typed",
+       "q": "Can you give me an example ___ a healthy breakfast?",
+       "answers": [
+        "of"
+       ],
+       "explain": "*example of*.",
+       "explain_ru": "*example of*."
+      },
+      {
+       "t": "choice",
+       "q": "The storm caused a lot of damage ___ the roof.",
+       "options": [
+        "for",
+        "on",
+        "to",
+        "of"
+       ],
+       "answer": 2,
+       "explain": "*damage to*.",
+       "explain_ru": "*damage to*."
+      },
+      {
+       "t": "choice",
+       "q": "There's been a fall ___ the number of students.",
+       "options": [
+        "on",
+        "at",
+        "in",
+        "of"
+       ],
+       "answer": 2,
+       "explain": "*a fall in*.",
+       "explain_ru": "*a fall in*."
+      },
+      {
+       "t": "choice",
+       "q": "Lack ___ sleep makes you slow.",
+       "options": [
+        "in",
+        "from",
+        "of",
+        "for"
+       ],
+       "answer": 2,
+       "explain": "*lack of*.",
+       "explain_ru": "*lack of*."
+      },
+      {
+       "t": "choice",
+       "q": "I called you ___ mistake. Sorry!",
+       "options": [
+        "by",
+        "in",
+        "on",
+        "for"
+       ],
+       "answer": 0,
+       "explain": "*by mistake*.",
+       "explain_ru": "*by mistake*."
+      },
+      {
+       "t": "order",
+       "answer": "There is no good reason for this rule.",
+       "explain": "*reason for*.",
+       "explain_ru": "*reason for*."
+      }
+     ]
+    },
+    {
+     "id": "prep-nouns-p2",
+     "title": "Practice 2: In an essay",
+     "title_ru": "Практика 2: В эссе",
+     "intro_ru": "Исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Social media has a strong effect for teenagers.",
+       "answers": [
+        "Social media has a strong effect on teenagers."
+       ],
+       "explain": "*effect on*.",
+       "explain_ru": "*effect on*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The main cause for the accident was ice.",
+       "answers": [
+        "The main cause of the accident was ice."
+       ],
+       "explain": "*cause of*.",
+       "explain_ru": "*cause of*."
+      },
+      {
+       "t": "choice",
+       "q": "Prices went from $100 to $110. Which sentence is correct?",
+       "options": [
+        "There was a rise at 10%.",
+        "There was a rise in 10%.",
+        "There was a rise for 10%.",
+        "There was a rise of 10%."
+       ],
+       "answer": 3,
+       "explain": "Number → *of*.",
+       "explain_ru": "Число → *of*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the essay paragraph.\nIn recent years there has been an increase ___ the use of phones at school. This has a negative influence ___ students' attention. One solution ___ the problem is to collect phones in the morning. The main advantage ___ this idea is that it's free.",
+       "a": [
+        "in",
+        "on",
+        "to",
+        "of"
+       ],
+       "explain": "*increase in, influence on, solution to, advantage of*.",
+       "explain_ru": "*increase in, influence on, solution to, advantage of*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Какова причина твоего решения?»",
+       "answers": [
+        "What is the reason for your decision?",
+        "What's the reason for your decision?"
+       ],
+       "ai": true,
+       "explain": "*reason for*.",
+       "explain_ru": "*reason for*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он сделал это нарочно.»",
+       "answers": [
+        "He did it on purpose.",
+        "He did this on purpose.",
+        "He did that on purpose."
+       ],
+       "ai": true,
+       "explain": "*on purpose*.",
+       "explain_ru": "*on purpose*."
+      },
+      {
+       "t": "write",
+       "q": "Write a short paragraph (5 sentences) about a problem in your town: its cause, its effect on people and a possible solution.",
+       "model": "Our town has a problem with traffic. The main cause of it is the lack of buses. The noise has a bad effect on people who live near the main road. One solution to the problem is a new bus line. There is a real need for it, especially in winter.",
+       "explain": "Check the pairs: *cause of, effect on, solution to*.",
+       "explain_ru": "Проверьте пары: *cause of, effect on, solution to*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "What's your attitude ___ money?",
+      "options": [
+       "to",
+       "at",
+       "on",
+       "for"
+      ],
+      "answer": 0,
+      "explain": "*attitude to*.",
+      "explain_ru": "*attitude to*."
+     },
+     {
+      "t": "choice",
+      "q": "Is there any demand ___ paper maps?",
+      "options": [
+       "for",
+       "to",
+       "on",
+       "in"
+      ],
+      "answer": 0,
+      "explain": "*demand for*.",
+      "explain_ru": "*demand for*."
+     },
+     {
+      "t": "choice",
+      "q": "She has a good relationship ___ her sister.",
+      "options": [
+       "to",
+       "of",
+       "for",
+       "with"
+      ],
+      "answer": 3,
+      "explain": "*relationship with*.",
+      "explain_ru": "*relationship with*."
+     },
+     {
+      "t": "choice",
+      "q": "We met ___ chance on a boat.",
+      "options": [
+       "by",
+       "from",
+       "on",
+       "at"
+      ],
+      "answer": 0,
+      "explain": "*by chance*.",
+      "explain_ru": "*by chance*."
+     },
+     {
+      "t": "typed",
+      "q": "Thanks for your advice ___ the exam. (about / o…)",
+      "answers": [
+       "on",
+       "about"
+      ],
+      "explain": "*advice on*.",
+      "explain_ru": "*advice on*."
+     },
+     {
+      "t": "typed",
+      "q": "He has great respect ___ his coach.",
+      "answers": [
+       "for"
+      ],
+      "explain": "*respect for*.",
+      "explain_ru": "*respect for*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Do you know the solution of this puzzle?",
+      "answers": [
+       "Do you know the solution to this puzzle?"
+      ],
+      "explain": "*solution to*.",
+      "explain_ru": "*solution to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: There was a big rise of temperature last week.",
+      "answers": [
+       "There was a big rise in temperature last week."
+      ],
+      "explain": "*rise in*.",
+      "explain_ru": "*rise in*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-complex",
+   "title": "Complex Prepositional Phrases",
+   "title_ru": "Сложные предложные выражения",
+   "desc": "Longer expressions such as in spite of, in addition to and with regard to.",
+   "desc_ru": "Длинные выражения: in spite of, in addition to, with regard to.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Two or three words, one meaning",
+     "h_ru": "Два-три слова, одно значение",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some prepositions are whole phrases. They are common in essays, news and business letters.",
+       "x_ru": "Некоторые предлоги — целые выражения. Они часто встречаются в эссе, новостях и деловых письмах."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Meaning",
+        "Phrase",
+        "Example"
+       ],
+       "head_ru": [
+        "Значение",
+        "Выражение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "reason",
+         "*because of, due to, owing to*",
+         "The match was cancelled *due to* rain."
+        ],
+        [
+         "contrast",
+         "*in spite of*",
+         "We went out *in spite of* the cold."
+        ],
+        [
+         "adding",
+         "*in addition to, as well as, apart from*",
+         "*In addition to* English, she speaks Thai."
+        ],
+        [
+         "topic",
+         "*with regard to, in terms of*",
+         "*With regard to* your letter, …"
+        ],
+        [
+         "instead",
+         "*instead of, on behalf of*",
+         "I'm calling *on behalf of* Mr Li."
+        ],
+        [
+         "result, help",
+         "*thanks to, as a result of*",
+         "*Thanks to* you, we won."
+        ],
+        [
+         "source",
+         "*according to*",
+         "*According to* the report, …"
+        ]
+       ],
+       "x_ru": [
+        [
+         "причина",
+         "*because of, due to, owing to*",
+         "The match was cancelled *due to* rain."
+        ],
+        [
+         "контраст",
+         "*in spite of*",
+         "We went out *in spite of* the cold."
+        ],
+        [
+         "добавление",
+         "*in addition to, as well as, apart from*",
+         "*In addition to* English, she speaks Thai."
+        ],
+        [
+         "тема",
+         "*with regard to, in terms of*",
+         "*With regard to* your letter, …"
+        ],
+        [
+         "вместо, от имени",
+         "*instead of, on behalf of*",
+         "I'm calling *on behalf of* Mr Li."
+        ],
+        [
+         "результат, помощь",
+         "*thanks to, as a result of*",
+         "*Thanks to* you, we won."
+        ],
+        [
+         "источник",
+         "*according to*",
+         "*According to* the report, …"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "What comes after them?",
+     "h_ru": "Что стоит после них?",
+     "b": [
+      {
+       "t": "p",
+       "x": "They are prepositions, so use a *noun* or *-ing*, never a full sentence: *in spite of the rain, in spite of being tired* (not *in spite of it was raining*).",
+       "x_ru": "Это предлоги, поэтому после них *существительное* или *-ing*, а не целое предложение: *in spite of the rain, in spite of being tired* (не *in spite of it was raining*)."
+      }
+     ]
+    },
+    {
+     "h": "Useful differences",
+     "h_ru": "Полезные различия",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*Thanks to* is positive; *due to* is neutral.",
+        "*According to* is for other people, not for you: *In my opinion*, not *according to me*.",
+        "*Apart from* = «кроме»: *Everyone came apart from Dan.*"
+       ],
+       "x_ru": [
+        "*Thanks to* — о хорошем («благодаря»); *due to* — нейтрально.",
+        "*According to* — о других источниках, не о себе: *In my opinion*, а не *according to me*.",
+        "*Apart from* = «кроме»: *Everyone came apart from Dan.*"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Don't lose the small words: *in spite of*, *in addition to*, *with regard to*.",
+       "x_ru": "Не теряйте маленькие слова: *in spite of*, *in addition to*, *with regard to*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*According to* the news, the airport is closed *due to* snow.",
+        "*Instead of* flying, we took a night train.",
+        "*Thanks to* a kind conductor, we got two beds."
+       ],
+       "tr": [
+        "По сообщениям новостей, аэропорт закрыт из-за снега.",
+        "Вместо самолёта мы поехали ночным поездом.",
+        "Благодаря доброму проводнику нам досталось два спальных места."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "In spite the rain, we went out.",
+         "In spite of the rain, we went out.",
+         "*in spite of*.",
+         "*in spite of*."
+        ],
+        [
+         "According to me, it's wrong.",
+         "In my opinion, it's wrong.",
+         "Your view → *in my opinion*.",
+         "Ваше мнение → *in my opinion*."
+        ],
+        [
+         "Due to it was late, we left.",
+         "Due to the late hour, we left.",
+         "*due to* + noun.",
+         "*due to* + существительное."
+        ],
+        [
+         "In addition of French, he knows Arabic.",
+         "In addition to French, he knows Arabic.",
+         "*in addition to*.",
+         "*in addition to*."
+        ],
+        [
+         "Instead to complain, help us.",
+         "Instead of complaining, help us.",
+         "*instead of* + *-ing*.",
+         "*instead of* + *-ing*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Phrase + noun or *-ing*.",
+        "*in spite of, in addition to, with regard to, on behalf of*.",
+        "*thanks to* = good; *due to* = neutral.",
+        "*According to* + a source, not *me*."
+       ],
+       "x_ru": [
+        "Выражение + существительное или *-ing*.",
+        "*in spite of, in addition to, with regard to, on behalf of*.",
+        "*thanks to* = хорошее; *due to* = нейтрально.",
+        "*According to* + источник, а не *me*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-complex-p1",
+     "title": "Practice 1: Build the phrase",
+     "title_ru": "Практика 1: Соберите выражение",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "We enjoyed the walk in spite ___ the wind.",
+       "answers": [
+        "of"
+       ],
+       "explain": "*in spite of*.",
+       "explain_ru": "*in spite of*."
+      },
+      {
+       "t": "typed",
+       "q": "According ___ the map, there's a lake here.",
+       "answers": [
+        "to"
+       ],
+       "explain": "*according to*.",
+       "explain_ru": "*according to*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm writing on behalf ___ the whole class.",
+       "answers": [
+        "of"
+       ],
+       "explain": "*on behalf of*.",
+       "explain_ru": "*on behalf of*."
+      },
+      {
+       "t": "choice",
+       "q": "___ his help, I found the way.",
+       "options": [
+        "Instead to",
+        "Apart",
+        "In spite",
+        "Thanks to"
+       ],
+       "answer": 3,
+       "explain": "A good result → *thanks to*.",
+       "explain_ru": "Хороший результат → *thanks to*."
+      },
+      {
+       "t": "choice",
+       "q": "Nobody was late ___ me. I overslept!",
+       "options": [
+        "due to",
+        "according to",
+        "on behalf of",
+        "apart from"
+       ],
+       "answer": 3,
+       "explain": "«Кроме» = *apart from*.",
+       "explain_ru": "«Кроме» = *apart from*."
+      },
+      {
+       "t": "choice",
+       "q": "In addition to ___ the piano, she sings.",
+       "options": [
+        "plays",
+        "playing",
+        "play",
+        "played"
+       ],
+       "answer": 1,
+       "explain": "Preposition + *-ing*.",
+       "explain_ru": "Предлог + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "The road is closed ___ an accident.",
+       "options": [
+        "thanks to",
+        "instead of",
+        "due to",
+        "according to"
+       ],
+       "answer": 2,
+       "explain": "Neutral reason.",
+       "explain_ru": "Нейтральная причина."
+      },
+      {
+       "t": "order",
+       "answer": "The flight was delayed because of thick fog.",
+       "explain": "*because of* + noun.",
+       "explain_ru": "*because of* + существительное."
+      }
+     ]
+    },
+    {
+     "id": "prep-complex-p2",
+     "title": "Practice 2: Formal style",
+     "title_ru": "Практика 2: Формальный стиль",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, пропуски, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which phrase would you find in a business letter?",
+       "options": [
+        "Hey, about your stuff",
+        "With regard to your order",
+        "As for that thing",
+        "You know, your order"
+       ],
+       "answer": 1,
+       "explain": "Formal → *with regard to*.",
+       "explain_ru": "Формально → *with regard to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: According to me, this is the best solution.",
+       "answers": [
+        "In my opinion, this is the best solution.",
+        "I think this is the best solution.",
+        "In my view, this is the best solution."
+       ],
+       "explain": "Your view → *in my opinion*.",
+       "explain_ru": "Ваше мнение → *in my opinion*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: In spite of he was ill, he went to work.",
+       "answers": [
+        "In spite of being ill, he went to work.",
+        "In spite of his illness, he went to work.",
+        "Although he was ill, he went to work."
+       ],
+       "explain": "*in spite of* + *-ing*.",
+       "explain_ru": "*in spite of* + *-ing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the news report. Use thanks to, due to, according to or instead of.\n___ the police, a fire started in the old theatre last night ___ an electrical fault. ___ a brave guard, nobody was hurt. The play will now take place in the park ___ the theatre.",
+       "a": [
+        "According to",
+        "due to",
+        "Thanks to",
+        "instead of"
+       ],
+       "explain": "Source, reason, good result, replacement.",
+       "explain_ru": "Источник, причина, хороший результат, замена."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"because of\": We stayed at home because it was cold. → We stayed at home ___ the cold.",
+       "answers": [
+        "because of"
+       ],
+       "explain": "*because of* + noun.",
+       "explain_ru": "*because of* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Благодаря тебе я сдал экзамен.»",
+       "answers": [
+        "Thanks to you, I passed the exam.",
+        "Thanks to you, I've passed the exam.",
+        "I passed the exam thanks to you.",
+        "Thanks to you, I passed my exam.",
+        "Thanks to you, I have passed the exam."
+       ],
+       "ai": true,
+       "explain": "*thanks to*.",
+       "explain_ru": "*thanks to*."
+      },
+      {
+       "t": "write",
+       "q": "Write a short formal letter (5–6 sentences) to a hotel about a problem. Use at least four of these: with regard to, due to, in spite of, in addition to, instead of, on behalf of.",
+       "model": "Dear Sir or Madam, I am writing with regard to our stay last weekend. In spite of our booking, there was no room for us. Instead of a room with a sea view, we got a dark one near the lift. In addition to this, the shower didn't work. On behalf of my family, I would like to ask for some money back.",
+       "explain": "Check: phrase + noun or *-ing*.",
+       "explain_ru": "Проверьте: выражение + существительное или *-ing*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ the high price, all the tickets were sold.",
+      "options": [
+       "In spite of",
+       "Apart",
+       "Thanks to",
+       "In spite"
+      ],
+      "answer": 0,
+      "explain": "Contrast.",
+      "explain_ru": "Контраст."
+     },
+     {
+      "t": "choice",
+      "q": "___ scientists, sleep improves memory.",
+      "options": [
+       "According to",
+       "In terms",
+       "According",
+       "In my opinion"
+      ],
+      "answer": 0,
+      "explain": "A source.",
+      "explain_ru": "Источник."
+     },
+     {
+      "t": "choice",
+      "q": "I'd like to thank you ___ my parents.",
+      "options": [
+       "apart from",
+       "on behalf of",
+       "instead",
+       "due to"
+      ],
+      "answer": 1,
+      "explain": "«От имени».",
+      "explain_ru": "«От имени»."
+     },
+     {
+      "t": "choice",
+      "q": "Instead of ___ the lift, use the stairs.",
+      "options": [
+       "taking",
+       "take",
+       "took",
+       "to take"
+      ],
+      "answer": 0,
+      "explain": "*instead of* + *-ing*.",
+      "explain_ru": "*instead of* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "In addition ___ his job, he studies at night.",
+      "answers": [
+       "to"
+      ],
+      "explain": "*in addition to*.",
+      "explain_ru": "*in addition to*."
+     },
+     {
+      "t": "typed",
+      "q": "The company closed as a result ___ the crisis.",
+      "answers": [
+       "of"
+      ],
+      "explain": "*as a result of*.",
+      "explain_ru": "*as a result of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The game was stopped due the storm.",
+      "answers": [
+       "The game was stopped due to the storm."
+      ],
+      "explain": "*due to*.",
+      "explain_ru": "*due to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: In spite of feel tired, she smiled.",
+      "answers": [
+       "In spite of feeling tired, she smiled."
+      ],
+      "explain": "*in spite of* + *-ing*.",
+      "explain_ru": "*in spite of* + *-ing*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-advanced",
+   "title": "Advanced Preposition Usage",
+   "title_ru": "Сложные случаи с предлогами",
+   "desc": "Subtle differences, fixed expressions and formal choices.",
+   "desc_ru": "Тонкие различия, устойчивые выражения и формальный выбор.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "Small word, big difference",
+     "h_ru": "Маленькое слово, большая разница",
+     "b": [
+      {
+       "t": "p",
+       "x": "Sometimes two prepositions are both correct, but the *meaning* changes.",
+       "x_ru": "Иногда возможны два предлога, но *смысл* разный."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Значение"
+       ],
+       "x": [
+        [
+         "*in time*",
+         "early enough"
+        ],
+        [
+         "*on time*",
+         "at the exact planned time"
+        ],
+        [
+         "*in the end*",
+         "finally"
+        ],
+        [
+         "*at the end*",
+         "in the last part of something"
+        ],
+        [
+         "throw *to* somebody",
+         "he can catch it"
+        ],
+        [
+         "throw *at* somebody",
+         "to hit him"
+        ],
+        [
+         "shout *to* somebody",
+         "he is far away"
+        ],
+        [
+         "shout *at* somebody",
+         "you are angry"
+        ],
+        [
+         "made *of* wood",
+         "you can see the material"
+        ],
+        [
+         "made *from* grapes",
+         "the material has changed"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*in time*",
+         "вовремя, успеть"
+        ],
+        [
+         "*on time*",
+         "точно по расписанию"
+        ],
+        [
+         "*in the end*",
+         "в конце концов"
+        ],
+        [
+         "*at the end*",
+         "в конце чего-то"
+        ],
+        [
+         "throw *to* somebody",
+         "бросить кому-то"
+        ],
+        [
+         "throw *at* somebody",
+         "бросить в кого-то"
+        ],
+        [
+         "shout *to* somebody",
+         "крикнуть, потому что далеко"
+        ],
+        [
+         "shout *at* somebody",
+         "накричать"
+        ],
+        [
+         "made *of* wood",
+         "материал виден"
+        ],
+        [
+         "made *from* grapes",
+         "материал изменился"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Formal prepositions",
+     "h_ru": "Формальные предлоги",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Everyday",
+        "Formal"
+       ],
+       "head_ru": [
+        "Обычно",
+        "Формально"
+       ],
+       "x": [
+        [
+         "about",
+         "*concerning, regarding*"
+        ],
+        [
+         "before",
+         "*prior to*"
+        ],
+        [
+         "after",
+         "*following, subsequent to*"
+        ],
+        [
+         "except",
+         "*with the exception of*"
+        ],
+        [
+         "during",
+         "*in the course of*"
+        ],
+        [
+         "under (a rule)",
+         "*in accordance with*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "about",
+         "*concerning, regarding*"
+        ],
+        [
+         "before",
+         "*prior to*"
+        ],
+        [
+         "after",
+         "*following, subsequent to*"
+        ],
+        [
+         "except",
+         "*with the exception of*"
+        ],
+        [
+         "during",
+         "*in the course of*"
+        ],
+        [
+         "under (a rule)",
+         "*in accordance with*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Fixed expressions",
+     "h_ru": "Устойчивые выражения",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "beyond doubt",
+        "within reach",
+        "under pressure",
+        "out of the question",
+        "at stake",
+        "in favour of",
+        "on the verge of",
+        "at odds with"
+       ],
+       "tr": [
+        "вне сомнений",
+        "в пределах досягаемости",
+        "под давлением",
+        "исключено",
+        "на кону",
+        "в пользу",
+        "на грани",
+        "в разногласии с"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Preposition at the end",
+     "h_ru": "Предлог в конце",
+     "b": [
+      {
+       "t": "p",
+       "x": "In normal English a preposition can end the sentence: *Who are you waiting for? It's nothing to worry about.* In very formal English it moves: *To whom are you referring?*",
+       "x_ru": "В обычном английском предлог может стоять в конце: *Who are you waiting for? It's nothing to worry about.* В очень формальном он сдвигается: *To whom are you referring?*"
+      },
+      {
+       "t": "note",
+       "x": "Never drop it: *a chair to sit on* (not *a chair to sit*), *somebody to talk to*.",
+       "x_ru": "Не теряйте его: *a chair to sit on* (не *a chair to sit*), *somebody to talk to*."
+      }
+     ]
+    },
+    {
+     "h": "In a short text",
+     "h_ru": "В коротком тексте",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The company was *on the verge of* closing.",
+        "*Following* long talks, the owners voted *in favour of* a new plan.",
+        "*In the end*, all the jobs were saved *in time*."
+       ],
+       "tr": [
+        "Компания была на грани закрытия.",
+        "После долгих переговоров владельцы проголосовали за новый план.",
+        "В конце концов все рабочие места успели сохранить."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "We were late, but at the end we found the house.",
+         "We were late, but in the end we found the house.",
+         "Finally → *in the end*.",
+         "В итоге → *in the end*."
+        ],
+        [
+         "Cheese is made of milk.",
+         "Cheese is made from milk.",
+         "The material has changed.",
+         "Материал изменился."
+        ],
+        [
+         "I need a pen to write.",
+         "I need a pen to write with.",
+         "Keep the preposition.",
+         "Сохраняем предлог."
+        ],
+        [
+         "She voted in favour for the law.",
+         "She voted in favour of the law.",
+         "*in favour of*.",
+         "*in favour of*."
+        ],
+        [
+         "Prior the meeting, read this.",
+         "Prior to the meeting, read this.",
+         "*prior to*.",
+         "*prior to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*in time / on time; in the end / at the end*.",
+        "*at* with aggression: *shout at, throw at*.",
+        "*made of* (visible), *made from* (changed).",
+        "Formal: *prior to, following, regarding*."
+       ],
+       "x_ru": [
+        "*in time / on time; in the end / at the end*.",
+        "*at* с агрессией: *shout at, throw at*.",
+        "*made of* (видно), *made from* (изменилось).",
+        "Формально: *prior to, following, regarding*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "prep-advanced-p1",
+     "title": "Practice 1: Subtle differences",
+     "title_ru": "Практика 1: Тонкие различия",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "The ambulance arrived just ___ to save him.",
+       "options": [
+        "in time",
+        "at time",
+        "on time",
+        "by time"
+       ],
+       "answer": 0,
+       "explain": "Early enough → *in time*.",
+       "explain_ru": "Успели → *in time*."
+      },
+      {
+       "t": "choice",
+       "q": "Japanese trains always leave ___ : at 9.00 exactly.",
+       "options": [
+        "in time",
+        "on time",
+        "in the time",
+        "at the time"
+       ],
+       "answer": 1,
+       "explain": "By the timetable → *on time*.",
+       "explain_ru": "По расписанию → *on time*."
+      },
+      {
+       "t": "choice",
+       "q": "Paper is made ___ wood.",
+       "options": [
+        "of",
+        "out",
+        "by",
+        "from"
+       ],
+       "answer": 3,
+       "explain": "The material has changed.",
+       "explain_ru": "Материал изменился."
+      },
+      {
+       "t": "choice",
+       "q": "This ring is made ___ gold.",
+       "options": [
+        "of",
+        "by",
+        "from",
+        "in"
+       ],
+       "answer": 0,
+       "explain": "You can see the material.",
+       "explain_ru": "Материал виден."
+      },
+      {
+       "t": "choice",
+       "q": "He was so angry that he threw a shoe ___ the TV.",
+       "options": [
+        "to",
+        "in to",
+        "at",
+        "for"
+       ],
+       "answer": 2,
+       "explain": "To hit it → *at*.",
+       "explain_ru": "Чтобы попасть → *at*."
+      },
+      {
+       "t": "typed",
+       "q": "We argued for hours, but ___ the end we agreed. (= finally)",
+       "answers": [
+        "in"
+       ],
+       "explain": "*in the end*.",
+       "explain_ru": "*in the end*."
+      },
+      {
+       "t": "typed",
+       "q": "I've got nobody to play ___ . (= we play together)",
+       "answers": [
+        "with"
+       ],
+       "explain": "Keep the preposition.",
+       "explain_ru": "Сохраняем предлог."
+      }
+     ]
+    },
+    {
+     "id": "prep-advanced-p2",
+     "title": "Practice 2: Formal choices",
+     "title_ru": "Практика 2: Формальный выбор",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Choose the formal word for \"before\": ___",
+       "options": [
+        "prior to",
+        "with the exception of",
+        "concerning",
+        "following"
+       ],
+       "answer": 0,
+       "explain": "*prior to* = before.",
+       "explain_ru": "*prior to* = before."
+      },
+      {
+       "t": "choice",
+       "q": "\"A new school is out of the question this year.\" It means that ___ .",
+       "options": [
+        "it is a difficult question",
+        "nobody asked about it",
+        "it is certain",
+        "it is impossible"
+       ],
+       "answer": 3,
+       "explain": "*out of the question* = impossible.",
+       "explain_ru": "*out of the question* = исключено."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Most teachers are in favour to the change.",
+       "answers": [
+        "Most teachers are in favour of the change."
+       ],
+       "explain": "*in favour of*.",
+       "explain_ru": "*in favour of*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She is looking for a flat to live.",
+       "answers": [
+        "She is looking for a flat to live in.",
+        "She's looking for a flat to live in."
+       ],
+       "explain": "*a flat to live in*.",
+       "explain_ru": "*a flat to live in*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the formal announcement.\n___ accordance with the new rules, all visitors must register prior ___ entering the building. All rooms, ___ the exception of the library, will be closed ___ the end of the day.",
+       "a": [
+        "In",
+        "to",
+        "with",
+        "at"
+       ],
+       "explain": "*in accordance with, prior to, with the exception of, at the end of*.",
+       "explain_ru": "*in accordance with, prior to, with the exception of, at the end of*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Не кричи на меня!»",
+       "answers": [
+        "Don't shout at me!",
+        "Don't yell at me!",
+        "Do not shout at me!",
+        "Stop shouting at me!"
+       ],
+       "ai": true,
+       "explain": "Angry → *shout at*.",
+       "explain_ru": "Сердито → *shout at*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «В конце концов мы нашли решение.»",
+       "answers": [
+        "In the end, we found a solution.",
+        "In the end we found the solution.",
+        "In the end, we found the answer.",
+        "We found a solution in the end.",
+        "Eventually, we found a solution.",
+        "Finally, we found a solution."
+       ],
+       "ai": true,
+       "explain": "Finally → *in the end*.",
+       "explain_ru": "В итоге → *in the end*."
+      },
+      {
+       "t": "write",
+       "q": "Write 5–6 sentences for a news report about a meeting or an election in your town. Use at least four of these: following, regarding, in favour of, with the exception of, under pressure, in the end, on time.",
+       "model": "The meeting regarding the old park started on time. The mayor was under pressure from both sides. Most people, with the exception of a few shop owners, wanted to keep the trees. Following a two-hour discussion, the council voted. In the end, twelve members were in favour of saving the park.",
+       "explain": "Check the small words.",
+       "explain_ru": "Проверьте маленькие слова."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Wine is made ___ grapes.",
+      "options": [
+       "from",
+       "with of",
+       "by",
+       "of"
+      ],
+      "answer": 0,
+      "explain": "Changed → *from*.",
+      "explain_ru": "Изменилось → *from*."
+     },
+     {
+      "t": "choice",
+      "q": "There's a surprise ___ the end of the film.",
+      "options": [
+       "at",
+       "on",
+       "by",
+       "in"
+      ],
+      "answer": 0,
+      "explain": "The last part → *at the end of*.",
+      "explain_ru": "Последняя часть → *at the end of*."
+     },
+     {
+      "t": "choice",
+      "q": "The students work well ___ pressure.",
+      "options": [
+       "at",
+       "below",
+       "under",
+       "on"
+      ],
+      "answer": 2,
+      "explain": "*under pressure*.",
+      "explain_ru": "*under pressure*."
+     },
+     {
+      "t": "choice",
+      "q": "She shouted ___ me from the other side of the river. I waved back.",
+      "options": [
+       "for",
+       "on",
+       "with",
+       "to"
+      ],
+      "answer": 3,
+      "explain": "Far away → *shout to*.",
+      "explain_ru": "Далеко → *shout to*."
+     },
+     {
+      "t": "typed",
+      "q": "Hundreds of jobs are ___ stake.",
+      "answers": [
+       "at"
+      ],
+      "explain": "*at stake*.",
+      "explain_ru": "*at stake*."
+     },
+     {
+      "t": "typed",
+      "q": "There's nothing to be afraid ___ .",
+      "answers": [
+       "of"
+      ],
+      "explain": "*afraid of*.",
+      "explain_ru": "*afraid of*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Following to the storm, the school was closed.",
+      "answers": [
+       "Following the storm, the school was closed."
+      ],
+      "explain": "*following* without *to*.",
+      "explain_ru": "*following* без *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We need a box to put these toys.",
+      "answers": [
+       "We need a box to put these toys in."
+      ],
+      "explain": "*to put … in*.",
+      "explain_ru": "*to put … in*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "prepositions-test-1",
+   "kind": "test",
+   "title": "Test 1: Place, Time and Movement",
+   "title_ru": "Тест 1: место, время и движение",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "prep-place",
+    "prep-time",
+    "prep-movement"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "I usually read ___ the train.",
+     "options": [
+      "at",
+      "on",
+      "to",
+      "into"
+     ],
+     "answer": 1,
+     "explain": "*on the train*.",
+     "explain_ru": "*on the train*."
+    },
+    {
+     "t": "choice",
+     "q": "He was born ___ a cold night in December.",
+     "options": [
+      "at",
+      "on",
+      "during of",
+      "in"
+     ],
+     "answer": 1,
+     "explain": "A particular night → *on*.",
+     "explain_ru": "Конкретная ночь → *on*."
+    },
+    {
+     "t": "choice",
+     "q": "The plane flew ___ the clouds.",
+     "options": [
+      "onto",
+      "at",
+      "among to",
+      "above"
+     ],
+     "answer": 3,
+     "explain": "Higher than → *above*.",
+     "explain_ru": "Выше → *above*."
+    },
+    {
+     "t": "choice",
+     "q": "A cat ran ___ the road in front of our car.",
+     "options": [
+      "into of",
+      "across",
+      "through",
+      "along to"
+     ],
+     "answer": 1,
+     "explain": "The other side.",
+     "explain_ru": "Другая сторона."
+    },
+    {
+     "t": "choice",
+     "q": "There's a letter for you ___ the door.",
+     "options": [
+      "through to",
+      "behind",
+      "among",
+      "between"
+     ],
+     "answer": 1,
+     "explain": "The only possible place here.",
+     "explain_ru": "Единственный возможный вариант."
+    },
+    {
+     "t": "typed",
+     "q": "I'll finish the painting ___ two weeks. (= через две недели)",
+     "answers": [
+      "in"
+     ],
+     "explain": "«Через» = *in*.",
+     "explain_ru": "«Через» = *in*."
+    },
+    {
+     "t": "typed",
+     "q": "We didn't talk ___ the film. (during / while)",
+     "answers": [
+      "during"
+     ],
+     "explain": "*during* + noun.",
+     "explain_ru": "*during* + существительное."
+    },
+    {
+     "t": "typed",
+     "q": "Dad isn't ___ work today. (in / on / at)",
+     "answers": [
+      "at"
+     ],
+     "explain": "*at work*.",
+     "explain_ru": "*at work*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: There are two people on this photo.",
+     "answers": [
+      "There are two people in this photo."
+     ],
+     "explain": "*in the photo*.",
+     "explain_ru": "*in the photo*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We arrived to the hotel at midnight.",
+     "answers": [
+      "We arrived at the hotel at midnight.",
+      "We got to the hotel at midnight."
+     ],
+     "explain": "*arrive at*.",
+     "explain_ru": "*arrive at*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nMy cousin lives ___ a small village ___ the mountains. ___ winter nobody can drive there, so she stays ___ home and paints. Last February I walked ___ her house ___ the snow! It took me five hours.",
+     "a": [
+      "in",
+      "in",
+      "In",
+      "at",
+      "to",
+      [
+       "through",
+       "in"
+      ]
+     ],
+     "explain": "Place, season, *at home*, direction.",
+     "explain_ru": "Место, сезон, *at home*, направление."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Встретимся у кинотеатра в семь.»",
+     "answers": [
+      "Let's meet at the cinema at seven.",
+      "Let's meet at the cinema at seven o'clock.",
+      "Let's meet at seven at the cinema.",
+      "Let's meet near the cinema at seven.",
+      "Let's meet outside the cinema at seven.",
+      "We'll meet at the cinema at seven.",
+      "Let's meet by the cinema at seven."
+     ],
+     "ai": true,
+     "explain": "*at the cinema at seven*.",
+     "explain_ru": "*at the cinema at seven*."
+    }
+   ]
+  },
+  {
+   "id": "prepositions-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Prepositions So Far",
+   "title_ru": "Промежуточный экзамен: предлоги, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "prep-place",
+    "prep-time",
+    "prep-movement",
+    "prep-adjectives",
+    "prep-verbs",
+    "prep-nouns"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "The train leaves ___ platform six ___ noon.",
+     "options": [
+      "of / at",
+      "at / on",
+      "from / at",
+      "on / in"
+     ],
+     "answer": 2,
+     "explain": "*from platform six at noon*.",
+     "explain_ru": "*from platform six at noon*."
+    },
+    {
+     "t": "choice",
+     "q": "We sat ___ two very tall men and couldn't see the stage. They were right before us!",
+     "options": [
+      "opposite to",
+      "in front of",
+      "above",
+      "behind"
+     ],
+     "answer": 3,
+     "explain": "They were in front, we were behind.",
+     "explain_ru": "Они впереди, мы позади."
+    },
+    {
+     "t": "choice",
+     "q": "It's too hot here ___ August.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "by"
+     ],
+     "answer": 0,
+     "explain": "A month → *in*.",
+     "explain_ru": "Месяц → *in*."
+    },
+    {
+     "t": "choice",
+     "q": "The boat went ___ the bridge.",
+     "options": [
+      "among",
+      "off",
+      "into",
+      "under"
+     ],
+     "answer": 3,
+     "explain": "Boats go below bridges.",
+     "explain_ru": "Лодки проходят под мостами."
+    },
+    {
+     "t": "choice",
+     "q": "He's always been jealous ___ his brother.",
+     "options": [
+      "to",
+      "for",
+      "with",
+      "of"
+     ],
+     "answer": 3,
+     "explain": "*jealous of*.",
+     "explain_ru": "*jealous of*."
+    },
+    {
+     "t": "choice",
+     "q": "You can rely ___ me.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "to"
+     ],
+     "answer": 1,
+     "explain": "*rely on*.",
+     "explain_ru": "*rely on*."
+    },
+    {
+     "t": "choice",
+     "q": "What's the key ___ success?",
+     "options": [
+      "of",
+      "for",
+      "to",
+      "at"
+     ],
+     "answer": 2,
+     "explain": "*key to*.",
+     "explain_ru": "*key to*."
+    },
+    {
+     "t": "choice",
+     "q": "Did you break it ___ purpose?",
+     "options": [
+      "with",
+      "in",
+      "on",
+      "by"
+     ],
+     "answer": 2,
+     "explain": "*on purpose*.",
+     "explain_ru": "*on purpose*."
+    },
+    {
+     "t": "typed",
+     "q": "I took part ___ the race and came last.",
+     "answers": [
+      "in"
+     ],
+     "explain": "*take part in*.",
+     "explain_ru": "*take part in*."
+    },
+    {
+     "t": "typed",
+     "q": "The film starts ___ half past eight.",
+     "answers": [
+      "at"
+     ],
+     "explain": "Exact time → *at*.",
+     "explain_ru": "Точное время → *at*."
+    },
+    {
+     "t": "typed",
+     "q": "Get ___ the bus at the next stop. This is where the museum is!",
+     "answers": [
+      "off"
+     ],
+     "explain": "*get off* a bus.",
+     "explain_ru": "*get off* a bus."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We went at Italy in June.",
+     "answers": [
+      "We went to Italy in June."
+     ],
+     "explain": "Direction → *to*.",
+     "explain_ru": "Направление → *to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I'm looking for my little brother today because my parents are at work. (caring)",
+     "answers": [
+      "I'm looking after my little brother today because my parents are at work.",
+      "I am looking after my little brother today because my parents are at work."
+     ],
+     "explain": "*look after*.",
+     "explain_ru": "*look after*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: They discussed about the new rules.",
+     "answers": [
+      "They discussed the new rules.",
+      "They talked about the new rules."
+     ],
+     "explain": "*discuss* without a preposition.",
+     "explain_ru": "*discuss* без предлога."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nOur neighbour Mr Finn is very different ___ other people. He sleeps ___ day and works ___ night. He's crazy ___ stars! He has a telescope ___ his roof, and once he waited ___ a comet for ten hours.",
+     "a": [
+      "from",
+      [
+       "by",
+       "in the",
+       "during the"
+      ],
+      "at",
+      "about",
+      "on",
+      "for"
+     ],
+     "explain": "*different from, by day, at night, crazy about, on the roof, wait for*.",
+     "explain_ru": "*different from, by day, at night, crazy about, on the roof, wait for*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Спасибо за твоё письмо. Я думаю о тебе.»",
+     "answers": [
+      "Thank you for your letter. I'm thinking about you.",
+      "Thank you for your letter. I am thinking about you.",
+      "Thanks for your letter. I'm thinking about you.",
+      "Thank you for your letter. I'm thinking of you.",
+      "Thanks for your letter. I'm thinking of you.",
+      "Thank you for your letter. I think about you."
+     ],
+     "ai": true,
+     "explain": "*thank for, think about*.",
+     "explain_ru": "*thank for, think about*."
+    }
+   ]
+  },
+  {
+   "id": "prepositions-final",
+   "kind": "final",
+   "title": "Final Exam: Prepositions",
+   "title_ru": "Итоговый экзамен: предлоги",
+   "desc": "24 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (24) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after all 8 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (8). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "I left my gloves ___ the bus.",
+     "options": [
+      "to",
+      "on",
+      "into",
+      "at"
+     ],
+     "answer": 1,
+     "explain": "*on the bus*.",
+     "explain_ru": "*on the bus*."
+    },
+    {
+     "t": "choice",
+     "q": "Shops here close ___ Sundays.",
+     "options": [
+      "on",
+      "in",
+      "by",
+      "at"
+     ],
+     "answer": 0,
+     "explain": "A day → *on*.",
+     "explain_ru": "День → *on*."
+    },
+    {
+     "t": "choice",
+     "q": "She walked ___ the room and sat down by the fire. She had been in the garden.",
+     "options": [
+      "out of",
+      "into",
+      "through of",
+      "onto"
+     ],
+     "answer": 1,
+     "explain": "Inside → *into*.",
+     "explain_ru": "Внутрь → *into*."
+    },
+    {
+     "t": "choice",
+     "q": "They ran ___ the field to the other side.",
+     "options": [
+      "onto",
+      "above",
+      "across",
+      "into"
+     ],
+     "answer": 2,
+     "explain": "The other side.",
+     "explain_ru": "Другая сторона."
+    },
+    {
+     "t": "choice",
+     "q": "I'll be ready ___ ten minutes.",
+     "options": [
+      "in",
+      "on",
+      "after",
+      "since"
+     ],
+     "answer": 0,
+     "explain": "«Через» = *in*.",
+     "explain_ru": "«Через» = *in*."
+    },
+    {
+     "t": "choice",
+     "q": "My uncle is married ___ a pilot.",
+     "options": [
+      "for",
+      "with",
+      "on",
+      "to"
+     ],
+     "answer": 3,
+     "explain": "*married to*.",
+     "explain_ru": "*married to*."
+    },
+    {
+     "t": "choice",
+     "q": "The museum is well known ___ its dinosaurs.",
+     "options": [
+      "with",
+      "of",
+      "to",
+      "for"
+     ],
+     "answer": 3,
+     "explain": "*known for*.",
+     "explain_ru": "*known for*."
+    },
+    {
+     "t": "choice",
+     "q": "Nobody asked ___ your opinion!",
+     "options": [
+      "at",
+      "for",
+      "to",
+      "on"
+     ],
+     "answer": 1,
+     "explain": "*ask for*.",
+     "explain_ru": "*ask for*."
+    },
+    {
+     "t": "choice",
+     "q": "The new law had an effect ___ small shops.",
+     "options": [
+      "to",
+      "on",
+      "for",
+      "in"
+     ],
+     "answer": 1,
+     "explain": "*effect on*.",
+     "explain_ru": "*effect on*."
+    },
+    {
+     "t": "choice",
+     "q": "We had a great time ___ the terrible weather.",
+     "options": [
+      "due to",
+      "thanks to",
+      "in spite of",
+      "in spite"
+     ],
+     "answer": 2,
+     "explain": "Contrast.",
+     "explain_ru": "Контраст."
+    },
+    {
+     "t": "choice",
+     "q": "A holiday this year is out ___ the question.",
+     "options": [
+      "of",
+      "from",
+      "for",
+      "in"
+     ],
+     "answer": 0,
+     "explain": "*out of the question*.",
+     "explain_ru": "*out of the question*."
+    },
+    {
+     "t": "typed",
+     "q": "He's been good ___ maths since he was five.",
+     "answers": [
+      "at"
+     ],
+     "explain": "*good at*.",
+     "explain_ru": "*good at*."
+    },
+    {
+     "t": "typed",
+     "q": "My cat often sits ___ the TV and I can't see the screen! (three words)",
+     "answers": [
+      "in front of"
+     ],
+     "explain": "*in front of*.",
+     "explain_ru": "*in front of*."
+    },
+    {
+     "t": "typed",
+     "q": "You must hand in the essay ___ Monday at the latest.",
+     "answers": [
+      "by"
+     ],
+     "explain": "Not later than → *by*.",
+     "explain_ru": "Не позже → *by*."
+    },
+    {
+     "t": "typed",
+     "q": "I paid ten euros ___ this old lamp.",
+     "answers": [
+      "for"
+     ],
+     "explain": "*pay for*.",
+     "explain_ru": "*pay for*."
+    },
+    {
+     "t": "typed",
+     "q": "There is a huge difference ___ hearing and listening.",
+     "answers": [
+      "between"
+     ],
+     "explain": "*difference between*.",
+     "explain_ru": "*difference between*."
+    },
+    {
+     "t": "typed",
+     "q": "According ___ my doctor, I need more sun.",
+     "answers": [
+      "to"
+     ],
+     "explain": "*according to*.",
+     "explain_ru": "*according to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She reached to the top of the mountain.",
+     "answers": [
+      "She reached the top of the mountain.",
+      "She got to the top of the mountain."
+     ],
+     "explain": "*reach* without a preposition.",
+     "explain_ru": "*reach* без предлога."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: It depends of the traffic.",
+     "answers": [
+      "It depends on the traffic."
+     ],
+     "explain": "*depend on*.",
+     "explain_ru": "*depend on*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: See you in Tuesday morning.",
+     "answers": [
+      "See you on Tuesday morning."
+     ],
+     "explain": "A day → *on*.",
+     "explain_ru": "День → *on*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: What is the reason of this noise?",
+     "answers": [
+      "What is the reason for this noise?",
+      "What's the reason for this noise?"
+     ],
+     "explain": "*reason for*.",
+     "explain_ru": "*reason for*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nKarina works ___ a restaurant ___ the centre of Kazan. She starts ___ six ___ the morning, because the bread must be ready ___ eight. She's proud ___ her work, and she dreams ___ opening her own bakery. Her boss is worried ___ losing her!",
+     "a": [
+      [
+       "in",
+       "at"
+      ],
+      "in",
+      "at",
+      "in",
+      [
+       "by",
+       "at"
+      ],
+      "of",
+      [
+       "of",
+       "about"
+      ],
+      "about"
+     ],
+     "explain": "Place, time and word pairs.",
+     "explain_ru": "Место, время и пары слов."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Мы ждали автобус полчаса.»",
+     "answers": [
+      "We waited for the bus for half an hour.",
+      "We waited for a bus for half an hour.",
+      "We were waiting for the bus for half an hour.",
+      "We waited half an hour for the bus.",
+      "We waited for half an hour for the bus.",
+      "We waited for the bus for thirty minutes."
+     ],
+     "ai": true,
+     "explain": "*wait for* + *for half an hour*.",
+     "explain_ru": "*wait for* + *for half an hour*."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about a journey: when and where you went, how you moved, what you were interested in or worried about, and what happened in the end.",
+     "model": "In August I went to Georgia with my cousin. We arrived in Tbilisi at midnight on a Friday. The next day we walked across an old bridge and up a steep hill. I was interested in the churches, and my cousin was crazy about the food. In spite of the heat, we walked for hours. On the last day we nearly missed our plane due to a traffic jam. In the end, we got to the airport just in time!",
+     "explain": "Check: place, time, movement and word pairs.",
+     "explain_ru": "Проверьте: место, время, движение и пары слов."
+    }
+   ]
+  }
+ ]
+}

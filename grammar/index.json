@@ -941,6 +941,130 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "id": "prepositions",
+      "title": "Prepositions",
+      "title_ru": "Предлоги",
+      "desc": "In, on, at, to, into, and prepositions after adjectives, verbs and nouns.",
+      "desc_ru": "In, on, at, to, into и предлоги после прилагательных, глаголов и существительных.",
+      "icon": "target",
+      "file": "grammar/prepositions.json",
+      "lessons": [
+        {
+          "id": "prep-place",
+          "title": "Prepositions of Place",
+          "title_ru": "Предлоги места",
+          "level": "A1"
+        },
+        {
+          "id": "prep-time",
+          "title": "Prepositions of Time",
+          "title_ru": "Предлоги времени",
+          "level": "A1"
+        },
+        {
+          "id": "prep-movement",
+          "title": "Prepositions of Movement",
+          "title_ru": "Предлоги движения",
+          "level": "A1–A2"
+        },
+        {
+          "id": "prep-adjectives",
+          "title": "Prepositions After Adjectives",
+          "title_ru": "Предлоги после прилагательных",
+          "level": "A2–B1"
+        },
+        {
+          "id": "prep-verbs",
+          "title": "Prepositions After Verbs",
+          "title_ru": "Предлоги после глаголов",
+          "level": "B1"
+        },
+        {
+          "id": "prep-nouns",
+          "title": "Prepositions After Nouns",
+          "title_ru": "Предлоги после существительных",
+          "level": "B1–B2"
+        },
+        {
+          "id": "prep-complex",
+          "title": "Complex Prepositional Phrases",
+          "title_ru": "Сложные предложные выражения",
+          "level": "B2"
+        },
+        {
+          "id": "prep-advanced",
+          "title": "Advanced Preposition Usage",
+          "title_ru": "Сложные случаи с предлогами",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "id": "relative-clauses",
+      "title": "Relative and Participle Clauses",
+      "title_ru": "Относительные и причастные обороты",
+      "desc": "Who, which, that, whose, where, and participle clauses.",
+      "desc_ru": "Who, which, that, whose, where и причастные обороты.",
+      "icon": "link",
+      "file": "grammar/relative-clauses.json",
+      "lessons": [
+        {
+          "id": "rc-defining",
+          "title": "Defining Relative Clauses",
+          "title_ru": "Ограничительные придаточные",
+          "level": "A2"
+        },
+        {
+          "id": "rc-whose-where-when",
+          "title": "Whose, Where and When",
+          "title_ru": "Whose, where и when",
+          "level": "B1"
+        },
+        {
+          "id": "rc-object",
+          "title": "Object Relative Pronouns",
+          "title_ru": "Когда who, which и that можно убрать",
+          "level": "B1"
+        },
+        {
+          "id": "rc-non-defining",
+          "title": "Non-Defining Relative Clauses",
+          "title_ru": "Распространительные придаточные",
+          "level": "B1–B2"
+        },
+        {
+          "id": "rc-prepositions",
+          "title": "Prepositions in Relative Clauses",
+          "title_ru": "Предлоги в придаточных",
+          "level": "B2"
+        },
+        {
+          "id": "rc-reduced",
+          "title": "Reduced Relative Clauses",
+          "title_ru": "Сокращённые придаточные",
+          "level": "B2"
+        },
+        {
+          "id": "rc-participle",
+          "title": "Participle Clauses",
+          "title_ru": "Причастные и деепричастные обороты",
+          "level": "B2"
+        },
+        {
+          "id": "rc-perfect-participle",
+          "title": "Perfect Participle Clauses",
+          "title_ru": "Обороты с having done",
+          "level": "C1"
+        },
+        {
+          "id": "rc-absolute",
+          "title": "Absolute Clauses",
+          "title_ru": "Независимые причастные обороты",
+          "level": "C1"
+        }
+      ]
     }
   ]
 }
