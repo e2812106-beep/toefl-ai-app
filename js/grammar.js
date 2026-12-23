@@ -4,28 +4,23 @@
 // Loaded by index.html before the other js/ files. It uses the app's own helpers (app, go, swap, goBack, esc, mcard, rs, GEN, guard, GP, saveGP).
 // Content lives in JSON files: grammar/index.json (topics, lesson titles and levels, used by the library and the search)
 // and one file per big topic, for example grammar/present-tenses.json (lessons, practice, tests, midterms, final exam).
-const GRV = "15"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
+const GRV = "16"; // bump (and in index.html: js/grammar.js?v=) when a grammar file changes in a way that must show at once
 
 (function () {
   const css = `
-.gr-more button{padding:6px 12px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;background:var(--surface);border:1.5px solid var(--teal);color:var(--ink);cursor:pointer}.gr-more button:hover{background:color-mix(in srgb,var(--teal) 10%,var(--surface))}
-.gr-search{width:100%;padding:13px 18px;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;margin:6px 0 14px}
-.gr-search:focus-visible,.gr-pill:focus-visible,.gr-t:focus-visible,.gr-row:focus-visible,.gr-hit:focus-visible,.gr-tok:focus-visible,.gr-in:focus-visible,.gr-ta:focus-visible,.gr-step:focus-visible,.gr-lb:focus-visible,.gr-lo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.gr-fl{margin:0 0 12px}.gr-fl b{display:block;margin:0 0 8px;font-size:15px}
+.gr-lib{display:flex;flex-direction:column;gap:14px}.gr-lib .sh2{margin:0}.gr-lib .sh2 h2{font-size:20px;font-weight:800}.gr-lib .sh2 span{font-size:14px}
+.gr-gl{display:flex;flex-direction:column;gap:20px;margin-top:6px}.gr-gh{margin:0 0 10px;font:700 16px/1.3 var(--hf)}
+.lr.gr-tp{min-height:72px;padding:11px 14px 11px 12px}.gr-tp .tt{font-size:16px}
+.gr-wd{flex:none;width:58px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--g50);color:var(--g900);font:800 16px var(--hf)}.gr-wd.cur{background:var(--btn);color:var(--btn-ink)}
+.gr-tp .chev{fill:none;stroke-linecap:round;stroke-linejoin:round}.gr-tp .chev.ok{width:22px;height:22px;stroke:var(--g700);stroke-width:2.6}
+.lr.gr-hit{min-height:48px;padding:10px 14px 10px 84px;font-size:15px}
+.gr-t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gr-t3 .tl{min-height:0;padding:14px 12px;border-radius:16px;gap:8px}.gr-t3 .tl b{font:600 14px/1.3 Inter,system-ui,sans-serif}
+.gr-pill:focus-visible,.gr-row:focus-visible,.gr-tok:focus-visible,.gr-in:focus-visible,.gr-ta:focus-visible,.gr-step:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .gr-chips{display:flex;flex-wrap:wrap;gap:8px}
 .gr-pill{padding:7px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 .gr-pill.on{background:var(--dg);border-color:var(--dg);color:#fff}
 .gr-pill.st{cursor:default;padding:5px 12px;font-size:14px}
-.gr-cnt{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px;border-top:1px solid var(--line);padding-top:14px}
-.gr-tc{margin:0 0 12px}
-.gr-t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:14px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit;text-align:left;cursor:pointer}
-.gr-t:hover,.gr-row:hover,.gr-hit:hover{border-color:var(--teal)}
-.gr-th{display:flex;justify-content:space-between;align-items:center;width:100%;color:var(--dg)}
-.gr-n{font:600 13px Inter,system-ui,sans-serif;background:rgba(50,133,104,.14);border-radius:999px;padding:3px 10px;color:var(--ink)}
-.gr-tt{font:700 19px/1.2 Inter,system-ui,sans-serif}
-.gr-td{color:var(--muted);font-size:15px}
-.gr-pg{font-size:14px;color:var(--teal);font-weight:600}
-.gr-hit{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:6px 0 0;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.gr-row:hover{border-color:var(--teal)}
 .gr-lv{display:inline-block;padding:2px 9px;border-radius:999px;font:700 13px/1.5 Inter,system-ui,sans-serif;white-space:nowrap}
 .gr-a{background:#d9efe3;color:#12633f}.gr-b{background:#dbe8fb;color:#1f4f9a}.gr-c{background:#f3e6c8;color:#7a5a05}
 .gr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:15px}
@@ -69,12 +64,6 @@ const GRV = "15"; // bump (and in index.html: js/grammar.js?v=) when a grammar f
 .gr-warnbox{border:1.5px solid #e2a15f;background:#fdf1e4;color:#6b3a07;border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .gr-tr{display:block;font-size:14px;color:var(--muted);margin:2px 0 0}
 .gr-pill .gr-tr{display:inline;margin:0 0 0 6px;font-weight:500}
-.gr-lang{position:relative;flex:none}
-.gr-lb{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
-.gr-lb .mi{width:20px;height:20px}.gr-lb .gr-cv{width:16px;height:16px}
-.gr-lm{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:170px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px}
-.gr-lo{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.gr-lo:hover,.gr-lo.on{background:rgba(50,133,104,.12)}.gr-lo .gr-ck{width:20px;height:20px}
 .gr-cont{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 18px;padding:14px 16px;border:0;border-radius:14px;background:var(--dg);color:#fff;font:inherit;text-align:left;cursor:pointer}
 .gr-cont small{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}.gr-cont b{display:block;font-size:17px;line-height:1.3}.gr-cont span{flex:1}.gr-cont i{font-style:normal;font-size:24px}
 .gr-blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin:0 0 14px}
@@ -107,10 +96,7 @@ const GRV = "15"; // bump (and in index.html: js/grammar.js?v=) when a grammar f
   st.textContent = css;
   document.head.appendChild(st);
   document.body.insertAdjacentHTML("afterbegin",
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg>');
-  // close the language menu when the student clicks somewhere else or presses Escape
-  document.addEventListener("click", (e) => { const m = document.getElementById("grlm"); if (m && !m.hidden && !e.target.closest(".gr-lang")) grLangMenu(false); });
-  document.addEventListener("keydown", (e) => { const m = document.getElementById("grlm"); if (e.key === "Escape" && m && !m.hidden) { grLangMenu(false); document.getElementById("grlb").focus(); } });
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></symbol></svg>');
 })();
 
 // ----- small helpers -----
@@ -140,7 +126,7 @@ function grLvText(s) { const l = grLevels(s); return l.length > 1 ? l[0] + "\u20
 const grChip = (s) => { const t = grLvText(s); return t ? `<span class="gr-lv gr-${t[0].toLowerCase()}">${t}</span>` : ""; };
 const grCheck = '<svg class="mi gr-ck" aria-hidden="true"><use href="#i-check"/></svg>';
 
-// ----- language: English (the default) or Russian, chosen in Grammar library -----
+// ----- language: English (the default) or Russian, chosen on the Grammar tab -----
 // Saved on the device (localStorage "toefl_grlang") and synced to the cloud (box "gl" in js/account.js). In the JSON files a Russian text sits next to the English one,
 // with "_ru" added to the name (title_ru, x_ru, explain_ru...). If a Russian text is missing, the English one is shown.
 let GRLANG = "en"; try { if (localStorage.getItem("toefl_grlang") === "ru") GRLANG = "ru"; } catch (e) {}
@@ -151,16 +137,6 @@ function grPl(n, en1, enN, ru1, ru2, ru5) { // "1 lesson / 2 lessons", or the Ru
   if (!grRu()) return n + " " + (n === 1 ? en1 : enN);
   const a = n % 10, b = n % 100;
   return n + " " + (a === 1 && b !== 11 ? ru1 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ru2 : ru5);
-}
-function grLangMenu(open) {
-  const m = document.getElementById("grlm"), b = document.getElementById("grlb");
-  if (!m || !b) return;
-  m.hidden = !open; b.setAttribute("aria-expanded", open);
-  if (open) { const c = m.querySelector(".on") || m.querySelector(".gr-lo"); if (c) c.focus(); }
-}
-function grLangBtn() { // the language button and its drop-down menu
-  const L = [["en", "English"], ["ru", "Русский"]];
-  return `<div class="gr-lang"><button class="gr-lb" id="grlb" aria-haspopup="true" aria-expanded="false" aria-controls="grlm" aria-label="${grS("Language: English", "Язык: русский")}"><svg class="mi" aria-hidden="true"><use href="#i-globe"/></svg><span>${grS("EN", "RU")}</span><svg class="mi gr-cv" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="gr-lm" id="grlm" role="menu" hidden>${L.map(([k, t]) => `<button class="gr-lo${k === GRLANG ? " on" : ""}" role="menuitemradio" aria-checked="${k === GRLANG}" data-lang="${k}" lang="${k}"><span>${t}</span>${k === GRLANG ? grCheck : ""}</button>`).join("")}</div></div>`;
 }
 
 // ----- data -----

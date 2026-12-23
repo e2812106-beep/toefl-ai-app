@@ -174,6 +174,10 @@ function checkPacks() {
 function checkGrammar() {
   const f = "grammar/index.json", j = readJSON(f); if (!j) return;
   const lessonIds = new Map(); let n = 0;
+  // the groups on the Grammar tab: every topic in exactly one of them
+  const grouped = (j.groups || []).flatMap((g) => g.topics.map((x) => x[0]));
+  for (const id of grouped) if (!(j.topics || []).some((t) => t.id === id)) err(f, `groups: topic ${id} doesn't exist`);
+  for (const t of j.topics || []) { const k = grouped.filter((x) => x === t.id).length; if (k !== 1) err(f, `topic ${t.id} is in ${k} groups (it must be in one, see "groups")`); }
   for (const t of j.topics || []) {
     if (!has(t.file)) { err(f, `topic ${t.id}: no file`); continue; }
     const g = readJSON(t.file); if (!g) continue; n++;

@@ -357,7 +357,6 @@ body.xo main{padding-bottom:110px}
 .opt.sel>b:first-child{background:var(--g700);border-color:var(--g700);color:#fff}
 .q{font:700 18px/1.4 var(--hf)}
 [hidden]{display:none!important}
-.gr-more span{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .lr:disabled{cursor:default;opacity:.6}
 .hero .hk span{white-space:nowrap}
 .opt:has(>b:first-child){position:relative;padding-left:56px}.opt>b:first-child{position:absolute;left:14px;top:12px;margin:0}

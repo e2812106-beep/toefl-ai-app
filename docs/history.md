@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### New Grammar tab (2026-12-23)
+Eldar didn't like the look of the Grammar library page and wanted all the topics right on the Grammar tab, under the green Continue card. Claude drew three options ([the drawings](https://claude.ai/artifact/NNxpxxZDKy7M6SVHeneSk8)): A grouped list, B word tiles, C by level. Eldar chose A. The separate library page (`grLib`) and its level filter are gone; each row shows the topic's levels instead. The current topic's list of blocks moved off the tab: it is on the topic's own page.
+
 ### 14 new grammar topics (2026-12-23)
 Eldar sent a list of 14 topics with 129 mini-topics (Future Forms to Inversion and Emphasis) and asked for the same structure as before: a short lesson, practice and a mini-test, a test every 2–3 mini-topics, one midterm and a final per topic. Claude wrote everything in English and Russian and put it on the site two topics at a time (PRs 102–108). The older three topics were not changed. Number 7 was missing in the list; Claude read it as Word Order, which was already live. Each exercise was answered with its right answer in a browser before going live. That check also found an old bug, fixed at the same time: in some dialogues a gap was not scored correctly. The text sources and the tool that builds the JSON files are in the project's shared files, folder `grammar-build`, not in this repository.
 
