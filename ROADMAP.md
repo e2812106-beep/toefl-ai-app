@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **AI Training reads with the most natural free voices**._
+_Last updated: 2026-12-23, **Admin screen, part 1: the list of students**._
 
 ---
 
@@ -25,8 +25,8 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
-| **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy |
-| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-12; on 2026-12-22 the live code and `worker/worker.js` were the same. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
+| **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students. |
+| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-23. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
 
 ---
 
@@ -34,6 +34,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 
 | Item | What's needed | From whom |
 |---|---|---|
+| **Admin screen** (being built) | Eldar opens Profile → Admin screen and chooses the admin password. Claude builds the other parts: one student's page, AI use today, managing students (`docs/admin.md`). | Eldar (password), Claude (the rest) |
 | **Big testing round** (under way) | Eldar goes through [the testing list](https://claude.ai/artifact/LajbcMc7seprxAg6EM3zVB): 11 parts, on an Android phone and a laptop. It replaces separate phone checks after each feature. Claude already tested the rest on the live site on 2026-12-16 (the start of the list says what). Not covered: a real iPhone. | Eldar tests and reports; Claude fixes |
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
 | **Look at the 3 exam-only tests** (optional) | Claude wrote them and the voices are computer-made (Kokoro). Nobody else has solved them or listened to the recordings yet. Take a Full Exam and report anything that sounds wrong or has two right answers. | Eldar |
@@ -48,8 +49,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 
 ### ⭐ What to build next (Eldar decides which first)
 1. **More exam-only tests for the Full Exam.** There are 3. After those, a student gets saved exercises they haven't done. How to add one: `docs/tests.md`, *Full Exam*.
-2. **Teacher view.** The Worker already knows the students, with names, a daily AI limit and an admin flag. A page for Eldar could show who practised this week, test scores, and who is stuck.
-3. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
+2. **A "my mistakes" notebook.** It would collect wrong answers from all tests so students can redo them, and show weak areas such as "inference questions: 40%".
 
 ### Launch plan (Eldar, 2026-12-06)
 The big steps from now to selling the app, in this order:
@@ -151,6 +151,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **The academic word page keeps its small "Next word" link.**
 
 **App**
+- **Admin screen** (2026-12-23): only Eldar's account, plus a separate password checked by the Worker. It never shows the texts students write. Details in `docs/admin.md`.
 - **Daily streak** = save a word + finish Today's practice + finish an AI Training Reading task.
 - **One *Explanations* setting** (EN / RU) for Grammar and all AI explanations and feedback. Corrected texts and the "here:" meaning stay in English.
 - **Sync everything except *Appearance***, since a phone can be dark while a computer is light. The newest change wins; a real score beats a plain "done" mark.

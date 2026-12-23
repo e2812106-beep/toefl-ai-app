@@ -9,7 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: node tools/check-content.js
       - run: node design-vocabulary/checks/practice.check.js
       - run: node tools/check-voices.js
+      - run: node tools/check-admin.js

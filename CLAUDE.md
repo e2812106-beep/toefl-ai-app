@@ -30,6 +30,7 @@ These files are not loaded by themselves. Open the one that fits the task **befo
 | Reading, Listening, Writing or Speaking tests (`tests/`, `js/exam.js`, `js/listening.js`, `js/writing.js`, `js/speaking.js`) | `docs/tests.md` |
 | Today's practice or the word exercises | `docs/vocabulary.md` |
 | Anything the app saves, or cloud sync (`js/account.js`) | `docs/data-and-sync.md` |
+| The admin screen | `docs/admin.md` |
 | AI requests or the Worker | `worker/README.md` |
 | How a screen looks | `design-redesign/DESIGN.md`, `design-inner-screens/DESIGN.md` |
 | Why something was built the way it is | `docs/history.md` (finished work and old decisions) |
@@ -63,7 +64,7 @@ When the number is inside a JS file, that JS file changed too, so raise its own 
 
 ## How to test
 
-There are few automatic checks. **After changing any content file (tests, words, grammar, plan), run `node tools/check-content.js`**: it lists errors (things students would hit) and warnings, and exits with code 1 on errors. It also runs on GitHub for every push and pull request (`.github/workflows/check-content.yml`). Vocabulary practice rules: `node design-vocabulary/checks/practice.check.js`. AI Training voices: `node tools/check-voices.js`. To check a change:
+There are few automatic checks. **After changing any content file (tests, words, grammar, plan), run `node tools/check-content.js`**: it lists errors (things students would hit) and warnings, and exits with code 1 on errors. It also runs on GitHub for every push and pull request (`.github/workflows/check-content.yml`). Vocabulary practice rules: `node design-vocabulary/checks/practice.check.js`. AI Training voices: `node tools/check-voices.js`. Admin screen locks: `node tools/check-admin.js`. To check a change:
 1. Run a local server in the project folder, for example `python3 -m http.server 8000`, and open `http://localhost:8000`. (Opening `index.html` directly as a file won't load the JSON files.)
 2. The local copy can show the screens, but **sign-in and AI will not work on localhost**: the Worker only accepts requests from the GitHub Pages address. To test those, push to a branch and test on the live site after merging, or test very carefully.
 3. Click through the parts you changed **and** the main features: a saved test (both modules, results), clicking a word, Dictionary, Academic list, Grammar lesson + test, Exam guide, sign out / sign in.

@@ -154,6 +154,7 @@ function limitDialog(){
  document.body.appendChild(o);const ok=document.getElementById("limok");ok.onclick=()=>o.remove();ok.focus();
 }
 function wipe(){
+ admForget();
  ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);SNL=null;stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
 }

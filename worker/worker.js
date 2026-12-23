@@ -8,7 +8,9 @@
 // (AI Training → Speaking: Listen and Repeat sentences or interview questions, and feedback on a spoken interview answer).
 // Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
-// Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips).
+// Admin screen: the "admin_..." jobs (adminJob below) work only for a code with is_admin = 1 AND after the admin password was entered.
+// Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips,
+// admin_auth, admin_sessions).
 // Security note: the Origin check below only stops other websites; any program can fake it. The real protection is the
 // student code and the daily AI allowance.
 
@@ -191,6 +193,63 @@ async function rememberNetwork(env, who) {
   } catch { /* the table may be missing; sign-in still works */ }
 }
 
+// ===== ADMIN SCREEN (js/admin.js) =====
+// Two locks: the code must belong to an admin (is_admin = 1), and every job except the password ones needs a session token,
+// which is given only for the right admin password. The app never sends the password itself, only a slow fingerprint of it
+// ("key", PBKDF2 made in the browser), and the database keeps only a salted hash of that key.
+// Never answer 401 here: the app would sign the user out.
+const ADMIN_HOURS = 12, ADMIN_TRIES = 5, ADMIN_LOCK = 900; // a session lasts 12 hours; 5 wrong passwords lock the sign-in for 15 minutes
+const hex = (u8) => [...u8].map((x) => x.toString(16).padStart(2, "0")).join("");
+const randHex = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha = async (t) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))));
+async function adminSession(env, who) {
+  const token = randHex(32);
+  await env.DB.prepare("DELETE FROM admin_sessions WHERE expires < ?").bind(who.now).run();
+  await env.DB.prepare("INSERT INTO admin_sessions (token_hash, student_id, expires) VALUES (?, ?, ?)").bind(await sha(token), who.id, who.now + ADMIN_HOURS * 3600).run();
+  return token;
+}
+// Returns [answer, status]
+async function adminJob(env, task, b, who) {
+  if (!who.admin) return [{ error: "forbidden" }, 403];
+  if (task === "admin_status") {
+    const a = await env.DB.prepare("SELECT 1 AS x FROM admin_auth WHERE student_id = ?").bind(who.id).first();
+    return [{ set: !!a }, 200];
+  }
+  if (task === "admin_setpass" || task === "admin_login") {
+    const key = b.key;
+    if (typeof key !== "string" || !/^[0-9a-f]{64}$/.test(key)) return [{ error: "bad input" }, 400];
+    if (task === "admin_setpass") { // works only while there is no password yet
+      const salt = randHex(16);
+      const r = await env.DB.prepare("INSERT INTO admin_auth (student_id, salt, hash, fails, fail_ts) VALUES (?, ?, ?, 0, 0) ON CONFLICT(student_id) DO NOTHING").bind(who.id, salt, await sha(salt + "|" + key)).run();
+      if (!r.meta.changes) return [{ error: "password already set" }, 409];
+      return [{ token: await adminSession(env, who) }, 200];
+    }
+    // The try is counted BEFORE the password is checked, in one database step, so many tries at once can't get past the lock.
+    const t = await env.DB.prepare("UPDATE admin_auth SET fails = CASE WHEN ?1 - fail_ts >= ?2 THEN 1 ELSE fails + 1 END, fail_ts = ?1 WHERE student_id = ?3 AND (fails < ?4 OR ?1 - fail_ts >= ?2)").bind(who.now, ADMIN_LOCK, who.id, ADMIN_TRIES).run();
+    const a = await env.DB.prepare("SELECT salt, hash FROM admin_auth WHERE student_id = ?").bind(who.id).first();
+    if (!a) return [{ error: "no password yet" }, 409];
+    if (!t.meta.changes) return [{ error: "too many attempts" }, 429];
+    if ((await sha(a.salt + "|" + key)) !== a.hash) return [{ error: "wrong password" }, 403];
+    await env.DB.prepare("UPDATE admin_auth SET fails = 0 WHERE student_id = ?").bind(who.id).run();
+    return [{ token: await adminSession(env, who) }, 200];
+  }
+
+  // Everything below needs a valid session.
+  const ses = typeof b.token === "string" && /^[0-9a-f]{64}$/.test(b.token)
+    ? await env.DB.prepare("SELECT 1 AS x FROM admin_sessions WHERE token_hash = ? AND student_id = ? AND expires > ?").bind(await sha(b.token), who.id, who.now).first()
+    : null;
+  if (!ses) return [{ error: "admin locked" }, 403];
+
+  if (task === "admin_lock") {
+    await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash = ?").bind(await sha(b.token)).run();
+    return [{ ok: true }, 200];
+  }
+  if (task === "admin_list") { // k = the streak days; codes are never sent
+    const r = await env.DB.prepare("SELECT s.id, s.label, s.is_admin, s.active, p.updated_at AS saved, json_extract(p.data, '$.k') AS k FROM students s LEFT JOIN progress p ON p.student_id = s.id ORDER BY s.label COLLATE NOCASE").all();
+    return [{ students: r.results.map((x) => ({ id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, saved: x.saved || 0, k: x.k ? JSON.parse(x.k) : {} })) }, 200];
+  }
+  return [{ error: "bad task" }, 400];
+}
 
 // AI Training → Writing ("writegen"): ideas, so the AI writes a different task each time.
 const EM_IDEAS = {
@@ -269,6 +328,11 @@ export default {
       } catch (e) {
         return reply({ error: "database error", ...detail(e) }, 500);
       }
+    }
+
+    if (typeof task === "string" && task.startsWith("admin_")) {
+      try { return reply(...(await adminJob(env, task, b, who))); }
+      catch (e) { return reply({ error: "database error", ...detail(e) }, 500); }
     }
 
     let prompt, max, temp, check;
