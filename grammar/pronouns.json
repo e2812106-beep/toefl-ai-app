@@ -1,0 +1,4905 @@
+{
+ "version": 1,
+ "id": "pronouns",
+ "title": "Pronouns and Possessives",
+ "title_ru": "Местоимения и принадлежность",
+ "desc": "Learn the small words that replace names and things: I, me, my, mine, this, myself, someone, each other.",
+ "desc_ru": "Маленькие слова, которые заменяют имена и предметы: I, me, my, mine, this, myself, someone, each other.",
+ "icon": "user",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "People and Possession",
+   "title_ru": "Люди и принадлежность",
+   "desc": "Who does it, who gets it and whose it is.",
+   "desc_ru": "Кто делает, кому и чьё это.",
+   "lessons": [
+    "pr-subject-object",
+    "pr-possessive-adj",
+    "pr-possessive-pron"
+   ],
+   "assess": "pronouns-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Pointing, Self and Nobody",
+   "title_ru": "Указываем, «сам» и «никто»",
+   "desc": "This and those, myself and yourself, someone and nothing.",
+   "desc_ru": "This и those, myself и yourself, someone и nothing.",
+   "lessons": [
+    "pr-demonstrative",
+    "pr-reflexive",
+    "pr-indefinite"
+   ],
+   "assess": "pronouns-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Each Other and Clear Writing",
+   "title_ru": "Each other и ясность текста",
+   "desc": "Mutual actions, and texts where the reader always knows who is who.",
+   "desc_ru": "Взаимные действия и тексты, где читателю всегда понятно, о ком речь.",
+   "lessons": [
+    "pr-reciprocal",
+    "pr-reference"
+   ],
+   "assess": "pronouns-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "pr-subject-object",
+   "title": "Subject and Object Pronouns",
+   "title_ru": "Личные местоимения: I и me",
+   "desc": "Choosing between I and me, he and him, they and them.",
+   "desc_ru": "Как выбрать между I и me, he и him, they и them.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Two forms",
+     "h_ru": "Две формы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Pronouns replace names and things, so we don't repeat them: *Anna is here. She is tired. I like her.* English pronouns have *two forms*. The *subject* form goes before the verb: it does the action. The *object* form goes after the verb or after a preposition.",
+       "x_ru": "Местоимения заменяют имена и предметы, чтобы не повторять их: *Anna is here. She is tired. I like her.* У английских местоимений *две формы*. Форма *подлежащего* стоит перед глаголом: этот человек действует. Форма *дополнения* стоит после глагола или предлога."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Subject (before the verb)",
+        "Object (after the verb)"
+       ],
+       "head_ru": [
+        "Подлежащее (перед глаголом)",
+        "Дополнение (после глагола)"
+       ],
+       "x": [
+        [
+         "*I* know Tom.",
+         "Tom knows *me*."
+        ],
+        [
+         "*You* are funny.",
+         "I like *you*."
+        ],
+        [
+         "*He* works here.",
+         "Do you see *him*?"
+        ],
+        [
+         "*She* is my aunt.",
+         "I love *her*."
+        ],
+        [
+         "*It* is broken.",
+         "Fix *it*, please."
+        ],
+        [
+         "*We* need help.",
+         "Help *us*!"
+        ],
+        [
+         "*They* are late.",
+         "Call *them*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*I* know Tom.",
+         "Tom knows *me*."
+        ],
+        [
+         "*You* are funny.",
+         "I like *you*."
+        ],
+        [
+         "*He* works here.",
+         "Do you see *him*?"
+        ],
+        [
+         "*She* is my aunt.",
+         "I love *her*."
+        ],
+        [
+         "*It* is broken.",
+         "Fix *it*, please."
+        ],
+        [
+         "*We* need help.",
+         "Help *us*!"
+        ],
+        [
+         "*They* are late.",
+         "Call *them*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "After prepositions",
+     "h_ru": "После предлогов",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *to, for, with, at, about, from…* always use the object form.",
+       "x_ru": "После *to, for, with, at, about, from…* всегда нужна форма дополнения."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "This present is *for her*.",
+        "Come *with me*!",
+        "Listen *to him*."
+       ],
+       "tr": [
+        "Этот подарок для неё.",
+        "Пойдём со мной!",
+        "Послушай его."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In Russian the pronoun changes a lot: «меня, мне, мной». English is easier: it is always *me*.",
+       "x_ru": "В русском местоимение сильно меняется: «меня, мне, мной». В английском проще: всегда *me*."
+      }
+     ]
+    },
+    {
+     "h": "It for things and animals",
+     "h_ru": "It для предметов и животных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian a table is «он» and a bag is «она». In English every *thing* is *it*: *Where is my bag? — It's on the chair.* In the plural, people and things are all *they / them*.",
+       "x_ru": "В русском стол — «он», а сумка — «она». В английском любой *предмет* — *it*: *Where is my bag? — It's on the chair.* Во множественном числе и люди, и предметы — *they / them*."
+      },
+      {
+       "t": "note",
+       "x": "For a pet people often say *he* or *she*. And if you don't know whether a person is a man or a woman, use *they*: *Somebody called. They didn't leave a message.*",
+       "x_ru": "О домашнем животном часто говорят *he* или *she*. А если неизвестно, мужчина это или женщина, используйте *they*: *Somebody called. They didn't leave a message.*"
+      }
+     ]
+    },
+    {
+     "h": "An English sentence needs a subject",
+     "h_ru": "Предложению нужно подлежащее",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian you can say «Холодно» or «Люблю кофе». In English you can't drop the pronoun: *It is cold. I love coffee.*",
+       "x_ru": "По-русски можно сказать «Холодно» или «Люблю кофе». По-английски местоимение опускать нельзя: *It is cold. I love coffee.*"
+      }
+     ]
+    },
+    {
+     "h": "Two people together",
+     "h_ru": "Два человека вместе",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "*Max and I* are friends. (subject)",
+        "She invited *Max and me*. (object)"
+       ],
+       "tr": [
+        "Мы с Максом друзья.",
+        "Она пригласила нас с Максом."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Test it: remove the other person. *I am a friend* → *Max and I*; *She invited me* → *Max and me*.",
+       "x_ru": "Проверка: уберите второго человека. *I am a friend* → *Max and I*; *She invited me* → *Max and me*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Me and my brother likes football.",
+         "My brother and I like football.",
+         "Subject → *I*.",
+         "Подлежащее → *I*."
+        ],
+        [
+         "I see he every day.",
+         "I see him every day.",
+         "After the verb → *him*.",
+         "После глагола → *him*."
+        ],
+        [
+         "Is cold today.",
+         "It is cold today.",
+         "Every sentence needs a subject.",
+         "В предложении нужно подлежащее."
+        ],
+        [
+         "My phone is new. She is black.",
+         "My phone is new. It is black.",
+         "A thing = *it*.",
+         "Предмет = *it*."
+        ],
+        [
+         "My mum she is a cook.",
+         "My mum is a cook.",
+         "Don't use a noun and a pronoun together.",
+         "Не ставьте существительное и местоимение вместе."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Before the verb: *I, you, he, she, it, we, they*.",
+        "After a verb or preposition: *me, you, him, her, it, us, them*.",
+        "Things are *it*, plural *they*.",
+        "Never drop the subject: *It is late.*"
+       ],
+       "x_ru": [
+        "Перед глаголом: *I, you, he, she, it, we, they*.",
+        "После глагола или предлога: *me, you, him, her, it, us, them*.",
+        "Предметы — *it*, во множественном числе — *they*.",
+        "Не опускайте подлежащее: *It is late.*"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-subject-object-p1",
+     "title": "Practice 1: Subject or object?",
+     "title_ru": "Практика 1: Подлежащее или дополнение?",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "That's Mr Brown. ___ is our teacher.",
+       "options": [
+        "His",
+        "It",
+        "Him",
+        "He"
+       ],
+       "answer": 3,
+       "explain": "Before the verb → *he*.",
+       "explain_ru": "Перед глаголом → *he*."
+      },
+      {
+       "t": "choice",
+       "q": "I have two cousins. I often visit ___ .",
+       "options": [
+        "their",
+        "them",
+        "they",
+        "it"
+       ],
+       "answer": 1,
+       "explain": "After the verb → *them*.",
+       "explain_ru": "После глагола → *them*."
+      },
+      {
+       "t": "choice",
+       "q": "Can you help ___ ? We don't understand.",
+       "options": [
+        "our",
+        "we",
+        "us",
+        "them"
+       ],
+       "answer": 2,
+       "explain": "*we* → *us*.",
+       "explain_ru": "*we* → *us*."
+      },
+      {
+       "t": "choice",
+       "q": "Whose are these keys? ___ were on the floor.",
+       "options": [
+        "They",
+        "It",
+        "Its",
+        "Them"
+       ],
+       "answer": 0,
+       "explain": "Plural subject → *they*.",
+       "explain_ru": "Множественное, подлежащее → *they*."
+      },
+      {
+       "t": "typed",
+       "q": "My sister is ill. I'm making soup for ___ .",
+       "answers": [
+        "her"
+       ],
+       "explain": "After *for* → *her*.",
+       "explain_ru": "После *for* → *her*."
+      },
+      {
+       "t": "typed",
+       "q": "I like this jacket. Where did you buy ___ ?",
+       "answers": [
+        "it"
+       ],
+       "explain": "One thing → *it*.",
+       "explain_ru": "Один предмет → *it*."
+      },
+      {
+       "t": "typed",
+       "q": "Where's Dad? I need to talk to ___ .",
+       "answers": [
+        "him"
+       ],
+       "explain": "After *to* → *him*.",
+       "explain_ru": "После *to* → *him*."
+      },
+      {
+       "t": "gaps",
+       "q": "Replace the words in brackets.\n___ (Olga) loves ___ (Ivan), but ___ (Ivan) doesn't love ___ (Olga).",
+       "a": [
+        "She",
+        "him",
+        "he",
+        "her"
+       ],
+       "explain": "Before the verb: *she, he*. After: *him, her*.",
+       "explain_ru": "Перед глаголом: *she, he*. После: *him, her*."
+      }
+     ]
+    },
+    {
+     "id": "pr-subject-object-p2",
+     "title": "Practice 2: Real sentences",
+     "title_ru": "Практика 2: Реальные предложения",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Him is very tall.",
+       "answers": [
+        "He is very tall.",
+        "He's very tall."
+       ],
+       "explain": "Subject → *he*.",
+       "explain_ru": "Подлежащее → *he*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Please sit next to I.",
+       "answers": [
+        "Please sit next to me."
+       ],
+       "explain": "After *to* → *me*.",
+       "explain_ru": "После *to* → *me*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Is raining now.",
+       "answers": [
+        "It is raining now.",
+        "It's raining now."
+       ],
+       "explain": "Don't drop *it*.",
+       "explain_ru": "Не опускайте *it*."
+      },
+      {
+       "t": "choice",
+       "q": "She gave the tickets to ___ .",
+       "options": [
+        "Leo and me",
+        "Leo and I",
+        "me and he",
+        "Leo and my"
+       ],
+       "answer": 0,
+       "explain": "After *to* → object form.",
+       "explain_ru": "После *to* → форма дополнения."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with pronouns.\nA: Do you know Kate and Bill?\nB: Yes, I know ___ very well. ___ live next door.\nA: Is Bill nice?\nB: Yes, ___ is. And Kate is great too. I play tennis with ___ .",
+       "a": [
+        "them",
+        "They",
+        "he",
+        "her"
+       ],
+       "dlg": true,
+       "explain": "Object *them, her*; subject *they, he*.",
+       "explain_ru": "Дополнение *them, her*; подлежащее *they, he*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она меня не слышит.»",
+       "answers": [
+        "She can't hear me.",
+        "She doesn't hear me.",
+        "She cannot hear me."
+       ],
+       "ai": true,
+       "explain": "Subject *she*, object *me*.",
+       "explain_ru": "Подлежащее *she*, дополнение *me*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about a friend. Don't repeat the name: use he / she, him / her, we, us.",
+       "model": "My best friend is Dasha. She is sixteen. I met her at a summer camp. We like the same films, and our parents often take us to the cinema. I can tell her everything.",
+       "explain": "Before the verb: *she, we*. After: *her, us*.",
+       "explain_ru": "Перед глаголом: *she, we*. После: *her, us*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ and Rosa go to the same school.",
+      "options": [
+       "She",
+       "Them",
+       "Her",
+       "Hers"
+      ],
+      "answer": 0,
+      "explain": "Subject → *she*.",
+      "explain_ru": "Подлежащее → *she*."
+     },
+     {
+      "t": "choice",
+      "q": "This cake is for you and ___ .",
+      "options": [
+       "I",
+       "mine of",
+       "my",
+       "me"
+      ],
+      "answer": 3,
+      "explain": "After *for* → *me*.",
+      "explain_ru": "После *for* → *me*."
+     },
+     {
+      "t": "choice",
+      "q": "The shoes are nice, but ___ are too expensive.",
+      "options": [
+       "them",
+       "its",
+       "they",
+       "it"
+      ],
+      "answer": 2,
+      "explain": "Plural subject.",
+      "explain_ru": "Множественное, подлежащее."
+     },
+     {
+      "t": "choice",
+      "q": "Do you remember Mr and Mrs King? — Yes, I remember ___ .",
+      "options": [
+       "they",
+       "them",
+       "him",
+       "their"
+      ],
+      "answer": 1,
+      "explain": "After the verb → *them*.",
+      "explain_ru": "После глагола → *them*."
+     },
+     {
+      "t": "choice",
+      "q": "___ is late. Let's go home.",
+      "options": [
+       "He",
+       "Its",
+       "It",
+       "–"
+      ],
+      "answer": 2,
+      "explain": "Time and weather need *it*.",
+      "explain_ru": "Со временем и погодой нужен *it*."
+     },
+     {
+      "t": "typed",
+      "q": "Is that your brother? Do you often play with ___ ?",
+      "answers": [
+       "him"
+      ],
+      "explain": "After *with* → *him*.",
+      "explain_ru": "После *with* → *him*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Look at Mia! I like she very much.",
+      "answers": [
+       "Look at Mia! I like her very much."
+      ],
+      "explain": "After the verb → *her*.",
+      "explain_ru": "После глагола → *her*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Me and Tim are in the same team.",
+      "answers": [
+       "Tim and I are in the same team.",
+       "Tim and I are on the same team.",
+       "I and Tim are in the same team."
+      ],
+      "explain": "Subject → *Tim and I*.",
+      "explain_ru": "Подлежащее → *Tim and I*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-possessive-adj",
+   "title": "Possessive Adjectives",
+   "title_ru": "Притяжательные прилагательные: my, your, his",
+   "desc": "My, your, his, her, its, our and their before nouns.",
+   "desc_ru": "My, your, his, her, its, our и their перед существительными.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Whose is it?",
+     "h_ru": "Чьё это?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Possessive adjectives show *who something belongs to*. They always stand *before a noun*.",
+       "x_ru": "Притяжательные прилагательные показывают, *кому что-то принадлежит*. Они всегда стоят *перед существительным*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Person",
+        "Word",
+        "Example"
+       ],
+       "head_ru": [
+        "Лицо",
+        "Слово",
+        "Пример"
+       ],
+       "x": [
+        [
+         "I",
+         "*my*",
+         "*my* room"
+        ],
+        [
+         "you",
+         "*your*",
+         "*your* idea"
+        ],
+        [
+         "he",
+         "*his*",
+         "*his* car"
+        ],
+        [
+         "she",
+         "*her*",
+         "*her* car"
+        ],
+        [
+         "it",
+         "*its*",
+         "*its* name"
+        ],
+        [
+         "we",
+         "*our*",
+         "*our* city"
+        ],
+        [
+         "they",
+         "*their*",
+         "*their* children"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I",
+         "*my*",
+         "*my* room"
+        ],
+        [
+         "you",
+         "*your*",
+         "*your* idea"
+        ],
+        [
+         "he",
+         "*his*",
+         "*his* car"
+        ],
+        [
+         "she",
+         "*her*",
+         "*her* car"
+        ],
+        [
+         "it",
+         "*its*",
+         "*its* name"
+        ],
+        [
+         "we",
+         "*our*",
+         "*our* city"
+        ],
+        [
+         "they",
+         "*their*",
+         "*their* children"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "The form never changes with the noun: *my book, my books, my sister, my parents*. Russian needs «мой, моя, моё, мои», English needs only *my*.",
+       "x_ru": "Форма не зависит от существительного: *my book, my books, my sister, my parents*. В русском «мой, моя, моё, мои», в английском — только *my*."
+      }
+     ]
+    },
+    {
+     "h": "His or her? Look at the owner",
+     "h_ru": "His или her? Смотрите на владельца",
+     "b": [
+      {
+       "t": "p",
+       "x": "Choose *his* or *her* by the *person who has the thing*, not by the thing.",
+       "x_ru": "Выбирайте *his* или *her* по *владельцу*, а не по предмету."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "This is Mark and this is *his* sister. (Mark's sister)",
+        "This is Lena and this is *her* brother. (Lena's brother)"
+       ],
+       "tr": [
+        "Это Марк, а это его сестра.",
+        "Это Лена, а это её брат."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "No word for «свой»",
+     "h_ru": "Слова «свой» нет",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian has a special word «свой». English doesn't: use *my, your, his, her…* that matches the subject.",
+       "x_ru": "В русском есть слово «свой». В английском его нет: ставьте *my, your, his, her…* в соответствии с подлежащим."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I love *my* job.",
+        "She lost *her* keys.",
+        "They sold *their* house."
+       ],
+       "tr": [
+        "Я люблю свою работу.",
+        "Она потеряла свои ключи.",
+        "Они продали свой дом."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Parts of the body, clothes and family",
+     "h_ru": "Части тела, одежда, семья",
+     "b": [
+      {
+       "t": "p",
+       "x": "Here Russian usually says nothing, but English needs a possessive: *Wash your hands. She broke her leg. He put on his coat.*",
+       "x_ru": "Здесь по-русски мы обычно ничего не ставим, а в английском притяжательное слово нужно: *Wash your hands. She broke her leg. He put on his coat.*"
+      }
+     ]
+    },
+    {
+     "h": "Its and it's, their and they're",
+     "h_ru": "Its и it's, their и they're",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Whose?",
+        "Short form"
+       ],
+       "head_ru": [
+        "Чьё?",
+        "Краткая форма"
+       ],
+       "x": [
+        [
+         "*its* tail (the tail of the cat)",
+         "*it's* = it is / it has"
+        ],
+        [
+         "*their* flat",
+         "*they're* = they are"
+        ],
+        [
+         "*your* phone",
+         "*you're* = you are"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*its* tail (the tail of the cat)",
+         "*it's* = it is / it has"
+        ],
+        [
+         "*their* flat",
+         "*they're* = they are"
+        ],
+        [
+         "*your* phone",
+         "*you're* = you are"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Anna lives with his mother.",
+         "Anna lives with her mother.",
+         "Anna = she → *her*.",
+         "Анна = she → *her*."
+        ],
+        [
+         "The dog is eating it's dinner.",
+         "The dog is eating its dinner.",
+         "*it's* = *it is*.",
+         "*it's* = *it is*."
+        ],
+        [
+         "I washed hands.",
+         "I washed my hands.",
+         "Body parts need a possessive.",
+         "С частями тела нужно *my*."
+        ],
+        [
+         "Theirs house is big.",
+         "Their house is big.",
+         "Before a noun → *their*.",
+         "Перед существительным → *their*."
+        ],
+        [
+         "This is the my friend.",
+         "This is my friend.",
+         "No article with *my*.",
+         "С *my* артикль не нужен."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*my, your, his, her, its, our, their* + noun.",
+        "*his / her* depends on the owner.",
+        "«Свой» = *my, his, her…* by the subject.",
+        "*its* (whose) ≠ *it's* (it is)."
+       ],
+       "x_ru": [
+        "*my, your, his, her, its, our, their* + существительное.",
+        "*his / her* зависит от владельца.",
+        "«Свой» = *my, his, her…* по подлежащему.",
+        "*its* (чьё) ≠ *it's* (it is)."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-possessive-adj-p1",
+     "title": "Practice 1: Choose the word",
+     "title_ru": "Практика 1: Выберите слово",
+     "intro_ru": "Пропуски, выбор ответа и текст с пропусками.",
+     "intro": "Gap-fill, multiple choice and text completion.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "We love ___ new flat.",
+       "answers": [
+        "our"
+       ],
+       "explain": "*we* → *our*.",
+       "explain_ru": "*we* → *our*."
+      },
+      {
+       "t": "typed",
+       "q": "Peter is with ___ wife.",
+       "answers": [
+        "his"
+       ],
+       "explain": "Peter = he → *his*.",
+       "explain_ru": "Peter = he → *his*."
+      },
+      {
+       "t": "typed",
+       "q": "My aunt is visiting ___ son in Madrid.",
+       "answers": [
+        "her"
+       ],
+       "explain": "Aunt = she → *her*.",
+       "explain_ru": "Aunt = she → *her*."
+      },
+      {
+       "t": "typed",
+       "q": "I can't find ___ glasses. Can you see them? I'm blind without them!",
+       "answers": [
+        "my"
+       ],
+       "explain": "*I* → *my*.",
+       "explain_ru": "*I* → *my*."
+      },
+      {
+       "t": "choice",
+       "q": "The company changed ___ name last year.",
+       "options": [
+        "his",
+        "their's",
+        "it's",
+        "its"
+       ],
+       "answer": 3,
+       "explain": "*its* without an apostrophe.",
+       "explain_ru": "*its* без апострофа."
+      },
+      {
+       "t": "choice",
+       "q": "The students are opening ___ books.",
+       "options": [
+        "there",
+        "they're",
+        "them",
+        "their"
+       ],
+       "answer": 3,
+       "explain": "*they* → *their*.",
+       "explain_ru": "*they* → *their*."
+      },
+      {
+       "t": "choice",
+       "q": "Is that ___ teacher, Sam?",
+       "options": [
+        "yours",
+        "you",
+        "you're",
+        "your"
+       ],
+       "answer": 3,
+       "explain": "Before a noun → *your*.",
+       "explain_ru": "Перед существительным → *your*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nHi! ___ name is Eva. I live with ___ parents. ___ surname is Novak. My brother has a cat. ___ cat is black, and ___ eyes are green.",
+       "a": [
+        "My",
+        "my",
+        "Our",
+        "His",
+        "its"
+       ],
+       "explain": "*I → my, we → our, he → his, it → its*.",
+       "explain_ru": "*I → my, we → our, he → his, it → its*."
+      }
+     ]
+    },
+    {
+     "id": "pr-possessive-adj-p2",
+     "title": "Practice 2: Errors and translation",
+     "title_ru": "Практика 2: Ошибки и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, пропуски, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She is with she's father.",
+       "answers": [
+        "She is with her father.",
+        "She's with her father."
+       ],
+       "explain": "*she* → *her*.",
+       "explain_ru": "*she* → *her*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Your late again!",
+       "answers": [
+        "You're late again!",
+        "You are late again!"
+       ],
+       "explain": "*You're* = *you are*.",
+       "explain_ru": "*You're* = *you are*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He broke arm last week.",
+       "answers": [
+        "He broke his arm last week."
+       ],
+       "explain": "Body parts need a possessive.",
+       "explain_ru": "С частями тела нужно притяжательное слово."
+      },
+      {
+       "t": "choice",
+       "q": "\"Tom called Ann and her mother.\" Whose mother?",
+       "options": [
+        "my",
+        "Ann's",
+        "their",
+        "Tom's"
+       ],
+       "answer": 1,
+       "explain": "*her* = a woman is the owner.",
+       "explain_ru": "*her* = владелец — женщина."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: This is the car of my parents. → This is ___ car. (they)",
+       "answers": [
+        "their"
+       ],
+       "explain": "*my parents* = they → *their*.",
+       "explain_ru": "*my parents* = they → *their*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он любит свою работу.»",
+       "answers": [
+        "He loves his job.",
+        "He likes his job.",
+        "He loves his work.",
+        "He likes his work."
+       ],
+       "ai": true,
+       "explain": "«Свою» with *he* → *his*.",
+       "explain_ru": "«Свою» при *he* → *his*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about your family. Use my, his, her, our and its.",
+       "pic": [
+        [
+         "👩",
+         "mother"
+        ],
+        [
+         "👨",
+         "father"
+        ],
+        [
+         "🧒",
+         "brother or sister"
+        ],
+        [
+         "🐶",
+         "pet"
+        ]
+       ],
+       "model": "My mother is a doctor, and she loves her job. My father works from home. His office is in our kitchen! Our dog is called Rex, and its favourite place is the sofa.",
+       "explain": "Look at the owner every time.",
+       "explain_ru": "Каждый раз смотрите на владельца."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Mary is showing us ___ photos.",
+      "options": [
+       "his",
+       "she",
+       "hers",
+       "her"
+      ],
+      "answer": 3,
+      "explain": "Mary = she.",
+      "explain_ru": "Mary = she."
+     },
+     {
+      "t": "choice",
+      "q": "We're having a party at ___ house.",
+      "options": [
+       "us",
+       "our",
+       "ours",
+       "we"
+      ],
+      "answer": 1,
+      "explain": "Before a noun → *our*.",
+      "explain_ru": "Перед существительным → *our*."
+     },
+     {
+      "t": "choice",
+      "q": "The bird hurt ___ wing.",
+      "options": [
+       "it",
+       "his's",
+       "it's",
+       "its"
+      ],
+      "answer": 3,
+      "explain": "No apostrophe.",
+      "explain_ru": "Без апострофа."
+     },
+     {
+      "t": "choice",
+      "q": "Brush ___ teeth and go to bed, Billy!",
+      "options": [
+       "your",
+       "the your",
+       "yours",
+       "you"
+      ],
+      "answer": 0,
+      "explain": "Body parts need *your*.",
+      "explain_ru": "С частями тела нужно *your*."
+     },
+     {
+      "t": "choice",
+      "q": "My grandparents sold ___ farm.",
+      "options": [
+       "theirs",
+       "their",
+       "there",
+       "they're"
+      ],
+      "answer": 1,
+      "explain": "*they* → *their*.",
+      "explain_ru": "*they* → *their*."
+     },
+     {
+      "t": "typed",
+      "q": "Alex is wearing ___ new suit. He looks great.",
+      "answers": [
+       "his"
+      ],
+      "explain": "Alex = he here.",
+      "explain_ru": "Alex здесь = he."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They live with theirs aunt.",
+      "answers": [
+       "They live with their aunt."
+      ],
+      "explain": "Before a noun → *their*.",
+      "explain_ru": "Перед существительным → *their*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I like this café because of it's garden.",
+      "answers": [
+       "I like this café because of its garden."
+      ],
+      "explain": "*it's* = *it is*.",
+      "explain_ru": "*it's* = *it is*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-possessive-pron",
+   "title": "Possessive Pronouns",
+   "title_ru": "Притяжательные местоимения: mine, yours",
+   "desc": "Mine, yours, his, hers, ours and theirs without repeating the noun, and 's for names.",
+   "desc_ru": "Mine, yours, his, hers, ours и theirs без повторения существительного, а также 's с именами.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "No noun after it",
+     "h_ru": "Без существительного после",
+     "b": [
+      {
+       "t": "p",
+       "x": "*My* needs a noun, *mine* stands alone. We use *mine, yours, hers…* when the noun is already clear.",
+       "x_ru": "*My* требует существительного, *mine* стоит само. *Mine, yours, hers…* нужны, когда существительное уже понятно."
+      },
+      {
+       "t": "table",
+       "head": [
+        "With a noun",
+        "Without a noun"
+       ],
+       "head_ru": [
+        "С существительным",
+        "Без существительного"
+       ],
+       "x": [
+        [
+         "This is *my* coat.",
+         "This coat is *mine*."
+        ],
+        [
+         "Is it *your* seat?",
+         "Is this seat *yours*?"
+        ],
+        [
+         "It's *his* car.",
+         "It's *his*."
+        ],
+        [
+         "That's *her* bag.",
+         "That bag is *hers*."
+        ],
+        [
+         "*our* table",
+         "This table is *ours*."
+        ],
+        [
+         "*their* dog",
+         "The dog is *theirs*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "This is *my* coat.",
+         "This coat is *mine*."
+        ],
+        [
+         "Is it *your* seat?",
+         "Is this seat *yours*?"
+        ],
+        [
+         "It's *his* car.",
+         "It's *his*."
+        ],
+        [
+         "That's *her* bag.",
+         "That bag is *hers*."
+        ],
+        [
+         "*our* table",
+         "This table is *ours*."
+        ],
+        [
+         "*their* dog",
+         "The dog is *theirs*."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*His* is the same in both columns. The others add *-s* (or *-ne* in *mine*), and they never have an apostrophe: *yours*, not *your's*.",
+       "x_ru": "*His* одинаково в обеих колонках. Остальные получают *-s* (а *mine* — *-ne*) и никогда не пишутся с апострофом: *yours*, а не *your's*."
+      }
+     ]
+    },
+    {
+     "h": "Don't repeat yourself",
+     "h_ru": "Не повторяйтесь",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "My room is small. *Yours* is bigger. (= your room)",
+        "Their garden is nice, but I prefer *ours*.",
+        "*Whose* phone is this? — It's *mine*."
+       ],
+       "tr": [
+        "Моя комната маленькая. Твоя больше.",
+        "Их сад хорош, но наш мне нравится больше.",
+        "Чей это телефон? — Мой."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A friend of mine",
+     "h_ru": "A friend of mine",
+     "b": [
+      {
+       "t": "p",
+       "x": "To say «один мой друг», use *a … of mine / yours / hers*: *a friend of mine, a cousin of hers*.",
+       "x_ru": "Чтобы сказать «один мой друг», используйте *a … of mine / yours / hers*: *a friend of mine, a cousin of hers*."
+      }
+     ]
+    },
+    {
+     "h": "Names: 's",
+     "h_ru": "Имена: 's",
+     "b": [
+      {
+       "t": "p",
+       "x": "With names and people add *'s*: *Kate's bike, my brother's room*. After a plural in *-s* add only an apostrophe: *my parents' car*. The noun can disappear here too: *This bike is Kate's.*",
+       "x_ru": "К именам и людям добавляем *'s*: *Kate's bike, my brother's room*. После множественного числа на *-s* — только апостроф: *my parents' car*. Существительное тоже можно опустить: *This bike is Kate's.*"
+      },
+      {
+       "t": "table",
+       "head": [
+        "One owner",
+        "Many owners"
+       ],
+       "head_ru": [
+        "Один владелец",
+        "Несколько"
+       ],
+       "x": [
+        [
+         "*my friend's* house",
+         "*my friends'* house"
+        ],
+        [
+         "*the child's* toy",
+         "*the children's* toy (irregular plural → *'s*)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*my friend's* house",
+         "*my friends'* house"
+        ],
+        [
+         "*the child's* toy",
+         "*the children's* toy (особое мн. число → *'s*)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "This book is my.",
+         "This book is mine.",
+         "No noun after it → *mine*.",
+         "Нет существительного → *mine*."
+        ],
+        [
+         "Is this mine bag?",
+         "Is this my bag?",
+         "Before a noun → *my*.",
+         "Перед существительным → *my*."
+        ],
+        [
+         "The red car is her's.",
+         "The red car is hers.",
+         "No apostrophe.",
+         "Без апострофа."
+        ],
+        [
+         "She's a friend of me.",
+         "She's a friend of mine.",
+         "*a friend of mine*.",
+         "*a friend of mine*."
+        ],
+        [
+         "This is the room of Anna.",
+         "This is Anna's room.",
+         "A person → *'s*.",
+         "Человек → *'s*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*my* + noun; *mine* alone.",
+        "*mine, yours, his, hers, ours, theirs*: no apostrophe.",
+        "*a friend of mine* = one of my friends.",
+        "*Kate's*, *my parents'*, *the children's*."
+       ],
+       "x_ru": [
+        "*my* + существительное; *mine* — само.",
+        "*mine, yours, his, hers, ours, theirs*: без апострофа.",
+        "*a friend of mine* = один из моих друзей.",
+        "*Kate's*, *my parents'*, *the children's*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-possessive-pron-p1",
+     "title": "Practice 1: My or mine?",
+     "title_ru": "Практика 1: My или mine?",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Is this umbrella ___ , sir?",
+       "options": [
+        "yours",
+        "you",
+        "your",
+        "your's"
+       ],
+       "answer": 0,
+       "explain": "No noun after it → *yours*.",
+       "explain_ru": "Нет существительного → *yours*."
+      },
+      {
+       "t": "choice",
+       "q": "That isn't ___ suitcase. Mine is blue.",
+       "options": [
+        "my",
+        "me",
+        "mine",
+        "I"
+       ],
+       "answer": 0,
+       "explain": "Before a noun → *my*.",
+       "explain_ru": "Перед существительным → *my*."
+      },
+      {
+       "t": "choice",
+       "q": "We have our tickets, and they have ___ .",
+       "options": [
+        "them",
+        "theirs",
+        "their",
+        "their's"
+       ],
+       "answer": 1,
+       "explain": "= their tickets → *theirs*.",
+       "explain_ru": "= their tickets → *theirs*."
+      },
+      {
+       "t": "choice",
+       "q": "She's an old friend of ___ .",
+       "options": [
+        "mine",
+        "I",
+        "me",
+        "my"
+       ],
+       "answer": 0,
+       "explain": "*a friend of mine*.",
+       "explain_ru": "*a friend of mine*."
+      },
+      {
+       "t": "typed",
+       "q": "I've done my homework. Has Julia done ___ ?",
+       "answers": [
+        "hers"
+       ],
+       "explain": "= her homework → *hers*.",
+       "explain_ru": "= her homework → *hers*."
+      },
+      {
+       "t": "typed",
+       "q": "This isn't Paul's hat. ___ is grey. (he)",
+       "answers": [
+        "His"
+       ],
+       "explain": "= his hat → *his*.",
+       "explain_ru": "= his hat → *his*."
+      },
+      {
+       "t": "typed",
+       "q": "Complete with 's or ': My ___ (brother) name is Oleg. I have only one brother.",
+       "answers": [
+        "brother's"
+       ],
+       "explain": "One owner → *'s*.",
+       "explain_ru": "Один владелец → *'s*."
+      },
+      {
+       "t": "gaps",
+       "q": "Replace the words in brackets with one word.\nYour flat is on the first floor, and ___ (our flat) is on the third. Our kitchen is small, but ___ (your kitchen) is huge! The balcony on the left is ___ (their balcony).",
+       "a": [
+        "ours",
+        "yours",
+        "theirs"
+       ],
+       "explain": "One word without a noun.",
+       "explain_ru": "Одно слово без существительного."
+      }
+     ]
+    },
+    {
+     "id": "pr-possessive-pron-p2",
+     "title": "Practice 2: Errors, dialogue and translation",
+     "title_ru": "Практика 2: Ошибки, диалог и перевод",
+     "intro_ru": "Исправление ошибок, пропуски, диалог, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Whose is this pen? — It's my.",
+       "answers": [
+        "Whose is this pen? — It's mine.",
+        "Whose is this pen? It's mine.",
+        "It's mine."
+       ],
+       "explain": "Alone → *mine*.",
+       "explain_ru": "Отдельно → *mine*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My parents's house is near the river.",
+       "answers": [
+        "My parents' house is near the river."
+       ],
+       "explain": "Plural in *-s* → only an apostrophe.",
+       "explain_ru": "Множественное на *-s* → только апостроф."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Hers sister is my best friend.",
+       "answers": [
+        "Her sister is my best friend."
+       ],
+       "explain": "Before a noun → *her*.",
+       "explain_ru": "Перед существительным → *her*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"mine\": This is my laptop. → This laptop ___ .",
+       "answers": [
+        "is mine"
+       ],
+       "explain": "*is mine*.",
+       "explain_ru": "*is mine*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use possessive words.\nA: Excuse me, I think this is ___ seat. Look, here's my ticket.\nB: Oh, sorry! ___ is number 12, over there.\nA: No problem. Is this bag ___ too?\nB: No, it isn't. Maybe it's that lady's.\nA: Yes, I think it's ___ .",
+       "a": [
+        "my",
+        "Mine",
+        "yours",
+        "hers"
+       ],
+       "dlg": true,
+       "explain": "Before a noun: *my*. Alone: *mine, yours, hers*.",
+       "explain_ru": "Перед существительным: *my*. Отдельно: *mine, yours, hers*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Этот телефон мой, а тот твой.»",
+       "answers": [
+        "This phone is mine, and that one is yours.",
+        "This phone is mine and that one is yours.",
+        "This phone is mine, and that is yours.",
+        "This phone is mine, but that one is yours.",
+        "This phone is mine, that one is yours."
+       ],
+       "ai": true,
+       "explain": "*mine, yours* without a noun.",
+       "explain_ru": "*mine, yours* без существительного."
+      },
+      {
+       "t": "write",
+       "q": "Compare your home, phone or bag with a friend's. Write four sentences. Use mine, his / hers and 's.",
+       "model": "My phone is two years old, but Nina's is new. Mine is black, and hers is white. Her camera is better than mine. My sister's phone is the best, but I can't use hers!",
+       "explain": "No noun after *mine* and *hers*.",
+       "explain_ru": "После *mine* и *hers* нет существительного."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "These boots are ___ . I bought them yesterday.",
+      "options": [
+       "my",
+       "mine",
+       "of me",
+       "me"
+      ],
+      "answer": 1,
+      "explain": "Alone → *mine*.",
+      "explain_ru": "Отдельно → *mine*."
+     },
+     {
+      "t": "choice",
+      "q": "The ___ room is on the second floor. There are three children there.",
+      "options": [
+       "children's",
+       "child's",
+       "childrens'",
+       "childrens"
+      ],
+      "answer": 0,
+      "explain": "*children* + *'s*.",
+      "explain_ru": "*children* + *'s*."
+     },
+     {
+      "t": "choice",
+      "q": "Our dog is friendly, but ___ always barks at us.",
+      "options": [
+       "theirs",
+       "their",
+       "them",
+       "they"
+      ],
+      "answer": 0,
+      "explain": "= their dog.",
+      "explain_ru": "= their dog."
+     },
+     {
+      "t": "choice",
+      "q": "A cousin of ___ works in this hotel.",
+      "options": [
+       "her's",
+       "she",
+       "hers",
+       "her"
+      ],
+      "answer": 2,
+      "explain": "*a cousin of hers*.",
+      "explain_ru": "*a cousin of hers*."
+     },
+     {
+      "t": "choice",
+      "q": "___ jacket is this? — It's Ben's.",
+      "options": [
+       "Which of",
+       "Whose",
+       "Who's",
+       "Who"
+      ],
+      "answer": 1,
+      "explain": "*Whose* = чей. *Who's* = *who is*.",
+      "explain_ru": "*Whose* = чей. *Who's* = *who is*."
+     },
+     {
+      "t": "typed",
+      "q": "My garden is tiny. ___ is much bigger. (you)",
+      "answers": [
+       "Yours"
+      ],
+      "explain": "= your garden.",
+      "explain_ru": "= your garden."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: That house is our.",
+      "answers": [
+       "That house is ours."
+      ],
+      "explain": "Alone → *ours*.",
+      "explain_ru": "Отдельно → *ours*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I met a friend of my in the shop.",
+      "answers": [
+       "I met a friend of mine in the shop.",
+       "I met my friend in the shop."
+      ],
+      "explain": "*a friend of mine*.",
+      "explain_ru": "*a friend of mine*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-demonstrative",
+   "title": "Demonstrative Pronouns",
+   "title_ru": "Указательные местоимения: this, that",
+   "desc": "This, that, these and those: near and far, one and many.",
+   "desc_ru": "This, that, these и those: близко и далеко, один и много.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Near or far, one or many",
+     "h_ru": "Близко или далеко, один или много",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Near (here)",
+        "Far (there)"
+       ],
+       "head_ru": [
+        "",
+        "Близко (здесь)",
+        "Далеко (там)"
+       ],
+       "x": [
+        [
+         "One",
+         "*this* cup",
+         "*that* cup"
+        ],
+        [
+         "Many",
+         "*these* cups",
+         "*those* cups"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Один",
+         "*this* cup",
+         "*that* cup"
+        ],
+        [
+         "Много",
+         "*these* cups",
+         "*those* cups"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*This* is my desk, and *that* is yours.",
+        "*These* shoes are comfortable. *Those* are too small."
+       ],
+       "tr": [
+        "Это мой стол, а вон тот твой.",
+        "Эти туфли удобные. Те слишком малы."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Each word works in two ways: *before a noun* (*this film*) and *alone* (*This is great!*).",
+       "x_ru": "Каждое слово употребляется двумя способами: *перед существительным* (*this film*) и *само* (*This is great!*)."
+      },
+      {
+       "t": "note",
+       "x": "Watch the sound: *this* /ðɪs/ is short, *these* /ðiːz/ is long and ends in /z/.",
+       "x_ru": "Следите за звуком: *this* /ðɪs/ — короткий, *these* /ðiːz/ — длинный, с /z/ на конце."
+      }
+     ]
+    },
+    {
+     "h": "Verbs and nouns",
+     "h_ru": "Глагол и существительное",
+     "b": [
+      {
+       "t": "p",
+       "x": "*This* and *that* take *is*; *these* and *those* take *are* and a plural noun. In Russian «это» never changes: «Это мои друзья». In English it does: *These are my friends.*",
+       "x_ru": "*This* и *that* — с *is*; *these* и *those* — с *are* и множественным числом. В русском «это» не меняется: «Это мои друзья». В английском меняется: *These are my friends.*"
+      }
+     ]
+    },
+    {
+     "h": "Time, phone calls and introductions",
+     "h_ru": "Время, звонки, знакомства",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Situation",
+        "Example"
+       ],
+       "head_ru": [
+        "Ситуация",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Now or soon",
+         "*this* morning, *these* days"
+        ],
+        [
+         "In the past",
+         "*that* day, in *those* days"
+        ],
+        [
+         "Introducing people",
+         "Mum, *this* is Leo."
+        ],
+        [
+         "On the phone",
+         "Hello, *this* is Ann. Is *that* Mark?"
+        ],
+        [
+         "Reacting to what someone said",
+         "*That's* a good idea!"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Сейчас или скоро",
+         "*this* morning, *these* days"
+        ],
+        [
+         "В прошлом",
+         "*that* day, in *those* days"
+        ],
+        [
+         "Представляем людей",
+         "Mum, *this* is Leo."
+        ],
+        [
+         "По телефону",
+         "Hello, *this* is Ann. Is *that* Mark?"
+        ],
+        [
+         "Реакция на чьи-то слова",
+         "*That's* a good idea!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "This one, that one",
+     "h_ru": "This one, that one",
+     "b": [
+      {
+       "t": "p",
+       "x": "To avoid repeating the noun, say *one / ones*: *Which cake do you want? — That one. I like the red shoes, not those black ones.*",
+       "x_ru": "Чтобы не повторять существительное, говорите *one / ones*: *Which cake do you want? — That one. I like the red shoes, not those black ones.*"
+      },
+      {
+       "t": "p",
+       "x": "In an answer about things use *it / they*: *What's this? — It's a map. What are those? — They're my notes.*",
+       "x_ru": "В ответе о предметах ставим *it / they*: *What's this? — It's a map. What are those? — They're my notes.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "This are my parents.",
+         "These are my parents.",
+         "Plural → *these are*.",
+         "Множественное → *these are*."
+        ],
+        [
+         "I like this shoes.",
+         "I like these shoes.",
+         "*Shoes* is plural.",
+         "*Shoes* — множественное число."
+        ],
+        [
+         "Look at these birds up there!",
+         "Look at those birds up there!",
+         "Far → *those*.",
+         "Далеко → *those*."
+        ],
+        [
+         "What's this? — This is a pen.",
+         "What's this? — It's a pen.",
+         "Answer with *it*.",
+         "В ответе — *it*."
+        ],
+        [
+         "What are those? — Those are my notes.",
+         "What are those? — They're my notes.",
+         "Answer with *they*.",
+         "В ответе — *they*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Near: *this* (one), *these* (many).",
+        "Far: *that* (one), *those* (many).",
+        "*These / those* + *are* + plural noun.",
+        "*This is Ann* on the phone; *That's great!* as a reaction."
+       ],
+       "x_ru": [
+        "Близко: *this* (один), *these* (много).",
+        "Далеко: *that* (один), *those* (много).",
+        "*These / those* + *are* + множественное число.",
+        "*This is Ann* по телефону; *That's great!* как реакция."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-demonstrative-p1",
+     "title": "Practice 1: This, that, these, those",
+     "title_ru": "Практика 1: This, that, these, those",
+     "intro_ru": "Выбор ответа, пропуски и трансформация предложений.",
+     "intro": "Multiple choice, gap-fill and sentence transformation.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "___ flowers here smell wonderful.",
+       "options": [
+        "These",
+        "That",
+        "Those over",
+        "This"
+       ],
+       "answer": 0,
+       "explain": "Near + plural.",
+       "explain_ru": "Близко + множественное."
+      },
+      {
+       "t": "choice",
+       "q": "Can you see ___ man on the hill over there?",
+       "options": [
+        "those",
+        "these",
+        "this",
+        "that"
+       ],
+       "answer": 3,
+       "explain": "Far + one.",
+       "explain_ru": "Далеко + один."
+      },
+      {
+       "t": "choice",
+       "q": "___ jeans I'm wearing are new.",
+       "options": [
+        "This",
+        "It",
+        "That",
+        "These"
+       ],
+       "answer": 3,
+       "explain": "Near + plural.",
+       "explain_ru": "Близко + множественное."
+      },
+      {
+       "t": "choice",
+       "q": "Who are ___ people over there?",
+       "options": [
+        "that",
+        "this",
+        "these",
+        "those"
+       ],
+       "answer": 3,
+       "explain": "Far + plural.",
+       "explain_ru": "Далеко + множественное."
+      },
+      {
+       "t": "typed",
+       "q": "Come here and try ___ soup. I've just made it.",
+       "answers": [
+        "this"
+       ],
+       "explain": "Near + one.",
+       "explain_ru": "Близко + один."
+      },
+      {
+       "t": "typed",
+       "q": "Tom, ___ is my friend Rita. Rita, meet Tom.",
+       "answers": [
+        "this"
+       ],
+       "explain": "Introducing → *this is*.",
+       "explain_ru": "Представляем → *this is*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it plural: This box is heavy.",
+       "answers": [
+        "These boxes are heavy."
+       ],
+       "explain": "*this → these, is → are*.",
+       "explain_ru": "*this → these, is → are*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it plural: That child is lost.",
+       "answers": [
+        "Those children are lost."
+       ],
+       "explain": "*that → those, child → children*.",
+       "explain_ru": "*that → those, child → children*."
+      }
+     ]
+    },
+    {
+     "id": "pr-demonstrative-p2",
+     "title": "Practice 2: Conversations and errors",
+     "title_ru": "Практика 2: Разговоры и ошибки",
+     "intro_ru": "Диалог, исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Dialogue completion, error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Complete the phone call.\nA: Hello! ___ is Dina. Is ___ Mr Cook?\nB: No, I'm his son. He's not at home ___ morning.\nA: OK, I'll call back later.\nB: ___ is fine!",
+       "a": [
+        "This",
+        "that",
+        "this",
+        "That"
+       ],
+       "dlg": true,
+       "explain": "Speaker *this*, the other person *that*, today *this*, reaction *that*.",
+       "explain_ru": "Говорящий — *this*, собеседник — *that*, сегодня — *this*, реакция — *that*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: This apples are sour.",
+       "answers": [
+        "These apples are sour.",
+        "This apple is sour."
+       ],
+       "explain": "Plural → *these*.",
+       "explain_ru": "Множественное → *these*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Those is my gloves.",
+       "answers": [
+        "Those are my gloves.",
+        "These are my gloves."
+       ],
+       "explain": "*those are*.",
+       "explain_ru": "*those are*."
+      },
+      {
+       "t": "choice",
+       "q": "Which jacket do you prefer? — ___ .",
+       "options": [
+        "These one",
+        "That one",
+        "Those one",
+        "That ones"
+       ],
+       "answer": 1,
+       "explain": "One jacket → *that one*.",
+       "explain_ru": "Одна куртка → *that one*."
+      },
+      {
+       "t": "choice",
+       "q": "What are these? — ___ grapes.",
+       "options": [
+        "They're",
+        "These're a",
+        "It's",
+        "This is"
+       ],
+       "answer": 0,
+       "explain": "Answer with *they*.",
+       "explain_ru": "В ответе — *they*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это мои друзья.»",
+       "answers": [
+        "These are my friends.",
+        "They are my friends.",
+        "Those are my friends.",
+        "They're my friends."
+       ],
+       "ai": true,
+       "explain": "«Это» + plural → *these are*.",
+       "explain_ru": "«Это» + множественное → *these are*."
+      },
+      {
+       "t": "write",
+       "q": "You are showing a friend some photos. Write four or five sentences with this, that, these and those.",
+       "model": "This is my family at the seaside. These are my cousins, and that is our hotel behind them. Those people on the left are our neighbours. That was a fantastic day!",
+       "explain": "Check: *these / those are* + plural.",
+       "explain_ru": "Проверьте: *these / those are* + множественное число."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Take ___ sandwiches with you. Here you are.",
+      "options": [
+       "those there",
+       "these",
+       "this",
+       "that"
+      ],
+      "answer": 1,
+      "explain": "Near + plural.",
+      "explain_ru": "Близко + множественное."
+     },
+     {
+      "t": "choice",
+      "q": "What's ___ noise? Is it coming from the street?",
+      "options": [
+       "that",
+       "these",
+       "those",
+       "they"
+      ],
+      "answer": 0,
+      "explain": "One thing, not near.",
+      "explain_ru": "Один предмет, не рядом."
+     },
+     {
+      "t": "choice",
+      "q": "In ___ days nobody had a mobile phone.",
+      "options": [
+       "those",
+       "this",
+       "that",
+       "these"
+      ],
+      "answer": 0,
+      "explain": "The past → *in those days*.",
+      "explain_ru": "Прошлое → *in those days*."
+     },
+     {
+      "t": "choice",
+      "q": "A: I passed the test! B: ___ great!",
+      "options": [
+       "These are",
+       "This are",
+       "That's",
+       "Those's"
+      ],
+      "answer": 2,
+      "explain": "A reaction → *That's*.",
+      "explain_ru": "Реакция → *That's*."
+     },
+     {
+      "t": "choice",
+      "q": "I don't like these curtains. Can I see ___ over there?",
+      "options": [
+       "that one",
+       "that ones",
+       "this ones",
+       "those ones"
+      ],
+      "answer": 3,
+      "explain": "Far + plural.",
+      "explain_ru": "Далеко + множественное."
+     },
+     {
+      "t": "typed",
+      "q": "Are ___ your keys here on the floor?",
+      "answers": [
+       "these"
+      ],
+      "explain": "Near + plural.",
+      "explain_ru": "Близко + множественное."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: That trees are two hundred years old.",
+      "answers": [
+       "Those trees are two hundred years old.",
+       "That tree is two hundred years old.",
+       "These trees are two hundred years old."
+      ],
+      "explain": "Plural → *those*.",
+      "explain_ru": "Множественное → *those*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: This are the best photos.",
+      "answers": [
+       "These are the best photos.",
+       "Those are the best photos.",
+       "This is the best photo."
+      ],
+      "explain": "*These are*.",
+      "explain_ru": "*These are*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-reflexive",
+   "title": "Reflexive Pronouns",
+   "title_ru": "Возвратные местоимения: myself, yourself",
+   "desc": "When the subject and the object are the same person, and when «сам» is needed.",
+   "desc_ru": "Когда действие направлено на самого себя и когда нужно «сам».",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "The same person",
+     "h_ru": "Один и тот же человек",
+     "b": [
+      {
+       "t": "p",
+       "x": "We use *reflexive pronouns* when the person who does the action and the person who gets it are *the same*.",
+       "x_ru": "*Возвратные местоимения* нужны, когда тот, кто действует, и тот, на кого направлено действие, — *один и тот же* человек."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Two different people",
+        "One and the same person"
+       ],
+       "head_ru": [
+        "Два разных человека",
+        "Один и тот же человек"
+       ],
+       "x": [
+        [
+         "Kate hurt *her*. (Kate hurt another girl)",
+         "Kate hurt *herself*. (Kate is hurt)"
+        ],
+        [
+         "I bought *him* a coffee.",
+         "I bought *myself* a coffee."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Kate hurt *her*. (Кейт ушибла другую девочку)",
+         "Kate hurt *herself*. (Кейт ушиблась сама)"
+        ],
+        [
+         "I bought *him* a coffee.",
+         "I bought *myself* a coffee."
+        ]
+       ]
+      },
+      {
+       "t": "chips",
+       "x": [
+        "I → myself",
+        "you → yourself",
+        "he → himself",
+        "she → herself",
+        "it → itself",
+        "we → ourselves",
+        "you → yourselves",
+        "they → themselves"
+       ],
+       "tr": [
+        "я",
+        "ты",
+        "он",
+        "она",
+        "оно",
+        "мы",
+        "вы",
+        "они"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "One person: *-self*. More than one: *-selves*. Be careful with *himself* and *themselves* (not *hisself, theirselves*).",
+       "x_ru": "Один человек: *-self*. Несколько: *-selves*. Осторожно: *himself* и *themselves* (не *hisself, theirselves*)."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She looked at *herself* in the mirror.",
+        "Be careful! Don't cut *yourself*.",
+        "They introduced *themselves*."
+       ],
+       "tr": [
+        "Она посмотрела на себя в зеркало.",
+        "Осторожно! Не порежься.",
+        "Они представились."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Useful phrases",
+     "h_ru": "Полезные выражения",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "enjoy yourself",
+        "help yourself",
+        "behave yourself",
+        "by myself",
+        "make yourself at home",
+        "teach yourself"
+       ],
+       "tr": [
+        "хорошо проводить время",
+        "угощайтесь",
+        "веди себя хорошо",
+        "один, сам",
+        "будьте как дома",
+        "учиться самому"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "I did it myself",
+     "h_ru": "Я сделал это сам",
+     "b": [
+      {
+       "t": "p",
+       "x": "The same words can mean «сам, без помощи». Then they usually stand at the *end*:",
+       "x_ru": "Те же слова могут значить «сам, без помощи». Тогда они обычно стоят *в конце*:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I made this dress *myself*.",
+        "Did you paint the room *yourselves*?"
+       ],
+       "tr": [
+        "Я сама сшила это платье.",
+        "Вы сами покрасили комнату?"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "It can also stand right after a noun to make it stronger: *The president himself answered my letter.*",
+       "x_ru": "Ещё такое слово может стоять сразу после существительного и усиливать его: *The president himself answered my letter* (сам президент)."
+      },
+      {
+       "t": "p",
+       "x": "*By myself* means «alone» or «without help»: *She lives by herself.*",
+       "x_ru": "*By myself* значит «один» или «без помощи»: *She lives by herself.*"
+      }
+     ]
+    },
+    {
+     "h": "«-ся» is not always -self",
+     "h_ru": "«-ся» — это не всегда -self",
+     "b": [
+      {
+       "t": "p",
+       "x": "Many Russian verbs in «-ся» have *no reflexive pronoun* in English:",
+       "x_ru": "Многие русские глаголы на «-ся» в английском *не имеют* возвратного местоимения:"
+      },
+      {
+       "t": "chips",
+       "x": [
+        "wash",
+        "get dressed",
+        "shave",
+        "feel",
+        "relax",
+        "meet",
+        "hurry",
+        "concentrate"
+       ],
+       "tr": [
+        "мыться",
+        "одеваться",
+        "бриться",
+        "чувствовать себя",
+        "расслабиться",
+        "встречаться",
+        "торопиться",
+        "сосредоточиться"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I *feel* great today. (not *I feel myself great*)",
+        "He *got dressed* quickly."
+       ],
+       "tr": [
+        "Сегодня я чувствую себя отлично.",
+        "Он быстро оделся."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "After a preposition",
+     "h_ru": "После предлога",
+     "b": [
+      {
+       "t": "p",
+       "x": "After prepositions of place use the normal object form: *Take an umbrella with you. She put the bag next to her.*",
+       "x_ru": "После предлогов места ставим обычную форму: *Take an umbrella with you. She put the bag next to her.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I feel myself bad.",
+         "I feel bad.",
+         "*Feel* without a reflexive.",
+         "*Feel* — без возвратного."
+        ],
+        [
+         "He cut hisself.",
+         "He cut himself.",
+         "*himself*.",
+         "*himself*."
+        ],
+        [
+         "We enjoyed at the party.",
+         "We enjoyed ourselves at the party.",
+         "*enjoy* + object.",
+         "*enjoy* требует дополнения."
+        ],
+        [
+         "Let's meet ourselves at six.",
+         "Let's meet at six.",
+         "*Meet* without a reflexive.",
+         "*Meet* — без возвратного."
+        ],
+        [
+         "They built the house theirselves.",
+         "They built the house themselves.",
+         "*themselves*.",
+         "*themselves*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Subject = object → *-self / -selves*.",
+        "*myself* at the end = «сам, без помощи».",
+        "*by myself* = alone.",
+        "No reflexive: *feel, relax, meet, get dressed, hurry*."
+       ],
+       "x_ru": [
+        "Подлежащее = дополнение → *-self / -selves*.",
+        "*myself* в конце = «сам, без помощи».",
+        "*by myself* = один.",
+        "Без возвратного: *feel, relax, meet, get dressed, hurry*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-reflexive-p1",
+     "title": "Practice 1: Forms",
+     "title_ru": "Практика 1: Формы",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "My grandfather taught ___ to play the piano.",
+       "answers": [
+        "himself"
+       ],
+       "explain": "*he* → *himself*.",
+       "explain_ru": "*he* → *himself*."
+      },
+      {
+       "t": "typed",
+       "q": "I bought ___ a new watch.",
+       "answers": [
+        "myself"
+       ],
+       "explain": "*I* → *myself*.",
+       "explain_ru": "*I* → *myself*."
+      },
+      {
+       "t": "typed",
+       "q": "The cat is washing ___ .",
+       "answers": [
+        "itself",
+        "herself",
+        "himself"
+       ],
+       "explain": "*it* → *itself*.",
+       "explain_ru": "*it* → *itself*."
+      },
+      {
+       "t": "typed",
+       "q": "Children, did you enjoy ___ at the zoo?",
+       "answers": [
+        "yourselves"
+       ],
+       "explain": "*you* (many) → *yourselves*.",
+       "explain_ru": "*you* (много) → *yourselves*."
+      },
+      {
+       "t": "choice",
+       "q": "We painted the fence ___ .",
+       "options": [
+        "ourselfs",
+        "ourselves",
+        "us",
+        "ourself"
+       ],
+       "answer": 1,
+       "explain": "*we* → *ourselves*.",
+       "explain_ru": "*we* → *ourselves*."
+      },
+      {
+       "t": "choice",
+       "q": "Anna is talking to Maria. Anna is talking to ___ .",
+       "options": [
+        "hers",
+        "her",
+        "herself",
+        "she"
+       ],
+       "answer": 1,
+       "explain": "Two different people → *her*.",
+       "explain_ru": "Два разных человека → *her*."
+      },
+      {
+       "t": "choice",
+       "q": "Please help ___ to some cake, everyone!",
+       "options": [
+        "you",
+        "yourselves",
+        "yourself's",
+        "themselves"
+       ],
+       "answer": 1,
+       "explain": "*Help yourselves* (many people).",
+       "explain_ru": "*Help yourselves* (много людей)."
+      },
+      {
+       "t": "choice",
+       "q": "She lives by ___ in a small cottage.",
+       "options": [
+        "herself",
+        "she",
+        "hers",
+        "her"
+       ],
+       "answer": 0,
+       "explain": "*by herself* = alone.",
+       "explain_ru": "*by herself* = одна."
+      }
+     ]
+    },
+    {
+     "id": "pr-reflexive-p2",
+     "title": "Practice 2: Do we need -self?",
+     "title_ru": "Практика 2: Нужно ли -self?",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "How do you ___ today?",
+       "options": [
+        "feeling yourself",
+        "feel you",
+        "feel yourself",
+        "feel"
+       ],
+       "answer": 3,
+       "explain": "*Feel* without a reflexive.",
+       "explain_ru": "*Feel* — без возвратного."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I relaxed myself on the beach all day.",
+       "answers": [
+        "I relaxed on the beach all day."
+       ],
+       "explain": "*Relax* without a reflexive.",
+       "explain_ru": "*Relax* — без возвратного."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: They blamed theirselves for the accident.",
+       "answers": [
+        "They blamed themselves for the accident."
+       ],
+       "explain": "*themselves*.",
+       "explain_ru": "*themselves*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Take some money with yourself.",
+       "answers": [
+        "Take some money with you."
+       ],
+       "explain": "After *with* → *you*.",
+       "explain_ru": "После *with* → *you*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use a reflexive or an object pronoun.\nMum: Did Nick make this cake?\nDad: Yes, he made it ___ . Nobody helped ___ .\nMum: Wow! And did the girls behave ___ ?\nDad: Of course. I'm proud of ___ .",
+       "a": [
+        "himself",
+        "him",
+        "themselves",
+        "them"
+       ],
+       "dlg": true,
+       "explain": "The same person → *-self*; different people → *him, them*.",
+       "explain_ru": "Один и тот же человек → *-self*; разные → *him, them*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она порезалась.»",
+       "answers": [
+        "She cut herself.",
+        "She has cut herself.",
+        "She's cut herself."
+       ],
+       "ai": true,
+       "explain": "Subject = object → *herself*.",
+       "explain_ru": "Подлежащее = дополнение → *herself*."
+      },
+      {
+       "t": "write",
+       "q": "What can you do yourself, without help? Write four sentences about you and your family.",
+       "model": "I can repair my bike myself. My sister taught herself to draw. We always cook dinner ourselves. My grandmother lives by herself, but she never feels lonely.",
+       "explain": "*myself, herself, ourselves* at the end = without help.",
+       "explain_ru": "*myself, herself, ourselves* в конце = без помощи."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "He burned ___ while he was cooking.",
+      "options": [
+       "his",
+       "himself",
+       "him",
+       "hisself"
+      ],
+      "answer": 1,
+      "explain": "*he* → *himself*.",
+      "explain_ru": "*he* → *himself*."
+     },
+     {
+      "t": "choice",
+      "q": "You two should be proud of ___ .",
+      "options": [
+       "yourself",
+       "yourselves",
+       "themselves",
+       "you"
+      ],
+      "answer": 1,
+      "explain": "Two people → *yourselves*.",
+      "explain_ru": "Двое → *yourselves*."
+     },
+     {
+      "t": "choice",
+      "q": "Hurry up! Go and ___ .",
+      "options": [
+       "dress you",
+       "get yourself dressing",
+       "get dressed",
+       "dressed yourself"
+      ],
+      "answer": 2,
+      "explain": "*get dressed*.",
+      "explain_ru": "*get dressed*."
+     },
+     {
+      "t": "choice",
+      "q": "This door opens by ___ .",
+      "options": [
+       "it",
+       "himself",
+       "itself",
+       "its"
+      ],
+      "answer": 2,
+      "explain": "*it* → *itself*.",
+      "explain_ru": "*it* → *itself*."
+     },
+     {
+      "t": "choice",
+      "q": "Did you go on holiday ___ ? — No, with a friend.",
+      "options": [
+       "by yourself",
+       "with yourself",
+       "by you",
+       "yourself with"
+      ],
+      "answer": 0,
+      "explain": "*by yourself* = alone.",
+      "explain_ru": "*by yourself* = один."
+     },
+     {
+      "t": "typed",
+      "q": "I wrote this song ___ . Nobody helped me.",
+      "answers": [
+       "myself",
+       "by myself"
+      ],
+      "explain": "*myself* = without help.",
+      "explain_ru": "*myself* = сам."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I don't feel myself well.",
+      "answers": [
+       "I don't feel well."
+      ],
+      "explain": "*Feel* without a reflexive.",
+      "explain_ru": "*Feel* — без возвратного."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We introduced us to the new neighbours.",
+      "answers": [
+       "We introduced ourselves to the new neighbours.",
+       "We introduced ourselves to the new neighbors."
+      ],
+      "explain": "Subject = object → *ourselves*.",
+      "explain_ru": "Подлежащее = дополнение → *ourselves*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-indefinite",
+   "title": "Indefinite Pronouns",
+   "title_ru": "Неопределённые местоимения: someone, nothing",
+   "desc": "Someone, anyone, everyone, nobody, something and related forms.",
+   "desc_ru": "Someone, anyone, everyone, nobody, something и похожие слова.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "A simple system",
+     "h_ru": "Простая система",
+     "b": [
+      {
+       "t": "p",
+       "x": "Take *some, any, no, every* and add *-one / -body* (people), *-thing* (things) or *-where* (places). *-One* and *-body* mean the same.",
+       "x_ru": "Берём *some, any, no, every* и добавляем *-one / -body* (люди), *-thing* (предметы) или *-where* (места). *-One* и *-body* значат одно и то же."
+      },
+      {
+       "t": "table",
+       "head": [
+        "",
+        "People",
+        "Things",
+        "Places"
+       ],
+       "head_ru": [
+        "",
+        "Люди",
+        "Предметы",
+        "Места"
+       ],
+       "x": [
+        [
+         "some-",
+         "*someone, somebody*",
+         "*something*",
+         "*somewhere*"
+        ],
+        [
+         "any-",
+         "*anyone, anybody*",
+         "*anything*",
+         "*anywhere*"
+        ],
+        [
+         "no-",
+         "*no one, nobody*",
+         "*nothing*",
+         "*nowhere*"
+        ],
+        [
+         "every-",
+         "*everyone, everybody*",
+         "*everything*",
+         "*everywhere*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "some-",
+         "*someone, somebody*",
+         "*something*",
+         "*somewhere*"
+        ],
+        [
+         "any-",
+         "*anyone, anybody*",
+         "*anything*",
+         "*anywhere*"
+        ],
+        [
+         "no-",
+         "*no one, nobody*",
+         "*nothing*",
+         "*nowhere*"
+        ],
+        [
+         "every-",
+         "*everyone, everybody*",
+         "*everything*",
+         "*everywhere*"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Only *no one* is written as two words.",
+       "x_ru": "Раздельно пишется только *no one*."
+      }
+     ]
+    },
+    {
+     "h": "The same rules as some and any",
+     "h_ru": "Те же правила, что у some и any",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Example"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "(+) some-",
+         "*Someone* is at the door."
+        ],
+        [
+         "(–) any-",
+         "I didn't see *anyone*."
+        ],
+        [
+         "(?) any-",
+         "Is there *anything* in the box?"
+        ],
+        [
+         "offer / request: some-",
+         "Would you like *something* to drink?"
+        ],
+        [
+         "(+) any- = it doesn't matter which",
+         "*Anyone* can learn to cook."
+        ]
+       ],
+       "x_ru": [
+        [
+         "(+) some-",
+         "*Someone* is at the door."
+        ],
+        [
+         "(–) any-",
+         "I didn't see *anyone*."
+        ],
+        [
+         "(?) any-",
+         "Is there *anything* in the box?"
+        ],
+        [
+         "предложение / просьба: some-",
+         "Would you like *something* to drink?"
+        ],
+        [
+         "(+) any- = любой",
+         "*Anyone* can learn to cook."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Only one negative",
+     "h_ru": "Только одно отрицание",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian loves double negatives: «Никто ничего не сказал». English uses *one*: *Nobody said anything.*",
+       "x_ru": "Русский любит двойное отрицание: «Никто ничего не сказал». В английском отрицание *одно*: *Nobody said anything.*"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I *don't* know *anything*. = I know *nothing*.",
+        "*Nobody* came. (not *Nobody didn't come*)"
+       ],
+       "tr": [
+        "Я ничего не знаю.",
+        "Никто не пришёл."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Everyone, everything and all",
+     "h_ru": "Everyone, everything и all",
+     "b": [
+      {
+       "t": "p",
+       "x": "«Все» about people is *everyone*, not *all*: *Everyone was happy.* «Всё» is *everything*: *Everything was perfect.* Use *all* with a noun or with *of*: *all my friends, all of them*.",
+       "x_ru": "«Все» о людях — это *everyone*, а не *all*: *Everyone was happy.* «Всё» — *everything*: *Everything was perfect.* *All* ставим с существительным или с *of*: *all my friends, all of them*."
+      }
+     ]
+    },
+    {
+     "h": "Singular verb",
+     "h_ru": "Глагол в единственном числе",
+     "b": [
+      {
+       "t": "p",
+       "x": "All these words take a *singular* verb: *Everyone is here. Everything looks good. Nobody knows.* But when we refer back to people, we usually say *they / their*: *Everyone has their own key.*",
+       "x_ru": "Все эти слова требуют глагола *в единственном числе*: *Everyone is here. Everything looks good. Nobody knows.* Но дальше о людях обычно говорят *they / their*: *Everyone has their own key.*"
+      }
+     ]
+    },
+    {
+     "h": "Adjectives, else and to",
+     "h_ru": "Прилагательные, else и to",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I want *something sweet*. (the adjective comes after)",
+        "Let's go *somewhere else*.",
+        "There's *nothing to eat*.",
+        "Did you meet *anyone interesting* at the party?"
+       ],
+       "tr": [
+        "Хочу чего-нибудь сладкого.",
+        "Давай пойдём куда-нибудь в другое место.",
+        "Есть нечего.",
+        "Ты познакомился с кем-нибудь интересным на вечеринке?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Nobody didn't help me.",
+         "Nobody helped me.",
+         "Only one negative.",
+         "Только одно отрицание."
+        ],
+        [
+         "Everybody are ready.",
+         "Everybody is ready.",
+         "Singular verb.",
+         "Глагол в единственном числе."
+        ],
+        [
+         "I don't want nothing.",
+         "I don't want anything.",
+         "*don't* + *anything*.",
+         "*don't* + *anything*."
+        ],
+        [
+         "I met interesting someone.",
+         "I met someone interesting.",
+         "The adjective comes after.",
+         "Прилагательное стоит после."
+        ],
+        [
+         "All was good at the hotel.",
+         "Everything was good at the hotel.",
+         "«Всё» alone = *everything*.",
+         "«Всё» отдельно = *everything*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*some-* (+), *any-* (– and ?), *no-* with a positive verb.",
+        "Singular verb: *everyone is, nothing works*.",
+        "Adjective after: *something new*.",
+        "*Everything* = «всё», *everyone* = «все»."
+       ],
+       "x_ru": [
+        "*some-* (+), *any-* (– и ?), *no-* с утвердительным глаголом.",
+        "Глагол в ед. числе: *everyone is, nothing works*.",
+        "Прилагательное после: *something new*.",
+        "*Everything* = «всё», *everyone* = «все»."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-indefinite-p1",
+     "title": "Practice 1: Choose the word",
+     "title_ru": "Практика 1: Выберите слово",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "There's ___ in my shoe. Ouch!",
+       "options": [
+        "something",
+        "someone",
+        "somewhere",
+        "anything"
+       ],
+       "answer": 0,
+       "explain": "A thing, positive.",
+       "explain_ru": "Предмет, утверждение."
+      },
+      {
+       "t": "choice",
+       "q": "Does ___ know the answer?",
+       "options": [
+        "everyone's",
+        "anyone",
+        "someone's",
+        "anything"
+       ],
+       "answer": 1,
+       "explain": "A person, question.",
+       "explain_ru": "Человек, вопрос."
+      },
+      {
+       "t": "choice",
+       "q": "I looked ___ , but I couldn't find my passport.",
+       "options": [
+        "everywhere",
+        "everything",
+        "nowhere",
+        "anywhere"
+       ],
+       "answer": 0,
+       "explain": "= in all places.",
+       "explain_ru": "= во всех местах."
+      },
+      {
+       "t": "choice",
+       "q": "The room was empty. There was ___ in it.",
+       "options": [
+        "nothing",
+        "not anything of",
+        "anything",
+        "something"
+       ],
+       "answer": 0,
+       "explain": "Positive verb + *no-*.",
+       "explain_ru": "Утвердительный глагол + *no-*."
+      },
+      {
+       "t": "typed",
+       "q": "I'm bored. I have ___ to do. (0)",
+       "answers": [
+        "nothing"
+       ],
+       "explain": "*have* + *nothing*.",
+       "explain_ru": "*have* + *nothing*."
+      },
+      {
+       "t": "typed",
+       "q": "We didn't go ___ last weekend. We stayed at home.",
+       "answers": [
+        "anywhere"
+       ],
+       "explain": "Negative + place.",
+       "explain_ru": "Отрицание + место."
+      },
+      {
+       "t": "typed",
+       "q": "Everybody ___ (like) Tina. She's so kind.",
+       "answers": [
+        "likes"
+       ],
+       "explain": "Singular verb.",
+       "explain_ru": "Глагол в единственном числе."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with one word: someone, anything, everyone or nobody.\nLast night I heard a noise. ___ was in the garden! I opened the window, but it was too dark and I couldn't see ___ . I asked my family in the morning. ___ was asleep at that time, so ___ heard it.",
+       "a": [
+        "Someone",
+        "anything",
+        "Everyone",
+        "nobody"
+       ],
+       "explain": "(+) person, (–) thing, all people, 0 people.",
+       "explain_ru": "(+) человек, (–) предмет, все люди, никто."
+      }
+     ]
+    },
+    {
+     "id": "pr-indefinite-p2",
+     "title": "Practice 2: Errors, transformations, translation",
+     "title_ru": "Практика 2: Ошибки, трансформации, перевод",
+     "intro_ru": "Исправление ошибок, пропуски, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I didn't tell nobody.",
+       "answers": [
+        "I didn't tell anybody.",
+        "I didn't tell anyone.",
+        "I told nobody.",
+        "I told no one."
+       ],
+       "explain": "Only one negative.",
+       "explain_ru": "Только одно отрицание."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Everything are ready for the party.",
+       "answers": [
+        "Everything is ready for the party.",
+        "Everything's ready for the party."
+       ],
+       "explain": "*everything is*.",
+       "explain_ru": "*everything is*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Let's do different something today.",
+       "answers": [
+        "Let's do something different today."
+       ],
+       "explain": "The adjective comes after.",
+       "explain_ru": "Прилагательное после."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"nothing\": I didn't buy anything. → I ___ .",
+       "answers": [
+        "bought nothing"
+       ],
+       "explain": "Positive verb + *nothing*.",
+       "explain_ru": "Утвердительный глагол + *nothing*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"anyone\": There was no one at the bus stop. → There ___ at the bus stop.",
+       "answers": [
+        "wasn't anyone",
+        "was not anyone"
+       ],
+       "explain": "Negative verb + *anyone*.",
+       "explain_ru": "Отрицательный глагол + *anyone*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Никто ничего не знает.»",
+       "answers": [
+        "Nobody knows anything.",
+        "No one knows anything."
+       ],
+       "ai": true,
+       "explain": "One negative: *nobody… anything*.",
+       "explain_ru": "Одно отрицание: *nobody… anything*."
+      },
+      {
+       "t": "write",
+       "q": "You are on a very strange island. Write four or five sentences. Use nobody, everything, somewhere and anything.",
+       "model": "I'm on a small island, and nobody lives here. Everything is blue: the trees, the birds and even the sand! I can hear music from somewhere. I'm hungry, but I can't find anything to eat.",
+       "explain": "Check: a singular verb and only one negative.",
+       "explain_ru": "Проверьте: глагол в ед. числе и одно отрицание."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ has left their umbrella here. Whose is it?",
+      "options": [
+       "Anyone",
+       "Something",
+       "Someone",
+       "Everyone"
+      ],
+      "answer": 2,
+      "explain": "One unknown person.",
+      "explain_ru": "Один неизвестный человек."
+     },
+     {
+      "t": "choice",
+      "q": "I can't hear ___ . Speak up!",
+      "options": [
+       "something",
+       "everywhere",
+       "nothing",
+       "anything"
+      ],
+      "answer": 3,
+      "explain": "*can't* + *anything*.",
+      "explain_ru": "*can't* + *anything*."
+     },
+     {
+      "t": "choice",
+      "q": "___ can join the club. It's free and open to all.",
+      "options": [
+       "Anything",
+       "Someone's",
+       "No one",
+       "Anyone"
+      ],
+      "answer": 3,
+      "explain": "It doesn't matter who.",
+      "explain_ru": "Любой человек."
+     },
+     {
+      "t": "choice",
+      "q": "Is there ___ in the tent?",
+      "options": [
+       "anybody",
+       "nobody of",
+       "everybody of",
+       "somewhere"
+      ],
+      "answer": 0,
+      "explain": "Question → *any-*.",
+      "explain_ru": "Вопрос → *any-*."
+     },
+     {
+      "t": "choice",
+      "q": "Nobody ___ his real name.",
+      "options": [
+       "doesn't know",
+       "knows",
+       "know",
+       "don't know"
+      ],
+      "answer": 1,
+      "explain": "Singular, positive verb.",
+      "explain_ru": "Ед. число, утвердительный глагол."
+     },
+     {
+      "t": "typed",
+      "q": "Let's go ___ warm this winter, for example to Egypt.",
+      "answers": [
+       "somewhere"
+      ],
+      "explain": "A place, positive.",
+      "explain_ru": "Место, утверждение."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She never says nothing.",
+      "answers": [
+       "She never says anything."
+      ],
+      "explain": "*never* is already negative.",
+      "explain_ru": "*never* уже отрицание."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Everyone in my class have a phone.",
+      "answers": [
+       "Everyone in my class has a phone."
+      ],
+      "explain": "Singular verb.",
+      "explain_ru": "Глагол в единственном числе."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-reciprocal",
+   "title": "Reciprocal Pronouns",
+   "title_ru": "Взаимные местоимения: each other",
+   "desc": "Each other and one another for mutual actions.",
+   "desc_ru": "Each other и one another для взаимных действий.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "A does it to B, and B does it to A",
+     "h_ru": "А — для Б, и Б — для А",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Each other* means «друг друга». We use it when two or more people do the same thing *to one another*.",
+       "x_ru": "*Each other* значит «друг друга». Так говорят, когда два или больше людей делают одно и то же *по отношению друг к другу*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Tom loves Ann. Ann loves Tom. They love *each other*.",
+        "My sister and I help *each other*.",
+        "The players shook hands with *each other*."
+       ],
+       "tr": [
+        "Они любят друг друга.",
+        "Мы с сестрой помогаем друг другу.",
+        "Игроки пожали друг другу руки."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*One another* means the same and sounds a little more formal. Some old books say *each other* is for two and *one another* for more than two, but in modern English you can use both.",
+       "x_ru": "*One another* значит то же самое и звучит чуть формальнее. В старых учебниках *each other* — для двоих, а *one another* — для большего числа, но в современном английском можно и так, и так."
+      }
+     ]
+    },
+    {
+     "h": "Each other or themselves?",
+     "h_ru": "Each other или themselves?",
+     "b": [
+      {
+       "t": "p",
+       "x": "This is the most important difference:",
+       "x_ru": "Это самая важная разница:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "each other",
+        "themselves"
+       ],
+       "head_ru": [
+        "each other",
+        "themselves"
+       ],
+       "x": [
+        [
+         "They are looking at *each other*. (A looks at B, B looks at A)",
+         "They are looking at *themselves* in the mirror. (each person sees their own face)"
+        ],
+        [
+         "They blamed *each other*. («Это ты!» – «Нет, ты!»)",
+         "They blamed *themselves*. («Это мы виноваты»)"
+        ]
+       ],
+       "x_ru": [
+        [
+         "They are looking at *each other*. (А смотрит на Б, Б — на А)",
+         "They are looking at *themselves* in the mirror. (каждый видит себя)"
+        ],
+        [
+         "They blamed *each other*. («Это ты!» – «Нет, ты!»)",
+         "They blamed *themselves*. («Это мы виноваты»)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Prepositions and 's",
+     "h_ru": "Предлоги и 's",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian the preposition goes in the middle: «друг *с* другом», «друг *о* друге». In English it goes *before* the whole phrase.",
+       "x_ru": "По-русски предлог стоит в середине: «друг *с* другом», «друг *о* друге». По-английски — *перед* всем выражением."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "with each other",
+        "to each other",
+        "about each other",
+        "for each other",
+        "from each other",
+        "next to each other"
+       ],
+       "tr": [
+        "друг с другом",
+        "друг другу",
+        "друг о друге",
+        "друг для друга",
+        "друг от друга",
+        "рядом друг с другом"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "It also has a possessive form: *They know each other's secrets.* The apostrophe goes before the *s*.",
+       "x_ru": "Есть и притяжательная форма: *They know each other's secrets.* Апостроф ставится перед *s*."
+      }
+     ]
+    },
+    {
+     "h": "When we don't need it",
+     "h_ru": "Когда оно не нужно",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some verbs already mean a mutual action, so *each other* is usually left out: *meet, marry, get divorced, argue, agree, kiss, hug*.",
+       "x_ru": "Некоторые глаголы уже обозначают взаимное действие, поэтому *each other* обычно опускают: *meet, marry, get divorced, argue, agree, kiss, hug*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "They *met* in 2015 and *got married* a year later.",
+        "We often *argue*, but we always make up."
+       ],
+       "tr": [
+        "Они познакомились в 2015 году и через год поженились.",
+        "Мы часто ссоримся, но всегда миримся."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "They talk each with other every day.",
+         "They talk to each other every day.",
+         "The preposition goes before *each other*.",
+         "Предлог перед *each other*."
+        ],
+        [
+         "Anna and Paul love themselves. (= Anna loves Paul, Paul loves Anna)",
+         "Anna and Paul love each other.",
+         "«Друг друга» → *each other*.",
+         "«Друг друга» → *each other*."
+        ],
+        [
+         "We know each others' parents.",
+         "We know each other's parents.",
+         "*each other's*.",
+         "*each other's*."
+        ],
+        [
+         "We often write each other.",
+         "We often write to each other.",
+         "*write to* somebody.",
+         "*write to* somebody."
+        ],
+        [
+         "Me and Leo know us since 2010.",
+         "Leo and I have known each other since 2010.",
+         "«Знаем друг друга» → *each other*.",
+         "«Знаем друг друга» → *each other*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*each other* = *one another* = «друг друга».",
+        "*themselves* = «себя», not «друг друга».",
+        "Preposition first: *with each other*.",
+        "Possessive: *each other's names*."
+       ],
+       "x_ru": [
+        "*each other* = *one another* = «друг друга».",
+        "*themselves* = «себя», а не «друг друга».",
+        "Предлог впереди: *with each other*.",
+        "Притяжательная форма: *each other's names*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-reciprocal-p1",
+     "title": "Practice 1: Each other or a reflexive?",
+     "title_ru": "Практика 1: Each other или возвратное?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Lara and I live in different cities, but we call ___ every evening.",
+       "options": [
+        "us",
+        "ourselves",
+        "each other",
+        "themselves"
+       ],
+       "answer": 2,
+       "explain": "I call her, she calls me.",
+       "explain_ru": "Я звоню ей, она — мне."
+      },
+      {
+       "t": "choice",
+       "q": "The boys fell off the wall and hurt ___ . Each of them broke an arm.",
+       "options": [
+        "them",
+        "each other's",
+        "one others",
+        "themselves"
+       ],
+       "answer": 3,
+       "explain": "Each hurt himself in the fall.",
+       "explain_ru": "Каждый ушибся сам."
+      },
+      {
+       "t": "choice",
+       "q": "The two leaders shook hands and smiled at ___ .",
+       "options": [
+        "themselves",
+        "them",
+        "himself",
+        "one another"
+       ],
+       "answer": 3,
+       "explain": "Mutual action.",
+       "explain_ru": "Взаимное действие."
+      },
+      {
+       "t": "choice",
+       "q": "We don't agree, but we respect ___ opinions.",
+       "options": [
+        "each other's",
+        "each other",
+        "each others'",
+        "ourselves"
+       ],
+       "answer": 0,
+       "explain": "Possessive → *each other's*.",
+       "explain_ru": "Притяжательная форма → *each other's*."
+      },
+      {
+       "t": "typed",
+       "q": "They sat next to ___ other and didn't say a word.",
+       "answers": [
+        "each"
+       ],
+       "explain": "*next to each other*.",
+       "explain_ru": "*next to each other*."
+      },
+      {
+       "t": "typed",
+       "q": "Write one sentence: Max knows Ira. Ira knows Max. → Max and Ira know ___ .",
+       "answers": [
+        "each other",
+        "one another"
+       ],
+       "explain": "Mutual → *each other*.",
+       "explain_ru": "Взаимно → *each other*."
+      },
+      {
+       "t": "typed",
+       "q": "Write one sentence: I write to Ben. Ben writes to me. → Ben and I write ___ .",
+       "answers": [
+        "to each other",
+        "to one another"
+       ],
+       "explain": "Keep the preposition: *to each other*.",
+       "explain_ru": "Предлог сохраняем: *to each other*."
+      }
+     ]
+    },
+    {
+     "id": "pr-reciprocal-p2",
+     "title": "Practice 2: Errors, meaning and translation",
+     "title_ru": "Практика 2: Ошибки, значение и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"They bought themselves a car.\" What does it mean?",
+       "options": [
+        "They bought a car for their own use.",
+        "They sold their car.",
+        "Someone bought them a car.",
+        "He gave her a car, and she gave him a car."
+       ],
+       "answer": 0,
+       "explain": "*Themselves* = for them, the same people.",
+       "explain_ru": "*Themselves* = для себя."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My parents met each with other at university.",
+       "answers": [
+        "My parents met at university.",
+        "My parents met each other at university."
+       ],
+       "explain": "*Meet* is already mutual.",
+       "explain_ru": "*Meet* уже взаимное."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The twins can read each others minds.",
+       "answers": [
+        "The twins can read each other's minds."
+       ],
+       "explain": "*each other's*.",
+       "explain_ru": "*each other's*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We told themselves everything.",
+       "answers": [
+        "We told each other everything.",
+        "We told one another everything."
+       ],
+       "explain": "«Друг другу» → *each other*.",
+       "explain_ru": "«Друг другу» → *each other*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with each other, each other's or themselves.\nKim and Joe are great neighbours. They water ___ plants and cook for ___ . Last month they built a small bridge between their gardens. They did all the work ___ , without a builder.",
+       "a": [
+        "each other's",
+        "each other",
+        "themselves"
+       ],
+       "explain": "Whose plants, for whom, «сами».",
+       "explain_ru": "Чьи растения, для кого, «сами»."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мы помогаем друг другу.»",
+       "answers": [
+        "We help each other.",
+        "We help one another."
+       ],
+       "ai": true,
+       "explain": "*help each other*.",
+       "explain_ru": "*help each other*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about you and your best friend. Use each other and each other's.",
+       "model": "Vera and I have known each other for eight years. We talk to each other every day. We know each other's families, and we sometimes wear each other's clothes. We argue about music, but we always listen to each other.",
+       "explain": "Check the preposition before *each other*.",
+       "explain_ru": "Проверьте предлог перед *each other*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "You and your brother look like ___ .",
+      "options": [
+       "you both of",
+       "each other",
+       "yourselves",
+       "themselves"
+      ],
+      "answer": 1,
+      "explain": "Mutual.",
+      "explain_ru": "Взаимно."
+     },
+     {
+      "t": "choice",
+      "q": "Good friends care about ___ .",
+      "options": [
+       "one other",
+       "themselves only of",
+       "each about other",
+       "each other"
+      ],
+      "answer": 3,
+      "explain": "*about each other*.",
+      "explain_ru": "*about each other*."
+     },
+     {
+      "t": "choice",
+      "q": "They came in and introduced ___ to the class: \"Hi, we're Pat and Jo.\"",
+      "options": [
+       "them",
+       "one another's",
+       "each other's",
+       "themselves"
+      ],
+      "answer": 3,
+      "explain": "They said their own names.",
+      "explain_ru": "Они назвали свои имена."
+     },
+     {
+      "t": "choice",
+      "q": "The neighbours helped to paint ___ houses.",
+      "options": [
+       "one anothers",
+       "one another's",
+       "themselves",
+       "one another"
+      ],
+      "answer": 1,
+      "explain": "Possessive.",
+      "explain_ru": "Притяжательная форма."
+     },
+     {
+      "t": "choice",
+      "q": "My mother and her sister often argue ___ .",
+      "options": [
+       "with each other",
+       "each with other",
+       "themselves with",
+       "with themselves other"
+      ],
+      "answer": 0,
+      "explain": "The preposition goes first.",
+      "explain_ru": "Предлог впереди."
+     },
+     {
+      "t": "typed",
+      "q": "The two cats are afraid of ___ other.",
+      "answers": [
+       "each"
+      ],
+      "explain": "*of each other*.",
+      "explain_ru": "*of each other*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They sent themselves messages: he wrote to her, and she wrote to him.",
+      "answers": [
+       "They sent each other messages: he wrote to her, and she wrote to him.",
+       "They sent messages to each other: he wrote to her, and she wrote to him."
+      ],
+      "explain": "Mutual → *each other*.",
+      "explain_ru": "Взаимно → *each other*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We haven't seen each the other for years.",
+      "answers": [
+       "We haven't seen each other for years.",
+       "We haven't seen one another for years."
+      ],
+      "explain": "*each other* without *the*.",
+      "explain_ru": "*each other* без *the*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pr-reference",
+   "title": "Pronoun Reference and Clarity",
+   "title_ru": "Ясность местоимений в тексте",
+   "desc": "Clear and consistent pronouns in longer sentences and texts, useful for TOEFL Reading and Writing.",
+   "desc_ru": "Ясные и последовательные местоимения в длинных предложениях и текстах: пригодится для Reading и Writing на TOEFL.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "Every pronoun needs an address",
+     "h_ru": "У каждого местоимения есть адрес",
+     "b": [
+      {
+       "t": "p",
+       "x": "A pronoun points back to a noun. The reader must find that noun *easily and without doubt*. If two nouns are possible, the sentence is unclear.",
+       "x_ru": "Местоимение указывает на существительное. Читатель должен найти его *легко и без сомнений*. Если подходят два существительных, предложение неясно."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Unclear",
+        "Clear"
+       ],
+       "head_ru": [
+        "Неясно",
+        "Ясно"
+       ],
+       "x": [
+        [
+         "Tom told Max that *he* had won. (Who won?)",
+         "Tom told Max, \"*You've* won!\" / Tom told Max about *Max's* victory."
+        ],
+        [
+         "I took the plate off the table and washed *it*.",
+         "I took the plate off the table and washed *the plate*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Tom told Max that *he* had won. (Кто выиграл?)",
+         "Tom told Max, \"*You've* won!\" / Tom told Max about *Max's* victory."
+        ],
+        [
+         "I took the plate off the table and washed *it*.",
+         "I took the plate off the table and washed *the plate*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Three ways to repair a sentence",
+     "h_ru": "Три способа исправить предложение",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*Repeat the noun*: *When the car hit the fence, the fence broke.*",
+        "*Use a synonym or a description*: *Lisa met Dr Ray. The young doctor was nervous.*",
+        "*Change the sentence*: *After Kate's talk with Mia, Kate felt better.*"
+       ],
+       "x_ru": [
+        "*Повторите существительное*: *When the car hit the fence, the fence broke.*",
+        "*Используйте синоним или описание*: *Lisa met Dr Ray. The young doctor was nervous.*",
+        "*Перестройте предложение*: *After Kate's talk with Mia, Kate felt better.*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "This and which need a noun too",
+     "h_ru": "This и which тоже нужен адрес",
+     "b": [
+      {
+       "t": "p",
+       "x": "In essays, *this* alone is often unclear. Add a *summary noun*: *this problem, this change, this idea, these results*.",
+       "x_ru": "В эссе одно *this* часто неясно. Добавьте *обобщающее слово*: *this problem, this change, this idea, these results*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "Prices rose and wages fell. *This situation* made people angry.",
+        "Many students skip breakfast. *This habit* affects their memory."
+       ],
+       "tr": [
+        "Цены выросли, а зарплаты упали. Эта ситуация разозлила людей.",
+        "Многие студенты не завтракают. Эта привычка влияет на память."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Be consistent",
+     "h_ru": "Будьте последовательны",
+     "b": [
+      {
+       "t": "p",
+       "x": "Don't jump between *you, one, we* and *they* for the same people. Choose one and keep it.",
+       "x_ru": "Не прыгайте между *you, one, we* и *they*, говоря об одних и тех же людях. Выберите одно и держитесь его."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Jumping",
+        "Consistent"
+       ],
+       "head_ru": [
+        "Прыжки",
+        "Последовательно"
+       ],
+       "x": [
+        [
+         "If *a student* works hard, *you* will succeed.",
+         "If *students* work hard, *they* will succeed."
+        ]
+       ],
+       "x_ru": [
+        [
+         "If *a student* works hard, *you* will succeed.",
+         "If *students* work hard, *they* will succeed."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "With *everyone, a person, a student* use *they / their* in modern English: *Everyone has their own opinion*. A plural noun is often the easiest: *Students have their own opinions.*",
+       "x_ru": "С *everyone, a person, a student* в современном английском ставят *they / their*: *Everyone has their own opinion*. Часто проще всего взять множественное число: *Students have their own opinions.*"
+      }
+     ]
+    },
+    {
+     "h": "The one, the ones, that of",
+     "h_ru": "The one, the ones, that of",
+     "b": [
+      {
+       "t": "p",
+       "x": "In comparisons, don't lose the thing you compare: *The population of India is larger than that of Brazil* (= the population of Brazil). In the plural: *The streets here are wider than those of Rome.*",
+       "x_ru": "В сравнениях не теряйте предмет сравнения: *The population of India is larger than that of Brazil* (= население Бразилии). Во множественном числе: *The streets here are wider than those of Rome.*"
+      }
+     ]
+    },
+    {
+     "h": "In TOEFL Reading",
+     "h_ru": "В TOEFL Reading",
+     "b": [
+      {
+       "t": "p",
+       "x": "A question may ask what *it, they* or *this* refers to. Look back one sentence, check *singular or plural*, then put the noun in place of the pronoun and read again.",
+       "x_ru": "Вас могут спросить, к чему относится *it, they* или *this*. Вернитесь на одно предложение назад, проверьте *единственное или множественное число*, подставьте существительное вместо местоимения и прочитайте снова."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "In the article it says that sleep is important.",
+         "The article says that sleep is important.",
+         "*It* has no noun to point to.",
+         "У *it* нет существительного."
+        ],
+        [
+         "The climate of Spain is warmer than Norway.",
+         "The climate of Spain is warmer than that of Norway.",
+         "Compare climate with climate.",
+         "Сравниваем климат с климатом."
+        ],
+        [
+         "If one studies every day, you will improve.",
+         "If you study every day, you will improve.",
+         "Keep the same pronoun.",
+         "Держитесь одного местоимения."
+        ],
+        [
+         "Each company has it's rules.",
+         "Each company has its rules.",
+         "*its* = whose.",
+         "*its* = чей."
+        ],
+        [
+         "I went to the hospital, and they were very kind.",
+         "I went to the hospital, and the nurses were very kind.",
+         "Say who *they* are.",
+         "Назовите, кто такие *they*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "One pronoun → one possible noun.",
+        "*this* + noun: *this problem, this change*.",
+        "Don't switch between *one, you, they*.",
+        "*that of / those of* in comparisons."
+       ],
+       "x_ru": [
+        "Одно местоимение → одно возможное существительное.",
+        "*this* + существительное: *this problem, this change*.",
+        "Не переключайтесь между *one, you, they*.",
+        "*that of / those of* в сравнениях."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pr-reference-p1",
+     "title": "Practice 1: What does it refer to?",
+     "title_ru": "Практика 1: К чему это относится?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Bees visit flowers because they need nectar.\" What does \"they\" refer to?",
+       "options": [
+        "nectar",
+        "bees",
+        "people",
+        "flowers"
+       ],
+       "answer": 1,
+       "explain": "The ones who need nectar are the bees.",
+       "explain_ru": "Нектар нужен пчёлам."
+      },
+      {
+       "t": "choice",
+       "q": "\"The museum bought the statue in 1920, and it was cleaned a year later in the workshop.\" What does \"it\" most probably refer to?",
+       "options": [
+        "the year",
+        "the workshop",
+        "1920",
+        "the statue"
+       ],
+       "answer": 3,
+       "explain": "A statue can be cleaned in a workshop.",
+       "explain_ru": "В мастерской чистят статую."
+      },
+      {
+       "t": "choice",
+       "q": "\"Rivers carry sand to the sea. This process takes thousands of years.\" What is \"this process\"?",
+       "options": [
+        "the sea",
+        "rivers carrying sand to the sea",
+        "making rivers",
+        "a thousand years"
+       ],
+       "answer": 1,
+       "explain": "*This process* sums up the whole sentence.",
+       "explain_ru": "*This process* обобщает всё предложение."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is clear?",
+       "options": [
+        "When Ira met Lena, she was crying.",
+        "When Ira met Lena, Lena was crying.",
+        "Ira and Lena came, and she sat down.",
+        "Ira told Lena that her dog was ill."
+       ],
+       "answer": 1,
+       "explain": "Only one person can be crying.",
+       "explain_ru": "Понятно, кто плакал."
+      },
+      {
+       "t": "choice",
+       "q": "The roads in the north are worse than ___ in the south.",
+       "options": [
+        "those",
+        "that",
+        "they",
+        "them"
+       ],
+       "answer": 0,
+       "explain": "Plural *roads* → *those*.",
+       "explain_ru": "Множественное *roads* → *those*."
+      },
+      {
+       "t": "typed",
+       "q": "The price of gold is higher than ___ of silver.",
+       "answers": [
+        "that"
+       ],
+       "explain": "= the price of silver → *that of*.",
+       "explain_ru": "= the price of silver → *that of*."
+      },
+      {
+       "t": "typed",
+       "q": "Everyone must bring ___ own lunch. (they)",
+       "answers": [
+        "their"
+       ],
+       "explain": "*Everyone… their*.",
+       "explain_ru": "*Everyone… their*."
+      }
+     ]
+    },
+    {
+     "id": "pr-reference-p2",
+     "title": "Practice 2: Make it clear",
+     "title_ru": "Практика 2: Сделайте понятнее",
+     "intro_ru": "Исправление ошибок, пропуски, текст с пропусками, перевод и письменное задание.",
+     "intro": "Error correction, gap-fill, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: In the report it says that sales have fallen.",
+       "answers": [
+        "The report says that sales have fallen.",
+        "The report says sales have fallen.",
+        "According to the report, sales have fallen."
+       ],
+       "explain": "*It* has no noun.",
+       "explain_ru": "У *it* нет существительного."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: If a person wants to lose weight, you should walk more.",
+       "answers": [
+        "If a person wants to lose weight, they should walk more.",
+        "If you want to lose weight, you should walk more.",
+        "If people want to lose weight, they should walk more.",
+        "If a person wants to lose weight, he or she should walk more."
+       ],
+       "explain": "Keep the same person.",
+       "explain_ru": "Держитесь одного лица."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The food in Italy is better than England.",
+       "answers": [
+        "The food in Italy is better than that in England.",
+        "The food in Italy is better than the food in England.",
+        "The food in Italy is better than in England.",
+        "Italian food is better than English food."
+       ],
+       "explain": "Compare food with food.",
+       "explain_ru": "Сравниваем еду с едой."
+      },
+      {
+       "t": "typed",
+       "q": "Add a summary noun: \"Many cities have banned cars from the centre. This ___ has made the air cleaner.\" (d…: a choice made after thinking)",
+       "answers": [
+        "decision"
+       ],
+       "explain": "*This decision* is clearer than *this*.",
+       "explain_ru": "*This decision* понятнее, чем просто *this*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the paragraph with it, they, their, this or those.\nMany families now shop online. ___ save time, but ___ choice has a price: small shops lose customers. Prices on websites are often lower than ___ in local shops, so ___ is hard for shop owners to keep ___ businesses alive.",
+       "a": [
+        "They",
+        [
+         "this",
+         "their"
+        ],
+        "those",
+        "it",
+        "their"
+       ],
+       "explain": "*families → they*, *this choice*, *prices → those*, *it is hard to…*, *owners → their*.",
+       "explain_ru": "*families → they*, *this choice*, *prices → those*, *it is hard to…*, *owners → their*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У каждого есть своё мнение.»",
+       "answers": [
+        "Everyone has their own opinion.",
+        "Everybody has their own opinion.",
+        "Everyone has his or her own opinion.",
+        "Everyone has an opinion."
+       ],
+       "ai": true,
+       "explain": "*Everyone has their own…*",
+       "explain_ru": "*Everyone has their own…*"
+      },
+      {
+       "t": "write",
+       "q": "Write a short paragraph (4–6 sentences) about a problem in your town and its result. Use \"this + noun\" at least once and check every pronoun.",
+       "model": "Our town has very few buses in the evening. This problem affects students and older people most of all. They often have to walk home in the dark. The city council promised new buses last year, but the council has not bought any yet. If this situation continues, more families will buy cars.",
+       "explain": "Ask about every pronoun: which noun is it?",
+       "explain_ru": "Спросите о каждом местоимении: какое это существительное?"
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"The scientists put the plants in dark boxes and watered them daily.\" What does \"them\" refer to?",
+      "options": [
+       "the days",
+       "the plants",
+       "the boxes",
+       "the scientists"
+      ],
+      "answer": 1,
+      "explain": "We water plants.",
+      "explain_ru": "Поливают растения."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is unclear?",
+      "options": [
+       "Igor learned that Paul's car was stolen.",
+       "Paul told Igor that his car was stolen.",
+       "\"My car was stolen,\" Paul told Igor.",
+       "Paul's car was stolen, and he told Igor."
+      ],
+      "answer": 1,
+      "explain": "*His*: Paul's or Igor's?",
+      "explain_ru": "*His*: Пола или Игоря?"
+     },
+     {
+      "t": "choice",
+      "q": "The colours in this photo are brighter than ___ in the old one.",
+      "options": [
+       "them",
+       "this",
+       "that",
+       "those"
+      ],
+      "answer": 3,
+      "explain": "Plural *colours*.",
+      "explain_ru": "Множественное *colours*."
+     },
+     {
+      "t": "choice",
+      "q": "Many teenagers sleep less than six hours. ___ can cause health problems. (the clearest answer)",
+      "options": [
+       "It",
+       "They",
+       "That thing of them",
+       "This habit"
+      ],
+      "answer": 3,
+      "explain": "*This* + a summary noun.",
+      "explain_ru": "*This* + обобщающее слово."
+     },
+     {
+      "t": "choice",
+      "q": "Students should check ___ answers before they leave.",
+      "options": [
+       "his",
+       "one's",
+       "their",
+       "your"
+      ],
+      "answer": 2,
+      "explain": "*Students… their*.",
+      "explain_ru": "*Students… their*."
+     },
+     {
+      "t": "typed",
+      "q": "The weather in Sochi is warmer than ___ of Moscow.",
+      "answers": [
+       "that"
+      ],
+      "explain": "= the weather of Moscow.",
+      "explain_ru": "= the weather of Moscow."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: When one travels, you learn a lot.",
+      "answers": [
+       "When you travel, you learn a lot.",
+       "When one travels, one learns a lot.",
+       "When people travel, they learn a lot."
+      ],
+      "explain": "Don't switch.",
+      "explain_ru": "Не переключайтесь."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The population of China is larger than Japan.",
+      "answers": [
+       "The population of China is larger than that of Japan.",
+       "The population of China is larger than the population of Japan.",
+       "The population of China is larger than Japan's."
+      ],
+      "explain": "Compare population with population.",
+      "explain_ru": "Сравниваем население с населением."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "pronouns-test-1",
+   "kind": "test",
+   "title": "Test 1: People and Possession",
+   "title_ru": "Тест 1: люди и принадлежность",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "pr-subject-object",
+    "pr-possessive-adj",
+    "pr-possessive-pron"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "___ don't live here any more. They moved last year.",
+     "options": [
+      "Them",
+      "Theirs",
+      "Their",
+      "They"
+     ],
+     "answer": 3,
+     "explain": "Subject → *they*.",
+     "explain_ru": "Подлежащее → *they*."
+    },
+    {
+     "t": "choice",
+     "q": "Can you tell ___ the time, please?",
+     "options": [
+      "mine",
+      "me",
+      "my",
+      "I"
+     ],
+     "answer": 1,
+     "explain": "After the verb → *me*.",
+     "explain_ru": "После глагола → *me*."
+    },
+    {
+     "t": "choice",
+     "q": "Julia is proud of ___ children.",
+     "options": [
+      "his",
+      "she",
+      "her",
+      "hers"
+     ],
+     "answer": 2,
+     "explain": "Julia = she → *her*.",
+     "explain_ru": "Julia = she → *her*."
+    },
+    {
+     "t": "choice",
+     "q": "Our hotel was awful. How was ___ ?",
+     "options": [
+      "your",
+      "yours",
+      "your's",
+      "you"
+     ],
+     "answer": 1,
+     "explain": "= your hotel → *yours*.",
+     "explain_ru": "= your hotel → *yours*."
+    },
+    {
+     "t": "choice",
+     "q": "The lion opened ___ mouth.",
+     "options": [
+      "it",
+      "its",
+      "their",
+      "it's"
+     ],
+     "answer": 1,
+     "explain": "*its* without an apostrophe.",
+     "explain_ru": "*its* без апострофа."
+    },
+    {
+     "t": "typed",
+     "q": "My brother and ___ share a room. (I / me)",
+     "answers": [
+      "I"
+     ],
+     "explain": "Subject → *I*.",
+     "explain_ru": "Подлежащее → *I*."
+    },
+    {
+     "t": "typed",
+     "q": "The teacher gave my friend and ___ a prize. (I / me)",
+     "answers": [
+      "me"
+     ],
+     "explain": "Object → *me*.",
+     "explain_ru": "Дополнение → *me*."
+    },
+    {
+     "t": "typed",
+     "q": "This is my ___ (parents) bedroom.",
+     "answers": [
+      "parents'"
+     ],
+     "explain": "Plural in *-s* → *parents'*.",
+     "explain_ru": "Множественное на *-s* → *parents'*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He washed face and went to bed.",
+     "answers": [
+      "He washed his face and went to bed."
+     ],
+     "explain": "Body parts need a possessive.",
+     "explain_ru": "С частями тела нужно притяжательное слово."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Is very hot in here.",
+     "answers": [
+      "It is very hot in here.",
+      "It's very hot in here."
+     ],
+     "explain": "Don't drop *it*.",
+     "explain_ru": "Не опускайте *it*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with the right words.\nMy neighbours are Mr and Mrs Hill. I like ___ a lot. ___ garden is beautiful, and I sometimes help ___ with the flowers. Last week Mrs Hill gave me one of ___ roses, because ___ are all dead!",
+     "a": [
+      "them",
+      "Their",
+      "them",
+      "her",
+      "mine"
+     ],
+     "explain": "Object *them*; before a noun *their, her*; alone *mine*.",
+     "explain_ru": "Дополнение *them*; перед существительным *their, her*; отдельно *mine*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Это её сумка, а не моя.»",
+     "answers": [
+      "It's her bag, not mine.",
+      "This is her bag, not mine.",
+      "It is her bag, not mine.",
+      "That's her bag, not mine."
+     ],
+     "ai": true,
+     "explain": "*her* + noun, *mine* alone.",
+     "explain_ru": "*her* + существительное, *mine* отдельно."
+    }
+   ]
+  },
+  {
+   "id": "pronouns-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Pronouns So Far",
+   "title_ru": "Промежуточный экзамен: местоимения, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, dialogue completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, диалог и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "pr-subject-object",
+    "pr-possessive-adj",
+    "pr-possessive-pron",
+    "pr-demonstrative",
+    "pr-reflexive",
+    "pr-indefinite"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "Between you and ___ , I don't like his new song.",
+     "options": [
+      "mine",
+      "I",
+      "me",
+      "my"
+     ],
+     "answer": 2,
+     "explain": "After a preposition → *me*.",
+     "explain_ru": "После предлога → *me*."
+    },
+    {
+     "t": "choice",
+     "q": "The hotel has ___ own beach.",
+     "options": [
+      "it",
+      "it's",
+      "its",
+      "his"
+     ],
+     "answer": 2,
+     "explain": "*its* = whose.",
+     "explain_ru": "*its* = чей."
+    },
+    {
+     "t": "choice",
+     "q": "Is this your pen or ___ ?",
+     "options": [
+      "her",
+      "her's",
+      "hers",
+      "she"
+     ],
+     "answer": 2,
+     "explain": "No noun → *hers*.",
+     "explain_ru": "Нет существительного → *hers*."
+    },
+    {
+     "t": "choice",
+     "q": "___ are the shoes I told you about. Here, look!",
+     "options": [
+      "That",
+      "Them",
+      "These",
+      "This"
+     ],
+     "answer": 2,
+     "explain": "Near + plural.",
+     "explain_ru": "Близко + множественное."
+    },
+    {
+     "t": "choice",
+     "q": "My little son can dress ___ .",
+     "options": [
+      "itself's",
+      "him",
+      "hisself",
+      "himself"
+     ],
+     "answer": 3,
+     "explain": "*he* → *himself*.",
+     "explain_ru": "*he* → *himself*."
+    },
+    {
+     "t": "choice",
+     "q": "We've looked for the cat, but we can't find it ___ .",
+     "options": [
+      "nowhere",
+      "somewhere",
+      "anywhere",
+      "everything"
+     ],
+     "answer": 2,
+     "explain": "Negative + place.",
+     "explain_ru": "Отрицание + место."
+    },
+    {
+     "t": "choice",
+     "q": "What time shall we ___ tomorrow?",
+     "options": [
+      "meet ourselves",
+      "meet themselves",
+      "meet us",
+      "meet"
+     ],
+     "answer": 3,
+     "explain": "*Meet* without a reflexive.",
+     "explain_ru": "*Meet* — без возвратного."
+    },
+    {
+     "t": "typed",
+     "q": "Someone called, but ___ didn't say their name.",
+     "answers": [
+      "they"
+     ],
+     "explain": "Unknown person → *they*.",
+     "explain_ru": "Неизвестный человек → *they*."
+    },
+    {
+     "t": "typed",
+     "q": "I have a friend in Rome. ___ (she) apartment is near the Colosseum.",
+     "answers": [
+      "Her"
+     ],
+     "explain": "Before a noun → *her*.",
+     "explain_ru": "Перед существительным → *her*."
+    },
+    {
+     "t": "typed",
+     "q": "Everything ___ (be) all right now. Don't worry.",
+     "answers": [
+      "is"
+     ],
+     "explain": "Singular verb.",
+     "explain_ru": "Глагол в единственном числе."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: This is a photo of my the best friend.",
+     "answers": [
+      "This is a photo of my best friend."
+     ],
+     "explain": "No article with *my*.",
+     "explain_ru": "С *my* артикль не нужен."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Nobody don't understand me.",
+     "answers": [
+      "Nobody understands me.",
+      "No one understands me."
+     ],
+     "explain": "One negative, singular verb.",
+     "explain_ru": "Одно отрицание, глагол в ед. числе."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We enjoyed very much at the wedding.",
+     "answers": [
+      "We enjoyed ourselves very much at the wedding.",
+      "We enjoyed the wedding very much."
+     ],
+     "explain": "*enjoy ourselves*.",
+     "explain_ru": "*enjoy ourselves*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: That are my cousins over there.",
+     "answers": [
+      "Those are my cousins over there."
+     ],
+     "explain": "Plural → *those*.",
+     "explain_ru": "Множественное → *those*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue.\nA: Is ___ sitting here?\nB: No, the seat is free.\nA: Thanks. ___ is a beautiful park, isn't it?\nB: Yes! Is that dog over there ___ ?\nA: Yes, it's mine. He can open doors ___ !\nB: Clever boy! What's ___ name?",
+     "a": [
+      [
+       "anyone",
+       "anybody",
+       "someone",
+       "somebody"
+      ],
+      [
+       "This",
+       "It"
+      ],
+      "yours",
+      [
+       "himself",
+       "itself",
+       "by himself",
+       "by itself"
+      ],
+      [
+       "his",
+       "its"
+      ]
+     ],
+     "dlg": true,
+     "explain": "Question *any-*, near *this*, alone *yours*, «сам» *himself*, whose *his*.",
+     "explain_ru": "Вопрос *any-*, близко *this*, отдельно *yours*, «сам» *himself*, чьё *his*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Я сам испёк этот торт.»",
+     "answers": [
+      "I made this cake myself.",
+      "I baked this cake myself.",
+      "I baked this cake by myself.",
+      "I've baked this cake myself.",
+      "I made this cake by myself."
+     ],
+     "ai": true,
+     "explain": "«Сам» → *myself* at the end.",
+     "explain_ru": "«Сам» → *myself* в конце."
+    }
+   ]
+  },
+  {
+   "id": "pronouns-final",
+   "kind": "final",
+   "title": "Final Exam: Pronouns and Possessives",
+   "title_ru": "Итоговый экзамен: местоимения и принадлежность",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, dialogue completion, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, диалог, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after all 8 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (8). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "Who's there? — It's ___ , Olga. Open the door!",
+     "options": [
+      "me",
+      "my",
+      "mine",
+      "myself of"
+     ],
+     "answer": 0,
+     "explain": "In everyday English we say *It's me*.",
+     "explain_ru": "В повседневной речи говорят *It's me*."
+    },
+    {
+     "t": "choice",
+     "q": "Our teacher gave ___ a lot of homework.",
+     "options": [
+      "us",
+      "ours",
+      "our",
+      "we"
+     ],
+     "answer": 0,
+     "explain": "After the verb → *us*.",
+     "explain_ru": "После глагола → *us*."
+    },
+    {
+     "t": "choice",
+     "q": "The Smiths are looking for ___ dog.",
+     "options": [
+      "there",
+      "they're",
+      "their",
+      "theirs"
+     ],
+     "answer": 2,
+     "explain": "Before a noun → *their*.",
+     "explain_ru": "Перед существительным → *their*."
+    },
+    {
+     "t": "choice",
+     "q": "Is he a friend of ___ ?",
+     "options": [
+      "your's",
+      "your",
+      "you",
+      "yours"
+     ],
+     "answer": 3,
+     "explain": "*a friend of yours*.",
+     "explain_ru": "*a friend of yours*."
+    },
+    {
+     "t": "choice",
+     "q": "___ were the days! We were young and happy.",
+     "options": [
+      "Those",
+      "That",
+      "These",
+      "This"
+     ],
+     "answer": 0,
+     "explain": "The past + plural.",
+     "explain_ru": "Прошлое + множественное."
+    },
+    {
+     "t": "choice",
+     "q": "The computer turned ___ off.",
+     "options": [
+      "its",
+      "himself of",
+      "it",
+      "itself"
+     ],
+     "answer": 3,
+     "explain": "*it* → *itself*.",
+     "explain_ru": "*it* → *itself*."
+    },
+    {
+     "t": "choice",
+     "q": "I don't feel ___ today. I think I have a cold.",
+     "options": [
+      "well",
+      "me well",
+      "myself well",
+      "good myself of"
+     ],
+     "answer": 0,
+     "explain": "*Feel* without a reflexive.",
+     "explain_ru": "*Feel* — без возвратного."
+    },
+    {
+     "t": "choice",
+     "q": "Do you need ___ else from the shop?",
+     "options": [
+      "nothing",
+      "somewhere",
+      "anything",
+      "everyone"
+     ],
+     "answer": 2,
+     "explain": "Question about a thing.",
+     "explain_ru": "Вопрос о предмете."
+    },
+    {
+     "t": "choice",
+     "q": "They've lived next to ___ for years, but they've never spoken.",
+     "options": [
+      "themselves",
+      "each others",
+      "each other",
+      "them"
+     ],
+     "answer": 2,
+     "explain": "«Рядом друг с другом».",
+     "explain_ru": "«Рядом друг с другом»."
+    },
+    {
+     "t": "choice",
+     "q": "The rooms in this hotel are cheaper than ___ in the hotel opposite.",
+     "options": [
+      "those",
+      "they",
+      "that",
+      "them"
+     ],
+     "answer": 0,
+     "explain": "Plural *rooms* → *those*.",
+     "explain_ru": "Множественное *rooms* → *those*."
+    },
+    {
+     "t": "typed",
+     "q": "My wife and ___ are going to the theatre. (I / me)",
+     "answers": [
+      "I"
+     ],
+     "explain": "Subject → *I*.",
+     "explain_ru": "Подлежащее → *I*."
+    },
+    {
+     "t": "typed",
+     "q": "These aren't my gloves. ___ are brown.",
+     "answers": [
+      "Mine"
+     ],
+     "explain": "= my gloves.",
+     "explain_ru": "= my gloves."
+    },
+    {
+     "t": "typed",
+     "q": "Nobody ___ (want) to go first.",
+     "answers": [
+      "wants"
+     ],
+     "explain": "Singular verb.",
+     "explain_ru": "Глагол в единственном числе."
+    },
+    {
+     "t": "typed",
+     "q": "My sister and I are very close. We tell each ___ everything.",
+     "answers": [
+      "other"
+     ],
+     "explain": "*each other*.",
+     "explain_ru": "*each other*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Its a pity that she can't come.",
+     "answers": [
+      "It's a pity that she can't come.",
+      "It is a pity that she can't come."
+     ],
+     "explain": "*It's* = *it is*.",
+     "explain_ru": "*It's* = *it is*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I like this trousers.",
+     "answers": [
+      "I like these trousers."
+     ],
+     "explain": "*Trousers* is plural.",
+     "explain_ru": "*Trousers* — множественное число."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: There isn't nobody in the office.",
+     "answers": [
+      "There isn't anybody in the office.",
+      "There isn't anyone in the office.",
+      "There is nobody in the office.",
+      "There's nobody in the office.",
+      "There is no one in the office."
+     ],
+     "explain": "Only one negative.",
+     "explain_ru": "Только одно отрицание."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: They know each others' phone numbers.",
+     "answers": [
+      "They know each other's phone numbers."
+     ],
+     "explain": "*each other's*.",
+     "explain_ru": "*each other's*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue with one word in each gap.\nA: Hi, ___ is Zoe. We spoke on the phone yesterday.\nB: Of course! Come in and make ___ at home. Would you like ___ to drink?\nA: Just water, thanks. Is that ___ cat on the sofa?\nB: No, it's my neighbour's. Mine is upstairs with ___ kittens.",
+     "a": [
+      "this",
+      "yourself",
+      "something",
+      "your",
+      [
+       "her",
+       "its"
+      ]
+     ],
+     "dlg": true,
+     "explain": "Introduction, «сам», offer, before a noun, whose.",
+     "explain_ru": "Знакомство, «сам», предложение, перед существительным, чьё."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with one word in each gap.\nMy grandparents met in 1965. ___ saw ___ other at a dance, but ___ of them said a word: they were both too shy. Then my grandfather wrote a letter, and ___ changed ___ lives.",
+     "a": [
+      "They",
+      "each",
+      "neither",
+      [
+       "it",
+       "that",
+       "this"
+      ],
+      "their"
+     ],
+     "explain": "*they*, *each other*, 0 of two, the letter, whose lives.",
+     "explain_ru": "*they*, *each other*, ни один из двух, письмо, чьи жизни."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Кто-то звонил тебе, но я не знаю кто.»",
+     "answers": [
+      "Someone called you, but I don't know who.",
+      "Somebody called you, but I don't know who.",
+      "Someone phoned you, but I don't know who.",
+      "Somebody phoned you, but I don't know who.",
+      "Someone was calling you, but I don't know who."
+     ],
+     "ai": true,
+     "explain": "Positive → *someone*.",
+     "explain_ru": "Утверждение → *someone*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Мы с братом хорошо понимаем друг друга.»",
+     "answers": [
+      "My brother and I understand each other well.",
+      "My brother and I understand one another well.",
+      "My brother and I understand each other very well."
+     ],
+     "ai": true,
+     "explain": "*My brother and I… each other*.",
+     "explain_ru": "*My brother and I… each other*."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about two people who are important to you. Use at least six different kinds of pronouns (she, her, hers, herself, someone, each other, this…).",
+     "model": "Two people are very important to me: my aunt Rita and her husband. She is a doctor, and he teaches music. They met at my parents' wedding, and this meeting changed their lives. My aunt taught herself Italian, and now everyone in our family wants to learn it too. They never argue with each other. Their house is small, but it's warmer than ours. If I need someone to talk to, I always call them.",
+     "explain": "Check: the reader knows who every pronoun is.",
+     "explain_ru": "Проверьте: читателю понятно, о ком каждое местоимение."
+    }
+   ]
+  }
+ ]
+}
