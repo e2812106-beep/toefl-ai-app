@@ -78,14 +78,57 @@ function adminPage(){rs("adminPage");
  admRun(backHead("Admin","My students"),{task:"admin_list"},r=>{
   const all=(Array.isArray(r.students)?r.students:[]).filter(s=>!s.admin).sort((a,b)=>b.saved-a.saved),quiet=all.filter(admQuiet),act=all.filter(s=>!admQuiet(s));
   const row=s=>{const n=admStreak(s.k);
-   return `<div class="in-row" style="cursor:default"><span class="in-bdg">${esc(String(s.label).trim().charAt(0).toUpperCase()||"?")}</span><span class="in-tx"><b>${esc(s.label)}</b><span>${esc(admWhen(s.saved))}${n?` · ${n}-day streak`:""}</span></span>${!s.active?'<span class="in-st amb">Paused</span>':admQuiet(s)?'<span class="in-st amb">Quiet</span>':""}</div>`};
+   return `<button class="in-row" data-id="${admNum(s.id)}"><span class="in-bdg">${esc(String(s.label).trim().charAt(0).toUpperCase()||"?")}</span><span class="in-tx"><b>${esc(s.label)}</b><span>${esc(admWhen(s.saved))}${n?` · ${n}-day streak`:""}</span></span>${!s.active?'<span class="in-st amb">Paused</span>':admQuiet(s)?'<span class="in-st amb">Quiet</span>':""}${inIcon("go","in-chev")}</button>`};
   app.innerHTML=`<div class="pg">${backHead("Admin","My students","The day is when the student's progress was last saved")}
   <div class="in-stats"><div><b>${all.length}</b><span>Students</span></div><div><b>${act.length}</b><span>Active this week</span></div><div><b>${quiet.length}</b><span>Quiet for a week</span></div></div>
   ${chips("af",[["all","All",all.length],["act","Active",act.length],["quiet","Quiet",quiet.length]],ADMF,"Which students")}
   <div class="lc" id="al"></div>
   <button class="btn alt" id="lk">Lock the admin screen</button></div>`;
   const paint=()=>{const l=ADMF=="act"?act:ADMF=="quiet"?quiet:all;document.getElementById("al").innerHTML=l.map(row).join("")||'<p class="muted" style="margin:0;padding:16px">Nobody here.</p>'};
+  document.getElementById("al").onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(()=>adminStudent(+b.dataset.id))};
   paint();onChips("af",k=>{ADMF=k;paint()});
   document.getElementById("lk").onclick=()=>{const t=admTok();admForget();callAI({task:"admin_lock",token:t}).catch(()=>{});goBack()};
+ });
+}
+// Turns what the Worker sent into safe pieces: broken or strange entries are dropped, numbers stay in their range.
+function admClean(r){
+ const obj=o=>o&&typeof o=="object"&&!Array.isArray(o)?o:{},n=x=>typeof x=="number"&&isFinite(x),rng=(x,a,b)=>n(x)&&x>=a&&x<=b;
+ const day=t=>rng(t,1,Date.now()+2*864e5);
+ const p=(Array.isArray(r.p)?r.p:[]).filter(x=>x&&day(x.d)&&Array.isArray(x.s)&&x.s.length==2&&x.s.every(y=>y&&rng(y.t,1,200)&&rng(y.r,0,y.t))).map(x=>({d:x.d,name:String(x.name||"Test"),level:x.level==="easy"||x.level==="hard"?x.level:null,nh:x.nh?1:0,s:x.s.map(y=>({r:y.r,t:y.t}))}));
+ const W={},xt={},max={bs:10,em:5,ds:5,spr:5,spi:5}; // marks: "part|test" → [time, mark]
+ for(const [k,e] of Object.entries(obj(r.w))){const i=k.indexOf("|"),a=k.slice(0,i);if(!(a in max)||!Array.isArray(e)||!rng(e[1],0,max[a]))continue;(W[a]=W[a]||{})[k.slice(i+1)]=e[1];xt[k]=day(e[0])?e[0]:0}
+ const go=obj(r.go),v=k=>Array.isArray(go[k])?go[k][1]:null,date=/^\d{4}-\d\d-\d\d$/.test(v("date")||"")?v("date"):"";
+ const fx=Object.entries(obj(r.fx)).map(([k,e])=>({d:+k.slice(2),b:obj(Array.isArray(e)&&e[1])})).filter(x=>day(x.d)).map(x=>({d:x.d,n:admNum(x.b.n),O:rng(x.b.O,1,6)?x.b.O:null})).sort((a,b)=>b.d-a.d);
+ const g={};for(const [k,x] of Object.entries(obj(r.g)))if(x&&x.ok)g[k]=1;
+ return {p,W,xt,g,fx,date,target:rng(v("target"),1,6)?v("target"):null};
+}
+// One student: goal, estimate, test scores by section, grammar and words. No texts the student wrote (docs/admin.md).
+const admDate=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+function adminStudent(id){
+ admRun(backHead("Admin","Student"),{task:"admin_student",id},r=>{
+  const tok=GEN,c=admClean(r),sc=scores(c.p,c.W,c.xt),dl=c.date?daysLeft(c.date):0,n=admStreak(r.k);
+  const num=k=>Object.keys(c.W[k]||{}).length,rt=(a,b)=>`<span class="in-rt">${a}${b?` ${b}`:""}</span>`;
+  const line=(ic,t,sub,right)=>`<div class="in-row" style="cursor:default">${inIcon(ic,"mi in-ic")}<span class="in-tx"><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:""}</span>${right}</div>`;
+  const cnt=(x,one)=>`${x} ${one}${x==1?"":"s"}`,band=b=>`<span class="in-st">${bandTxt(b)}</span>`;
+  const rd=c.p.filter(x=>!isListen(x)),ls=c.p.filter(isListen),tests=[...c.p.map(x=>({d:x.d,t:/^Listening · /.test(x.name)?x.name:"Reading · "+x.name,s:`${x.s[0].r+x.s[1].r} of ${x.s[0].t+x.s[1].t} correct`,b:testBand(x)})),...c.fx.map(x=>({d:x.d,t:"Full Exam "+(x.n||""),s:"All sections",b:x.O}))].sort((a,b)=>b.d-a.d);
+  let all=false;
+  app.innerHTML=`<div class="pg">${backHead("Admin",r.label,(r.active?"":"Paused · ")+(r.saved?"Last saved: "+admWhen(r.saved).toLowerCase():"Not started yet")+(n?` · ${n}-day streak`:""))}
+  <div class="in-stats"><div><b>${bandTxt(sc.overall)}</b><span>Estimate</span></div><div><b>${bandTxt(c.target)}</b><span>Target</span></div><div><b>${c.date?(dl<0?"Passed":dl==0?"Today":cnt(dl,"day")):"–"}</b><span>${c.date?"Exam: "+esc(admDate(c.date+"T00:00")):"No exam date"}</span></div></div>
+  ${secHead("TOEFL sections","Average of the last 3 results")}
+  <div class="lc">${line("doc","Reading",cnt(rd.length,"test")+" done",band(sc.R))}${line("head","Listening",cnt(ls.length,"test")+" done",band(sc.L))}${line("pencil","Writing",`Sentences ${num("bs")} · E-mail ${num("em")} · Discussion ${num("ds")}`,band(sc.W))}${line("mic","Speaking",`Repeat ${num("spr")} · Interview ${num("spi")}`,band(sc.S))}</div>
+  ${secHead("Words and grammar")}
+  <div class="lc">${line("words","Words saved","",rt(admNum(r.words)))}${line("book","Academic words learned","",rt(admNum(r.acad)))}</div>
+  <div class="lc" id="ag"><p class="muted" style="margin:0;padding:16px">Loading the grammar topics…</p></div>
+  ${secHead("Reading, Listening and Full Exam results")}
+  <div class="lc" id="at"></div></div>`;
+  const paint=()=>{const l=all?tests:tests.slice(0,5);
+   document.getElementById("at").innerHTML=(l.map(x=>line("chart",x.t,admDate(x.d)+" · "+x.s,band(x.b))).join("")||'<p class="muted" style="margin:0;padding:16px">No finished tests yet.</p>')+(tests.length>l.length?`<button class="in-row in-lk" id="am5"><span class="in-tx"><b>Show all ${tests.length}</b></span>${inIcon("go","in-chev")}</button>`:"");
+   const b=document.getElementById("am5");if(b)b.onclick=()=>{all=true;paint()}};
+  paint();
+  // Grammar: topics where at least one lesson is finished
+  grIndex().then(j=>{const e=document.getElementById("ag");if(tok!==GEN||!e)return;
+   const ts=j.topics.map(t=>({t,all:t.lessons.length,ok:t.lessons.filter(l=>c.g[l.id]).length})).filter(x=>x.ok);
+   e.innerHTML=ts.map(x=>line("check",x.t.title,"",rt(x.ok,`of ${x.all} lessons`))).join("")||'<p class="muted" style="margin:0;padding:16px">No grammar lessons finished yet.</p>';
+  }).catch(()=>{const e=document.getElementById("ag");if(tok===GEN&&e)e.innerHTML='<p class="muted" style="margin:0;padding:16px">Couldn\'t load the grammar topics.</p>'});
  });
 }

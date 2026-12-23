@@ -19,22 +19,23 @@ const EASY_CAP=3.5;
 // Listening results saved before this change (12 Dec 2026) have no nh mark, but every easy Listening run then was a test without a hard Module 2.
 const noHardRun=x=>!!x.nh||(isListen(x)&&x.d<1797094800000);
 function testBand(x){const r=x.s[0].r+x.s[1].r,t=x.s[0].t+x.s[1].t;const b=rawBand(Math.round(50*r/t));return x.level=="easy"&&!noHardRun(x)?Math.min(b,EASY_CAP):b}
-function writingResults(){
- const W=wRaw(),xt=(SY.xt&&SY.xt.w)||{},out=[]; // all editions: old tests' scores still count in the estimate
+function writingResults(W=wRaw(),xt=(SY.xt&&SY.xt.w)||{}){
+ const out=[]; // all editions: old tests' scores still count in the estimate
  for(const part of ["bs","em","ds"])for(const i in W[part]||{}){const v=W[part][i];if(typeof v!="number")continue;out.push({t:xt[part+"|"+i]||0,b:part=="bs"?rawBand(Math.round(50*v/10)):Math.min(6,Math.max(1,v+1))})}
  return out.sort((a,b)=>a.t-b.t);
 }
 // Band of a Speaking test from its two part averages (0–5 each); null when a part has no score yet
 const spkBand=(r,q)=>typeof r=="number"&&typeof q=="number"?half(Math.min(6,Math.max(1,(7*r+4*q)/11+1))):null;
-function speakingResults(){
- const W=wRaw(),xt=(SY.xt&&SY.xt.w)||{},out=[];
+function speakingResults(W=wRaw(),xt=(SY.xt&&SY.xt.w)||{}){
+ const out=[];
  for(const i in W.spr||{}){const b=spkBand(W.spr[i],(W.spi||{})[i]);if(b!=null)out.push({t:Math.max(xt["spr|"+i]||0,xt["spi|"+i]||0),b})}
  return out.sort((a,b)=>a.t-b.t);
 }
-function scores(){
+// tests, wr, xt: another student's results, for the admin screen (js/admin.js); without them, the signed-in student's own.
+function scores(tests=P,wr,xt){
  const avg=a=>a.length?half(a.reduce((s,x)=>s+x,0)/a.length):null,last3=a=>a.slice(-3);
- const ps=[...P].sort((a,b)=>a.d-b.d);
- const R=last3(ps.filter(x=>!isListen(x)).map(testBand)),L=last3(ps.filter(isListen).map(testBand)),W=last3(writingResults().map(x=>x.b)),K=last3(speakingResults().map(x=>x.b));
+ const ps=[...tests].sort((a,b)=>a.d-b.d);
+ const R=last3(ps.filter(x=>!isListen(x)).map(testBand)),L=last3(ps.filter(isListen).map(testBand)),W=last3(writingResults(wr,xt).map(x=>x.b)),K=last3(speakingResults(wr,xt).map(x=>x.b));
  const sec={R:avg(R),L:avg(L),W:avg(W),S:avg(K)},have=["R","L","W","S"].filter(k=>sec[k]!=null);
  return {...sec,overall:have.length?half(have.reduce((s,k)=>s+sec[k],0)/have.length):null,n:have.length};
 }

@@ -10,7 +10,7 @@ CREATE TABLE known_ips (student_id INTEGER NOT NULL, ip_hash TEXT NOT NULL, ts I
 CREATE TABLE admin_auth (student_id INTEGER PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, fails INTEGER NOT NULL DEFAULT 0, fail_ts INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE admin_sessions (token_hash TEXT PRIMARY KEY, student_id INTEGER NOT NULL, expires INTEGER NOT NULL);
 INSERT INTO students (code,label,is_admin) VALUES ('TESTA','Teacher',1),('TESTB','Student B',0),('TESTC','Student C',0);`);
-const doc={v:[{word:"a",translation:"b"}],k:{"2026-12-01":{w:1,v:1,t:1}},p:[],la:{},g:{},x:{em:{"2:0":[1,"SECRET TEXT"]}}};
+const doc={v:[{word:"a",translation:"b"}],k:{"2026-12-01":{w:1,v:1,t:1}},p:[],la:{},g:{},x:{em:{"2:0":[1,"SECRET TEXT"]},w:{"bs|2:0":[1,8]},fx:{cur:[1,"SECRET EXAM"],"h|1":[1,{O:4}]}}};
 db.prepare("INSERT INTO progress (student_id,data) VALUES (2,?)").run(JSON.stringify(doc));
 // The same calls as Cloudflare's D1, on the test database
 const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first:async()=>st.get(...a)||null,all:async()=>({results:st.all(...a)}),run:async()=>({meta:{changes:Number(st.run(...a).changes)}})});return mk([])}};
@@ -36,6 +36,11 @@ const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first
  const l=await call("TESTA","admin_list",{token});assert.equal(l.s,200);assert.equal(l.j.students.length,3);
  assert(!/TEST[ABC]/.test(l.t)&&!l.t.includes("SECRET"));
  assert.deepEqual(l.j.students.find(x=>x.id===2).k,doc.k);
+ // one student: the marks, but no code and no text the student wrote
+ const o=await call("TESTA","admin_student",{token,id:2});assert.equal(o.s,200);
+ assert(!/TEST[ABC]/.test(o.t)&&!o.t.includes("SECRET"));assert.equal(o.j.words,1);assert.deepEqual(o.j.w,doc.x.w);assert.deepEqual(o.j.fx,{"h|1":[1,{O:4}]});
+ assert.equal((await call("TESTA","admin_student",{token,id:3})).j.words,0); // never opened the app
+ assert.equal((await call("TESTA","admin_student",{token,id:99})).s,404);assert.equal((await call("TESTA","admin_student",{token,id:"2"})).s,400);
  // a stolen token is useless with a student's code
  assert.equal((await call("TESTB","admin_list",{token})).s,403);
  // wrong passwords lock the sign-in, even for the right one; the open session keeps working
