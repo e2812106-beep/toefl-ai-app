@@ -35,7 +35,7 @@ The Grammar screens are `grMenu`, `grTopic`, `grLesson`, `grAssess`, `grRandom`,
 
 To add a grammar topic: add a JSON file in `grammar/` and add the topic (with its lesson ids and titles) to `grammar/index.json`, and put it in one of the `groups` there (see below). Lesson and practice ids must be unique across all topics (progress in `GP` is saved by id). 
 
-**The Grammar tab (`grMenu`, since 2026-12-23)** shows, from top to bottom: the green Continue card, *All topics* with a search (it also finds lessons), and the three Practise buttons. The Continue card, *Random practice* and *Grammar exam* belong to one topic (`grCur`): the one opened last, else the topic of the last grammar lesson, else the first. The blocks and tests of a topic are on its own page (`grTopic`).
+**The Grammar tab (`grMenu`, since 2026-12-23)** shows, from top to bottom: the green Continue card, *All topics* with a search (it also finds lessons) and a *Level* button (A1–C1; each row then says how many lessons it has at that level), and the three Practise buttons. The Continue card, *Random practice* and *Grammar exam* belong to one topic (`grLastTopic`): the one where the student last started a lesson or a test. Just opening a topic to look at it doesn't change it (Eldar, 2026-12-23). The blocks and tests of a topic are on its own page (`grTopic`).
 
 **Groups:** `groups` in `grammar/index.json` sets the order of the list: `{id, title, title_ru, topics: [["<topic id>", "<word>"], ...]}`. The word (`did`, `if`, `-ing`) is shown in the square next to the topic; keep it to about 5 letters. Every topic must be in exactly one group (`tools/check-content.js` checks it). A row says *Topic complete* when all its lessons and the final are passed. The topic's `icon` is no longer shown.
 

@@ -8,8 +8,17 @@
 function grLangSeg() {
   return `<span class="seg" role="group" aria-label="${grS("Language", "Язык")}">${[["en", "EN"], ["ru", "RU"]].map(([k, l]) => `<button data-lg="${k}" aria-pressed="${GRLANG === k}" lang="${k}">${l}</button>`).join("")}</span>`;
 }
-let grQ = ""; // what the student typed in the topic search
-let grCur = ""; // the topic in the Continue card: the one opened last in this visit, else the topic of the last grammar lesson (Continue), else the first
+let grQ = "", grL = ""; // the topic search: what the student typed, and the chosen level ("" = all levels)
+let grCur = ""; // the topic in the Continue card: the one where the student last started a lesson or a test in this visit (just opening a topic doesn't change it)
+// Before that: the topic of the last grammar lesson (the Continue card on Today), else the topic with the newest progress, else the first one
+function grLastTopic(idx) {
+  const byId = (id) => idx.topics.find((x) => x.id === id), lv = lsObj("toefl_last").v;
+  const t = byId(grCur) || (Array.isArray(lv) && lv[0] === "gr" && byId(lv[3]));
+  if (t) return t;
+  let best = idx.topics[0], at = 0;
+  for (const x of idx.topics) for (const id of [...(x.lessons || []).map((l) => l.id), ...Object.keys(GP).filter((k) => k.startsWith(x.id + "-"))]) { const g = grRec(id); if (g && g.t > at) { at = g.t; best = x; } }
+  return best;
+}
 async function grMenu() {
   rs("grammar");
   const tok = GEN;
@@ -27,8 +36,7 @@ async function grMenu() {
   let idx, d;
   try {
     idx = await grIndex();
-    let t0 = idx.topics.find((x) => x.id === grCur);
-    if (!t0) { const lv = lsObj("toefl_last").v; t0 = (Array.isArray(lv) && lv[0] === "gr" && idx.topics.find((x) => x.id === lv[3])) || idx.topics[0]; }
+    const t0 = grLastTopic(idx);
     d = GRT[t0.id] || await grTopicData(t0.id);
   } catch (e) { if (tok === GEN) grFail(grS("Grammar", "Грамматика"), () => swap(grMenu)); return; }
   if (tok !== GEN) return;
@@ -60,8 +68,9 @@ async function grMenu() {
     const lv = GRLV.filter((x) => tl.some((l) => grLevels(l.level).includes(x)));
     const all = n > 0 && dn === n && !!(grRec(t.id + "-final") && grRec(t.id + "-final").ok), cur = t.id === id;
     const opened = tl.some((l) => grRec(l.id) && grRec(l.id).o), count = grPl(n, "lesson", "lessons", "урок", "урока", "уроков");
-    const sub = all ? grS("Topic complete", "Тема пройдена") : dn ? grS(`${dn} of ${n} lessons done`, `Пройдено ${dn} из ${n}`) : cur && opened ? grS("Learning now · ", "Вы здесь · ") + count : opened ? grS("Started · ", "Начато · ") + count : count + (lv.length ? " · " + lv[0] + (lv.length > 1 ? "–" + lv[lv.length - 1] : "") : "");
-    return `<button class="lr gr-tp" data-tp="${esc(t.id)}"><span class="gr-wd${cur ? " cur" : ""}" aria-hidden="true">${word ? esc(word) : ico("book")}</span><span class="tx"><span class="tt">${esc(grF(t, "title"))}</span><span class="st${all || dn || opened ? " g" : ""}">${sub}</span></span><svg class="chev${all ? " ok" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${all ? "M5 12l5 5 9-10" : "M9 6l6 6-6 6"}"/></svg></button>`;
+    const at = grL ? tl.filter((l) => grLevels(l.level).includes(grL)).length : 0; // with a level chosen, the row says how many lessons it has
+    const sub = at ? grS(`${at} ${at === 1 ? "lesson" : "lessons"} at ${grL}`, `${grPl(at, "", "", "урок", "урока", "уроков")} уровня ${grL}`) : all ? grS("Topic complete", "Тема пройдена") : dn ? grS(`${dn} of ${n} lessons done`, `Пройдено ${dn} из ${n}`) : cur && opened ? grS("Learning now · ", "Вы здесь · ") + count : opened ? grS("Started · ", "Начато · ") + count : count + (lv.length ? " · " + lv[0] + (lv.length > 1 ? "–" + lv[lv.length - 1] : "") : "");
+    return `<button class="lr gr-tp" data-tp="${esc(t.id)}"><span class="gr-wd${cur ? " cur" : ""}" aria-hidden="true">${word ? esc(word) : ico("book")}</span><span class="tx"><span class="tt">${esc(grF(t, "title"))}</span><span class="st${!at && (all || dn || opened) ? " g" : ""}">${sub}</span></span><svg class="chev${all ? " ok" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${all ? "M5 12l5 5 9-10" : "M9 6l6 6-6 6"}"/></svg></button>`;
   };
   // the groups come from "groups" in grammar/index.json; a topic that is in no group goes to "Other topics" at the end
   const groups = (idx.groups || []).map((g) => ({ title: grF(g, "title"), topics: g.topics.map(([tid, word]) => ({ t: idx.topics.find((x) => x.id === tid), word })).filter((x) => x.t) }));
@@ -70,17 +79,20 @@ async function grMenu() {
   const paint = () => {
     let n = 0;
     const html = groups.map((g) => {
-      const rows = g.topics.map(({ t, word }) => { const m = grMatch(t, grQ); if (!m) return ""; n++; return topicRow(t, word) + m.hit.map((l) => `<button class="lr gr-hit" data-tp="${esc(t.id)}" data-l="${esc(l.id)}"><span class="tx">${esc(grF(l, "title"))}</span>${grChip(l.level)}</button>`).join(""); }).join("");
+      const rows = g.topics.map(({ t, word }) => { const m = grMatch(t, grQ, grL); if (!m) return ""; n++; return topicRow(t, word) + m.hit.map((l) => `<button class="lr gr-hit" data-tp="${esc(t.id)}" data-l="${esc(l.id)}"><span class="tx">${esc(grF(l, "title"))}</span>${grChip(l.level)}</button>`).join(""); }).join("");
       return rows ? `<section><h3 class="gr-gh">${esc(g.title)}</h3><div class="lc">${rows}</div></section>` : "";
     }).join("");
+    document.getElementById("grlt").textContent = grL || grS("Level", "Уровень");
+    document.getElementById("grlw").classList.toggle("on", !!grL);
     document.getElementById("grn").textContent = grPl(n, "topic", "topics", "тема", "темы", "тем");
-    document.getElementById("grl").innerHTML = html || `<div class="card">${grS("No topics found. Try another word.", "Ничего не найдено. Попробуйте другое слово.")}</div>`;
+    document.getElementById("grl").innerHTML = html || `<div class="card">${grS("No topics found. Try another word or level.", "Ничего не найдено. Попробуйте другое слово или уровень.")}</div>`;
     app.querySelectorAll("[data-tp]").forEach((b) => b.onclick = () => go(b.dataset.l ? () => grLesson(b.dataset.tp, b.dataset.l, "learn") : () => grTopic(b.dataset.tp)));
   };
   const find = grS("Search topics and lessons", "Поиск тем и уроков");
   app.innerHTML = `<div class="pg">${head}${hero}
 <div class="gr-lib"><div class="sh2"><h2>${grS("All topics", "Все темы")}</h2><span id="grn" role="status"></span></div>
-<label class="srch">${ico("search")}<input id="grq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(grQ)}" autocomplete="off" spellcheck="false"></label>
+<div class="gr-sr1"><label class="srch">${ico("search")}<input id="grq" type="search" placeholder="${grS("Search topics", "Поиск тем")}" aria-label="${find}" value="${esc(grQ)}" autocomplete="off" spellcheck="false"></label>
+<label class="gr-lvb" id="grlw"><span id="grlt"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="grlv" aria-label="${grS("Filter by level", "Фильтр по уровню")}">${["", ...GRLV].map((l) => `<option value="${l}"${l === grL ? " selected" : ""}>${l || grS("All levels", "Все уровни")}</option>`).join("")}</select></label></div>
 <div id="grl" class="gr-gl"></div></div>
 <div><div class="sh2"><h2>${grS("Practise", "Практика")}</h2></div><div class="tg gr-t3">
 <button class="tl" id="gp">${ico("shuffle")}<b>${grS("Random practice", "Случайная практика")}</b></button>
@@ -90,17 +102,19 @@ async function grMenu() {
 </div>`;
   wire(); paint();
   document.getElementById("grq").oninput = (e) => { grQ = e.target.value; paint(); };
+  document.getElementById("grlv").onchange = (e) => { grL = e.target.value; paint(); };
   const c = document.getElementById("grc");
   if (c) c.onclick = () => go(next.l ? () => grLesson(id, next.l.id, "learn") : () => grAssess(id, next.a.id));
   document.getElementById("gp").onclick = () => go(() => grRandom(id));
   document.getElementById("gk").onclick = () => go(grCheckPage);
   document.getElementById("gx").onclick = () => go(() => grExam(id));
 }
-// Does a topic fit the search? null = no; otherwise "hit" lists the lessons whose own title fits
-function grMatch(t, q) {
-  const ql = q.trim().toLowerCase();
+// Does a topic fit the search and the level? null = no; otherwise "hit" lists the lessons whose own title fits
+function grMatch(t, q, lv) {
+  const ql = q.trim().toLowerCase(), ls = (t.lessons || []).filter((l) => !lv || grLevels(l.level).includes(lv));
+  if (lv && !ls.length) return null;
   if (!ql) return { hit: [] };
-  const hit = (t.lessons || []).filter((l) => (l.title + " " + (l.title_ru || "")).toLowerCase().includes(ql));
+  const hit = ls.filter((l) => (l.title + " " + (l.title_ru || "")).toLowerCase().includes(ql));
   return hit.length || [t.title, t.desc, t.title_ru, t.desc_ru].join(" ").toLowerCase().includes(ql) ? { hit } : null;
 }
 
@@ -109,7 +123,6 @@ function grMatch(t, q) {
 // A lesson with no "sections" yet is shown as "Coming soon". A topic without "blocks" shows one plain list.
 const grReady = (l) => (l.sections || []).length > 0;
 async function grTopic(id) {
-  grCur = id;
   rs("gLib");
   const tok = GEN;
   let d = GRT[id];
@@ -251,7 +264,7 @@ ${lack.length ? `<div class="gr-warnbox"><b>${grS("Heads up.", "Обратите
 <div class="card"><b>${grPl(a.items.length, "question", "questions", "вопрос", "вопроса", "вопросов")}</b><p class="muted" style="margin:6px 0 0">${grS("Pass mark", "Проходной балл")}: ${pass}%.${a.minutes ? grS(` Suggested time: about ${a.minutes} minutes (the clock is only a guide; you can take longer).`, ` Рекомендуемое время: около ${a.minutes} минут (таймер только для ориентира, можно дольше).`) : ""}</p>${r && r.sc != null ? `<p style="margin:8px 0 0">${esc(s.t)}</p>` : ""}</div>
 <div class="row"><button class="btn alt" id="bk">${grS("Back", "Назад")}</button><button class="btn" id="st">${r && r.sc != null ? grS("Retake", "Пройти ещё раз") : grS("Start", "Начать")}</button></div>`;
   document.getElementById("bk").onclick = goBack;
-  document.getElementById("st").onclick = () => swap(() => grRunPage({ kind: final ? "final" : "midterm", title: grF(a, "title"), intro: qInfo, items: a.items, pass, minutes: a.minutes, onCheck: (ok, tot, pc, passed) => grSet(aid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) }));
+  document.getElementById("st").onclick = () => { grCur = tid; swap(() => grRunPage({ kind: final ? "final" : "midterm", title: grF(a, "title"), intro: qInfo, items: a.items, pass, minutes: a.minutes, onCheck: (ok, tot, pc, passed) => grSet(aid, (x) => { x.sc = Math.round(pc * 10) / 10; if (passed) x.ok = 1; }) })); };
 }
 
 // ----- Practise tiles: Random practice, Check my sentence, Grammar exam -----

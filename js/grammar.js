@@ -9,6 +9,10 @@ const GRV = "16"; // bump (and in index.html: js/grammar.js?v=) when a grammar f
 (function () {
   const css = `
 .gr-lib{display:flex;flex-direction:column;gap:14px}.gr-lib .sh2{margin:0}.gr-lib .sh2 h2{font-size:20px;font-weight:800}.gr-lib .sh2 span{font-size:14px}
+.gr-sr1{display:flex;gap:10px}.gr-sr1 .srch{flex:1;min-width:0;padding:0 14px;gap:10px}
+.gr-lvb{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:56px;padding:0 12px 0 16px;border-radius:16px;border:1px solid var(--line3);background:var(--surface);color:var(--ink);font:600 15px Inter,system-ui,sans-serif}.gr-lvb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gr-lvb.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}.gr-lvb:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.gr-lvb select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.gr-lvb option{color:var(--ink);background:var(--surface)}
 .gr-gl{display:flex;flex-direction:column;gap:20px;margin-top:6px}.gr-gh{margin:0 0 10px;font:700 16px/1.3 var(--hf)}
 .lr.gr-tp{min-height:72px;padding:11px 14px 11px 12px}.gr-tp .tt{font-size:16px}
 .gr-wd{flex:none;width:58px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--g50);color:var(--g900);font:800 16px var(--hf)}.gr-wd.cur{background:var(--btn);color:var(--btn-ink)}
