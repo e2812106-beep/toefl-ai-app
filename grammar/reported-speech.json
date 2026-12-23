@@ -1,0 +1,4332 @@
+{
+ "version": 1,
+ "id": "reported-speech",
+ "title": "Reported Speech",
+ "title_ru": "Косвенная речь",
+ "desc": "Learn to tell other people what somebody said, asked, ordered or promised.",
+ "desc_ru": "Как передать другим, что кто-то сказал, спросил, велел или пообещал.",
+ "icon": "message",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Statements and Questions",
+   "title_ru": "Утверждения и вопросы",
+   "desc": "How tenses, pronouns, time words and word order change.",
+   "desc_ru": "Как меняются времена, местоимения, слова времени и порядок слов.",
+   "lessons": [
+    "rs-statements",
+    "rs-tense-time",
+    "rs-questions"
+   ],
+   "assess": "reported-speech-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Commands, Say and Tell",
+   "title_ru": "Просьбы, say и tell",
+   "desc": "Reporting requests and choosing the right verb.",
+   "desc_ru": "Как передать просьбу и выбрать верный глагол.",
+   "lessons": [
+    "rs-commands",
+    "rs-say-tell"
+   ],
+   "assess": "reported-speech-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Reporting Verbs",
+   "title_ru": "Глаголы передачи речи",
+   "desc": "Say it in one precise verb: admit, deny, suggest, insist.",
+   "desc_ru": "Одним точным глаголом: admit, deny, suggest, insist.",
+   "lessons": [
+    "rs-reporting-verbs",
+    "rs-advanced"
+   ],
+   "assess": "reported-speech-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "rs-statements",
+   "title": "Reported Statements",
+   "title_ru": "Утверждения в косвенной речи",
+   "desc": "What someone said, with basic changes in tense and pronouns.",
+   "desc_ru": "Что кто-то сказал: основные изменения времён и местоимений.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Two ways to repeat words",
+     "h_ru": "Два способа передать слова",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Direct speech* gives the exact words in quotation marks. *Reported speech* gives the meaning, without quotation marks.",
+       "x_ru": "*Прямая речь* передаёт точные слова в кавычках. *Косвенная речь* передаёт смысл, без кавычек."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Direct",
+        "Reported"
+       ],
+       "head_ru": [
+        "Прямая",
+        "Косвенная"
+       ],
+       "x": [
+        [
+         "Ann: \"I *am* tired.\"",
+         "Ann said (that) *she was* tired."
+        ],
+        [
+         "Tom: \"I *like* my job.\"",
+         "Tom said (that) *he liked his* job."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Ann: \"I *am* tired.\"",
+         "Ann said (that) *she was* tired."
+        ],
+        [
+         "Tom: \"I *like* my job.\"",
+         "Tom said (that) *he liked his* job."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*That* is optional: in conversation we often leave it out.",
+       "x_ru": "Слово *that* необязательно: в разговоре его часто опускают."
+      }
+     ]
+    },
+    {
+     "h": "One step back",
+     "h_ru": "Шаг назад",
+     "b": [
+      {
+       "t": "p",
+       "x": "If the reporting verb is in the past (*said, told*), the tense usually moves *one step back* into the past.",
+       "x_ru": "Если глагол речи стоит в прошедшем (*said, told*), время обычно сдвигается *на шаг назад*, в прошлое."
+      },
+      {
+       "t": "table",
+       "head": [
+        "They say…",
+        "They said…"
+       ],
+       "head_ru": [
+        "Говорят…",
+        "Сказали…"
+       ],
+       "x": [
+        [
+         "I *work*",
+         "he *worked*"
+        ],
+        [
+         "I *am working*",
+         "he *was working*"
+        ],
+        [
+         "I *have finished*",
+         "he *had finished*"
+        ],
+        [
+         "I *will call*",
+         "he *would call*"
+        ],
+        [
+         "I *can swim*",
+         "he *could swim*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *work*",
+         "he *worked*"
+        ],
+        [
+         "I *am working*",
+         "he *was working*"
+        ],
+        [
+         "I *have finished*",
+         "he *had finished*"
+        ],
+        [
+         "I *will call*",
+         "he *would call*"
+        ],
+        [
+         "I *can swim*",
+         "he *could swim*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Change the pronouns",
+     "h_ru": "Меняем местоимения",
+     "b": [
+      {
+       "t": "p",
+       "x": "Think: who is speaking *now*? *I* becomes *he* or *she*, *my* becomes *his* or *her*, *you* often becomes *me*.",
+       "x_ru": "Подумайте: кто говорит *сейчас*? *I* становится *he* или *she*, *my* — *his* или *her*, *you* часто становится *me*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "\"I can help *you*.\" → Max said *he* could help *me*.",
+        "\"*We* love *our* flat.\" → They said *they* loved *their* flat."
+       ],
+       "tr": [
+        "Макс сказал, что может мне помочь.",
+        "Они сказали, что любят свою квартиру."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian keeps the tense: «Она сказала, что *устала*», «Он сказал, что *работает*». English moves it back: *He said he worked there.*",
+       "x_ru": "Русский сохраняет время: «Он сказал, что *работает* там». Английский сдвигает его назад: *He said he worked there.*"
+      },
+      {
+       "t": "note",
+       "x": "If the reporting verb is in the present, nothing moves: *Ann says she is tired.*",
+       "x_ru": "Если глагол речи в настоящем, времена не меняются: *Ann says she is tired.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He said he is hungry and left.",
+         "He said he was hungry and left.",
+         "One step back.",
+         "Шаг назад."
+        ],
+        [
+         "Kate said I was ill. (Kate was ill)",
+         "Kate said she was ill.",
+         "Change the pronoun.",
+         "Меняем местоимение."
+        ],
+        [
+         "She said that she will come. (yesterday)",
+         "She said that she would come.",
+         "*will* → *would*.",
+         "*will* → *would*."
+        ],
+        [
+         "They said they can't help. (last week)",
+         "They said they couldn't help.",
+         "*can* → *could*.",
+         "*can* → *could*."
+        ],
+        [
+         "He said what he was busy.",
+         "He said that he was busy.",
+         "«Что» here = *that*.",
+         "«Что» здесь = *that*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*said (that)* + one step back.",
+        "*am → was, do → did, will → would, can → could*.",
+        "Change *I, my, you*.",
+        "*says* → no change."
+       ],
+       "x_ru": [
+        "*said (that)* + шаг назад.",
+        "*am → was, do → did, will → would, can → could*.",
+        "Меняем *I, my, you*.",
+        "*says* → без изменений."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-statements-p1",
+     "title": "Practice 1: One step back",
+     "title_ru": "Практика 1: Шаг назад",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "\"I am ready.\" → She said she ___ ready.",
+       "answers": [
+        "was"
+       ],
+       "explain": "*am* → *was*.",
+       "explain_ru": "*am* → *was*."
+      },
+      {
+       "t": "typed",
+       "q": "\"I live in Rome.\" → He said he ___ in Rome.",
+       "answers": [
+        "lived"
+       ],
+       "explain": "*live* → *lived*.",
+       "explain_ru": "*live* → *lived*."
+      },
+      {
+       "t": "typed",
+       "q": "\"We will wait.\" → They said they ___ wait.",
+       "answers": [
+        "would",
+        "'d"
+       ],
+       "explain": "*will* → *would*.",
+       "explain_ru": "*will* → *would*."
+      },
+      {
+       "t": "typed",
+       "q": "\"I can't find my bag.\" → Nina said she ___ find her bag.",
+       "answers": [
+        "couldn't",
+        "could not"
+       ],
+       "explain": "*can't* → *couldn't*.",
+       "explain_ru": "*can't* → *couldn't*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'm cooking dinner.\" → Leo said he ___ dinner.",
+       "options": [
+        "has cooked",
+        "was cooking",
+        "is cooking",
+        "cooked"
+       ],
+       "answer": 1,
+       "explain": "*am cooking* → *was cooking*.",
+       "explain_ru": "*am cooking* → *was cooking*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I have lost my phone.\" → Eva said ___ her phone.",
+       "options": [
+        "I had lost",
+        "she lose",
+        "she had lost",
+        "she has lost"
+       ],
+       "answer": 2,
+       "explain": "*have lost* → *had lost*.",
+       "explain_ru": "*have lost* → *had lost*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I love your hat!\" → Rita told me she loved ___ hat.",
+       "options": [
+        "his",
+        "my",
+        "your",
+        "her"
+       ],
+       "answer": 1,
+       "explain": "*your* → *my* (she spoke to me).",
+       "explain_ru": "*your* → *my* (она говорила мне)."
+      }
+     ]
+    },
+    {
+     "id": "rs-statements-p2",
+     "title": "Practice 2: Who said what?",
+     "title_ru": "Практика 2: Кто что сказал?",
+     "intro_ru": "Пропуски, исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Report: Paul: \"I don't eat meat.\" → Paul said that he ___ meat.",
+       "answers": [
+        "didn't eat",
+        "did not eat"
+       ],
+       "explain": "*don't* → *didn't*.",
+       "explain_ru": "*don't* → *didn't*."
+      },
+      {
+       "t": "typed",
+       "q": "Report: Girls: \"We are late.\" → The girls said that ___ late.",
+       "answers": [
+        "they were"
+       ],
+       "explain": "*we are* → *they were*.",
+       "explain_ru": "*we are* → *they were*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Yesterday Mark said that he will call me.",
+       "answers": [
+        "Yesterday Mark said that he would call me."
+       ],
+       "explain": "*will* → *would*.",
+       "explain_ru": "*will* → *would*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Olga said me that she was busy.",
+       "answers": [
+        "Olga told me that she was busy.",
+        "Olga said that she was busy.",
+        "Olga said to me that she was busy."
+       ],
+       "explain": "*told me* or just *said*.",
+       "explain_ru": "*told me* или просто *said*."
+      },
+      {
+       "t": "choice",
+       "q": "Direct speech for \"Jim said he was learning Chinese\" is ___ .",
+       "options": [
+        "\"I learned Chinese.\"",
+        "\"He's learning Chinese.\"",
+        "\"I was learn Chinese.\"",
+        "\"I'm learning Chinese.\""
+       ],
+       "answer": 3,
+       "explain": "*was learning* ← *am learning*.",
+       "explain_ru": "*was learning* ← *am learning*."
+      },
+      {
+       "t": "gaps",
+       "q": "Report the message.\nKim: \"I'm at the airport. My plane is late. I'll call you soon.\"\nKim said she ___ at the airport. She said ___ plane was late. She said she ___ call me soon.",
+       "a": [
+        "was",
+        "her",
+        "would"
+       ],
+       "explain": "Tense and pronouns.",
+       "explain_ru": "Время и местоимения."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он сказал, что живёт в Лондоне.»",
+       "answers": [
+        "He said he lived in London.",
+        "He said that he lived in London.",
+        "He said he lives in London.",
+        "He said that he lives in London."
+       ],
+       "ai": true,
+       "explain": "*said* + *lived*.",
+       "explain_ru": "*said* + *lived*."
+      },
+      {
+       "t": "write",
+       "q": "Remember what three people said to you this week. Write four or five sentences in reported speech.",
+       "model": "On Monday my teacher said that my essay was very good. My brother said he would wash the dishes, but he didn't. My best friend said she had bought a new guitar. Mum said she couldn't find her keys. They were in the fridge!",
+       "explain": "Check: one step back and the right pronouns.",
+       "explain_ru": "Проверьте: шаг назад и верные местоимения."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"I speak Greek.\" → He said he ___ Greek.",
+      "options": [
+       "is speaking",
+       "speaks to",
+       "speak",
+       "spoke"
+      ],
+      "answer": 3,
+      "explain": "*speak* → *spoke*.",
+      "explain_ru": "*speak* → *spoke*."
+     },
+     {
+      "t": "choice",
+      "q": "\"It will rain.\" → The man said it ___ .",
+      "options": [
+       "rains",
+       "would rained",
+       "would rain",
+       "will rained"
+      ],
+      "answer": 2,
+      "explain": "*will* → *would*.",
+      "explain_ru": "*will* → *would*."
+     },
+     {
+      "t": "choice",
+      "q": "\"I've seen this film.\" → Dana said she ___ that film.",
+      "options": [
+       "sees",
+       "have seen",
+       "was seen",
+       "had seen"
+      ],
+      "answer": 3,
+      "explain": "*have seen* → *had seen*.",
+      "explain_ru": "*have seen* → *had seen*."
+     },
+     {
+      "t": "choice",
+      "q": "\"I need your help.\" → Bob told me he needed ___ help.",
+      "options": [
+       "my",
+       "his",
+       "your",
+       "her"
+      ],
+      "answer": 0,
+      "explain": "*your* → *my*.",
+      "explain_ru": "*your* → *my*."
+     },
+     {
+      "t": "typed",
+      "q": "\"I'm not angry.\" → Dad said he ___ angry.",
+      "answers": [
+       "wasn't",
+       "was not"
+      ],
+      "explain": "*am not* → *wasn't*.",
+      "explain_ru": "*am not* → *wasn't*."
+     },
+     {
+      "t": "typed",
+      "q": "\"We can swim.\" → The boys said ___ could swim.",
+      "answers": [
+       "they"
+      ],
+      "explain": "*we* → *they*.",
+      "explain_ru": "*we* → *they*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She said that she have a cold.",
+      "answers": [
+       "She said that she had a cold.",
+       "She said that she has a cold."
+      ],
+      "explain": "*had*.",
+      "explain_ru": "*had*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He said what he wanted to go home.",
+      "answers": [
+       "He said that he wanted to go home.",
+       "He said he wanted to go home."
+      ],
+      "explain": "*that*, not *what*.",
+      "explain_ru": "*that*, а не *what*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-tense-time",
+   "title": "Tense and Time Changes",
+   "title_ru": "Изменение времён и слов времени",
+   "desc": "Backshifting and changes to time and place expressions.",
+   "desc_ru": "Сдвиг времён и замена слов времени и места.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "The full table",
+     "h_ru": "Полная таблица",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Direct",
+        "Reported"
+       ],
+       "head_ru": [
+        "Прямая речь",
+        "Косвенная речь"
+       ],
+       "x": [
+        [
+         "Present Simple: \"I *work*\"",
+         "Past Simple: he *worked*"
+        ],
+        [
+         "Present Continuous: \"I'*m working*\"",
+         "Past Continuous: he *was working*"
+        ],
+        [
+         "Past Simple: \"I *worked*\"",
+         "Past Perfect: he *had worked*"
+        ],
+        [
+         "Present Perfect: \"I'*ve worked*\"",
+         "Past Perfect: he *had worked*"
+        ],
+        [
+         "*will*",
+         "*would*"
+        ],
+        [
+         "*can / may / must*",
+         "*could / might / had to*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Present Simple: \"I *work*\"",
+         "Past Simple: he *worked*"
+        ],
+        [
+         "Present Continuous: \"I'*m working*\"",
+         "Past Continuous: he *was working*"
+        ],
+        [
+         "Past Simple: \"I *worked*\"",
+         "Past Perfect: he *had worked*"
+        ],
+        [
+         "Present Perfect: \"I'*ve worked*\"",
+         "Past Perfect: he *had worked*"
+        ],
+        [
+         "*will*",
+         "*would*"
+        ],
+        [
+         "*can / may / must*",
+         "*could / might / had to*"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "These don't change: *would, could, should, might, used to* and the Past Perfect.",
+       "x_ru": "Не меняются: *would, could, should, might, used to* и Past Perfect."
+      }
+     ]
+    },
+    {
+     "h": "Time words",
+     "h_ru": "Слова времени",
+     "b": [
+      {
+       "t": "p",
+       "x": "If you report the words on another day, *today* is not today any more!",
+       "x_ru": "Если вы пересказываете слова в другой день, *today* — уже не сегодня!"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Direct",
+        "Reported"
+       ],
+       "head_ru": [
+        "Прямая",
+        "Косвенная"
+       ],
+       "x": [
+        [
+         "*now*",
+         "*then / at that moment*"
+        ],
+        [
+         "*today*",
+         "*that day*"
+        ],
+        [
+         "*tomorrow*",
+         "*the next day / the following day*"
+        ],
+        [
+         "*yesterday*",
+         "*the day before / the previous day*"
+        ],
+        [
+         "*last week*",
+         "*the week before / the previous week*"
+        ],
+        [
+         "*next month*",
+         "*the following month*"
+        ],
+        [
+         "*two days ago*",
+         "*two days before / earlier*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*now*",
+         "*then / at that moment*"
+        ],
+        [
+         "*today*",
+         "*that day*"
+        ],
+        [
+         "*tomorrow*",
+         "*the next day / the following day*"
+        ],
+        [
+         "*yesterday*",
+         "*the day before / the previous day*"
+        ],
+        [
+         "*last week*",
+         "*the week before / the previous week*"
+        ],
+        [
+         "*next month*",
+         "*the following month*"
+        ],
+        [
+         "*two days ago*",
+         "*two days before / earlier*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Place words",
+     "h_ru": "Слова места",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Direct",
+        "Reported"
+       ],
+       "head_ru": [
+        "Прямая",
+        "Косвенная"
+       ],
+       "x": [
+        [
+         "*here*",
+         "*there*"
+        ],
+        [
+         "*this book*",
+         "*that book / the book*"
+        ],
+        [
+         "*come*",
+         "*go*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*here*",
+         "*there*"
+        ],
+        [
+         "*this book*",
+         "*that book / the book*"
+        ],
+        [
+         "*come*",
+         "*go*"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "\"I'll meet you *here tomorrow*.\" → He said he would meet me *there the next day*."
+       ],
+       "tr": [
+        "Он сказал, что встретит меня там на следующий день."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "When you don't need changes",
+     "h_ru": "Когда менять не нужно",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "The fact is still true: *She said that water boils at 100 degrees.*",
+        "You report at once, on the same day: *He says he'll come tomorrow.*"
+       ],
+       "x_ru": [
+        "Факт верен до сих пор: *She said that water boils at 100 degrees.*",
+        "Вы пересказываете сразу, в тот же день: *He says he'll come tomorrow.*"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "In tests change the tense, unless the sentence is about a general truth.",
+       "x_ru": "В тестах меняйте время, если только речь не об общей истине."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "She said she saw him the day before. (exam English)",
+         "She said she had seen him the day before.",
+         "Past Simple → Past Perfect.",
+         "Past Simple → Past Perfect."
+        ],
+        [
+         "Last week he said he would come tomorrow.",
+         "Last week he said he would come the next day.",
+         "*tomorrow* → *the next day*.",
+         "*tomorrow* → *the next day*."
+        ],
+        [
+         "They said they must go. (formal test)",
+         "They said they had to go.",
+         "*must* → *had to*.",
+         "*must* → *had to*."
+        ],
+        [
+         "In June she told me that she had moved two weeks ago.",
+         "In June she told me that she had moved two weeks before.",
+         "*ago* → *before*.",
+         "*ago* → *before*."
+        ],
+        [
+         "He said that the Earth had been round.",
+         "He said that the Earth is round.",
+         "Always true.",
+         "Верно всегда."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Past Simple and Present Perfect → Past Perfect.",
+        "*tomorrow → the next day, yesterday → the day before, ago → before*.",
+        "*here → there, this → that*.",
+        "General truths may stay in the present."
+       ],
+       "x_ru": [
+        "Past Simple и Present Perfect → Past Perfect.",
+        "*tomorrow → the next day, yesterday → the day before, ago → before*.",
+        "*here → there, this → that*.",
+        "Общие истины могут оставаться в настоящем."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-tense-time-p1",
+     "title": "Practice 1: Change the time",
+     "title_ru": "Практика 1: Меняем время",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"I'll do it tomorrow.\" → In March he said he would do it ___ .",
+       "options": [
+        "yesterday",
+        "the next day",
+        "tomorrow",
+        "the day before"
+       ],
+       "answer": 1,
+       "explain": "*tomorrow* → *the next day*.",
+       "explain_ru": "*tomorrow* → *the next day*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I arrived yesterday.\" → She said she had arrived ___ .",
+       "options": [
+        "yesterday ago",
+        "that day",
+        "the day before",
+        "the next day"
+       ],
+       "answer": 2,
+       "explain": "*yesterday* → *the day before*.",
+       "explain_ru": "*yesterday* → *the day before*."
+      },
+      {
+       "t": "typed",
+       "q": "\"I bought this car last year.\" → He said he ___ (buy) that car the year before.",
+       "answers": [
+        "had bought",
+        "'d bought"
+       ],
+       "explain": "Past Simple → *had bought*.",
+       "explain_ru": "Past Simple → *had bought*."
+      },
+      {
+       "t": "typed",
+       "q": "\"I must go.\" → Lena said she ___ go.",
+       "answers": [
+        "had to"
+       ],
+       "explain": "*must* → *had to*.",
+       "explain_ru": "*must* → *had to*."
+      },
+      {
+       "t": "typed",
+       "q": "\"It may snow.\" → The guide said it ___ snow.",
+       "answers": [
+        "might"
+       ],
+       "explain": "*may* → *might*.",
+       "explain_ru": "*may* → *might*."
+      },
+      {
+       "t": "choice",
+       "q": "\"We met two years ago.\" → They said they had met two years ___ .",
+       "options": [
+        "last",
+        "before",
+        "ago",
+        "after"
+       ],
+       "answer": 1,
+       "explain": "*ago* → *before*.",
+       "explain_ru": "*ago* → *before*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I like it here.\" → In her letter from Greece she said she liked it ___ .",
+       "options": [
+        "then",
+        "here",
+        "that",
+        "there"
+       ],
+       "answer": 3,
+       "explain": "*here* → *there*.",
+       "explain_ru": "*here* → *there*."
+      },
+      {
+       "t": "choice",
+       "q": "\"You should rest.\" → The doctor said I ___ rest.",
+       "options": [
+        "had should",
+        "shall",
+        "should",
+        "would should"
+       ],
+       "answer": 2,
+       "explain": "*should* doesn't change.",
+       "explain_ru": "*should* не меняется."
+      }
+     ]
+    },
+    {
+     "id": "rs-tense-time-p2",
+     "title": "Practice 2: Reports, errors and translation",
+     "title_ru": "Практика 2: Пересказ, ошибки и перевод",
+     "intro_ru": "Исправление ошибок, текст с пропусками, выбор ответа, пропуски, перевод и письменное задание.",
+     "intro": "Error correction, text completion, multiple choice, gap-fill, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Last month she said she would call me tomorrow.",
+       "answers": [
+        "Last month she said she would call me the next day.",
+        "Last month she said she would call me the following day."
+       ],
+       "explain": "*the next day*.",
+       "explain_ru": "*the next day*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He said that he has seen the film the week before.",
+       "answers": [
+        "He said that he had seen the film the week before."
+       ],
+       "explain": "*had seen*.",
+       "explain_ru": "*had seen*."
+      },
+      {
+       "t": "gaps",
+       "q": "Report what Ira said in May.\nIra: \"I'm leaving today. I didn't sleep last night. I'll write to you next week.\"\nIra said that she was leaving ___ day. She said she ___ slept the night ___ . She said she would write to me the ___ week.",
+       "a": [
+        "that",
+        [
+         "hadn't",
+         "had not"
+        ],
+        "before",
+        [
+         "following",
+         "next"
+        ]
+       ],
+       "explain": "*today → that day, last night → the night before*.",
+       "explain_ru": "*today → that day, last night → the night before*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence can keep the present tense?",
+       "options": [
+        "He said that she is there then.",
+        "He said that ice is lighter than water.",
+        "He said that he is tired last night.",
+        "He said that he is late yesterday."
+       ],
+       "answer": 1,
+       "explain": "A general truth.",
+       "explain_ru": "Общая истина."
+      },
+      {
+       "t": "typed",
+       "q": "Report: \"I saw Kate here yesterday.\" → Tim said he had seen Kate ___ the day before.",
+       "answers": [
+        "there"
+       ],
+       "explain": "*here* → *there*.",
+       "explain_ru": "*here* → *there*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она сказала, что купила это платье накануне.»",
+       "answers": [
+        "She said she had bought that dress the day before.",
+        "She said that she had bought that dress the day before.",
+        "She said she had bought the dress the day before.",
+        "She said that she had bought the dress the day before.",
+        "She said she had bought this dress the day before.",
+        "She said she'd bought the dress the day before.",
+        "She said she had bought that dress the previous day."
+       ],
+       "ai": true,
+       "explain": "*had bought … the day before*.",
+       "explain_ru": "*had bought … the day before*."
+      },
+      {
+       "t": "write",
+       "q": "Your friend wrote to you a month ago from a trip: \"I arrived here yesterday. I'm staying in a small hotel. I've already seen the sea. Tomorrow I'll go to the mountains.\" Report the message in four or five sentences.",
+       "model": "My friend wrote that he had arrived there the day before. He said he was staying in a small hotel. He said that he had already seen the sea. He wrote that he would go to the mountains the next day.",
+       "explain": "Check the time words.",
+       "explain_ru": "Проверьте слова времени."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"I'm busy now.\" → He said he was busy ___ .",
+      "options": [
+       "here",
+       "the day before",
+       "then",
+       "now ago"
+      ],
+      "answer": 2,
+      "explain": "*now* → *then*.",
+      "explain_ru": "*now* → *then*."
+     },
+     {
+      "t": "choice",
+      "q": "\"I lost my ring.\" → She said she ___ her ring.",
+      "options": [
+       "had lost",
+       "loses",
+       "has lost",
+       "was lost"
+      ],
+      "answer": 0,
+      "explain": "Past Simple → Past Perfect.",
+      "explain_ru": "Past Simple → Past Perfect."
+     },
+     {
+      "t": "choice",
+      "q": "\"We'll move next year.\" → In 2019 they said they would move ___ .",
+      "options": [
+       "last year",
+       "the following year",
+       "the year before",
+       "next year ago"
+      ],
+      "answer": 1,
+      "explain": "*next year* → *the following year*.",
+      "explain_ru": "*next year* → *the following year*."
+     },
+     {
+      "t": "choice",
+      "q": "\"I could swim at four.\" → Ben said he ___ swim at four.",
+      "options": [
+       "had could",
+       "can",
+       "would",
+       "could"
+      ],
+      "answer": 3,
+      "explain": "*could* doesn't change.",
+      "explain_ru": "*could* не меняется."
+     },
+     {
+      "t": "typed",
+      "q": "\"I was at home yesterday.\" → He said he had been at home the day ___ .",
+      "answers": [
+       "before"
+      ],
+      "explain": "*the day before*.",
+      "explain_ru": "*the day before*."
+     },
+     {
+      "t": "typed",
+      "q": "\"You must sign this form.\" → The clerk said I ___ sign the form. (use have to)",
+      "answers": [
+       "had to"
+      ],
+      "explain": "*must* → *had to*.",
+      "explain_ru": "*must* → *had to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: On Friday he said he had seen her three days ago.",
+      "answers": [
+       "On Friday he said he had seen her three days before.",
+       "On Friday he said he had seen her three days earlier."
+      ],
+      "explain": "*ago* → *before*.",
+      "explain_ru": "*ago* → *before*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She said she will visit us the next day.",
+      "answers": [
+       "She said she would visit us the next day."
+      ],
+      "explain": "*will* → *would*.",
+      "explain_ru": "*will* → *would*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-questions",
+   "title": "Reported Questions",
+   "title_ru": "Вопросы в косвенной речи",
+   "desc": "Yes/no and wh-questions with the correct word order.",
+   "desc_ru": "Общие и специальные вопросы с правильным порядком слов.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "It's not a question any more",
+     "h_ru": "Это уже не вопрос",
+     "b": [
+      {
+       "t": "p",
+       "x": "When we report a question, it becomes a normal sentence: *subject before verb*, no *do / does / did*, no question mark.",
+       "x_ru": "Когда мы передаём вопрос, он становится обычным предложением: *подлежащее перед глаголом*, без *do / does / did*, без вопросительного знака."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Direct question",
+        "Reported question"
+       ],
+       "head_ru": [
+        "Прямой вопрос",
+        "Косвенный вопрос"
+       ],
+       "x": [
+        [
+         "\"Where *is the bank*?\"",
+         "He asked where *the bank was*."
+        ],
+        [
+         "\"What *do you want*?\"",
+         "She asked what *I wanted*."
+        ],
+        [
+         "\"When *did they leave*?\"",
+         "He asked when *they had left*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "\"Where *is the bank*?\"",
+         "He asked where *the bank was*."
+        ],
+        [
+         "\"What *do you want*?\"",
+         "She asked what *I wanted*."
+        ],
+        [
+         "\"When *did they leave*?\"",
+         "He asked when *they had left*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Yes/no questions: if or whether",
+     "h_ru": "Общие вопросы: if или whether",
+     "b": [
+      {
+       "t": "p",
+       "x": "If there is no question word, use *if* or *whether* («ли»).",
+       "x_ru": "Если вопросительного слова нет, используйте *if* или *whether* («ли»)."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "\"Are you hungry?\" → Mum asked *if I was* hungry.",
+        "\"Do you play chess?\" → He asked *whether I played* chess.",
+        "\"Have you seen Max?\" → She asked *if I had seen* Max."
+       ],
+       "tr": [
+        "Мама спросила, голоден ли я.",
+        "Он спросил, играю ли я в шахматы.",
+        "Она спросила, видел ли я Макса."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Whether* is more formal, and it is better with *or not*: *She asked whether I was coming or not.*",
+       "x_ru": "*Whether* формальнее и лучше сочетается с *or not*: *She asked whether I was coming or not.*"
+      }
+     ]
+    },
+    {
+     "h": "Reporting verbs",
+     "h_ru": "Глаголы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Use *ask, wonder, want to know*. After *ask* you can name the person, without *to*: *He asked me…*",
+       "x_ru": "Используйте *ask, wonder, want to know*. После *ask* можно назвать человека, без *to*: *He asked me…*"
+      }
+     ]
+    },
+    {
+     "h": "Questions about the subject",
+     "h_ru": "Вопросы к подлежащему",
+     "b": [
+      {
+       "t": "p",
+       "x": "If *who* or *what* is the subject, the order is already right: \"Who *broke* it?\" → *She asked who had broken it.*",
+       "x_ru": "Если *who* или *what* — подлежащее, порядок уже правильный: \"Who *broke* it?\" → *She asked who had broken it.*"
+      }
+     ]
+    },
+    {
+     "h": "Polite questions work the same way",
+     "h_ru": "Вежливые вопросы устроены так же",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Could you tell me where the station is? Do you know what time it starts?* The word order is normal, but the tense doesn't change.",
+       "x_ru": "*Could you tell me where the station is? Do you know what time it starts?* Порядок слов обычный, а время не меняется."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He asked where was I.",
+         "He asked where I was.",
+         "Subject before verb.",
+         "Подлежащее перед глаголом."
+        ],
+        [
+         "She asked what did I want.",
+         "She asked what I wanted.",
+         "No *did*.",
+         "Без *did*."
+        ],
+        [
+         "They asked me do I like jazz.",
+         "They asked me if I liked jazz.",
+         "Use *if*.",
+         "Нужно *if*."
+        ],
+        [
+         "He asked that I was ready.",
+         "He asked if I was ready.",
+         "«Ли» = *if*.",
+         "«Ли» = *if*."
+        ],
+        [
+         "Can you tell me where is the exit?",
+         "Can you tell me where the exit is?",
+         "Normal word order.",
+         "Обычный порядок слов."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Question word + subject + verb.",
+        "No question word → *if / whether*.",
+        "No *do, does, did*.",
+        "One step back in tense."
+       ],
+       "x_ru": [
+        "Вопросительное слово + подлежащее + глагол.",
+        "Нет вопросительного слова → *if / whether*.",
+        "Без *do, does, did*.",
+        "Время — на шаг назад."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-questions-p1",
+     "title": "Practice 1: Word order",
+     "title_ru": "Практика 1: Порядок слов",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Where do you live?\" → He asked me where ___ .",
+       "options": [
+        "lived I",
+        "did I live",
+        "do I live",
+        "I lived"
+       ],
+       "answer": 3,
+       "explain": "Normal word order.",
+       "explain_ru": "Обычный порядок слов."
+      },
+      {
+       "t": "choice",
+       "q": "\"Are you Spanish?\" → She asked ___ Spanish.",
+       "options": [
+        "that I was",
+        "if I was",
+        "was I",
+        "if was I"
+       ],
+       "answer": 1,
+       "explain": "*if* + subject + verb.",
+       "explain_ru": "*if* + подлежащее + глагол."
+      },
+      {
+       "t": "choice",
+       "q": "\"What time is it?\" → A man asked me what time ___ .",
+       "options": [
+        "it did",
+        "was it",
+        "it was",
+        "is it"
+       ],
+       "answer": 2,
+       "explain": "*it was*.",
+       "explain_ru": "*it was*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Can you drive?\" → They asked me ___ I could drive.",
+       "answers": [
+        "if",
+        "whether"
+       ],
+       "explain": "«Ли» = *if / whether*.",
+       "explain_ru": "«Ли» = *if / whether*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Why are you laughing?\" → The teacher asked us why we ___ .",
+       "answers": [
+        "were laughing"
+       ],
+       "explain": "*are laughing* → *were laughing*.",
+       "explain_ru": "*are laughing* → *were laughing*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Did you lock the door?\" → Dad asked if I ___ the door.",
+       "answers": [
+        "had locked",
+        "'d locked"
+       ],
+       "explain": "Past Simple → *had locked*.",
+       "explain_ru": "Past Simple → *had locked*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Who wrote this?\" → She asked who ___ that.",
+       "answers": [
+        "had written",
+        "wrote"
+       ],
+       "explain": "*had written*.",
+       "explain_ru": "*had written*."
+      },
+      {
+       "t": "order",
+       "answer": "She asked me how old my brother was.",
+       "explain": "*how old* + *my brother* + *was*.",
+       "explain_ru": "*how old* + *my brother* + *was*."
+      }
+     ]
+    },
+    {
+     "id": "rs-questions-p2",
+     "title": "Practice 2: An interview",
+     "title_ru": "Практика 2: Собеседование",
+     "intro_ru": "Текст с пропусками, исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Text completion, error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Report the interview questions.\n\"What is your name? Do you have any experience? When can you start?\"\nThe manager asked me what my name ___ . She asked ___ I had any experience. She wanted to know when ___ start.",
+       "a": [
+        "was",
+        [
+         "if",
+         "whether"
+        ],
+        "I could"
+       ],
+       "explain": "Normal word order.",
+       "explain_ru": "Обычный порядок слов."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He asked me what was my favourite food.",
+       "answers": [
+        "He asked me what my favourite food was."
+       ],
+       "explain": "*was* at the end.",
+       "explain_ru": "*was* в конце."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She wanted to know did we need help.",
+       "answers": [
+        "She wanted to know if we needed help.",
+        "She wanted to know whether we needed help."
+       ],
+       "explain": "*if we needed*.",
+       "explain_ru": "*if we needed*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Could you tell me where are the toilets?",
+       "answers": [
+        "Could you tell me where the toilets are?"
+       ],
+       "explain": "Polite question: normal order.",
+       "explain_ru": "Вежливый вопрос: обычный порядок."
+      },
+      {
+       "t": "choice",
+       "q": "What was the direct question? \"He asked if I had eaten.\"",
+       "options": [
+        "\"Do you ate?\"",
+        "\"Had I eaten?\"",
+        "\"Have you eaten?\"",
+        "\"If you have eaten?\""
+       ],
+       "answer": 2,
+       "explain": "*had eaten* ← *Have you eaten?*",
+       "explain_ru": "*had eaten* ← *Have you eaten?*"
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она спросила, где я работаю.»",
+       "answers": [
+        "She asked where I worked.",
+        "She asked me where I worked.",
+        "She asked where I work.",
+        "She asked me where I work."
+       ],
+       "ai": true,
+       "explain": "*where I worked*.",
+       "explain_ru": "*where I worked*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он спросил, люблю ли я кофе.»",
+       "answers": [
+        "He asked if I liked coffee.",
+        "He asked me if I liked coffee.",
+        "He asked whether I liked coffee.",
+        "He asked me whether I liked coffee.",
+        "He asked if I like coffee.",
+        "He asked me if I like coffee."
+       ],
+       "ai": true,
+       "explain": "«Ли» = *if*.",
+       "explain_ru": "«Ли» = *if*."
+      },
+      {
+       "t": "write",
+       "q": "You met a curious old man on the train. Report four or five questions that he asked you.",
+       "model": "An old man sat next to me and asked where I was going. Then he asked if I was a student. He wanted to know what I was studying and how much my jacket had cost. Finally, he asked whether I was married! I asked him if he worked for the police.",
+       "explain": "Check: no *do / did*, normal word order.",
+       "explain_ru": "Проверьте: без *do / did*, обычный порядок слов."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"How are you?\" → She asked how ___ .",
+      "options": [
+       "was I",
+       "am I",
+       "I am being",
+       "I was"
+      ],
+      "answer": 3,
+      "explain": "Normal order.",
+      "explain_ru": "Обычный порядок."
+     },
+     {
+      "t": "choice",
+      "q": "\"Do you smoke?\" → The doctor asked me ___ .",
+      "options": [
+       "did I smoke",
+       "if did I smoke",
+       "that I smoked",
+       "if I smoked"
+      ],
+      "answer": 3,
+      "explain": "*if I smoked*.",
+      "explain_ru": "*if I smoked*."
+     },
+     {
+      "t": "choice",
+      "q": "\"When will you be back?\" → Mum asked when I ___ back.",
+      "options": [
+       "would be",
+       "had be",
+       "would",
+       "will be"
+      ],
+      "answer": 0,
+      "explain": "*will* → *would*.",
+      "explain_ru": "*will* → *would*."
+     },
+     {
+      "t": "choice",
+      "q": "Do you know ___ ?",
+      "options": [
+       "what does this word mean",
+       "what means this word",
+       "what this word mean",
+       "what this word means"
+      ],
+      "answer": 3,
+      "explain": "Normal order after *Do you know*.",
+      "explain_ru": "После *Do you know* — обычный порядок."
+     },
+     {
+      "t": "typed",
+      "q": "\"Is there a lift?\" → He asked ___ there was a lift.",
+      "answers": [
+       "if",
+       "whether"
+      ],
+      "explain": "*if / whether*.",
+      "explain_ru": "*if / whether*."
+     },
+     {
+      "t": "typed",
+      "q": "\"Where did you buy it?\" → She asked where I ___ it.",
+      "answers": [
+       "had bought",
+       "'d bought",
+       "bought"
+      ],
+      "explain": "*had bought*.",
+      "explain_ru": "*had bought*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They asked us where had we been.",
+      "answers": [
+       "They asked us where we had been."
+      ],
+      "explain": "*we had been*.",
+      "explain_ru": "*we had been*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I asked to him if he was OK.",
+      "answers": [
+       "I asked him if he was OK."
+      ],
+      "explain": "*ask* without *to*.",
+      "explain_ru": "*ask* без *to*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-commands",
+   "title": "Reported Commands and Requests",
+   "title_ru": "Просьбы и приказы в косвенной речи",
+   "desc": "Instructions, requests, advice and orders with the right verb patterns.",
+   "desc_ru": "Указания, просьбы, советы и приказы: правильные модели глаголов.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Told me to do it",
+     "h_ru": "Told me to do it",
+     "b": [
+      {
+       "t": "p",
+       "x": "To report a command or a request, use *verb + person + to-infinitive*.",
+       "x_ru": "Чтобы передать приказ или просьбу: *глагол + человек + инфинитив с to*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Direct",
+        "Reported"
+       ],
+       "head_ru": [
+        "Прямая речь",
+        "Косвенная речь"
+       ],
+       "x": [
+        [
+         "\"*Sit* down!\"",
+         "He *told us to sit* down."
+        ],
+        [
+         "\"*Please, help* me.\"",
+         "She *asked me to help* her."
+        ],
+        [
+         "\"*Don't touch* it!\"",
+         "He *told me not to touch* it."
+        ]
+       ],
+       "x_ru": [
+        [
+         "\"*Sit* down!\"",
+         "He *told us to sit* down."
+        ],
+        [
+         "\"*Please, help* me.\"",
+         "She *asked me to help* her."
+        ],
+        [
+         "\"*Don't touch* it!\"",
+         "He *told me not to touch* it."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Negative: *not to do*. *Not* stands before *to*: *told me not to go*.",
+       "x_ru": "Отрицание: *not to do*. *Not* стоит перед *to*: *told me not to go*."
+      }
+     ]
+    },
+    {
+     "h": "Which verb?",
+     "h_ru": "Какой глагол?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Verb",
+        "Use",
+        "Example"
+       ],
+       "head_ru": [
+        "Глагол",
+        "Употребление",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*tell*",
+         "instruction",
+         "Mum *told* me to tidy my room."
+        ],
+        [
+         "*ask*",
+         "request",
+         "He *asked* me to wait."
+        ],
+        [
+         "*order*",
+         "strong command",
+         "The officer *ordered* them to stop."
+        ],
+        [
+         "*advise*",
+         "advice",
+         "The doctor *advised* him to rest."
+        ],
+        [
+         "*warn*",
+         "danger",
+         "She *warned* us not to swim there."
+        ],
+        [
+         "*remind*",
+         "don't forget",
+         "I *reminded* him to buy bread."
+        ],
+        [
+         "*invite*",
+         "invitation",
+         "They *invited* us to stay."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*tell*",
+         "указание",
+         "Mum *told* me to tidy my room."
+        ],
+        [
+         "*ask*",
+         "просьба",
+         "He *asked* me to wait."
+        ],
+        [
+         "*order*",
+         "приказ",
+         "The officer *ordered* them to stop."
+        ],
+        [
+         "*advise*",
+         "совет",
+         "The doctor *advised* him to rest."
+        ],
+        [
+         "*warn*",
+         "опасность",
+         "She *warned* us not to swim there."
+        ],
+        [
+         "*remind*",
+         "напоминание",
+         "I *reminded* him to buy bread."
+        ],
+        [
+         "*invite*",
+         "приглашение",
+         "They *invited* us to stay."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Different words, the same idea",
+     "h_ru": "Разные слова, одна мысль",
+     "b": [
+      {
+       "t": "p",
+       "x": "Requests can look like questions. Report the *idea*, not the words:",
+       "x_ru": "Просьба может выглядеть как вопрос. Передавайте *смысл*, а не слова:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "\"Could you open the window?\" → He *asked me to open* the window.",
+        "\"You should see a doctor.\" → She *advised me to see* a doctor."
+       ],
+       "tr": [
+        "Он попросил меня открыть окно.",
+        "Она посоветовала мне пойти к врачу."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian uses «чтобы»: «Он сказал, *чтобы* я ждал». English doesn't use *that* here: *He told me to wait*.",
+       "x_ru": "По-русски говорят «чтобы»: «Он сказал, *чтобы* я ждал». В английском здесь нет *that*: *He told me to wait*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He said me to wait.",
+         "He told me to wait.",
+         "*tell* + person + *to*.",
+         "*tell* + человек + *to*."
+        ],
+        [
+         "She asked that I help her. (everyday)",
+         "She asked me to help her.",
+         "*ask* + person + *to*.",
+         "*ask* + человек + *to*."
+        ],
+        [
+         "He told me to not worry. (test English)",
+         "He told me not to worry.",
+         "*not to*.",
+         "*not to*."
+        ],
+        [
+         "Dad told to me to come home.",
+         "Dad told me to come home.",
+         "*tell* without *to* before a person.",
+         "*tell* без *to* перед человеком."
+        ],
+        [
+         "The doctor advised me drink more water.",
+         "The doctor advised me to drink more water.",
+         "*to* + verb.",
+         "*to* + глагол."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*told / asked* + person + *to do*.",
+        "Negative: *not to do*.",
+        "*order, advise, warn, remind, invite* work the same way.",
+        "Never *said me to*."
+       ],
+       "x_ru": [
+        "*told / asked* + человек + *to do*.",
+        "Отрицание: *not to do*.",
+        "Так же работают *order, advise, warn, remind, invite*.",
+        "Никогда *said me to*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-commands-p1",
+     "title": "Practice 1: Tell and ask",
+     "title_ru": "Практика 1: Tell и ask",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "\"Close the door, please.\" → She asked me ___ the door.",
+       "answers": [
+        "to close"
+       ],
+       "explain": "*ask* + person + *to*.",
+       "explain_ru": "*ask* + человек + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Don't run!\" → The teacher told us ___ .",
+       "answers": [
+        "not to run"
+       ],
+       "explain": "*not to* + verb.",
+       "explain_ru": "*not to* + глагол."
+      },
+      {
+       "t": "typed",
+       "q": "\"You should sleep more.\" → The doctor advised me ___ more.",
+       "answers": [
+        "to sleep"
+       ],
+       "explain": "*advise* + person + *to*.",
+       "explain_ru": "*advise* + человек + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "\"Don't forget your passport!\" → He ___ me to take my passport.",
+       "options": [
+        "reminded to",
+        "said",
+        "reminded",
+        "remembered"
+       ],
+       "answer": 2,
+       "explain": "*remind* somebody *to do*.",
+       "explain_ru": "*remind* somebody *to do*."
+      },
+      {
+       "t": "choice",
+       "q": "\"Don't go near the dog!\" → She ___ us not to go near the dog.",
+       "options": [
+        "invited",
+        "warned",
+        "promised",
+        "said"
+       ],
+       "answer": 1,
+       "explain": "Danger → *warn*.",
+       "explain_ru": "Опасность → *warn*."
+      },
+      {
+       "t": "choice",
+       "q": "\"Would you like to come to my party?\" → Ann ___ to her party.",
+       "options": [
+        "said me to come",
+        "ordered me come",
+        "invited me to come",
+        "invited that I come"
+       ],
+       "answer": 2,
+       "explain": "*invite* + person + *to*.",
+       "explain_ru": "*invite* + человек + *to*."
+      },
+      {
+       "t": "choice",
+       "q": "\"Hands up!\" → The policeman ___ .",
+       "options": [
+        "said them to put hands up",
+        "ordered them to put their hands up",
+        "ordered them put their hands up",
+        "asked that hands up"
+       ],
+       "answer": 1,
+       "explain": "*order* + person + *to*.",
+       "explain_ru": "*order* + человек + *to*."
+      }
+     ]
+    },
+    {
+     "id": "rs-commands-p2",
+     "title": "Practice 2: Report the words",
+     "title_ru": "Практика 2: Передайте слова",
+     "intro_ru": "Пропуски, исправление ошибок, текст с пропусками, выбор ответа, порядок слов, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, text completion, multiple choice, word order, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Report: \"Could you help me, Max?\" → I ___ me. (ask)",
+       "answers": [
+        "asked Max to help"
+       ],
+       "explain": "*asked Max to help me*.",
+       "explain_ru": "*asked Max to help me*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My boss said me to work faster.",
+       "answers": [
+        "My boss told me to work faster.",
+        "My boss asked me to work faster."
+       ],
+       "explain": "*told me to*.",
+       "explain_ru": "*told me to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She asked me don't tell anyone.",
+       "answers": [
+        "She asked me not to tell anyone."
+       ],
+       "explain": "*not to tell*.",
+       "explain_ru": "*not to tell*."
+      },
+      {
+       "t": "gaps",
+       "q": "Report the instructions before the exam.\n\"Switch off your phones. Don't talk. Please write clearly.\"\nThe examiner told us ___ off our phones. She told us ___ . She also ___ us to write clearly.",
+       "a": [
+        "to switch",
+        "not to talk",
+        [
+         "asked",
+         "told"
+        ]
+       ],
+       "explain": "*to do / not to do*.",
+       "explain_ru": "*to do / not to do*."
+      },
+      {
+       "t": "choice",
+       "q": "What were the direct words? \"Mum reminded me to call Grandma.\"",
+       "options": [
+        "\"Don't forget to call Grandma.\"",
+        "\"I'll call Grandma.\"",
+        "\"I called Grandma.\"",
+        "\"Did Grandma call?\""
+       ],
+       "answer": 0,
+       "explain": "*remind* = don't forget.",
+       "explain_ru": "*remind* = не забудь."
+      },
+      {
+       "t": "order",
+       "answer": "The guard told us not to take photos.",
+       "explain": "*told us not to*.",
+       "explain_ru": "*told us not to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он попросил меня подождать.»",
+       "answers": [
+        "He asked me to wait."
+       ],
+       "ai": true,
+       "explain": "*asked me to wait*.",
+       "explain_ru": "*asked me to wait*."
+      },
+      {
+       "t": "write",
+       "q": "What do people around you often tell, ask or advise you to do? Write four or five sentences about last week.",
+       "model": "Last week my mum told me to clean my room twice. My teacher advised me to read more in English. My little sister asked me to play with her every evening. My friend reminded me to bring his book. The bus driver told us not to shout.",
+       "explain": "Check: person + *to do / not to do*.",
+       "explain_ru": "Проверьте: человек + *to do / not to do*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"Please be quiet.\" → He asked us ___ quiet.",
+      "options": [
+       "to be",
+       "that we be to",
+       "being",
+       "be"
+      ],
+      "answer": 0,
+      "explain": "*ask* + person + *to*.",
+      "explain_ru": "*ask* + человек + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "\"Don't worry.\" → She told me ___ .",
+      "options": [
+       "don't worry",
+       "not to worry",
+       "to not worried",
+       "not worry"
+      ],
+      "answer": 1,
+      "explain": "*not to* + verb.",
+      "explain_ru": "*not to* + глагол."
+     },
+     {
+      "t": "choice",
+      "q": "\"You should buy a map.\" → The guide ___ a map.",
+      "options": [
+       "advised us to buy",
+       "advised to us buy",
+       "advised us buy",
+       "said us to buy"
+      ],
+      "answer": 0,
+      "explain": "*advise* + person + *to*.",
+      "explain_ru": "*advise* + человек + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "The captain ordered the sailors ___ the ship.",
+      "options": [
+       "leave",
+       "leaving",
+       "that leave",
+       "to leave"
+      ],
+      "answer": 3,
+      "explain": "*order* + person + *to*.",
+      "explain_ru": "*order* + человек + *to*."
+     },
+     {
+      "t": "typed",
+      "q": "\"Can you lend me a pen?\" → He asked me ___ (lend) him a pen.",
+      "answers": [
+       "to lend"
+      ],
+      "explain": "*asked me to lend*.",
+      "explain_ru": "*asked me to lend*."
+     },
+     {
+      "t": "typed",
+      "q": "\"Don't eat that!\" → Dad ___ (warn) me not to eat it.",
+      "answers": [
+       "warned"
+      ],
+      "explain": "*warned me not to*.",
+      "explain_ru": "*warned me not to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The coach told to us to run.",
+      "answers": [
+       "The coach told us to run."
+      ],
+      "explain": "*told us*.",
+      "explain_ru": "*told us*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I asked her that she call me.",
+      "answers": [
+       "I asked her to call me."
+      ],
+      "explain": "*asked her to call*.",
+      "explain_ru": "*asked her to call*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-say-tell",
+   "title": "Say vs Tell",
+   "title_ru": "Say или tell",
+   "desc": "Choosing the right reporting verb and its pattern.",
+   "desc_ru": "Как выбрать верный глагол и его модель.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "The person decides",
+     "h_ru": "Решает человек",
+     "b": [
+      {
+       "t": "p",
+       "x": "Both verbs mean «сказать». The difference is in grammar.",
+       "x_ru": "Оба глагола значат «сказать». Разница в грамматике."
+      },
+      {
+       "t": "table",
+       "head": [
+        "say",
+        "tell"
+       ],
+       "head_ru": [
+        "say",
+        "tell"
+       ],
+       "x": [
+        [
+         "*say something*",
+         "*tell somebody something*"
+        ],
+        [
+         "She *said* (that) she was ill.",
+         "She *told me* (that) she was ill."
+        ],
+        [
+         "no person, or *to* + person",
+         "a person is *necessary*"
+        ],
+        [
+         "He *said* \"hello\" *to me*.",
+         "He *told me* the truth."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*say something*",
+         "*tell somebody something*"
+        ],
+        [
+         "She *said* (that) she was ill.",
+         "She *told me* (that) she was ill."
+        ],
+        [
+         "без человека или *to* + человек",
+         "человек *обязателен*"
+        ],
+        [
+         "He *said* \"hello\" *to me*.",
+         "He *told me* the truth."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Quick test: is there a person directly after the verb? Yes → *tell*. No → *say*.",
+       "x_ru": "Быстрая проверка: сразу после глагола стоит человек? Да → *tell*. Нет → *say*."
+      }
+     ]
+    },
+    {
+     "h": "With exact words",
+     "h_ru": "С точными словами",
+     "b": [
+      {
+       "t": "p",
+       "x": "In direct speech *say* is normal: *\"I'm tired,\" she said.*",
+       "x_ru": "С прямой речью обычно используют *say*: *\"I'm tired,\" she said.*"
+      }
+     ]
+    },
+    {
+     "h": "Fixed phrases",
+     "h_ru": "Устойчивые выражения",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some phrases always use one verb. With these *tell* doesn't need a person.",
+       "x_ru": "Некоторые выражения всегда идут с одним глаголом. Здесь *tell* может обойтись без человека."
+      },
+      {
+       "t": "table",
+       "head": [
+        "say",
+        "tell"
+       ],
+       "head_ru": [
+        "say",
+        "tell"
+       ],
+       "x": [
+        [
+         "say hello / goodbye",
+         "tell the truth"
+        ],
+        [
+         "say yes / no",
+         "tell a lie"
+        ],
+        [
+         "say sorry / thank you",
+         "tell a story / a joke"
+        ],
+        [
+         "say a word / a few words",
+         "tell the time"
+        ],
+        [
+         "say a prayer",
+         "tell the difference"
+        ]
+       ],
+       "x_ru": [
+        [
+         "say hello / goodbye",
+         "tell the truth"
+        ],
+        [
+         "say yes / no",
+         "tell a lie"
+        ],
+        [
+         "say sorry / thank you",
+         "tell a story / a joke"
+        ],
+        [
+         "say a word / a few words",
+         "tell the time"
+        ],
+        [
+         "say a prayer",
+         "tell the difference"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Talk and speak",
+     "h_ru": "Talk и speak",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Talk* and *speak* are about the process, not the message: *We talked about films. She speaks Polish.* We don't say *He talked me that…*",
+       "x_ru": "*Talk* и *speak* — о процессе, а не о сообщении: *We talked about films. She speaks Polish.* Нельзя сказать *He talked me that…*"
+      }
+     ]
+    },
+    {
+     "h": "Tell somebody about",
+     "h_ru": "Tell somebody about",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "She *told us about* her new school.",
+        "*Tell me about* your family.",
+        "What did he *say about* the plan?"
+       ],
+       "tr": [
+        "Она рассказала нам о своей новой школе.",
+        "Расскажи мне о своей семье.",
+        "Что он сказал о плане?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He said me the truth.",
+         "He told me the truth.",
+         "Person → *tell*.",
+         "Есть человек → *tell*."
+        ],
+        [
+         "She told that she was busy.",
+         "She said that she was busy.",
+         "No person → *say*.",
+         "Нет человека → *say*."
+        ],
+        [
+         "Tell to me about your trip.",
+         "Tell me about your trip.",
+         "*tell* without *to*.",
+         "*tell* без *to*."
+        ],
+        [
+         "He said a joke.",
+         "He told a joke.",
+         "Fixed: *tell a joke*.",
+         "Устойчиво: *tell a joke*."
+        ],
+        [
+         "What did she tell?",
+         "What did she say?",
+         "No person → *say*.",
+         "Нет человека → *say*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*tell* + person.",
+        "*say* + words; *say to* + person.",
+        "*tell the truth, a lie, a story, a joke, the time*.",
+        "*say hello, sorry, yes, a word*."
+       ],
+       "x_ru": [
+        "*tell* + человек.",
+        "*say* + слова; *say to* + человек.",
+        "*tell the truth, a lie, a story, a joke, the time*.",
+        "*say hello, sorry, yes, a word*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-say-tell-p1",
+     "title": "Practice 1: Say or tell?",
+     "title_ru": "Практика 1: Say или tell?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Nick ___ us that the shop was closed.",
+       "options": [
+        "told",
+        "talked",
+        "spoke",
+        "said"
+       ],
+       "answer": 0,
+       "explain": "Person *us* → *tell*.",
+       "explain_ru": "Есть *us* → *tell*."
+      },
+      {
+       "t": "choice",
+       "q": "Nick ___ that the shop was closed.",
+       "options": [
+        "spoke",
+        "talked",
+        "told",
+        "said"
+       ],
+       "answer": 3,
+       "explain": "No person → *say*.",
+       "explain_ru": "Нет человека → *say*."
+      },
+      {
+       "t": "choice",
+       "q": "What did the doctor ___ to you?",
+       "options": [
+        "say",
+        "tell",
+        "told",
+        "speak about"
+       ],
+       "answer": 0,
+       "explain": "*say to* + person.",
+       "explain_ru": "*say to* + человек."
+      },
+      {
+       "t": "choice",
+       "q": "Always ___ the truth.",
+       "options": [
+        "tell",
+        "say",
+        "speak to",
+        "talk"
+       ],
+       "answer": 0,
+       "explain": "Fixed: *tell the truth*.",
+       "explain_ru": "Устойчиво: *tell the truth*."
+      },
+      {
+       "t": "typed",
+       "q": "She left without ___ (say / tell) goodbye.",
+       "answers": [
+        "saying"
+       ],
+       "explain": "Fixed: *say goodbye*.",
+       "explain_ru": "Устойчиво: *say goodbye*."
+      },
+      {
+       "t": "typed",
+       "q": "My grandfather ___ (say / tell) wonderful stories when I was little.",
+       "answers": [
+        "told",
+        "used to tell"
+       ],
+       "explain": "Fixed: *tell a story*.",
+       "explain_ru": "Устойчиво: *tell a story*."
+      },
+      {
+       "t": "typed",
+       "q": "\"Let's go,\" he ___ (say / tell).",
+       "answers": [
+        "said"
+       ],
+       "explain": "Exact words → *said*.",
+       "explain_ru": "Точные слова → *said*."
+      }
+     ]
+    },
+    {
+     "id": "rs-say-tell-p2",
+     "title": "Practice 2: Mixed practice",
+     "title_ru": "Практика 2: Смешанная практика",
+     "intro_ru": "Исправление ошибок, выбор ответа, диалог, порядок слов, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, dialogue completion, word order, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He told that he was sorry.",
+       "answers": [
+        "He said that he was sorry.",
+        "He told me that he was sorry.",
+        "He said he was sorry."
+       ],
+       "explain": "No person → *said*.",
+       "explain_ru": "Нет человека → *said*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Can you say me the time?",
+       "answers": [
+        "Can you tell me the time?"
+       ],
+       "explain": "*tell me the time*.",
+       "explain_ru": "*tell me the time*."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is correct?",
+       "options": [
+        "She talked to me about her job.",
+        "She talked that she had a job.",
+        "She talked me about her job.",
+        "She spoke me her job."
+       ],
+       "answer": 0,
+       "explain": "*talk to somebody about*.",
+       "explain_ru": "*talk to somebody about*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with the right form of say or tell.\nA: Did you see Alex? What did he ___ ?\nB: He ___ me he was moving to Prague!\nA: Really? He never ___ us anything!\nB: He ___ it was a secret. Please don't ___ anyone!",
+       "a": [
+        "say",
+        "told",
+        [
+         "tells",
+         "told"
+        ],
+        "said",
+        "tell"
+       ],
+       "dlg": true,
+       "explain": "Is there a person after the verb?",
+       "explain_ru": "Есть ли человек после глагола?"
+      },
+      {
+       "t": "order",
+       "answer": "She told me a very funny joke.",
+       "explain": "*told* + *me* + *a joke*.",
+       "explain_ru": "*told* + *me* + *a joke*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Скажи мне своё имя.»",
+       "answers": [
+        "Tell me your name.",
+        "Tell me your name, please."
+       ],
+       "ai": true,
+       "explain": "Person → *tell*.",
+       "explain_ru": "Есть человек → *tell*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Она сказала «спасибо» и ушла.»",
+       "answers": [
+        "She said thank you and left.",
+        "She said \"thank you\" and left.",
+        "She said thanks and left.",
+        "She said \"thanks\" and left."
+       ],
+       "ai": true,
+       "explain": "*say thank you*.",
+       "explain_ru": "*say thank you*."
+      },
+      {
+       "t": "write",
+       "q": "Write about a time when somebody told you a secret, a lie or great news. What did they say? What did you say? Four or five sentences.",
+       "model": "Last summer my cousin told me a secret. She said she was going to get married in a month. I told her I was very happy, but she said nobody else knew. I didn't tell anyone. At the wedding everybody said it was a big surprise!",
+       "explain": "Check: *tell* + person.",
+       "explain_ru": "Проверьте: *tell* + человек."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Can your son ___ the time yet?",
+      "options": [
+       "speak",
+       "tell",
+       "say",
+       "talk"
+      ],
+      "answer": 1,
+      "explain": "Fixed: *tell the time*.",
+      "explain_ru": "Устойчиво: *tell the time*."
+     },
+     {
+      "t": "choice",
+      "q": "Dad ___ no, so we stayed at home.",
+      "options": [
+       "talked",
+       "spoke",
+       "said",
+       "told"
+      ],
+      "answer": 2,
+      "explain": "Fixed: *say no*.",
+      "explain_ru": "Устойчиво: *say no*."
+     },
+     {
+      "t": "choice",
+      "q": "I ___ to the manager yesterday, and she was very kind.",
+      "options": [
+       "spoke",
+       "asked",
+       "said",
+       "told"
+      ],
+      "answer": 0,
+      "explain": "*speak to* somebody.",
+      "explain_ru": "*speak to* somebody."
+     },
+     {
+      "t": "choice",
+      "q": "Why didn't you ___ me about the test?",
+      "options": [
+       "speak",
+       "tell",
+       "say",
+       "talk"
+      ],
+      "answer": 1,
+      "explain": "Person → *tell*.",
+      "explain_ru": "Есть человек → *tell*."
+     },
+     {
+      "t": "typed",
+      "q": "He ___ (say / tell) a lie, and everyone knew it. (past)",
+      "answers": [
+       "told"
+      ],
+      "explain": "*tell a lie*.",
+      "explain_ru": "*tell a lie*."
+     },
+     {
+      "t": "typed",
+      "q": "I'd like to ___ (say / tell) a few words about my school.",
+      "answers": [
+       "say"
+      ],
+      "explain": "*say a few words*.",
+      "explain_ru": "*say a few words*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They told us to them about the concert.",
+      "answers": [
+       "They told us about the concert."
+      ],
+      "explain": "*tell us about*.",
+      "explain_ru": "*tell us about*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She said me hello.",
+      "answers": [
+       "She said hello to me.",
+       "She said hello."
+      ],
+      "explain": "*say hello to*.",
+      "explain_ru": "*say hello to*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-reporting-verbs",
+   "title": "Reporting Verbs",
+   "title_ru": "Глаголы передачи речи",
+   "desc": "Verbs such as admit, deny, suggest, insist, recommend and promise.",
+   "desc_ru": "Глаголы admit, deny, suggest, insist, recommend и promise.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "One verb, much information",
+     "h_ru": "Один глагол, много информации",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Said* only gives words. A better verb shows the speaker's *intention*.",
+       "x_ru": "*Said* просто передаёт слова. Точный глагол показывает *намерение* говорящего."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Direct words",
+        "Better report"
+       ],
+       "head_ru": [
+        "Прямые слова",
+        "Точная передача"
+       ],
+       "x": [
+        [
+         "\"I broke it.\"",
+         "He *admitted breaking* it."
+        ],
+        [
+         "\"I didn't take it!\"",
+         "She *denied taking* it."
+        ],
+        [
+         "\"Let's eat out.\"",
+         "He *suggested eating* out."
+        ],
+        [
+         "\"I'll help you.\"",
+         "She *promised to help* me."
+        ]
+       ],
+       "x_ru": [
+        [
+         "\"I broke it.\"",
+         "He *admitted breaking* it."
+        ],
+        [
+         "\"I didn't take it!\"",
+         "She *denied taking* it."
+        ],
+        [
+         "\"Let's eat out.\"",
+         "He *suggested eating* out."
+        ],
+        [
+         "\"I'll help you.\"",
+         "She *promised to help* me."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Group 1: verb + -ing",
+     "h_ru": "Группа 1: глагол + -ing",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "admit",
+        "deny",
+        "suggest",
+        "recommend"
+       ],
+       "tr": [
+        "признаться",
+        "отрицать",
+        "предложить",
+        "рекомендовать"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "He *admitted cheating* in the test.",
+        "They *suggested taking* a taxi."
+       ],
+       "tr": [
+        "Он признался, что списывал.",
+        "Они предложили взять такси."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Group 2: verb + to do",
+     "h_ru": "Группа 2: глагол + to do",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "promise",
+        "offer",
+        "refuse",
+        "agree",
+        "threaten"
+       ],
+       "tr": [
+        "пообещать",
+        "предложить (помощь)",
+        "отказаться",
+        "согласиться",
+        "пригрозить"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She *offered to carry* my bag.",
+        "He *refused to answer*."
+       ],
+       "tr": [
+        "Она предложила понести мою сумку.",
+        "Он отказался отвечать."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Suggest or offer?",
+     "h_ru": "Suggest или offer?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Both can be «предложить»! *Offer* = I will do it for you. *Suggest* = an idea for us or for you.",
+       "x_ru": "Оба глагола — «предложить»! *Offer* — я сделаю это для вас. *Suggest* — идея, что сделать нам или вам."
+      }
+     ]
+    },
+    {
+     "h": "Insist on",
+     "h_ru": "Insist on",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Insist* takes *on + -ing*: *He insisted on paying for everyone.*",
+       "x_ru": "*Insist* требует *on + -ing*: *He insisted on paying for everyone.*"
+      }
+     ]
+    },
+    {
+     "h": "That works with most of them",
+     "h_ru": "That подходит почти ко всем",
+     "b": [
+      {
+       "t": "p",
+       "x": "Most of these verbs can also take *that*: *She admitted that she was wrong. He promised that he would write.* But *offer* and *refuse* can't.",
+       "x_ru": "Большинство этих глаголов сочетается и с *that*: *She admitted that she was wrong. He promised that he would write.* Но не *offer* и *refuse*."
+      },
+      {
+       "t": "p",
+       "x": "To make these verbs negative, put *not* before the second verb: *She promised not to tell. He suggested not going.* The verb *recommend* works like *suggest*: *I recommend trying the soup. I recommend that you try it.*",
+       "x_ru": "Для отрицания ставим *not* перед вторым глаголом: *She promised not to tell. He suggested not going.* Глагол *recommend* ведёт себя как *suggest*: *I recommend trying the soup. I recommend that you try it.*"
+      },
+      {
+       "t": "note",
+       "x": "Never *suggest me*! Say *suggest that I…* or *suggest doing*. *She suggested that I rest / should rest.*",
+       "x_ru": "Никогда *suggest me*! Говорите *suggest that I…* или *suggest doing*. *She suggested that I rest / should rest.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "He suggested to go home.",
+         "He suggested going home.",
+         "*suggest* + *-ing*.",
+         "*suggest* + *-ing*."
+        ],
+        [
+         "She suggested me to call him.",
+         "She suggested that I call him.",
+         "No person after *suggest*.",
+         "После *suggest* нет человека."
+        ],
+        [
+         "He promised helping us.",
+         "He promised to help us.",
+         "*promise to do*.",
+         "*promise to do*."
+        ],
+        [
+         "He insisted to pay.",
+         "He insisted on paying.",
+         "*insist on* + *-ing*.",
+         "*insist on* + *-ing*."
+        ],
+        [
+         "I offered that I would drive.",
+         "I offered to drive.",
+         "*offer to do*.",
+         "*offer to do*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*admit, deny, suggest, recommend* + *-ing*.",
+        "*promise, offer, refuse, agree, threaten* + *to do*.",
+        "*insist on* + *-ing*.",
+        "*suggest that I do*, never *suggest me*."
+       ],
+       "x_ru": [
+        "*admit, deny, suggest, recommend* + *-ing*.",
+        "*promise, offer, refuse, agree, threaten* + *to do*.",
+        "*insist on* + *-ing*.",
+        "*suggest that I do*, никогда *suggest me*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-reporting-verbs-p1",
+     "title": "Practice 1: Which pattern?",
+     "title_ru": "Практика 1: Какая модель?",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The boy admitted ___ (eat) all the sweets.",
+       "answers": [
+        "eating"
+       ],
+       "explain": "*admit* + *-ing*.",
+       "explain_ru": "*admit* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "My aunt promised ___ (send) me a postcard.",
+       "answers": [
+        "to send"
+       ],
+       "explain": "*promise* + *to*.",
+       "explain_ru": "*promise* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "The driver refused ___ (stop).",
+       "answers": [
+        "to stop"
+       ],
+       "explain": "*refuse* + *to*.",
+       "explain_ru": "*refuse* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "They suggested ___ (go) to the new café.",
+       "answers": [
+        "going"
+       ],
+       "explain": "*suggest* + *-ing*.",
+       "explain_ru": "*suggest* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "She insisted ___ me home.",
+       "options": [
+        "on driving",
+        "driving",
+        "for driving",
+        "to drive"
+       ],
+       "answer": 0,
+       "explain": "*insist on* + *-ing*.",
+       "explain_ru": "*insist on* + *-ing*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I didn't steal the bike!\" → He ___ the bike.",
+       "options": [
+        "denied to steal",
+        "refused to steal",
+        "admitted stealing",
+        "denied stealing"
+       ],
+       "answer": 3,
+       "explain": "Says «no, I didn't» → *deny*.",
+       "explain_ru": "Говорит «нет, не я» → *deny*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I can wash up for you.\" → Lena ___ to wash up.",
+       "options": [
+        "offered",
+        "admitted",
+        "suggested",
+        "insisted"
+       ],
+       "answer": 0,
+       "explain": "She will do it → *offer*.",
+       "explain_ru": "Сделает сама → *offer*."
+      }
+     ]
+    },
+    {
+     "id": "rs-reporting-verbs-p2",
+     "title": "Practice 2: Report with one verb",
+     "title_ru": "Практика 2: Передайте одним глаголом",
+     "intro_ru": "Пропуски, исправление ошибок, диалог, выбор ответа, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, dialogue completion, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "\"Let's play cards,\" said Tom. → Tom suggested ___ cards.",
+       "answers": [
+        "playing"
+       ],
+       "explain": "*suggest* + *-ing*.",
+       "explain_ru": "*suggest* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "\"OK, I'll come with you.\" → She agreed ___ with me.",
+       "answers": [
+        "to come",
+        "to go"
+       ],
+       "explain": "*agree* + *to*.",
+       "explain_ru": "*agree* + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My friend suggested me to see this series.",
+       "answers": [
+        "My friend suggested that I see this series.",
+        "My friend suggested that I should see this series.",
+        "My friend suggested seeing this series.",
+        "My friend suggested I see this series.",
+        "My friend suggested watching this series."
+       ],
+       "explain": "No *me* after *suggest*.",
+       "explain_ru": "После *suggest* нет *me*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He denied to be there.",
+       "answers": [
+        "He denied being there.",
+        "He denied that he was there.",
+        "He denied that he had been there."
+       ],
+       "explain": "*deny* + *-ing*.",
+       "explain_ru": "*deny* + *-ing*."
+      },
+      {
+       "t": "gaps",
+       "q": "Report the scene. Use the verbs in the right form.\nMum: \"Who broke the vase?\" Ben: \"It was me.\" Kate: \"I'll buy a new one.\" Dad: \"No, no, I'll pay for it. I really must!\"\nBen admitted ___ (break) the vase. Kate offered ___ (buy) a new one, but Dad insisted on ___ (pay) for it.",
+       "a": [
+        "breaking",
+        "to buy",
+        "paying"
+       ],
+       "dlg": true,
+       "explain": "*admit -ing, offer to, insist on -ing*.",
+       "explain_ru": "*admit -ing, offer to, insist on -ing*."
+      },
+      {
+       "t": "choice",
+       "q": "\"If you don't leave, I'll call the police!\" The woman ___ .",
+       "options": [
+        "suggested calling the police",
+        "refused to call the police",
+        "threatened to call the police",
+        "admitted calling the police"
+       ],
+       "answer": 2,
+       "explain": "*threaten to do*.",
+       "explain_ru": "*threaten to do*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он предложил пойти в кино. (идея для всех)»",
+       "answers": [
+        "He suggested going to the cinema.",
+        "He suggested going to the movies.",
+        "He suggested that we go to the cinema.",
+        "He suggested we go to the cinema.",
+        "He suggested that we should go to the cinema."
+       ],
+       "ai": true,
+       "explain": "*suggest* + *-ing*.",
+       "explain_ru": "*suggest* + *-ing*."
+      },
+      {
+       "t": "write",
+       "q": "Imagine a family argument about a holiday. Report it in five sentences with suggest, refuse, insist, promise, admit or offer.",
+       "model": "Dad suggested going to the mountains. My sister refused to sleep in a tent. Mum insisted on staying near the sea. I offered to find a cheap hotel. In the end, Dad admitted that he hated mountains too, and we promised to go to the beach together.",
+       "explain": "Check the pattern of each verb.",
+       "explain_ru": "Проверьте модель каждого глагола."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The company ___ to give us our money back.",
+      "options": [
+       "suggested",
+       "refused",
+       "insisted",
+       "denied"
+      ],
+      "answer": 1,
+      "explain": "*refuse to do*.",
+      "explain_ru": "*refuse to do*."
+     },
+     {
+      "t": "choice",
+      "q": "I recommend ___ the museum early in the morning.",
+      "options": [
+       "visit",
+       "visiting",
+       "to visiting",
+       "you visiting to"
+      ],
+      "answer": 1,
+      "explain": "*recommend* + *-ing*.",
+      "explain_ru": "*recommend* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "He ___ that he had lied.",
+      "options": [
+       "offered",
+       "refused",
+       "admitted",
+       "threatened"
+      ],
+      "answer": 2,
+      "explain": "*admit that*.",
+      "explain_ru": "*admit that*."
+     },
+     {
+      "t": "choice",
+      "q": "\"Shall I open the door for you?\" → She ___ to open the door.",
+      "options": [
+       "suggested",
+       "denied",
+       "offered",
+       "promised that"
+      ],
+      "answer": 2,
+      "explain": "*offer to do*.",
+      "explain_ru": "*offer to do*."
+     },
+     {
+      "t": "typed",
+      "q": "Granny insisted on ___ (give) us more cake.",
+      "answers": [
+       "giving"
+      ],
+      "explain": "*insist on* + *-ing*.",
+      "explain_ru": "*insist on* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "They agreed ___ (meet) at noon.",
+      "answers": [
+       "to meet"
+      ],
+      "explain": "*agree to do*.",
+      "explain_ru": "*agree to do*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She promised that not to be late.",
+      "answers": [
+       "She promised not to be late.",
+       "She promised that she wouldn't be late."
+      ],
+      "explain": "*promise not to*.",
+      "explain_ru": "*promise not to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He suggested to wait for the rain to stop.",
+      "answers": [
+       "He suggested waiting for the rain to stop.",
+       "He suggested that we wait for the rain to stop."
+      ],
+      "explain": "*suggest* + *-ing*.",
+      "explain_ru": "*suggest* + *-ing*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rs-advanced",
+   "title": "Advanced Reporting Patterns",
+   "title_ru": "Сложные модели передачи речи",
+   "desc": "Reporting verbs with gerunds, infinitives, objects and complex structures.",
+   "desc_ru": "Глаголы речи с герундием, инфинитивом, дополнением и сложными конструкциями.",
+   "level": "B2–C1",
+   "sections": [
+    {
+     "h": "Five patterns",
+     "h_ru": "Пять моделей",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Verbs",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Глаголы",
+        "Пример"
+       ],
+       "x": [
+        [
+         "verb + *to do*",
+         "promise, claim, threaten",
+         "He *claims to know* you."
+        ],
+        [
+         "verb + person + *to do*",
+         "persuade, encourage, beg, urge",
+         "She *persuaded me to stay*."
+        ],
+        [
+         "verb + *-ing*",
+         "deny, admit, regret",
+         "He *regretted saying* it."
+        ],
+        [
+         "verb + preposition + *-ing*",
+         "apologise for, object to",
+         "She *apologised for being* late."
+        ],
+        [
+         "verb + person + preposition + *-ing*",
+         "accuse of, blame for, thank for",
+         "They *accused him of lying*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "глагол + *to do*",
+         "promise, claim, threaten",
+         "He *claims to know* you."
+        ],
+        [
+         "глагол + человек + *to do*",
+         "persuade, encourage, beg, urge",
+         "She *persuaded me to stay*."
+        ],
+        [
+         "глагол + *-ing*",
+         "deny, admit, regret",
+         "He *regretted saying* it."
+        ],
+        [
+         "глагол + предлог + *-ing*",
+         "apologise for, object to",
+         "She *apologised for being* late."
+        ],
+        [
+         "глагол + человек + предлог + *-ing*",
+         "accuse of, blame for, thank for",
+         "They *accused him of lying*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Prepositions to learn",
+     "h_ru": "Предлоги, которые нужно выучить",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "accuse somebody of",
+        "blame somebody for",
+        "congratulate somebody on",
+        "thank somebody for",
+        "apologise to somebody for",
+        "warn somebody against",
+        "object to",
+        "boast about"
+       ],
+       "tr": [
+        "обвинить кого-то в",
+        "винить кого-то в",
+        "поздравить кого-то с",
+        "поблагодарить за",
+        "извиниться перед кем-то за",
+        "предостеречь от",
+        "возражать против",
+        "хвастаться"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Earlier actions",
+     "h_ru": "Более ранние действия",
+     "b": [
+      {
+       "t": "p",
+       "x": "To stress that something happened earlier, you can use *having done*: *He denied having met her.* The simple form is also correct: *He denied meeting her.*",
+       "x_ru": "Чтобы подчеркнуть, что действие было раньше, можно сказать *having done*: *He denied having met her.* Простая форма тоже верна: *He denied meeting her.*"
+      }
+     ]
+    },
+    {
+     "h": "Demand and insist: the base form",
+     "h_ru": "Demand и insist: начальная форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *demand, insist, recommend, suggest, propose + that* formal English uses the *base form* for all persons: *They demanded that he leave at once.*",
+       "x_ru": "После *demand, insist, recommend, suggest, propose + that* в формальном английском стоит *начальная форма* для всех лиц: *They demanded that he leave at once.*"
+      },
+      {
+       "t": "note",
+       "x": "British English often adds *should*: *They demanded that he should leave.* Both are correct.",
+       "x_ru": "Британцы часто добавляют *should*: *They demanded that he should leave.* Оба варианта верны."
+      }
+     ]
+    },
+    {
+     "h": "Verbs for essays",
+     "h_ru": "Глаголы для эссе",
+     "b": [
+      {
+       "t": "p",
+       "x": "In TOEFL Writing you report what authors and speakers say. Useful verbs: *The author claims / argues / points out that… The professor disagrees with, questions or supports this idea.*",
+       "x_ru": "В письменной части TOEFL вы передаёте слова авторов и лекторов. Полезные глаголы: *The author claims / argues / points out that… The professor disagrees with, questions or supports this idea.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "She accused me to steal it.",
+         "She accused me of stealing it.",
+         "*accuse of* + *-ing*.",
+         "*accuse of* + *-ing*."
+        ],
+        [
+         "He apologised me for being rude.",
+         "He apologised to me for being rude.",
+         "*apologise to* somebody.",
+         "*apologise to* somebody."
+        ],
+        [
+         "They congratulated her with winning.",
+         "They congratulated her on winning.",
+         "*congratulate on*.",
+         "*congratulate on*."
+        ],
+        [
+         "They demanded that he leaves. (formal)",
+         "They demanded that he leave.",
+         "Base form.",
+         "Начальная форма."
+        ],
+        [
+         "I persuaded him going.",
+         "I persuaded him to go.",
+         "*persuade* + person + *to*.",
+         "*persuade* + человек + *to*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Learn each verb with its pattern.",
+        "After a preposition: *-ing*.",
+        "*having done* = clearly earlier.",
+        "*demand that he leave*: base form."
+       ],
+       "x_ru": [
+        "Учите глагол вместе с моделью.",
+        "После предлога: *-ing*.",
+        "*having done* = явно раньше.",
+        "*demand that he leave*: начальная форма."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "rs-advanced-p1",
+     "title": "Practice 1: Prepositions and forms",
+     "title_ru": "Практика 1: Предлоги и формы",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "He apologised ___ my name.",
+       "options": [
+        "for forgetting",
+        "of forgetting",
+        "to forget",
+        "forgetting"
+       ],
+       "answer": 0,
+       "explain": "*apologise for*.",
+       "explain_ru": "*apologise for*."
+      },
+      {
+       "t": "choice",
+       "q": "The neighbour accused us ___ too much noise.",
+       "options": [
+        "of making",
+        "for making",
+        "on making",
+        "to make"
+       ],
+       "answer": 0,
+       "explain": "*accuse of*.",
+       "explain_ru": "*accuse of*."
+      },
+      {
+       "t": "choice",
+       "q": "We congratulated Mia ___ her exam.",
+       "options": [
+        "with passing",
+        "on passing",
+        "of passing",
+        "to pass"
+       ],
+       "answer": 1,
+       "explain": "*congratulate on*.",
+       "explain_ru": "*congratulate on*."
+      },
+      {
+       "t": "choice",
+       "q": "My coach encouraged me ___ .",
+       "options": [
+        "not giving up",
+        "don't give up",
+        "not to give up",
+        "to not gave up"
+       ],
+       "answer": 2,
+       "explain": "*encourage* + person + *to*.",
+       "explain_ru": "*encourage* + человек + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "The committee recommended that she ___ (be) given the prize. (formal, base form)",
+       "answers": [
+        "be",
+        "should be"
+       ],
+       "explain": "Base form: *be*.",
+       "explain_ru": "Начальная форма: *be*."
+      },
+      {
+       "t": "typed",
+       "q": "Thank you ___ helping me with the boxes. (preposition)",
+       "answers": [
+        "for"
+       ],
+       "explain": "*thank for*.",
+       "explain_ru": "*thank for*."
+      },
+      {
+       "t": "typed",
+       "q": "I persuaded my parents ___ (get) a cat.",
+       "answers": [
+        "to get"
+       ],
+       "explain": "*persuade* + person + *to*.",
+       "explain_ru": "*persuade* + человек + *to*."
+      }
+     ]
+    },
+    {
+     "id": "rs-advanced-p2",
+     "title": "Practice 2: Report precisely",
+     "title_ru": "Практика 2: Передайте точно",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"It's your fault that we lost!\" → He ___ .",
+       "options": [
+        "thanked me for losing",
+        "accused me for losing",
+        "blamed me to lose",
+        "blamed me for losing"
+       ],
+       "answer": 3,
+       "explain": "*blame for*.",
+       "explain_ru": "*blame for*."
+      },
+      {
+       "t": "choice",
+       "q": "\"I'm the best player here!\" → He ___ .",
+       "options": [
+        "apologised for being the best player",
+        "denied being the best player",
+        "boasted about being the best player",
+        "objected to being the best player"
+       ],
+       "answer": 2,
+       "explain": "*boast about* = хвастаться.",
+       "explain_ru": "*boast about* = хвастаться."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She thanked me to have come.",
+       "answers": [
+        "She thanked me for coming.",
+        "She thanked me for having come."
+       ],
+       "explain": "*thank for* + *-ing*.",
+       "explain_ru": "*thank for* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The workers demanded that the boss listens to them.",
+       "answers": [
+        "The workers demanded that the boss listen to them.",
+        "The workers demanded that the boss should listen to them."
+       ],
+       "explain": "Base form: *listen*.",
+       "explain_ru": "Начальная форма: *listen*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the lecture summary for an essay.\nThe author claims ___ (have) proof that the city was destroyed by water. The professor questions this idea. She objects to ___ (use) old maps as evidence and accuses the author ___ ignoring new data. She recommends that the site ___ (be) studied again.",
+       "a": [
+        "to have",
+        "using",
+        "of",
+        [
+         "be",
+         "should be"
+        ]
+       ],
+       "explain": "*claim to, object to -ing, accuse of, recommend that … be*.",
+       "explain_ru": "*claim to, object to -ing, accuse of, recommend that … be*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Он извинился за опоздание.»",
+       "answers": [
+        "He apologised for being late.",
+        "He apologized for being late.",
+        "He apologised for having been late.",
+        "He apologized for having been late."
+       ],
+       "ai": true,
+       "explain": "*apologise for* + *-ing*.",
+       "explain_ru": "*apologise for* + *-ing*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Они убедили меня остаться.»",
+       "answers": [
+        "They persuaded me to stay.",
+        "They convinced me to stay.",
+        "They've persuaded me to stay.",
+        "They talked me into staying."
+       ],
+       "ai": true,
+       "explain": "*persuade me to stay*.",
+       "explain_ru": "*persuade me to stay*."
+      },
+      {
+       "t": "write",
+       "q": "Summarise a discussion about school uniforms (or another topic) in five sentences. Use at least five different reporting verbs, for example claim, argue, object to, accuse, insist, admit.",
+       "model": "The headteacher argued that uniforms help students to concentrate. Several parents objected to paying for expensive jackets. One boy accused the school of ignoring students' opinions. The headteacher admitted having made the decision too quickly. In the end, she promised to ask everyone before the next change.",
+       "explain": "Check the pattern of each verb.",
+       "explain_ru": "Проверьте модель каждого глагола."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "They blamed the storm ___ the damage.",
+      "options": [
+       "for",
+       "of",
+       "on",
+       "to"
+      ],
+      "answer": 0,
+      "explain": "*blame something for*.",
+      "explain_ru": "*blame something for*."
+     },
+     {
+      "t": "choice",
+      "q": "He begged them ___ him.",
+      "options": [
+       "not to leave",
+       "don't leave",
+       "not leaving",
+       "that not leave"
+      ],
+      "answer": 0,
+      "explain": "*beg* + person + *to*.",
+      "explain_ru": "*beg* + человек + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "I object ___ like a child.",
+      "options": [
+       "being treated",
+       "to being treated",
+       "for treating",
+       "to be treated"
+      ],
+      "answer": 1,
+      "explain": "*object to* + *-ing*.",
+      "explain_ru": "*object to* + *-ing*."
+     },
+     {
+      "t": "choice",
+      "q": "The judge insisted that the witness ___ the question.",
+      "options": [
+       "answer",
+       "answers to",
+       "answering",
+       "to answer"
+      ],
+      "answer": 0,
+      "explain": "Base form.",
+      "explain_ru": "Начальная форма."
+     },
+     {
+      "t": "typed",
+      "q": "She denied ever having ___ (be) in the building.",
+      "answers": [
+       "been"
+      ],
+      "explain": "*having been*.",
+      "explain_ru": "*having been*."
+     },
+     {
+      "t": "typed",
+      "q": "He warned us ___ swimming in the river. (preposition, a…)",
+      "answers": [
+       "against",
+       "about"
+      ],
+      "explain": "*warn against* + *-ing*.",
+      "explain_ru": "*warn against* + *-ing*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He apologised to be so rude.",
+      "answers": [
+       "He apologised for being so rude.",
+       "He apologized for being so rude."
+      ],
+      "explain": "*apologise for*.",
+      "explain_ru": "*apologise for*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The author claims that to be an expert.",
+      "answers": [
+       "The author claims to be an expert.",
+       "The author claims that he is an expert.",
+       "The author claims that she is an expert."
+      ],
+      "explain": "*claim to be*.",
+      "explain_ru": "*claim to be*."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "reported-speech-test-1",
+   "kind": "test",
+   "title": "Test 1: Statements and Questions",
+   "title_ru": "Тест 1: утверждения и вопросы",
+   "desc": "11 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (11) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "rs-statements",
+    "rs-tense-time",
+    "rs-questions"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "\"I'm learning to drive.\" → Zoe said she ___ to drive.",
+     "options": [
+      "was learning",
+      "had learning",
+      "is learned",
+      "learns"
+     ],
+     "answer": 0,
+     "explain": "*am learning* → *was learning*.",
+     "explain_ru": "*am learning* → *was learning*."
+    },
+    {
+     "t": "choice",
+     "q": "\"I'll be here tomorrow.\" → He said he would be ___ the next day.",
+     "options": [
+      "there",
+      "here",
+      "then",
+      "this"
+     ],
+     "answer": 0,
+     "explain": "*here* → *there*.",
+     "explain_ru": "*here* → *there*."
+    },
+    {
+     "t": "choice",
+     "q": "\"Where are my shoes?\" → Tim asked where ___ .",
+     "options": [
+      "are his shoes",
+      "my shoes are",
+      "were his shoes",
+      "his shoes were"
+     ],
+     "answer": 3,
+     "explain": "Order and pronoun.",
+     "explain_ru": "Порядок и местоимение."
+    },
+    {
+     "t": "choice",
+     "q": "\"Have you finished?\" → She asked me ___ .",
+     "options": [
+      "if I had finished",
+      "had I finished",
+      "if have I finished",
+      "that I had finished"
+     ],
+     "answer": 0,
+     "explain": "*if I had finished*.",
+     "explain_ru": "*if I had finished*."
+    },
+    {
+     "t": "choice",
+     "q": "The guide said that the sun ___ in the east.",
+     "options": [
+      "rises",
+      "risen",
+      "had risen",
+      "is rose"
+     ],
+     "answer": 0,
+     "explain": "A general truth.",
+     "explain_ru": "Общая истина."
+    },
+    {
+     "t": "typed",
+     "q": "\"I didn't see anything.\" → The witness said he ___ seen anything.",
+     "answers": [
+      "hadn't",
+      "had not"
+     ],
+     "explain": "Past Simple → *hadn't seen*.",
+     "explain_ru": "Past Simple → *hadn't seen*."
+    },
+    {
+     "t": "typed",
+     "q": "\"We can't open the box.\" → They said they ___ open the box.",
+     "answers": [
+      "couldn't",
+      "could not"
+     ],
+     "explain": "*can't* → *couldn't*.",
+     "explain_ru": "*can't* → *couldn't*."
+    },
+    {
+     "t": "typed",
+     "q": "\"I came back two days ago.\" → He said he had come back two days ___ .",
+     "answers": [
+      "before",
+      "earlier"
+     ],
+     "explain": "*ago* → *before*.",
+     "explain_ru": "*ago* → *before*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She asked me what I am doing there last night.",
+     "answers": [
+      "She asked me what I was doing there last night.",
+      "She asked me what I had been doing there last night."
+     ],
+     "explain": "*was doing*.",
+     "explain_ru": "*was doing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He said that he don't like fish.",
+     "answers": [
+      "He said that he didn't like fish.",
+      "He said that he doesn't like fish."
+     ],
+     "explain": "*didn't like*.",
+     "explain_ru": "*didn't like*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Она сказала, что позвонит мне.»",
+     "answers": [
+      "She said she would call me.",
+      "She said that she would call me.",
+      "She said she'd call me.",
+      "She told me she would call me.",
+      "She said she would phone me.",
+      "She told me that she would call me."
+     ],
+     "ai": true,
+     "explain": "*would call*.",
+     "explain_ru": "*would call*."
+    }
+   ]
+  },
+  {
+   "id": "reported-speech-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Reported Speech So Far",
+   "title_ru": "Промежуточный экзамен: косвенная речь, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 5",
+   "afterLabel_ru": "После мини-темы 5",
+   "note": "Recommended after mini-topics 1–5. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–5. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "rs-statements",
+    "rs-tense-time",
+    "rs-questions",
+    "rs-commands",
+    "rs-say-tell"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "\"I'm not coming.\" → Dan said he ___ .",
+     "options": [
+      "hasn't coming",
+      "isn't come",
+      "didn't coming",
+      "wasn't coming"
+     ],
+     "answer": 3,
+     "explain": "*am not coming* → *wasn't coming*.",
+     "explain_ru": "*am not coming* → *wasn't coming*."
+    },
+    {
+     "t": "choice",
+     "q": "\"We've sold the car.\" → They said they ___ the car.",
+     "options": [
+      "sell",
+      "had sold",
+      "were sold",
+      "have sold it"
+     ],
+     "answer": 1,
+     "explain": "*have sold* → *had sold*.",
+     "explain_ru": "*have sold* → *had sold*."
+    },
+    {
+     "t": "choice",
+     "q": "\"Is it cold outside?\" → She asked ___ outside.",
+     "options": [
+      "if was it cold",
+      "was it cold",
+      "if it was cold",
+      "that it was cold"
+     ],
+     "answer": 2,
+     "explain": "*if it was*.",
+     "explain_ru": "*if it was*."
+    },
+    {
+     "t": "choice",
+     "q": "\"Give me the keys!\" → He ___ the keys.",
+     "options": [
+      "told me to give him",
+      "told to give him me",
+      "told me give me",
+      "said me to give him"
+     ],
+     "answer": 0,
+     "explain": "*told me to*.",
+     "explain_ru": "*told me to*."
+    },
+    {
+     "t": "choice",
+     "q": "She ___ that her name was Vera.",
+     "options": [
+      "asked",
+      "talked",
+      "told",
+      "said"
+     ],
+     "answer": 3,
+     "explain": "No person → *say*.",
+     "explain_ru": "Нет человека → *say*."
+    },
+    {
+     "t": "choice",
+     "q": "\"I'll finish it tomorrow.\" → Last Monday he said he would finish it ___ .",
+     "options": [
+      "tomorrow",
+      "yesterday",
+      "the day before",
+      "the following day"
+     ],
+     "answer": 3,
+     "explain": "*tomorrow* → *the following day*.",
+     "explain_ru": "*tomorrow* → *the following day*."
+    },
+    {
+     "t": "choice",
+     "q": "\"Don't open the oven!\" → Granny warned me ___ the oven.",
+     "options": [
+      "don't open",
+      "not to open",
+      "to not opened",
+      "not open"
+     ],
+     "answer": 1,
+     "explain": "*not to*.",
+     "explain_ru": "*not to*."
+    },
+    {
+     "t": "choice",
+     "q": "Do you know where ___ ?",
+     "options": [
+      "my glasses are",
+      "my glasses is",
+      "do my glasses",
+      "are my glasses"
+     ],
+     "answer": 0,
+     "explain": "Normal order.",
+     "explain_ru": "Обычный порядок."
+    },
+    {
+     "t": "typed",
+     "q": "\"What are you reading?\" → He asked me what I ___ .",
+     "answers": [
+      "was reading"
+     ],
+     "explain": "*are reading* → *was reading*.",
+     "explain_ru": "*are reading* → *was reading*."
+    },
+    {
+     "t": "typed",
+     "q": "\"I must hurry.\" → She said she ___ hurry. (use have to)",
+     "answers": [
+      "had to"
+     ],
+     "explain": "*must* → *had to*.",
+     "explain_ru": "*must* → *had to*."
+    },
+    {
+     "t": "typed",
+     "q": "\"I saw him last week.\" → She said she had seen him the week ___ .",
+     "answers": [
+      "before"
+     ],
+     "explain": "*last week* → *the week before*.",
+     "explain_ru": "*last week* → *the week before*."
+    },
+    {
+     "t": "typed",
+     "q": "The nurse asked me ___ (sit) down and wait.",
+     "answers": [
+      "to sit"
+     ],
+     "explain": "*asked me to*.",
+     "explain_ru": "*asked me to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He asked me where did I study.",
+     "answers": [
+      "He asked me where I studied.",
+      "He asked me where I study."
+     ],
+     "explain": "No *did*.",
+     "explain_ru": "Без *did*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She said me that she loved my song.",
+     "answers": [
+      "She told me that she loved my song.",
+      "She said that she loved my song."
+     ],
+     "explain": "*told me*.",
+     "explain_ru": "*told me*."
+    },
+    {
+     "t": "gaps",
+     "q": "Report the conversation.\nLucy: \"I'm bored. Do you want to go to the cinema?\" Me: \"I can't. I have a test tomorrow.\"\nLucy said she ___ bored and asked ___ I wanted to go to the cinema. I ___ her that I ___ , because I had a test the next day.",
+     "a": [
+      "was",
+      [
+       "if",
+       "whether"
+      ],
+      "told",
+      [
+       "couldn't",
+       "could not"
+      ]
+     ],
+     "explain": "Tense, *if*, *tell* + person.",
+     "explain_ru": "Время, *if*, *tell* + человек."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Врач посоветовал мне больше гулять.»",
+     "answers": [
+      "The doctor advised me to walk more.",
+      "The doctor advised me to go for more walks.",
+      "The doctor advised me to take more walks.",
+      "The doctor advised me to spend more time outside."
+     ],
+     "ai": true,
+     "explain": "*advised me to*.",
+     "explain_ru": "*advised me to*."
+    }
+   ]
+  },
+  {
+   "id": "reported-speech-final",
+   "kind": "final",
+   "title": "Final Exam: Reported Speech",
+   "title_ru": "Итоговый экзамен: косвенная речь",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 7",
+   "afterLabel_ru": "После мини-темы 7",
+   "note": "Recommended after all 7 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (7). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "\"I don't understand.\" → He said he ___ .",
+     "options": [
+      "didn't understand",
+      "hasn't understand",
+      "wasn't understand",
+      "don't understand"
+     ],
+     "answer": 0,
+     "explain": "*don't* → *didn't*.",
+     "explain_ru": "*don't* → *didn't*."
+    },
+    {
+     "t": "choice",
+     "q": "\"My parents are coming.\" → She said ___ parents were coming.",
+     "options": [
+      "their",
+      "her",
+      "my",
+      "his"
+     ],
+     "answer": 1,
+     "explain": "*my* → *her*.",
+     "explain_ru": "*my* → *her*."
+    },
+    {
+     "t": "choice",
+     "q": "\"I've been here before.\" → He said he had been ___ before.",
+     "options": [
+      "there",
+      "here",
+      "then",
+      "that"
+     ],
+     "answer": 0,
+     "explain": "*here* → *there*.",
+     "explain_ru": "*here* → *there*."
+    },
+    {
+     "t": "choice",
+     "q": "\"What does this mean?\" → She asked me what ___ .",
+     "options": [
+      "did that mean",
+      "that meant",
+      "that means did",
+      "meant that"
+     ],
+     "answer": 1,
+     "explain": "Normal order.",
+     "explain_ru": "Обычный порядок."
+    },
+    {
+     "t": "choice",
+     "q": "\"Will there be food?\" → They asked ___ food.",
+     "options": [
+      "if would there be",
+      "if there would be",
+      "would there be",
+      "that there would be"
+     ],
+     "answer": 1,
+     "explain": "*if* + normal order.",
+     "explain_ru": "*if* + обычный порядок."
+    },
+    {
+     "t": "choice",
+     "q": "\"Keep the receipt.\" → The shop assistant told me ___ the receipt.",
+     "options": [
+      "keep",
+      "that keep",
+      "keeping",
+      "to keep"
+     ],
+     "answer": 3,
+     "explain": "*told me to*.",
+     "explain_ru": "*told me to*."
+    },
+    {
+     "t": "choice",
+     "q": "Could you ___ me what happened?",
+     "options": [
+      "say",
+      "explain me",
+      "tell",
+      "speak"
+     ],
+     "answer": 2,
+     "explain": "Person → *tell*.",
+     "explain_ru": "Есть человек → *tell*."
+    },
+    {
+     "t": "choice",
+     "q": "The witness ___ seeing the man before.",
+     "options": [
+      "told",
+      "promised",
+      "refused",
+      "denied"
+     ],
+     "answer": 3,
+     "explain": "*deny* + *-ing*.",
+     "explain_ru": "*deny* + *-ing*."
+    },
+    {
+     "t": "choice",
+     "q": "Why don't you ___ sorry to her?",
+     "options": [
+      "say",
+      "tell",
+      "talk",
+      "speak"
+     ],
+     "answer": 0,
+     "explain": "*say sorry*.",
+     "explain_ru": "*say sorry*."
+    },
+    {
+     "t": "choice",
+     "q": "My uncle offered ___ us to the airport.",
+     "options": [
+      "to drive",
+      "driving",
+      "drive",
+      "that he drives"
+     ],
+     "answer": 0,
+     "explain": "*offer to do*.",
+     "explain_ru": "*offer to do*."
+    },
+    {
+     "t": "choice",
+     "q": "The school congratulated him ___ the competition.",
+     "options": [
+      "on winning",
+      "for win",
+      "to win",
+      "with winning"
+     ],
+     "answer": 0,
+     "explain": "*congratulate on*.",
+     "explain_ru": "*congratulate on*."
+    },
+    {
+     "t": "typed",
+     "q": "\"We were tired yesterday.\" → They said they had been tired the day ___ .",
+     "answers": [
+      "before"
+     ],
+     "explain": "*the day before*.",
+     "explain_ru": "*the day before*."
+    },
+    {
+     "t": "typed",
+     "q": "\"I may be late.\" → Vera said she ___ be late.",
+     "answers": [
+      "might"
+     ],
+     "explain": "*may* → *might*.",
+     "explain_ru": "*may* → *might*."
+    },
+    {
+     "t": "typed",
+     "q": "\"How long have you lived here?\" → He asked me how long I ___ lived there.",
+     "answers": [
+      "had",
+      "'d"
+     ],
+     "explain": "*have lived* → *had lived*.",
+     "explain_ru": "*have lived* → *had lived*."
+    },
+    {
+     "t": "typed",
+     "q": "The dentist told me ___ (not / eat) anything for two hours.",
+     "answers": [
+      "not to eat"
+     ],
+     "explain": "*not to eat*.",
+     "explain_ru": "*not to eat*."
+    },
+    {
+     "t": "typed",
+     "q": "My friends suggested ___ (buy) her flowers.",
+     "answers": [
+      "buying"
+     ],
+     "explain": "*suggest* + *-ing*.",
+     "explain_ru": "*suggest* + *-ing*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She asked me why was I so sad.",
+     "answers": [
+      "She asked me why I was so sad."
+     ],
+     "explain": "*I was*.",
+     "explain_ru": "*I was*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He told that it was too late.",
+     "answers": [
+      "He said that it was too late.",
+      "He told me that it was too late.",
+      "He told us that it was too late.",
+      "He said it was too late."
+     ],
+     "explain": "No person → *said*.",
+     "explain_ru": "Нет человека → *said*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: In 2015 she said she will never eat meat again.",
+     "answers": [
+      "In 2015 she said she would never eat meat again."
+     ],
+     "explain": "*will* → *would*.",
+     "explain_ru": "*will* → *would*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: They accused her in breaking the window.",
+     "answers": [
+      "They accused her of breaking the window."
+     ],
+     "explain": "*accuse of*.",
+     "explain_ru": "*accuse of*."
+    },
+    {
+     "t": "gaps",
+     "q": "Report the phone call from last month.\nPolina: \"I'm in Tokyo now! I arrived yesterday. Can you send me your new address?\"\nPolina said she ___ in Tokyo ___ . She said she had arrived the day before. She asked me ___ send her ___ new address.",
+     "a": [
+      "was",
+      [
+       "then",
+       "at that moment",
+       "at that time"
+      ],
+      [
+       "if I could",
+       "to"
+      ],
+      "my"
+     ],
+     "explain": "Tense, time word, request, pronoun.",
+     "explain_ru": "Время, слово времени, просьба, местоимение."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Я спросил её, который час.»",
+     "answers": [
+      "I asked her what time it was.",
+      "I asked her what the time was."
+     ],
+     "ai": true,
+     "explain": "*what time it was*.",
+     "explain_ru": "*what time it was*."
+    },
+    {
+     "t": "write",
+     "q": "Report a real or imaginary conversation with a famous person in 6–8 sentences: what you asked, what they answered, what they advised, promised or refused to do.",
+     "model": "Last night I met a famous chef in a dream. I asked him what his favourite dish was. He said that he loved simple potatoes. I wanted to know if he had ever burned anything. He admitted burning soup every week! He advised me to use fresh vegetables and told me not to be afraid of mistakes. Then I asked him to cook dinner for me, but he refused to do it for free. He promised to come back the next night.",
+     "explain": "Check: tenses, word order and verb patterns.",
+     "explain_ru": "Проверьте: времена, порядок слов и модели глаголов."
+    }
+   ]
+  }
+ ]
+}

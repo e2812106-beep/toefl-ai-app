@@ -1,0 +1,5175 @@
+{
+ "version": 1,
+ "id": "passive-voice",
+ "title": "Passive Voice and Causative Structures",
+ "title_ru": "Страдательный залог и каузативные конструкции",
+ "desc": "Learn to focus on the action, not the person: is made, was built, has been done, and have something done.",
+ "desc_ru": "Как поставить в центр действие, а не человека: is made, was built, has been done и have something done.",
+ "icon": "swap",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "Passive Basics",
+   "title_ru": "Основы пассива",
+   "desc": "The passive in the present, the past and other tenses.",
+   "desc_ru": "Пассив в настоящем, прошедшем и других временах.",
+   "lessons": [
+    "pv-present",
+    "pv-past",
+    "pv-tenses"
+   ],
+   "assess": "passive-voice-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Using the Passive",
+   "title_ru": "Использование пассива",
+   "desc": "Modals, choosing between active and passive, and reporting.",
+   "desc_ru": "Модальные глаголы, выбор актива или пассива и передача мнений.",
+   "lessons": [
+    "pv-modals",
+    "pv-active-passive",
+    "pv-reporting"
+   ],
+   "assess": "passive-voice-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Causatives and Advanced Passive",
+   "title_ru": "Каузативы и сложный пассив",
+   "desc": "Services, everyday get and complex passive forms.",
+   "desc_ru": "Услуги, разговорный get и сложные формы пассива.",
+   "lessons": [
+    "pv-have-done",
+    "pv-get-done",
+    "pv-advanced"
+   ],
+   "assess": "passive-voice-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "pv-present",
+   "title": "Present Simple Passive",
+   "title_ru": "Пассив в Present Simple",
+   "desc": "When the action matters more than the person who does it.",
+   "desc_ru": "Когда действие важнее того, кто его выполняет.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "Who does it? It doesn't matter",
+     "h_ru": "Кто это делает? Неважно",
+     "b": [
+      {
+       "t": "p",
+       "x": "In an *active* sentence the subject does the action. In a *passive* sentence something *happens to* the subject.",
+       "x_ru": "В *активном* предложении подлежащее само выполняет действие. В *пассивном* действие *происходит с* подлежащим."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Active",
+        "Passive"
+       ],
+       "head_ru": [
+        "Актив",
+        "Пассив"
+       ],
+       "x": [
+        [
+         "People *grow* tea in India.",
+         "Tea *is grown* in India."
+        ],
+        [
+         "Somebody *cleans* the rooms.",
+         "The rooms *are cleaned*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "People *grow* tea in India.",
+         "Tea *is grown* in India."
+        ],
+        [
+         "Somebody *cleans* the rooms.",
+         "The rooms *are cleaned*."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "We use the passive when we don't know who does it, when it's not important, or when it's clear.",
+       "x_ru": "Пассив нужен, когда мы не знаем, кто это делает, когда это неважно или и так понятно."
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "*am / is / are + past participle* (the third form of the verb).",
+       "x_ru": "*am / is / are + третья форма* глагола."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive",
+         "English *is spoken* here."
+        ],
+        [
+         "Negative",
+         "These phones *aren't made* in Korea."
+        ],
+        [
+         "Question",
+         "*Is* breakfast *included*? Where *are* they *sold*?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение",
+         "English *is spoken* here."
+        ],
+        [
+         "Отрицание",
+         "These phones *aren't made* in Korea."
+        ],
+        [
+         "Вопрос",
+         "*Is* breakfast *included*? Where *are* they *sold*?"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Regular verbs: *-ed* (cleaned, used). Irregular verbs: learn the third form (made, grown, written, sold).",
+       "x_ru": "Правильные глаголы: *-ed* (cleaned, used). Неправильные: учим третью форму (made, grown, written, sold)."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "made",
+        "grown",
+        "written",
+        "sold",
+        "built",
+        "spoken",
+        "kept",
+        "taught"
+       ],
+       "tr": [
+        "сделан",
+        "выращен",
+        "написан",
+        "продан",
+        "построен",
+        "говорят (о языке)",
+        "хранится",
+        "преподаётся"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "By and with",
+     "h_ru": "By и with",
+     "b": [
+      {
+       "t": "p",
+       "x": "Add *by* only if the doer is important: *This show is watched by millions.* Use *with* for a tool or material: *The soup is made with fresh fish.*",
+       "x_ru": "Добавляйте *by*, только если важно, кто это делает: *This show is watched by millions.* *With* — для инструмента или материала: *The soup is made with fresh fish.*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian often uses «-ся» or «они» without a person: «Здесь *говорят* по-английски», «Двери *закрываются* в десять». In English both become the passive: *English is spoken here. The doors are closed at ten.*",
+       "x_ru": "Русские фразы с «-ся» или без лица — «Здесь *говорят* по-английски», «Двери *закрывают* в десять» — по-английски часто становятся пассивом: *English is spoken here. The doors are closed at ten.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "This car made in Japan.",
+         "This car is made in Japan.",
+         "You need *be*.",
+         "Нужен глагол *be*."
+        ],
+        [
+         "Coffee is grow in Brazil.",
+         "Coffee is grown in Brazil.",
+         "Third form: *grown*.",
+         "Третья форма: *grown*."
+        ],
+        [
+         "The rooms is cleaned daily.",
+         "The rooms are cleaned daily.",
+         "Plural → *are*.",
+         "Множественное число → *are*."
+        ],
+        [
+         "Does this shop is closed on Sunday?",
+         "Is this shop closed on Sunday?",
+         "Question with *be*, not *do*.",
+         "Вопрос с *be*, а не с *do*."
+        ],
+        [
+         "The film is loved from children.",
+         "The film is loved by children.",
+         "The doer → *by*.",
+         "Кто делает → *by*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*am / is / are* + third form.",
+        "The action is more important than the person.",
+        "*by* + the doer, only if it's important.",
+        "Questions and negatives with *be*."
+       ],
+       "x_ru": [
+        "*am / is / are* + третья форма.",
+        "Действие важнее человека.",
+        "*by* + исполнитель, только если это важно.",
+        "Вопросы и отрицания с *be*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-present-p1",
+     "title": "Practice 1: Build the passive",
+     "title_ru": "Практика 1: Постройте пассив",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Bananas ___ (grow) in hot countries.",
+       "answers": [
+        "are grown"
+       ],
+       "explain": "Plural: *are* + *grown*.",
+       "explain_ru": "Множественное: *are* + *grown*."
+      },
+      {
+       "t": "typed",
+       "q": "This cheese ___ (make) from goat's milk.",
+       "answers": [
+        "is made"
+       ],
+       "explain": "*is* + *made*.",
+       "explain_ru": "*is* + *made*."
+      },
+      {
+       "t": "typed",
+       "q": "Dogs ___ (not / allow) in this shop.",
+       "answers": [
+        "aren't allowed",
+        "are not allowed"
+       ],
+       "explain": "*aren't* + third form.",
+       "explain_ru": "*aren't* + третья форма."
+      },
+      {
+       "t": "choice",
+       "q": "How ___ this word pronounced?",
+       "options": [
+        "do",
+        "is",
+        "does",
+        "are"
+       ],
+       "answer": 1,
+       "explain": "*this word* → *is*.",
+       "explain_ru": "*this word* → *is*."
+      },
+      {
+       "t": "choice",
+       "q": "The letters ___ every morning at eight.",
+       "options": [
+        "is delivered",
+        "are delivered",
+        "are deliver",
+        "delivered are"
+       ],
+       "answer": 1,
+       "explain": "*are* + *delivered*.",
+       "explain_ru": "*are* + *delivered*."
+      },
+      {
+       "t": "choice",
+       "q": "This magazine is read ___ teenagers.",
+       "options": [
+        "with",
+        "by",
+        "from",
+        "of"
+       ],
+       "answer": 1,
+       "explain": "The doer → *by*.",
+       "explain_ru": "Кто делает → *by*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: They sell tickets online. → Tickets ___ online.",
+       "answers": [
+        "are sold"
+       ],
+       "explain": "*sell* → *are sold*.",
+       "explain_ru": "*sell* → *are sold*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: Somebody checks the machine every day. → The machine ___ every day.",
+       "answers": [
+        "is checked"
+       ],
+       "explain": "*is* + *checked*.",
+       "explain_ru": "*is* + *checked*."
+      }
+     ]
+    },
+    {
+     "id": "pv-present-p2",
+     "title": "Practice 2: Facts, errors and translation",
+     "title_ru": "Практика 2: Факты, ошибки и перевод",
+     "intro_ru": "Исправление ошибок, текст с пропусками, выбор ответа, порядок слов, перевод и письменное задание.",
+     "intro": "Error correction, text completion, multiple choice, word order, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: These shoes made in Italy.",
+       "answers": [
+        "These shoes are made in Italy."
+       ],
+       "explain": "You need *are*.",
+       "explain_ru": "Нужен *are*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Does Spanish spoken in Peru?",
+       "answers": [
+        "Is Spanish spoken in Peru?"
+       ],
+       "explain": "Question with *is*.",
+       "explain_ru": "Вопрос с *is*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text about chocolate. Use the passive.\nChocolate ___ (make) from cocoa beans. The beans ___ (pick) by hand and ___ (dry) in the sun. Then they ___ (send) to factories all over the world.",
+       "a": [
+        "is made",
+        "are picked",
+        [
+         "dried",
+         "are dried"
+        ],
+        "are sent"
+       ],
+       "explain": "Present Simple Passive.",
+       "explain_ru": "Пассив в Present Simple."
+      },
+      {
+       "t": "choice",
+       "q": "Which sentence is passive?",
+       "options": [
+        "The guard is locking the gate.",
+        "The gate is locked at night.",
+        "The guard locks the gate.",
+        "The gate is very old."
+       ],
+       "answer": 1,
+       "explain": "*is* + third form.",
+       "explain_ru": "*is* + третья форма."
+      },
+      {
+       "t": "order",
+       "answer": "What is this machine used for?",
+       "explain": "*is* + subject + *used*.",
+       "explain_ru": "*is* + подлежащее + *used*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Здесь говорят по-английски.»",
+       "answers": [
+        "English is spoken here."
+       ],
+       "ai": true,
+       "explain": "«Говорят» without a person → passive.",
+       "explain_ru": "«Говорят» без лица → пассив."
+      },
+      {
+       "t": "write",
+       "q": "Describe how something is made or done in four or five sentences: tea, bread, a school day, a football match. Use the passive.",
+       "model": "Bread is made from flour, water, salt and yeast. First, everything is mixed in a big bowl. Then the bowl is covered and left in a warm place. After an hour the bread is baked in a hot oven. In my family it is always eaten with butter.",
+       "explain": "Check: *is / are* + third form.",
+       "explain_ru": "Проверьте: *is / are* + третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Rice ___ in many Asian countries.",
+      "options": [
+       "is eating",
+       "eaten",
+       "is ate",
+       "is eaten"
+      ],
+      "answer": 3,
+      "explain": "*is* + *eaten*.",
+      "explain_ru": "*is* + *eaten*."
+     },
+     {
+      "t": "choice",
+      "q": "Where ___ your eggs kept?",
+      "options": [
+       "do",
+       "is",
+       "are",
+       "does"
+      ],
+      "answer": 2,
+      "explain": "*eggs* → *are*.",
+      "explain_ru": "*eggs* → *are*."
+     },
+     {
+      "t": "choice",
+      "q": "The park ___ at sunset.",
+      "options": [
+       "is close",
+       "are closed",
+       "closed is",
+       "is closed"
+      ],
+      "answer": 3,
+      "explain": "*is* + *closed*.",
+      "explain_ru": "*is* + *closed*."
+     },
+     {
+      "t": "choice",
+      "q": "The picture is painted ___ watercolours.",
+      "options": [
+       "of",
+       "with",
+       "from",
+       "by"
+      ],
+      "answer": 1,
+      "explain": "Material or tool → *with*.",
+      "explain_ru": "Материал или инструмент → *with*."
+     },
+     {
+      "t": "typed",
+      "q": "The office ___ (clean) twice a week. (present)",
+      "answers": [
+       "is cleaned"
+      ],
+      "explain": "*is* + *cleaned*.",
+      "explain_ru": "*is* + *cleaned*."
+     },
+     {
+      "t": "typed",
+      "q": "Our products ___ (not / test) on animals. (present)",
+      "answers": [
+       "aren't tested",
+       "are not tested"
+      ],
+      "explain": "*aren't* + third form.",
+      "explain_ru": "*aren't* + третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Milk is keep in the fridge.",
+      "answers": [
+       "Milk is kept in the fridge."
+      ],
+      "explain": "Third form: *kept*.",
+      "explain_ru": "Третья форма: *kept*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: English is teached in most schools.",
+      "answers": [
+       "English is taught in most schools."
+      ],
+      "explain": "Third form: *taught*.",
+      "explain_ru": "Третья форма: *taught*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-past",
+   "title": "Past Simple Passive",
+   "title_ru": "Пассив в Past Simple",
+   "desc": "Completed past actions with the focus on the receiver.",
+   "desc_ru": "Завершённые действия в прошлом: в центре тот, с кем это произошло.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "What happened to it?",
+     "h_ru": "Что с этим случилось?",
+     "b": [
+      {
+       "t": "p",
+       "x": "To talk about the past, change only the verb *be*: *was / were + third form*.",
+       "x_ru": "Чтобы сказать о прошлом, меняем только глагол *be*: *was / were + третья форма*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Present",
+        "Past"
+       ],
+       "head_ru": [
+        "Настоящее",
+        "Прошедшее"
+       ],
+       "x": [
+        [
+         "The bridge *is painted* every year.",
+         "The bridge *was painted* last year."
+        ],
+        [
+         "The windows *are cleaned* by a robot.",
+         "The windows *were cleaned* yesterday."
+        ]
+       ],
+       "x_ru": [
+        [
+         "The bridge *is painted* every year.",
+         "The bridge *was painted* last year."
+        ],
+        [
+         "The windows *are cleaned* by a robot.",
+         "The windows *were cleaned* yesterday."
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The Eiffel Tower *was built* in 1889.",
+        "My bike *was stolen* last night.",
+        "We *weren't invited*.",
+        "When *was* the telephone *invented*?"
+       ],
+       "tr": [
+        "Эйфелеву башню построили в 1889 году.",
+        "Прошлой ночью у меня украли велосипед.",
+        "Нас не пригласили.",
+        "Когда изобрели телефон?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Where you meet it",
+     "h_ru": "Где это встречается",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "History: *The city was founded in 1703.*",
+        "News and crime: *Two men were arrested.*",
+        "Art and inventions: *Hamlet was written by Shakespeare.*"
+       ],
+       "x_ru": [
+        "История: *The city was founded in 1703.*",
+        "Новости и происшествия: *Two men were arrested.*",
+        "Искусство и изобретения: *Hamlet was written by Shakespeare.*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "To be born",
+     "h_ru": "To be born",
+     "b": [
+      {
+       "t": "p",
+       "x": "*I was born* is a passive form too. That's why we say *I was born in 2008*, never *I am born* or *I born*.",
+       "x_ru": "*I was born* — тоже форма пассива. Поэтому говорим *I was born in 2008*, а не *I am born* или *I born*."
+      }
+     ]
+    },
+    {
+     "h": "From active to passive",
+     "h_ru": "Из актива в пассив",
+     "b": [
+      {
+       "t": "p",
+       "x": "Three steps: *1.* The object becomes the subject. *2.* Put *be* in the same tense. *3.* Add the third form.",
+       "x_ru": "Три шага: *1.* Дополнение становится подлежащим. *2.* Ставим *be* в то же время. *3.* Добавляем третью форму."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Active",
+        "Passive"
+       ],
+       "head_ru": [
+        "Актив",
+        "Пассив"
+       ],
+       "x": [
+        [
+         "A dog *bit* the postman.",
+         "The postman *was bitten* by a dog."
+        ],
+        [
+         "Someone *left* these keys here.",
+         "These keys *were left* here."
+        ]
+       ],
+       "x_ru": [
+        [
+         "A dog *bit* the postman.",
+         "The postman *was bitten* by a dog."
+        ],
+        [
+         "Someone *left* these keys here.",
+         "These keys *were left* here."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "With a year use *in*, with the doer use *by*: *It was painted in 1642 by Rembrandt.*",
+       "x_ru": "С годом используйте *in*, с исполнителем — *by*: *It was painted in 1642 by Rembrandt.*"
+      },
+      {
+       "t": "note",
+       "x": "Verbs without an object have no passive: *arrive, happen, die, fall, sleep*. We say *The accident happened*, not *The accident was happened*.",
+       "x_ru": "У глаголов без дополнения нет пассива: *arrive, happen, die, fall, sleep*. Говорим *The accident happened*, а не *The accident was happened*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The house built in 1950.",
+         "The house was built in 1950.",
+         "You need *was*.",
+         "Нужен *was*."
+        ],
+        [
+         "My keys was found.",
+         "My keys were found.",
+         "Plural → *were*.",
+         "Множественное число → *were*."
+        ],
+        [
+         "I born in Omsk.",
+         "I was born in Omsk.",
+         "*was born*.",
+         "*was born*."
+        ],
+        [
+         "An accident was happened.",
+         "An accident happened.",
+         "*happen* has no passive.",
+         "У *happen* нет пассива."
+        ],
+        [
+         "Did the letter was sent?",
+         "Was the letter sent?",
+         "Question with *was*.",
+         "Вопрос с *was*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*was / were* + third form.",
+        "History, news, crimes, inventions.",
+        "*I was born.*",
+        "No passive for *happen, arrive, die, fall*."
+       ],
+       "x_ru": [
+        "*was / were* + третья форма.",
+        "История, новости, преступления, изобретения.",
+        "*I was born.*",
+        "Нет пассива у *happen, arrive, die, fall*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-past-p1",
+     "title": "Practice 1: Past passive forms",
+     "title_ru": "Практика 1: Формы прошедшего пассива",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "This castle ___ (build) in the 12th century.",
+       "answers": [
+        "was built"
+       ],
+       "explain": "*was* + *built*.",
+       "explain_ru": "*was* + *built*."
+      },
+      {
+       "t": "typed",
+       "q": "The thieves ___ (catch) at the airport last week.",
+       "answers": [
+        "were caught"
+       ],
+       "explain": "*were* + *caught*.",
+       "explain_ru": "*were* + *caught*."
+      },
+      {
+       "t": "typed",
+       "q": "The match ___ (not / show) on TV yesterday.",
+       "answers": [
+        "wasn't shown",
+        "was not shown"
+       ],
+       "explain": "*wasn't* + *shown*.",
+       "explain_ru": "*wasn't* + *shown*."
+      },
+      {
+       "t": "choice",
+       "q": "When ___ this photo taken?",
+       "options": [
+        "is been",
+        "was",
+        "did",
+        "were"
+       ],
+       "answer": 1,
+       "explain": "*was* + *taken*.",
+       "explain_ru": "*was* + *taken*."
+      },
+      {
+       "t": "choice",
+       "q": "The radio was invented ___ the 19th century.",
+       "options": [
+        "at",
+        "by",
+        "from",
+        "in"
+       ],
+       "answer": 3,
+       "explain": "A century → *in*.",
+       "explain_ru": "Век → *in*."
+      },
+      {
+       "t": "choice",
+       "q": "My grandparents ___ in a small village.",
+       "options": [
+        "were born",
+        "was born",
+        "are born",
+        "born"
+       ],
+       "answer": 0,
+       "explain": "Plural → *were born*.",
+       "explain_ru": "Множественное → *were born*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: Someone broke the window. → The window ___ .",
+       "answers": [
+        "was broken"
+       ],
+       "explain": "*broke* → *was broken*.",
+       "explain_ru": "*broke* → *was broken*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: They didn't invite us. → We ___ .",
+       "answers": [
+        "weren't invited",
+        "were not invited"
+       ],
+       "explain": "*weren't invited*.",
+       "explain_ru": "*weren't invited*."
+      }
+     ]
+    },
+    {
+     "id": "pv-past-p2",
+     "title": "Practice 2: News and history",
+     "title_ru": "Практика 2: Новости и история",
+     "intro_ru": "Исправление ошибок, текст с пропусками, выбор ответа, диалог, перевод и письменное задание.",
+     "intro": "Error correction, text completion, multiple choice, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The accident was happened at noon.",
+       "answers": [
+        "The accident happened at noon."
+       ],
+       "explain": "No passive with *happen*.",
+       "explain_ru": "У *happen* нет пассива."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The money were stolen from the bank.",
+       "answers": [
+        "The money was stolen from the bank."
+       ],
+       "explain": "*money* → *was*.",
+       "explain_ru": "*money* → *was*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the news report. Use the past passive.\nA famous painting ___ (steal) from the city museum on Friday night. The guards ___ (lock) in a room. The painting ___ (find) two days later in a school bag. Nobody ___ (hurt).",
+       "a": [
+        "was stolen",
+        "were locked",
+        "was found",
+        "was hurt"
+       ],
+       "explain": "*was / were* + third form.",
+       "explain_ru": "*was / were* + третья форма."
+      },
+      {
+       "t": "choice",
+       "q": "Choose the best next sentence: \"Look at this beautiful church.\"",
+       "options": [
+        "My great-grandfather was designed it.",
+        "It designed by my great-grandfather.",
+        "It was design by my great-grandfather.",
+        "It was designed by my great-grandfather."
+       ],
+       "answer": 3,
+       "explain": "*was designed by*.",
+       "explain_ru": "*was designed by*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: Where ___ (you / born)?\nB: In Riga. But my parents ___ (born) in Georgia.\nA: What a nice ring!\nB: Thanks. It ___ (give) to me by my grandmother.",
+       "a": [
+        "were you born",
+        "were born",
+        "was given"
+       ],
+       "dlg": true,
+       "explain": "*be born* and *was given*.",
+       "explain_ru": "*be born* и *was given*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Этот дом построили в 1990 году.»",
+       "answers": [
+        "This house was built in 1990.",
+        "The house was built in 1990.",
+        "This building was built in 1990."
+       ],
+       "ai": true,
+       "explain": "«Построили» → *was built*.",
+       "explain_ru": "«Построили» → *was built*."
+      },
+      {
+       "t": "write",
+       "q": "Write a short news story (four or five sentences) about something that was lost, found, stolen or built in your town. Use the past passive.",
+       "model": "Last Monday a small elephant was seen in our park. The police were called at once. The animal was given some apples and was taken back to the circus. Luckily, no one was hurt. The next day the elephant was shown on TV.",
+       "explain": "Check: *was / were* + third form.",
+       "explain_ru": "Проверьте: *was / were* + третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "\"Romeo and Juliet\" ___ by Shakespeare.",
+      "options": [
+       "is written been",
+       "was wrote",
+       "was written",
+       "wrote"
+      ],
+      "answer": 2,
+      "explain": "*was* + *written*.",
+      "explain_ru": "*was* + *written*."
+     },
+     {
+      "t": "choice",
+      "q": "___ the tickets checked? — Yes, by a tall man.",
+      "options": [
+       "Was",
+       "Were",
+       "Do",
+       "Did"
+      ],
+      "answer": 1,
+      "explain": "*tickets* → *were*.",
+      "explain_ru": "*tickets* → *were*."
+     },
+     {
+      "t": "choice",
+      "q": "We ___ the wrong address, so we got lost.",
+      "options": [
+       "were gave",
+       "gave",
+       "were given",
+       "was given"
+      ],
+      "answer": 2,
+      "explain": "*were* + *given*.",
+      "explain_ru": "*were* + *given*."
+     },
+     {
+      "t": "choice",
+      "q": "Something strange ___ last night.",
+      "options": [
+       "were happened",
+       "was happened",
+       "is happened",
+       "happened"
+      ],
+      "answer": 3,
+      "explain": "No passive with *happen*.",
+      "explain_ru": "У *happen* нет пассива."
+     },
+     {
+      "t": "typed",
+      "q": "My phone ___ (repair) in two days, and now it works.",
+      "answers": [
+       "was repaired"
+      ],
+      "explain": "*was repaired*.",
+      "explain_ru": "*was repaired*."
+     },
+     {
+      "t": "typed",
+      "q": "Two trees ___ (cut) down last month.",
+      "answers": [
+       "were cut"
+      ],
+      "explain": "Third form of *cut* = *cut*.",
+      "explain_ru": "Третья форма *cut* = *cut*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Penicillin discovered in 1928.",
+      "answers": [
+       "Penicillin was discovered in 1928."
+      ],
+      "explain": "You need *was*.",
+      "explain_ru": "Нужен *was*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: She was born at 2009.",
+      "answers": [
+       "She was born in 2009."
+      ],
+      "explain": "A year → *in*.",
+      "explain_ru": "Год → *in*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-tenses",
+   "title": "Passive in Different Tenses",
+   "title_ru": "Пассив в разных временах",
+   "desc": "Passive structures in continuous, perfect and future tenses.",
+   "desc_ru": "Пассив в длительных, перфектных и будущих временах.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "One rule for all tenses",
+     "h_ru": "Одно правило для всех времён",
+     "b": [
+      {
+       "t": "p",
+       "x": "The third form never changes. Only *be* changes: put it in the tense you need.",
+       "x_ru": "Третья форма не меняется никогда. Меняется только *be*: ставим его в нужное время."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tense",
+        "Form of be",
+        "Example"
+       ],
+       "head_ru": [
+        "Время",
+        "Форма be",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Present Simple",
+         "*is / are*",
+         "It *is made*."
+        ],
+        [
+         "Past Simple",
+         "*was / were*",
+         "It *was made*."
+        ],
+        [
+         "Present Continuous",
+         "*is / are being*",
+         "It *is being made*."
+        ],
+        [
+         "Past Continuous",
+         "*was / were being*",
+         "It *was being made*."
+        ],
+        [
+         "Present Perfect",
+         "*has / have been*",
+         "It *has been made*."
+        ],
+        [
+         "Past Perfect",
+         "*had been*",
+         "It *had been made*."
+        ],
+        [
+         "Future",
+         "*will be*",
+         "It *will be made*."
+        ],
+        [
+         "Going to",
+         "*is / are going to be*",
+         "It *is going to be made*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Present Simple",
+         "*is / are*",
+         "It *is made*."
+        ],
+        [
+         "Past Simple",
+         "*was / were*",
+         "It *was made*."
+        ],
+        [
+         "Present Continuous",
+         "*is / are being*",
+         "It *is being made*."
+        ],
+        [
+         "Past Continuous",
+         "*was / were being*",
+         "It *was being made*."
+        ],
+        [
+         "Present Perfect",
+         "*has / have been*",
+         "It *has been made*."
+        ],
+        [
+         "Past Perfect",
+         "*had been*",
+         "It *had been made*."
+        ],
+        [
+         "Future",
+         "*will be*",
+         "It *will be made*."
+        ],
+        [
+         "Going to",
+         "*is / are going to be*",
+         "It *is going to be made*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Continuous: being",
+     "h_ru": "Длительные времена: being",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Being* shows that the action is in progress: we can see it now or saw it at that moment.",
+       "x_ru": "*Being* показывает, что действие в процессе: мы видим его сейчас или видели в тот момент."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The lift *is being repaired*, so take the stairs.",
+        "Our car *was being washed* when it started to rain."
+       ],
+       "tr": [
+        "Лифт ремонтируют, поэтому идите по лестнице.",
+        "Нашу машину мыли, когда начался дождь."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Perfect: been",
+     "h_ru": "Перфект: been",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Been* shows a result: the action is finished.",
+       "x_ru": "*Been* показывает результат: действие завершено."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The lift *has been repaired*. You can use it!",
+        "The house *had been sold* before we saw it."
+       ],
+       "tr": [
+        "Лифт починили. Можно ехать!",
+        "Дом продали до того, как мы его увидели."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*is being* = in progress; *has been* = done. One letter group changes everything!",
+       "x_ru": "*is being* = в процессе; *has been* = сделано. Не перепутайте!"
+      }
+     ]
+    },
+    {
+     "h": "Future",
+     "h_ru": "Будущее",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "The results *will be announced* on Friday.",
+        "A new school *is going to be built* here."
+       ],
+       "tr": [
+        "Результаты объявят в пятницу.",
+        "Здесь построят новую школу."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "There is no passive for the perfect continuous in normal speech. Use another tense: *They have been building it for years* → *It has been under construction for years.*",
+       "x_ru": "Для перфектных длительных времён пассив обычно не используют. Говорят иначе: *They have been building it for years* → *It has been under construction for years.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "The road is repairing now.",
+         "The road is being repaired now.",
+         "In progress: *is being* + third form.",
+         "В процессе: *is being* + третья форма."
+        ],
+        [
+         "My bag has stolen!",
+         "My bag has been stolen!",
+         "You need *been*.",
+         "Нужен *been*."
+        ],
+        [
+         "The film will shown at six.",
+         "The film will be shown at six.",
+         "*will be* + third form.",
+         "*will be* + третья форма."
+        ],
+        [
+         "The cakes have be eaten.",
+         "The cakes have been eaten.",
+         "*have been*.",
+         "*have been*."
+        ],
+        [
+         "The hotel was been built in a year.",
+         "The hotel was built in a year.",
+         "Past Simple: only *was*.",
+         "Past Simple: только *was*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Change *be*, keep the third form.",
+        "In progress: *being*.",
+        "Finished with a result: *been*.",
+        "Future: *will be done, is going to be done*."
+       ],
+       "x_ru": [
+        "Меняем *be*, третью форму сохраняем.",
+        "В процессе: *being*.",
+        "Завершено, есть результат: *been*.",
+        "Будущее: *will be done, is going to be done*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-tenses-p1",
+     "title": "Practice 1: Choose the tense",
+     "title_ru": "Практика 1: Выберите время",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Be quiet! A film ___ (make) here right now.",
+       "answers": [
+        "is being made"
+       ],
+       "explain": "In progress → *is being*.",
+       "explain_ru": "В процессе → *is being*."
+      },
+      {
+       "t": "typed",
+       "q": "The winner ___ (choose) next Monday. (use will)",
+       "answers": [
+        "will be chosen"
+       ],
+       "explain": "*will be* + *chosen*.",
+       "explain_ru": "*will be* + *chosen*."
+      },
+      {
+       "t": "typed",
+       "q": "Good news! Your passport ___ (just / find).",
+       "answers": [
+        "has just been found"
+       ],
+       "explain": "Result → *has been*.",
+       "explain_ru": "Результат → *has been*."
+      },
+      {
+       "t": "choice",
+       "q": "You can't use the pool. It ___ at the moment.",
+       "options": [
+        "is cleaning",
+        "has been cleaned",
+        "is being cleaned",
+        "will be cleaned"
+       ],
+       "answer": 2,
+       "explain": "*at the moment* → *is being*.",
+       "explain_ru": "*at the moment* → *is being*."
+      },
+      {
+       "t": "choice",
+       "q": "All the tickets ___ . There are none left.",
+       "options": [
+        "has been sold",
+        "have sold",
+        "are being sold",
+        "have been sold"
+       ],
+       "answer": 3,
+       "explain": "Result → *have been*.",
+       "explain_ru": "Результат → *have been*."
+      },
+      {
+       "t": "choice",
+       "q": "When we arrived, dinner ___ , so we waited in the garden.",
+       "options": [
+        "was preparing",
+        "was being prepared",
+        "is being prepared",
+        "had prepared"
+       ],
+       "answer": 1,
+       "explain": "In progress in the past.",
+       "explain_ru": "В процессе в прошлом."
+      },
+      {
+       "t": "choice",
+       "q": "A new bridge is going to ___ over the river.",
+       "options": [
+        "being built",
+        "built",
+        "be built",
+        "been built"
+       ],
+       "answer": 2,
+       "explain": "*going to be* + third form.",
+       "explain_ru": "*going to be* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: They have closed the road. → The road ___ .",
+       "answers": [
+        "has been closed"
+       ],
+       "explain": "*has been closed*.",
+       "explain_ru": "*has been closed*."
+      }
+     ]
+    },
+    {
+     "id": "pv-tenses-p2",
+     "title": "Practice 2: Process and result",
+     "title_ru": "Практика 2: Процесс и результат",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which sentence means the work isn't finished?",
+       "options": [
+        "The room was painted.",
+        "The room is being painted.",
+        "The room has been painted.",
+        "The room had been painted."
+       ],
+       "answer": 1,
+       "explain": "*is being* = now, not finished.",
+       "explain_ru": "*is being* = сейчас, не закончено."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The museum is renovating now.",
+       "answers": [
+        "The museum is being renovated now."
+       ],
+       "explain": "*is being renovated*.",
+       "explain_ru": "*is being renovated*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Three people have arrested.",
+       "answers": [
+        "Three people have been arrested."
+       ],
+       "explain": "*have been*.",
+       "explain_ru": "*have been*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue at the service centre.\nCustomer: Hello! Is my laptop ready?\nWorker: I'm afraid it ___ (still / repair) right now.\nCustomer: And the screen?\nWorker: The screen ___ (already / change), it's fine. The laptop ___ (finish) by five, I promise.",
+       "a": [
+        "is still being repaired",
+        "has already been changed",
+        "will be finished"
+       ],
+       "dlg": true,
+       "explain": "Now, result, future.",
+       "explain_ru": "Сейчас, результат, будущее."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nOur street has changed a lot. Two new cafés ___ (open) since May. A cinema ___ (build) at the moment, and next year all the old lamps ___ (replace).",
+       "a": [
+        "have been opened",
+        "is being built",
+        [
+         "will be replaced",
+         "are going to be replaced"
+        ]
+       ],
+       "explain": "*since* → perfect; *at the moment* → continuous; *next year* → future.",
+       "explain_ru": "*since* → перфект; *at the moment* → длительное; *next year* → будущее."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мою машину сейчас ремонтируют.»",
+       "answers": [
+        "My car is being repaired now.",
+        "My car is being repaired.",
+        "My car is being repaired at the moment.",
+        "My car is being repaired right now.",
+        "My car is being fixed now.",
+        "My car is now being repaired.",
+        "My car is being fixed."
+       ],
+       "ai": true,
+       "explain": "Now → *is being repaired*.",
+       "explain_ru": "Сейчас → *is being repaired*."
+      },
+      {
+       "t": "write",
+       "q": "What has changed in your town or school? What is being built or repaired? What will be done in the future? Write four or five passive sentences.",
+       "model": "Our school library has been painted yellow. New computers have been bought for every classroom. The football field is being repaired at the moment. Next autumn a swimming pool will be opened. I hope the old canteen is going to be closed!",
+       "explain": "Check: *being, been, be*.",
+       "explain_ru": "Проверьте: *being, been, be*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Your order ___ tomorrow morning.",
+      "options": [
+       "will be delivered",
+       "will delivered",
+       "is been delivered",
+       "will be deliver"
+      ],
+      "answer": 0,
+      "explain": "*will be* + third form.",
+      "explain_ru": "*will be* + третья форма."
+     },
+     {
+      "t": "choice",
+      "q": "I can't give you my essay. It ___ yet.",
+      "options": [
+       "isn't being check",
+       "hasn't been checked",
+       "hasn't checked",
+       "wasn't been checked"
+      ],
+      "answer": 1,
+      "explain": "*yet* → perfect.",
+      "explain_ru": "*yet* → перфект."
+     },
+     {
+      "t": "choice",
+      "q": "Look! That man ___ by a journalist.",
+      "options": [
+       "is interviewing",
+       "is been interviewed",
+       "has interviewed",
+       "is being interviewed"
+      ],
+      "answer": 3,
+      "explain": "In progress.",
+      "explain_ru": "В процессе."
+     },
+     {
+      "t": "choice",
+      "q": "By the time the police came, the car ___ .",
+      "options": [
+       "had been moved",
+       "was been moved",
+       "had moved it",
+       "has been moved"
+      ],
+      "answer": 0,
+      "explain": "Before another past action → *had been*.",
+      "explain_ru": "Раньше другого события → *had been*."
+     },
+     {
+      "t": "typed",
+      "q": "The streets ___ (clean) when I left home at six this morning. (in progress)",
+      "answers": [
+       "were being cleaned"
+      ],
+      "explain": "*were being* + third form.",
+      "explain_ru": "*were being* + третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "This song ___ (play) a thousand times this summer! (it's still summer)",
+      "answers": [
+       "has been played"
+      ],
+      "explain": "Present Perfect Passive.",
+      "explain_ru": "Пассив в Present Perfect."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The new phone will be sell in May.",
+      "answers": [
+       "The new phone will be sold in May."
+      ],
+      "explain": "Third form: *sold*.",
+      "explain_ru": "Третья форма: *sold*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Our flat has been being painted already.",
+      "answers": [
+       "Our flat has been painted already.",
+       "Our flat has already been painted."
+      ],
+      "explain": "Result: *has been painted*.",
+      "explain_ru": "Результат: *has been painted*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-modals",
+   "title": "Passive with Modal Verbs",
+   "title_ru": "Пассив с модальными глаголами",
+   "desc": "Possibility, obligation and necessity in the passive.",
+   "desc_ru": "Возможность, обязанность и необходимость в пассиве.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Modal + be + third form",
+     "h_ru": "Модальный + be + третья форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "After a modal verb we need the base form *be*, then the third form.",
+       "x_ru": "После модального глагола нужна начальная форма *be*, затем третья форма."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Active",
+        "Passive"
+       ],
+       "head_ru": [
+        "Актив",
+        "Пассив"
+       ],
+       "x": [
+        [
+         "You *can buy* tickets here.",
+         "Tickets *can be bought* here."
+        ],
+        [
+         "You *must wear* a helmet.",
+         "Helmets *must be worn*."
+        ],
+        [
+         "We *should tell* her.",
+         "She *should be told*."
+        ],
+        [
+         "They *might cancel* the game.",
+         "The game *might be cancelled*."
+        ],
+        [
+         "They *have to pay* the bill.",
+         "The bill *has to be paid*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "You *can buy* tickets here.",
+         "Tickets *can be bought* here."
+        ],
+        [
+         "You *must wear* a helmet.",
+         "Helmets *must be worn*."
+        ],
+        [
+         "We *should tell* her.",
+         "She *should be told*."
+        ],
+        [
+         "They *might cancel* the game.",
+         "The game *might be cancelled*."
+        ],
+        [
+         "They *have to pay* the bill.",
+         "The bill *has to be paid*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Meanings",
+     "h_ru": "Значения",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "This jacket *can't be washed* in hot water.",
+        "The form *must be signed* by both parents.",
+        "The work *doesn't have to be finished* today.",
+        "*Can* this *be repaired*?"
+       ],
+       "tr": [
+        "Эту куртку нельзя стирать в горячей воде.",
+        "Форма должна быть подписана обоими родителями.",
+        "Работу не обязательно заканчивать сегодня.",
+        "Это можно починить?"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "This form is everywhere: on signs, in instructions and in rules. *Pets must be kept on a lead. Photos may not be taken.*",
+       "x_ru": "Эта форма встречается везде: на табличках, в инструкциях и правилах. *Pets must be kept on a lead. Photos may not be taken.*"
+      }
+     ]
+    },
+    {
+     "h": "Talking about the past",
+     "h_ru": "О прошлом",
+     "b": [
+      {
+       "t": "p",
+       "x": "For the past use *modal + have been + third form*.",
+       "x_ru": "О прошлом: *модальный + have been + третья форма*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The door *must have been left* open.",
+        "He *should have been warned*.",
+        "The letter *might have been lost*."
+       ],
+       "tr": [
+        "Дверь, должно быть, оставили открытой.",
+        "Его следовало предупредить.",
+        "Письмо, возможно, потеряли."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "«Можно купить», «нужно сделать», «нельзя открывать»: Russian has no person here. In English the *thing* becomes the subject: *It can be bought. It must be done. It mustn't be opened.*",
+       "x_ru": "«Можно купить», «нужно сделать», «нельзя открывать»: по-русски здесь нет лица. В английском подлежащим становится *предмет*: *It can be bought. It must be done. It mustn't be opened.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "This must done today.",
+         "This must be done today.",
+         "You need *be*.",
+         "Нужен *be*."
+        ],
+        [
+         "The book can be find in the library.",
+         "The book can be found in the library.",
+         "Third form: *found*.",
+         "Третья форма: *found*."
+        ],
+        [
+         "Children must be accompanied from an adult.",
+         "Children must be accompanied by an adult.",
+         "*by* + the doer.",
+         "*by* + исполнитель."
+        ],
+        [
+         "The bill have to be paid.",
+         "The bill has to be paid.",
+         "*the bill* → *has to*.",
+         "*the bill* → *has to*."
+        ],
+        [
+         "She should been told yesterday.",
+         "She should have been told yesterday.",
+         "Past: *should have been*.",
+         "Прошлое: *should have been*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "modal + *be* + third form.",
+        "*has to be done, needs to be done*.",
+        "Past: modal + *have been* + third form.",
+        "Typical for rules and instructions."
+       ],
+       "x_ru": [
+        "модальный + *be* + третья форма.",
+        "*has to be done, needs to be done*.",
+        "Прошлое: модальный + *have been* + третья форма.",
+        "Типично для правил и инструкций."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-modals-p1",
+     "title": "Practice 1: Rules and possibilities",
+     "title_ru": "Практика 1: Правила и возможности",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "The medicine must ___ (keep) in a cold place.",
+       "answers": [
+        "be kept"
+       ],
+       "explain": "*must be* + *kept*.",
+       "explain_ru": "*must be* + *kept*."
+      },
+      {
+       "t": "typed",
+       "q": "Stars can ___ (see) best in the mountains.",
+       "answers": [
+        "be seen"
+       ],
+       "explain": "*can be* + *seen*.",
+       "explain_ru": "*can be* + *seen*."
+      },
+      {
+       "t": "typed",
+       "q": "Your homework has to ___ (do) before the lesson.",
+       "answers": [
+        "be done"
+       ],
+       "explain": "*has to be* + *done*.",
+       "explain_ru": "*has to be* + *done*."
+      },
+      {
+       "t": "choice",
+       "q": "This rule ___ by everyone.",
+       "options": [
+        "should be followed",
+        "should been followed",
+        "should followed",
+        "should be follow"
+       ],
+       "answer": 0,
+       "explain": "*should be* + third form.",
+       "explain_ru": "*should be* + третья форма."
+      },
+      {
+       "t": "choice",
+       "q": "___ online? — Yes, on our website.",
+       "options": [
+        "Do tables can be booked",
+        "Can tables booked",
+        "Can tables be booked",
+        "Can be tables booked"
+       ],
+       "answer": 2,
+       "explain": "*Can* + subject + *be*.",
+       "explain_ru": "*Can* + подлежащее + *be*."
+      },
+      {
+       "t": "choice",
+       "q": "The email isn't here. It ___ by mistake.",
+       "options": [
+        "might been deleted",
+        "might have deleted",
+        "might be delete",
+        "might have been deleted"
+       ],
+       "answer": 3,
+       "explain": "Past: *might have been*.",
+       "explain_ru": "Прошлое: *might have been*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: You mustn't touch the wires. → The wires ___ .",
+       "answers": [
+        "mustn't be touched",
+        "must not be touched"
+       ],
+       "explain": "*mustn't be touched*.",
+       "explain_ru": "*mustn't be touched*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it passive: Someone should help him. → He ___ .",
+       "answers": [
+        "should be helped"
+       ],
+       "explain": "*should be helped*.",
+       "explain_ru": "*should be helped*."
+      }
+     ]
+    },
+    {
+     "id": "pv-modals-p2",
+     "title": "Practice 2: Signs, errors and translation",
+     "title_ru": "Практика 2: Таблички, ошибки и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, порядок слов, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, word order, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "A sign says: \"Bags must not be left here.\" What does it mean?",
+       "options": [
+        "There are no bags here.",
+        "Your bag was left here.",
+        "Don't leave your bag here.",
+        "Leave your bag here."
+       ],
+       "answer": 2,
+       "explain": "A prohibition.",
+       "explain_ru": "Запрет."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The fish should be eat fresh.",
+       "answers": [
+        "The fish should be eaten fresh."
+       ],
+       "explain": "Third form: *eaten*.",
+       "explain_ru": "Третья форма: *eaten*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Old batteries mustn't thrown in the bin.",
+       "answers": [
+        "Old batteries mustn't be thrown in the bin.",
+        "Old batteries must not be thrown in the bin."
+       ],
+       "explain": "*mustn't be thrown*.",
+       "explain_ru": "*mustn't be thrown*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the laundry instructions.\nThis sweater must ___ (wash) by hand. It can't ___ (put) in a machine. It should ___ (dry) flat, and it may ___ (iron) at a low temperature.",
+       "a": [
+        "be washed",
+        "be put",
+        "be dried",
+        "be ironed"
+       ],
+       "explain": "modal + *be* + third form.",
+       "explain_ru": "модальный + *be* + третья форма."
+      },
+      {
+       "t": "order",
+       "answer": "This problem can be solved in two ways.",
+       "explain": "*can be solved*.",
+       "explain_ru": "*can be solved*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Это нужно сделать сегодня.»",
+       "answers": [
+        "It must be done today.",
+        "This must be done today.",
+        "It has to be done today.",
+        "This has to be done today.",
+        "It needs to be done today.",
+        "This needs to be done today.",
+        "It should be done today."
+       ],
+       "ai": true,
+       "explain": "*must / has to be done*.",
+       "explain_ru": "*must / has to be done*."
+      },
+      {
+       "t": "write",
+       "q": "Write five rules or instructions for a library, a swimming pool, a phone or a pet. Use modals with the passive.",
+       "model": "Books must be returned in two weeks. Food can't be brought into the library. Phones should be switched off. Computers can be used for an hour. Old books mustn't be taken home.",
+       "explain": "Check: modal + *be* + third form.",
+       "explain_ru": "Проверьте: модальный + *be* + третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Dogs must ___ on a lead in the park.",
+      "options": [
+       "be keep",
+       "being kept",
+       "kept",
+       "be kept"
+      ],
+      "answer": 3,
+      "explain": "*must be kept*.",
+      "explain_ru": "*must be kept*."
+     },
+     {
+      "t": "choice",
+      "q": "The meeting ___ because the boss is ill.",
+      "options": [
+       "may being cancelled",
+       "may cancelled",
+       "may be cancelled",
+       "may be cancel"
+      ],
+      "answer": 2,
+      "explain": "*may be* + third form.",
+      "explain_ru": "*may be* + третья форма."
+     },
+     {
+      "t": "choice",
+      "q": "The windows ___ to be cleaned. They're so dirty!",
+      "options": [
+       "can",
+       "need",
+       "must",
+       "should"
+      ],
+      "answer": 1,
+      "explain": "*need to be done*.",
+      "explain_ru": "*need to be done*."
+     },
+     {
+      "t": "choice",
+      "q": "The painting is a copy. The real one ___ years ago.",
+      "options": [
+       "must been sold",
+       "must have been sold",
+       "must have sold",
+       "must be sold"
+      ],
+      "answer": 1,
+      "explain": "Past: *must have been*.",
+      "explain_ru": "Прошлое: *must have been*."
+     },
+     {
+      "t": "typed",
+      "q": "Can this shirt ___ (wash) at 60 degrees?",
+      "answers": [
+       "be washed"
+      ],
+      "explain": "*can … be washed*.",
+      "explain_ru": "*can … be washed*."
+     },
+     {
+      "t": "typed",
+      "q": "He was very ill. He should have been ___ (take) to hospital.",
+      "answers": [
+       "taken"
+      ],
+      "explain": "Third form: *taken*.",
+      "explain_ru": "Третья форма: *taken*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Tickets can be buy at the station.",
+      "answers": [
+       "Tickets can be bought at the station."
+      ],
+      "explain": "Third form: *bought*.",
+      "explain_ru": "Третья форма: *bought*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The report have to be written by Friday.",
+      "answers": [
+       "The report has to be written by Friday."
+      ],
+      "explain": "*the report* → *has*.",
+      "explain_ru": "*the report* → *has*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-active-passive",
+   "title": "Active vs Passive Voice",
+   "title_ru": "Актив или пассив",
+   "desc": "Choosing between them depending on focus, purpose and context.",
+   "desc_ru": "Выбор залога в зависимости от фокуса, цели и контекста.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "What is your sentence about?",
+     "h_ru": "О чём ваше предложение?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Both voices give the same information. The difference is the *focus*: English puts the topic at the beginning.",
+       "x_ru": "Оба залога передают одну и ту же информацию. Разница в *фокусе*: в английском тема стоит в начале."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Active: about the person",
+        "Passive: about the thing"
+       ],
+       "head_ru": [
+        "Актив: о человеке",
+        "Пассив: о предмете"
+       ],
+       "x": [
+        [
+         "My uncle *designed* this bridge. He's an engineer.",
+         "This bridge *was designed* in 1960. It's very strong."
+        ]
+       ],
+       "x_ru": [
+        [
+         "My uncle *designed* this bridge. He's an engineer.",
+         "This bridge *was designed* in 1960. It's very strong."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Choose the passive when…",
+     "h_ru": "Выбирайте пассив, когда…",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "you don't know the doer: *My wallet was stolen.*",
+        "it's clear: *He was arrested* (by the police, of course).",
+        "you describe a process: *The water is heated to 80 degrees.*",
+        "you don't want to blame anyone: *Mistakes were made.*",
+        "the person is important: *My sister won the race!*",
+        "you tell a personal story: *We packed our bags and left.*",
+        "you want a short, lively text."
+       ],
+       "x_ru": [
+        "вы не знаете, кто это сделал: *My wallet was stolen.*",
+        "и так ясно: *He was arrested* (конечно, полицией).",
+        "вы описываете процесс: *The water is heated to 80 degrees.*",
+        "вы не хотите никого обвинять: *Mistakes were made.*",
+        "важен человек: *My sister won the race!*",
+        "вы рассказываете личную историю: *We packed our bags and left.*",
+        "вам нужен короткий живой текст."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Choose the active when…",
+     "h_ru": "Выбирайте актив, когда…",
+     "b": [
+      {
+       "t": "note",
+       "x": "Too many passives make a text heavy. In an essay mix both voices.",
+       "x_ru": "Слишком много пассива делает текст тяжёлым. В эссе чередуйте оба залога."
+      }
+     ]
+    },
+    {
+     "h": "Keep the topic",
+     "h_ru": "Держим тему",
+     "b": [
+      {
+       "t": "p",
+       "x": "The passive helps to connect sentences. The new sentence starts with something we already know: *I love this song. It was written by a teenager.*",
+       "x_ru": "Пассив помогает связывать предложения. Новое предложение начинается с уже известного: *I love this song. It was written by a teenager.*"
+      }
+     ]
+    },
+    {
+     "h": "Two objects",
+     "h_ru": "Два дополнения",
+     "b": [
+      {
+       "t": "p",
+       "x": "Verbs like *give, send, show, offer, teach, tell* have two passives. The one with the person first is more natural.",
+       "x_ru": "У глаголов *give, send, show, offer, teach, tell* два пассива. Естественнее тот, где первым стоит человек."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Active",
+        "They *gave* Anna a prize."
+       ],
+       "head_ru": [
+        "Актив",
+        "They *gave* Anna a prize."
+       ],
+       "x": [
+        [
+         "Passive 1 (natural)",
+         "Anna *was given* a prize."
+        ],
+        [
+         "Passive 2",
+         "A prize *was given to* Anna."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Пассив 1 (естественнее)",
+         "Anna *was given* a prize."
+        ],
+        [
+         "Пассив 2",
+         "A prize *was given to* Anna."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I was broken my arm.",
+         "I broke my arm.",
+         "You are the subject of an active verb.",
+         "Глагол здесь в активе."
+        ],
+        [
+         "To me was given a book.",
+         "I was given a book.",
+         "Person first: *I was given*.",
+         "Сначала человек: *I was given*."
+        ],
+        [
+         "The dinner was cooked by somebody.",
+         "The dinner was cooked.",
+         "*by somebody* adds nothing.",
+         "*by somebody* ничего не добавляет."
+        ],
+        [
+         "The plane was arrived late.",
+         "The plane arrived late.",
+         "No object → no passive.",
+         "Нет дополнения → нет пассива."
+        ],
+        [
+         "He is agreed with me.",
+         "He agrees with me.",
+         "Active verb.",
+         "Глагол в активе."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Start with the topic.",
+        "Unknown, clear or unimportant doer → passive.",
+        "Important person, personal story → active.",
+        "*I was given, she was told, we were shown*."
+       ],
+       "x_ru": [
+        "Начинайте с темы.",
+        "Исполнитель неизвестен, ясен или неважен → пассив.",
+        "Важен человек, личная история → актив.",
+        "*I was given, she was told, we were shown*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-active-passive-p1",
+     "title": "Practice 1: Which voice?",
+     "title_ru": "Практика 1: Какой залог?",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Our dog ran away, but luckily he ___ by a neighbour.",
+       "options": [
+        "is finding",
+        "has found",
+        "found",
+        "was found"
+       ],
+       "answer": 3,
+       "explain": "The topic is the dog → passive.",
+       "explain_ru": "Тема — собака → пассив."
+      },
+      {
+       "t": "choice",
+       "q": "My cousin ___ three marathons this year.",
+       "options": [
+        "has been run",
+        "was run",
+        "has run",
+        "is run"
+       ],
+       "answer": 2,
+       "explain": "The person is important → active.",
+       "explain_ru": "Важен человек → актив."
+      },
+      {
+       "t": "choice",
+       "q": "All new students ___ a map on the first day.",
+       "options": [
+        "are given",
+        "give",
+        "are giving",
+        "gave"
+       ],
+       "answer": 0,
+       "explain": "They receive it → passive.",
+       "explain_ru": "Они получают → пассив."
+      },
+      {
+       "t": "choice",
+       "q": "The guests ___ at seven and sat down to dinner.",
+       "options": [
+        "arrived",
+        "are arrived",
+        "was arriving",
+        "were arrived"
+       ],
+       "answer": 0,
+       "explain": "*arrive* → only active.",
+       "explain_ru": "*arrive* → только актив."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with the person first: They offered Paul a job. → Paul ___ a job.",
+       "answers": [
+        "was offered"
+       ],
+       "explain": "*was offered*.",
+       "explain_ru": "*was offered*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: Someone told us to wait. → We ___ to wait.",
+       "answers": [
+        "were told"
+       ],
+       "explain": "*were told*.",
+       "explain_ru": "*were told*."
+      },
+      {
+       "t": "typed",
+       "q": "I love these photos. They ___ (take) by my little brother last week.",
+       "answers": [
+        "were taken"
+       ],
+       "explain": "The topic is *photos* → passive.",
+       "explain_ru": "Тема — *photos* → пассив."
+      }
+     ]
+    },
+    {
+     "id": "pv-active-passive-p2",
+     "title": "Practice 2: Style and focus",
+     "title_ru": "Практика 2: Стиль и фокус",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "You broke your friend's cup and don't want to say who did it. What do you say?",
+       "options": [
+        "Your cup is breaking.",
+        "I broke your cup.",
+        "Your cup broke me.",
+        "I'm sorry, your cup was broken."
+       ],
+       "answer": 3,
+       "explain": "The passive hides the doer.",
+       "explain_ru": "Пассив скрывает исполнителя."
+      },
+      {
+       "t": "choice",
+       "q": "\"This chair is very old.\" Which next sentence is best?",
+       "options": [
+        "By my grandfather was it made.",
+        "It was made by my grandfather.",
+        "Somebody made it by hands.",
+        "My grandfather made some things."
+       ],
+       "answer": 1,
+       "explain": "Keep the topic: *It was made…*",
+       "explain_ru": "Держим тему: *It was made…*"
+      },
+      {
+       "t": "choice",
+       "q": "When is the passive a good choice?",
+       "options": [
+        "when you say who won",
+        "in a description of an experiment",
+        "when the doer is the main news",
+        "in a story about your first date"
+       ],
+       "answer": 1,
+       "explain": "Processes and science.",
+       "explain_ru": "Процессы и наука."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I was finished my homework an hour ago.",
+       "answers": [
+        "I finished my homework an hour ago."
+       ],
+       "explain": "Active: I did it.",
+       "explain_ru": "Актив: это сделал я."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: To us was shown the new classroom.",
+       "answers": [
+        "We were shown the new classroom.",
+        "The new classroom was shown to us."
+       ],
+       "explain": "*We were shown*.",
+       "explain_ru": "*We were shown*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Choose active or passive (Past Simple).\nThe first cat café ___ (open) in Taiwan in 1998. Japanese tourists ___ (love) the idea, and soon many cat cafés ___ (build) in Tokyo. Last year I ___ (visit) one, and a fat white cat ___ (sleep) on my knees!",
+       "a": [
+        [
+         "was opened",
+         "opened"
+        ],
+        "loved",
+        "were built",
+        "visited",
+        "slept"
+       ],
+       "explain": "What is the topic?",
+       "explain_ru": "Какова тема?"
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мне дали ключ.»",
+       "answers": [
+        "I was given a key.",
+        "I was given the key.",
+        "They gave me a key.",
+        "They gave me the key.",
+        "I've been given a key.",
+        "I have been given a key."
+       ],
+       "ai": true,
+       "explain": "*I was given a key.*",
+       "explain_ru": "*I was given a key.*"
+      },
+      {
+       "t": "write",
+       "q": "Write about your favourite building, song or invention in five sentences. Use at least two active and two passive verbs.",
+       "model": "My favourite building is the old library. It was built in 1911 and was used as a hospital during the war. I go there every Saturday. Last year new windows were put in. My grandmother worked there for twenty years, and she still knows every shelf.",
+       "explain": "Start each sentence with the topic.",
+       "explain_ru": "Начинайте предложения с темы."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Help! I ___ by a bee!",
+      "options": [
+       "have stung",
+       "have been stung",
+       "am sting",
+       "stung"
+      ],
+      "answer": 1,
+      "explain": "It happened to me → passive.",
+      "explain_ru": "Это случилось со мной → пассив."
+     },
+     {
+      "t": "choice",
+      "q": "The teacher ___ us a funny story yesterday.",
+      "options": [
+       "is told",
+       "told",
+       "has been told",
+       "was told"
+      ],
+      "answer": 1,
+      "explain": "The teacher did it → active.",
+      "explain_ru": "Это сделал учитель → актив."
+     },
+     {
+      "t": "choice",
+      "q": "She ___ a gold medal for her work.",
+      "options": [
+       "awarded to",
+       "was award",
+       "was awarded",
+       "is awarding"
+      ],
+      "answer": 2,
+      "explain": "She received it.",
+      "explain_ru": "Она её получила."
+     },
+     {
+      "t": "choice",
+      "q": "In the first step, the leaves ___ in cold water.",
+      "options": [
+       "wash",
+       "are washed",
+       "washes",
+       "are washing"
+      ],
+      "answer": 1,
+      "explain": "A process → passive.",
+      "explain_ru": "Процесс → пассив."
+     },
+     {
+      "t": "typed",
+      "q": "Rewrite with the person first: They showed me the garden. → I ___ the garden.",
+      "answers": [
+       "was shown"
+      ],
+      "explain": "*was shown*.",
+      "explain_ru": "*was shown*."
+     },
+     {
+      "t": "typed",
+      "q": "Our house is nearly 200 years old. It ___ (build) by a sea captain.",
+      "answers": [
+       "was built"
+      ],
+      "explain": "The topic is the house.",
+      "explain_ru": "Тема — дом."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The bus was left at nine without us.",
+      "answers": [
+       "The bus left at nine without us."
+      ],
+      "explain": "Active: the bus left.",
+      "explain_ru": "Актив: автобус ушёл."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He was gave a second chance.",
+      "answers": [
+       "He was given a second chance."
+      ],
+      "explain": "Third form: *given*.",
+      "explain_ru": "Третья форма: *given*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-reporting",
+   "title": "Reporting Passive",
+   "title_ru": "Пассив для передачи мнений",
+   "desc": "Structures such as It is believed that and He is said to.",
+   "desc_ru": "Конструкции It is believed that и He is said to.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "People say…",
+     "h_ru": "Говорят, что…",
+     "b": [
+      {
+       "t": "p",
+       "x": "News and academic texts often report what *people in general* say or think. The passive sounds neutral and careful.",
+       "x_ru": "В новостях и научных текстах часто передают, что говорят или думают *люди вообще*. Пассив звучит нейтрально и осторожно."
+      }
+     ]
+    },
+    {
+     "h": "Pattern 1: It is said that…",
+     "h_ru": "Модель 1: It is said that…",
+     "b": [
+      {
+       "t": "p",
+       "x": "*It + passive + that + sentence*",
+       "x_ru": "*It + пассив + that + предложение*"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*It is said that* cats have nine lives.",
+        "*It is believed that* the city is 3,000 years old.",
+        "*It was reported that* two people had escaped."
+       ],
+       "tr": [
+        "Говорят, что у кошек девять жизней.",
+        "Считается, что городу 3000 лет.",
+        "Сообщалось, что двое сбежали."
+       ]
+      },
+      {
+       "t": "chips",
+       "x": [
+        "said",
+        "believed",
+        "thought",
+        "known",
+        "reported",
+        "expected",
+        "estimated",
+        "claimed"
+       ],
+       "tr": [
+        "говорят",
+        "считают, верят",
+        "думают",
+        "известно",
+        "сообщают",
+        "ожидается",
+        "по оценкам",
+        "утверждают"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Pattern 2: He is said to…",
+     "h_ru": "Модель 2: He is said to…",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Subject + passive + to-infinitive*. It is shorter, and the topic comes first.",
+       "x_ru": "*Подлежащее + пассив + инфинитив с to*. Это короче, и тема стоит первой."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Pattern 1",
+        "Pattern 2"
+       ],
+       "head_ru": [
+        "Модель 1",
+        "Модель 2"
+       ],
+       "x": [
+        [
+         "It is said that she *speaks* ten languages.",
+         "She *is said to speak* ten languages."
+        ],
+        [
+         "It is thought that he *is living* abroad.",
+         "He *is thought to be living* abroad."
+        ],
+        [
+         "It is believed that they *left* last night.",
+         "They *are believed to have left* last night."
+        ]
+       ],
+       "x_ru": [
+        [
+         "It is said that she *speaks* ten languages.",
+         "She *is said to speak* ten languages."
+        ],
+        [
+         "It is thought that he *is living* abroad.",
+         "He *is thought to be living* abroad."
+        ],
+        [
+         "It is believed that they *left* last night.",
+         "They *are believed to have left* last night."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which infinitive?",
+     "h_ru": "Какой инфинитив?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Time",
+        "Infinitive",
+        "Example"
+       ],
+       "head_ru": [
+        "Время",
+        "Инфинитив",
+        "Пример"
+       ],
+       "x": [
+        [
+         "the same time",
+         "*to do / to be*",
+         "He is said *to be* rich."
+        ],
+        [
+         "now, in progress",
+         "*to be doing*",
+         "He is said *to be hiding*."
+        ],
+        [
+         "earlier",
+         "*to have done*",
+         "He is said *to have been* rich."
+        ]
+       ],
+       "x_ru": [
+        [
+         "то же время",
+         "*to do / to be*",
+         "He is said *to be* rich."
+        ],
+        [
+         "сейчас, в процессе",
+         "*to be doing*",
+         "He is said *to be hiding*."
+        ],
+        [
+         "раньше",
+         "*to have done*",
+         "He is said *to have been* rich."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Be supposed to* can also mean «говорят, что»: *This café is supposed to be very good.*",
+       "x_ru": "*Be supposed to* тоже может значить «говорят, что»: *This café is supposed to be very good.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "It says that he is ill.",
+         "It is said that he is ill.",
+         "«Говорят» → *It is said*.",
+         "«Говорят» → *It is said*."
+        ],
+        [
+         "He is said that he is rich.",
+         "He is said to be rich.",
+         "*He is said* + *to*.",
+         "*He is said* + *to*."
+        ],
+        [
+         "She is believed leave last week.",
+         "She is believed to have left last week.",
+         "Earlier → *to have left*.",
+         "Раньше → *to have left*."
+        ],
+        [
+         "It is known he to be honest.",
+         "He is known to be honest.",
+         "One pattern only.",
+         "Только одна модель."
+        ],
+        [
+         "Is expected that prices will rise.",
+         "It is expected that prices will rise.",
+         "You need *It*.",
+         "Нужно *It*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*It is said that* + sentence.",
+        "*He is said to* + infinitive.",
+        "Earlier action: *to have done*.",
+        "Good for news and essays."
+       ],
+       "x_ru": [
+        "*It is said that* + предложение.",
+        "*He is said to* + инфинитив.",
+        "Более раннее действие: *to have done*.",
+        "Подходит для новостей и эссе."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-reporting-p1",
+     "title": "Practice 1: Build the structures",
+     "title_ru": "Практика 1: Постройте конструкции",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "It is ___ (think) that dogs dream.",
+       "answers": [
+        "thought"
+       ],
+       "explain": "*It is thought that*.",
+       "explain_ru": "*It is thought that*."
+      },
+      {
+       "t": "typed",
+       "q": "The lake is said ___ (be) very deep.",
+       "answers": [
+        "to be"
+       ],
+       "explain": "*is said to be*.",
+       "explain_ru": "*is said to be*."
+      },
+      {
+       "t": "typed",
+       "q": "The president is expected ___ (arrive) tomorrow.",
+       "answers": [
+        "to arrive"
+       ],
+       "explain": "*is expected to*.",
+       "explain_ru": "*is expected to*."
+      },
+      {
+       "t": "choice",
+       "q": "___ that coffee was first grown in Ethiopia.",
+       "options": [
+        "Is believed",
+        "It is believed",
+        "It believes",
+        "He is believed"
+       ],
+       "answer": 1,
+       "explain": "*It is believed that*.",
+       "explain_ru": "*It is believed that*."
+      },
+      {
+       "t": "choice",
+       "q": "The thief is thought ___ through the window last night.",
+       "options": [
+        "to escape",
+        "escaping",
+        "to have escaped",
+        "that he escaped"
+       ],
+       "answer": 2,
+       "explain": "Earlier → *to have escaped*.",
+       "explain_ru": "Раньше → *to have escaped*."
+      },
+      {
+       "t": "choice",
+       "q": "She is known ___ a very private person.",
+       "options": [
+        "be",
+        "being",
+        "to be",
+        "that she is"
+       ],
+       "answer": 2,
+       "explain": "*is known to be*.",
+       "explain_ru": "*is known to be*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: It is said that this tree is 1,000 years old. → This tree ___ 1,000 years old.",
+       "answers": [
+        "is said to be"
+       ],
+       "explain": "*is said to be*.",
+       "explain_ru": "*is said to be*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: It is believed that he stole the car. → He is believed ___ the car.",
+       "answers": [
+        "to have stolen"
+       ],
+       "explain": "Earlier → *to have stolen*.",
+       "explain_ru": "Раньше → *to have stolen*."
+      }
+     ]
+    },
+    {
+     "id": "pv-reporting-p2",
+     "title": "Practice 2: News and rumours",
+     "title_ru": "Практика 2: Новости и слухи",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, порядок слов, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, word order, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"The singer is said to be living on an island.\" When?",
+       "options": [
+        "now",
+        "last year",
+        "never",
+        "next year"
+       ],
+       "answer": 0,
+       "explain": "*to be living* = now.",
+       "explain_ru": "*to be living* = сейчас."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: He is said that he has ten cars.",
+       "answers": [
+        "He is said to have ten cars.",
+        "It is said that he has ten cars."
+       ],
+       "explain": "*He is said to have*.",
+       "explain_ru": "*He is said to have*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: It believes that garlic is good for your heart.",
+       "answers": [
+        "It is believed that garlic is good for your heart."
+       ],
+       "explain": "*It is believed*.",
+       "explain_ru": "*It is believed*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the news text.\nA small plane has disappeared over the mountains. The pilot is believed ___ (be) an experienced man of fifty. It is ___ (report) that the weather was very bad. The plane is thought ___ (land) on a lake two hours ago. Rescue teams are expected ___ (reach) the area tonight.",
+       "a": [
+        "to be",
+        "reported",
+        "to have landed",
+        "to reach"
+       ],
+       "explain": "Earlier action → *to have landed*.",
+       "explain_ru": "Более раннее действие → *to have landed*."
+      },
+      {
+       "t": "order",
+       "answer": "This hotel is supposed to be the best in town.",
+       "explain": "*is supposed to be* = people say.",
+       "explain_ru": "*is supposed to be* = говорят."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Говорят, что он очень богат.»",
+       "answers": [
+        "He is said to be very rich.",
+        "It is said that he is very rich.",
+        "He's said to be very rich.",
+        "It is said that he's very rich.",
+        "They say he is very rich.",
+        "People say he is very rich.",
+        "People say that he is very rich."
+       ],
+       "ai": true,
+       "explain": "*He is said to be…* / *It is said that…*",
+       "explain_ru": "*He is said to be…* / *It is said that…*"
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about a famous or mysterious place or person. Use it is said, it is believed, is thought to, is said to have.",
+       "model": "It is said that a monster lives in Loch Ness. It is believed to be about ten metres long. The lake is known to be very deep and dark. The monster is said to have been seen by hundreds of people. However, most of the photos are thought to be fakes.",
+       "explain": "Check: *to do* or *to have done*.",
+       "explain_ru": "Проверьте: *to do* или *to have done*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "___ that the Earth is getting warmer.",
+      "options": [
+       "It is known",
+       "It knows",
+       "It is know",
+       "Is known"
+      ],
+      "answer": 0,
+      "explain": "*It is known that*.",
+      "explain_ru": "*It is known that*."
+     },
+     {
+      "t": "choice",
+      "q": "The company is reported ___ thousands of workers last month.",
+      "options": [
+       "that lost",
+       "losing",
+       "to lose",
+       "to have lost"
+      ],
+      "answer": 3,
+      "explain": "Earlier → *to have lost*.",
+      "explain_ru": "Раньше → *to have lost*."
+     },
+     {
+      "t": "choice",
+      "q": "The new film ___ to be fantastic.",
+      "options": [
+       "supposed is",
+       "supposes",
+       "is supposed",
+       "is supposing"
+      ],
+      "answer": 2,
+      "explain": "*is supposed to be*.",
+      "explain_ru": "*is supposed to be*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "She thinks to be a genius.",
+       "She is thought to be a genius.",
+       "She is thought that she is a genius.",
+       "It is thought she to be a genius."
+      ],
+      "answer": 1,
+      "explain": "*is thought to be*.",
+      "explain_ru": "*is thought to be*."
+     },
+     {
+      "t": "typed",
+      "q": "Rewrite: It is said that the house is empty. → The house is said ___ empty.",
+      "answers": [
+       "to be"
+      ],
+      "explain": "*is said to be*.",
+      "explain_ru": "*is said to be*."
+     },
+     {
+      "t": "typed",
+      "q": "Ticket prices ___ (expect) to rise next year. (present)",
+      "answers": [
+       "are expected"
+      ],
+      "explain": "*are expected to*.",
+      "explain_ru": "*are expected to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: It was report that the king was ill.",
+      "answers": [
+       "It was reported that the king was ill."
+      ],
+      "explain": "Third form: *reported*.",
+      "explain_ru": "Третья форма: *reported*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They are believed leaving the country last night.",
+      "answers": [
+       "They are believed to have left the country last night."
+      ],
+      "explain": "*to have left*.",
+      "explain_ru": "*to have left*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-have-done",
+   "title": "Have Something Done",
+   "title_ru": "Have something done",
+   "desc": "When we arrange for another person to do something for us.",
+   "desc_ru": "Когда мы поручаем кому-то сделать что-то для нас.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "I didn't do it myself",
+     "h_ru": "Я сделал это не сам",
+     "b": [
+      {
+       "t": "p",
+       "x": "Compare two sentences:",
+       "x_ru": "Сравните два предложения:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Who does it?"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Кто делает?"
+       ],
+       "x": [
+        [
+         "I *cut my hair*.",
+         "I do it, with my own hands"
+        ],
+        [
+         "I *had my hair cut*.",
+         "a hairdresser does it for me"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I *cut my hair*.",
+         "я сам, своими руками"
+        ],
+        [
+         "I *had my hair cut*.",
+         "парикмахер, по моей просьбе"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "In Russian we say «Я подстригся» or «Я починил машину» in both cases. English shows the difference!",
+       "x_ru": "По-русски «Я подстригся» или «Я починил машину» говорят в обоих случаях. Английский показывает разницу!"
+      }
+     ]
+    },
+    {
+     "h": "Form",
+     "h_ru": "Форма",
+     "b": [
+      {
+       "t": "p",
+       "x": "*have + object + past participle*. The word order is very important.",
+       "x_ru": "*have + дополнение + третья форма*. Порядок слов очень важен."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tense",
+        "Example"
+       ],
+       "head_ru": [
+        "Время",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Present Simple",
+         "I *have my car washed* every week."
+        ],
+        [
+         "Present Continuous",
+         "We*'re having the roof repaired*."
+        ],
+        [
+         "Past Simple",
+         "She *had her eyes tested*."
+        ],
+        [
+         "Present Perfect",
+         "He*'s had his suit cleaned*."
+        ],
+        [
+         "Future",
+         "I*'ll have the pizza delivered*."
+        ],
+        [
+         "Modal",
+         "You *should have that tooth checked*."
+        ],
+        [
+         "Question",
+         "*Did* you *have* your hair *cut*?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Present Simple",
+         "I *have my car washed* every week."
+        ],
+        [
+         "Present Continuous",
+         "We*'re having the roof repaired*."
+        ],
+        [
+         "Past Simple",
+         "She *had her eyes tested*."
+        ],
+        [
+         "Present Perfect",
+         "He*'s had his suit cleaned*."
+        ],
+        [
+         "Future",
+         "I*'ll have the pizza delivered*."
+        ],
+        [
+         "Modal",
+         "You *should have that tooth checked*."
+        ],
+        [
+         "Вопрос",
+         "*Did* you *have* your hair *cut*?"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*Have* is a normal verb here: questions and negatives need *do, does, did*: *I don't have my shirts ironed.*",
+       "x_ru": "*Have* здесь — обычный глагол: в вопросах и отрицаниях нужны *do, does, did*: *I don't have my shirts ironed.*"
+      }
+     ]
+    },
+    {
+     "h": "Useful phrases",
+     "h_ru": "Полезные фразы",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "have your hair cut",
+        "have your car serviced",
+        "have your photo taken",
+        "have your eyes tested",
+        "have a tooth taken out"
+       ],
+       "tr": [
+        "подстричься",
+        "пройти техобслуживание машины",
+        "сфотографироваться (у кого-то)",
+        "проверить зрение",
+        "удалить зуб"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Bad things that happen",
+     "h_ru": "Неприятности",
+     "b": [
+      {
+       "t": "p",
+       "x": "The same structure is used for bad things that happen to us. We didn't arrange them, of course! *I had my phone stolen* = my phone was stolen. *He had his leg broken in a match.*",
+       "x_ru": "Та же конструкция описывает неприятности. Конечно, мы их не заказывали! *I had my phone stolen* = у меня украли телефон. *He had his leg broken in a match.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I had cut my hair at the salon.",
+         "I had my hair cut at the salon.",
+         "Object before the third form.",
+         "Дополнение перед третьей формой."
+        ],
+        [
+         "She had her car repair.",
+         "She had her car repaired.",
+         "Third form.",
+         "Третья форма."
+        ],
+        [
+         "Have you your eyes tested every year?",
+         "Do you have your eyes tested every year?",
+         "Question with *do*.",
+         "Вопрос с *do*."
+        ],
+        [
+         "I want to make my hair cut.",
+         "I want to have my hair cut.",
+         "*have*, not *make*.",
+         "*have*, а не *make*."
+        ],
+        [
+         "We are having painted the flat.",
+         "We are having the flat painted.",
+         "Object before the third form.",
+         "Дополнение перед третьей формой."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*have* + object + third form.",
+        "Another person does it for us.",
+        "Change *have* for the tense.",
+        "Also for bad things: *had my bag stolen*."
+       ],
+       "x_ru": [
+        "*have* + дополнение + третья форма.",
+        "Для нас это делает другой человек.",
+        "Время показывает *have*.",
+        "Также о неприятностях: *had my bag stolen*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-have-done-p1",
+     "title": "Practice 1: Services",
+     "title_ru": "Практика 1: Услуги",
+     "intro_ru": "Пропуски, выбор ответа и порядок слов.",
+     "intro": "Gap-fill, multiple choice and word order.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "My hair is too long. I must have it ___ (cut).",
+       "answers": [
+        "cut"
+       ],
+       "explain": "Third form: *cut*.",
+       "explain_ru": "Третья форма: *cut*."
+      },
+      {
+       "t": "typed",
+       "q": "We had our kitchen ___ (paint) last month.",
+       "answers": [
+        "painted"
+       ],
+       "explain": "*had … painted*.",
+       "explain_ru": "*had … painted*."
+      },
+      {
+       "t": "choice",
+       "q": "Dad isn't washing the car himself. He ___ .",
+       "options": [
+        "is having it washed",
+        "is having washed it",
+        "is washing it",
+        "has it washing"
+       ],
+       "answer": 0,
+       "explain": "*have it washed*.",
+       "explain_ru": "*have it washed*."
+      },
+      {
+       "t": "choice",
+       "q": "Where ___ your suits cleaned?",
+       "options": [
+        "have you",
+        "do you have",
+        "you have",
+        "are you have"
+       ],
+       "answer": 1,
+       "explain": "Question with *do*.",
+       "explain_ru": "Вопрос с *do*."
+      },
+      {
+       "t": "choice",
+       "q": "She went to the dentist and ___ .",
+       "options": [
+        "had a tooth take out",
+        "took a tooth out",
+        "had a tooth taken out",
+        "had taken out a tooth herself"
+       ],
+       "answer": 2,
+       "explain": "*had a tooth taken out*.",
+       "explain_ru": "*had a tooth taken out*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"have\": A mechanic checked my brakes. → I ___ .",
+       "answers": [
+        "had my brakes checked"
+       ],
+       "explain": "*had* + object + third form.",
+       "explain_ru": "*had* + дополнение + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"have\": Someone is going to deliver our sofa. → We're going to ___ .",
+       "answers": [
+        "have our sofa delivered",
+        "have the sofa delivered"
+       ],
+       "explain": "*have* + object + third form.",
+       "explain_ru": "*have* + дополнение + третья форма."
+      },
+      {
+       "t": "order",
+       "answer": "I have my eyes tested every year.",
+       "explain": "*have* + *my eyes* + *tested*.",
+       "explain_ru": "*have* + *my eyes* + *tested*."
+      }
+     ]
+    },
+    {
+     "id": "pv-have-done-p2",
+     "title": "Practice 2: Meaning and errors",
+     "title_ru": "Практика 2: Значение и ошибки",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Kim had her dress made.\" Who made the dress?",
+       "options": [
+        "another person",
+        "Kim",
+        "Kim and her sister",
+        "nobody"
+       ],
+       "answer": 0,
+       "explain": "Someone did it for her.",
+       "explain_ru": "Это сделали для неё."
+      },
+      {
+       "t": "choice",
+       "q": "\"He had his passport stolen.\" What does it mean?",
+       "options": [
+        "He asked someone to steal it.",
+        "Somebody stole his passport.",
+        "He lost it himself.",
+        "He stole a passport."
+       ],
+       "answer": 1,
+       "explain": "A bad thing happened.",
+       "explain_ru": "Произошла неприятность."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I had repaired my watch by an expert.",
+       "answers": [
+        "I had my watch repaired by an expert."
+       ],
+       "explain": "*had my watch repaired*.",
+       "explain_ru": "*had my watch repaired*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: You should have checked that tooth by a dentist soon.",
+       "answers": [
+        "You should have that tooth checked by a dentist soon."
+       ],
+       "explain": "*have that tooth checked*.",
+       "explain_ru": "*have that tooth checked*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use have something done.\nA: Your garden looks great! Did you do it yourself?\nB: No, I ___ (it / do) by a gardener last week.\nA: And the windows?\nB: We ___ (them / clean) every spring. Next month we're going to ___ (the roof / repair).",
+       "a": [
+        "had it done",
+        "have them cleaned",
+        "have the roof repaired"
+       ],
+       "dlg": true,
+       "explain": "*have* + object + third form.",
+       "explain_ru": "*have* + дополнение + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Вчера я подстригся в салоне. (had)»",
+       "answers": [
+        "I had my hair cut at the salon yesterday.",
+        "Yesterday I had my hair cut at the salon.",
+        "I had my hair cut in a salon yesterday.",
+        "Yesterday I had my hair cut in a salon.",
+        "I had my hair cut at a salon yesterday.",
+        "Yesterday I had my hair cut at a salon.",
+        "I had my hair cut in the salon yesterday.",
+        "Yesterday I had my hair cut in the salon."
+       ],
+       "ai": true,
+       "explain": "*had my hair cut*.",
+       "explain_ru": "*had my hair cut*."
+      },
+      {
+       "t": "write",
+       "q": "You have won a lot of money and don't want to do anything yourself. Write four or five sentences: what do you have done for you?",
+       "model": "I have my breakfast brought to my bed every morning. I have my shoes cleaned and my shirts ironed. Next week I'm going to have a swimming pool built. I had my old house painted gold last month. I still brush my teeth myself!",
+       "explain": "Check the order: *have* + thing + third form.",
+       "explain_ru": "Проверьте порядок: *have* + предмет + третья форма."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I can't fix this computer. I'll ___ .",
+      "options": [
+       "have it repair",
+       "have repaired it",
+       "have it repaired",
+       "repair it have"
+      ],
+      "answer": 2,
+      "explain": "*have it repaired*.",
+      "explain_ru": "*have it repaired*."
+     },
+     {
+      "t": "choice",
+      "q": "They ___ a new kitchen put in at the moment.",
+      "options": [
+       "are have",
+       "are having",
+       "having",
+       "have had"
+      ],
+      "answer": 1,
+      "explain": "Now → *are having*.",
+      "explain_ru": "Сейчас → *are having*."
+     },
+     {
+      "t": "choice",
+      "q": "She doesn't clean her flat. She ___ by a company.",
+      "options": [
+       "has it cleaned",
+       "cleans it",
+       "has cleaned it",
+       "is cleaned it"
+      ],
+      "answer": 0,
+      "explain": "*has it cleaned*.",
+      "explain_ru": "*has it cleaned*."
+     },
+     {
+      "t": "choice",
+      "q": "___ you have your photo taken for the passport?",
+      "options": [
+       "Have",
+       "Did",
+       "Were",
+       "Had"
+      ],
+      "answer": 1,
+      "explain": "Question with *did*.",
+      "explain_ru": "Вопрос с *did*."
+     },
+     {
+      "t": "typed",
+      "q": "We've just had a new lock ___ (put) on the door.",
+      "answers": [
+       "put"
+      ],
+      "explain": "Third form: *put*.",
+      "explain_ru": "Третья форма: *put*."
+     },
+     {
+      "t": "typed",
+      "q": "Poor Tim had his bike ___ (steal) outside the school.",
+      "answers": [
+       "stolen"
+      ],
+      "explain": "A bad thing: *had … stolen*.",
+      "explain_ru": "Неприятность: *had … stolen*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I'm going to have my ears pierce.",
+      "answers": [
+       "I'm going to have my ears pierced.",
+       "I am going to have my ears pierced."
+      ],
+      "explain": "Third form.",
+      "explain_ru": "Третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Do you have your car service every year?",
+      "answers": [
+       "Do you have your car serviced every year?"
+      ],
+      "explain": "Third form: *serviced*.",
+      "explain_ru": "Третья форма: *serviced*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-get-done",
+   "title": "Get Something Done",
+   "title_ru": "Get something done",
+   "desc": "The causative with get in everyday and informal contexts.",
+   "desc_ru": "Каузативная конструкция с get в повседневной речи.",
+   "level": "B2",
+   "sections": [
+    {
+     "h": "The informal twin",
+     "h_ru": "Разговорный близнец",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Get something done* often means the same as *have something done*, but it is more *informal*.",
+       "x_ru": "*Get something done* часто значит то же, что *have something done*, но звучит *разговорнее*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Neutral",
+        "Informal"
+       ],
+       "head_ru": [
+        "Нейтрально",
+        "Разговорно"
+       ],
+       "x": [
+        [
+         "I need to *have* my hair *cut*.",
+         "I need to *get* my hair *cut*."
+        ],
+        [
+         "We *had* the roof *fixed*.",
+         "We *got* the roof *fixed*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "I need to *have* my hair *cut*.",
+         "I need to *get* my hair *cut*."
+        ],
+        [
+         "We *had* the roof *fixed*.",
+         "We *got* the roof *fixed*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Get it done!",
+     "h_ru": "Доведи до конца!",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Get* has one more meaning: *finish something, often with effort*. Here you may do it yourself.",
+       "x_ru": "У *get* есть ещё одно значение: *закончить, справиться*, часто с усилием. Здесь вы можете делать это сами."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I must *get* this essay *finished* tonight.",
+        "Just *get* it *done*!"
+       ],
+       "tr": [
+        "Я должен закончить это эссе сегодня вечером.",
+        "Просто сделай это наконец!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Get somebody to do something",
+     "h_ru": "Get somebody to do something",
+     "b": [
+      {
+       "t": "p",
+       "x": "When we name the person who does it, the verb changes:",
+       "x_ru": "Когда мы называем человека, который это делает, меняется форма глагола:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Structure",
+        "Example",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Конструкция",
+        "Пример",
+        "Значение"
+       ],
+       "x": [
+        [
+         "*get* + person + *to do*",
+         "I *got my brother to help*.",
+         "I persuaded him"
+        ],
+        [
+         "*have* + person + *do*",
+         "I *had the porter carry* my bags.",
+         "it's his job; I asked"
+        ],
+        [
+         "*make* + person + *do*",
+         "They *made me wait*.",
+         "I had no choice"
+        ],
+        [
+         "*let* + person + *do*",
+         "She *let us go*.",
+         "she allowed it"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*get* + человек + *to do*",
+         "I *got my brother to help*.",
+         "уговорил"
+        ],
+        [
+         "*have* + человек + *do*",
+         "I *had the porter carry* my bags.",
+         "попросил, это его работа"
+        ],
+        [
+         "*make* + человек + *do*",
+         "They *made me wait*.",
+         "заставили"
+        ],
+        [
+         "*let* + человек + *do*",
+         "She *let us go*.",
+         "разрешила"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Only *get* takes *to*: *get him to do*. After *have, make, let* there is no *to*.",
+       "x_ru": "Только *get* требует *to*: *get him to do*. После *have, make, let* нет *to*."
+      }
+     ]
+    },
+    {
+     "h": "The get-passive",
+     "h_ru": "Пассив с get",
+     "b": [
+      {
+       "t": "p",
+       "x": "In conversation *get* can replace *be* in the passive, usually for sudden or bad events: *He got fired. My phone got broken. They got married.*",
+       "x_ru": "В разговоре *get* может заменить *be* в пассиве, обычно о внезапных или неприятных событиях: *He got fired. My phone got broken. They got married.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I got my brother help me.",
+         "I got my brother to help me.",
+         "*get* + person + *to*.",
+         "*get* + человек + *to*."
+        ],
+        [
+         "She made me to cry.",
+         "She made me cry.",
+         "*make* without *to*.",
+         "*make* без *to*."
+        ],
+        [
+         "I need to get fix my phone.",
+         "I need to get my phone fixed.",
+         "*get* + object + third form.",
+         "*get* + дополнение + третья форма."
+        ],
+        [
+         "He got fire last week.",
+         "He got fired last week.",
+         "*get* + third form.",
+         "*get* + третья форма."
+        ],
+        [
+         "I had him to call you.",
+         "I had him call you.",
+         "*have* + person + base verb.",
+         "*have* + человек + начальная форма."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*get* + thing + third form = have it done (informal).",
+        "*get it done* = finish it.",
+        "*get* + person + *to do* = persuade.",
+        "*make / have / let* + person + *do*, no *to*."
+       ],
+       "x_ru": [
+        "*get* + предмет + третья форма = have it done (разговорно).",
+        "*get it done* = закончить.",
+        "*get* + человек + *to do* = уговорить.",
+        "*make / have / let* + человек + *do*, без *to*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-get-done-p1",
+     "title": "Practice 1: Get in action",
+     "title_ru": "Практика 1: Get в действии",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I got my phone ___ (repair) in ten minutes.",
+       "answers": [
+        "repaired"
+       ],
+       "explain": "*get* + thing + third form.",
+       "explain_ru": "*get* + предмет + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "How did you get the baby ___ (sleep)?",
+       "answers": [
+        "to sleep"
+       ],
+       "explain": "*get* + person + *to*.",
+       "explain_ru": "*get* + человек + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "The coach made us ___ (run) five kilometres.",
+       "answers": [
+        "run"
+       ],
+       "explain": "*make* without *to*.",
+       "explain_ru": "*make* без *to*."
+      },
+      {
+       "t": "choice",
+       "q": "I can't get my son ___ vegetables.",
+       "options": [
+        "eaten",
+        "eat",
+        "to eat",
+        "eats"
+       ],
+       "answer": 2,
+       "explain": "*get* + person + *to eat*.",
+       "explain_ru": "*get* + человек + *to eat*."
+      },
+      {
+       "t": "choice",
+       "q": "Let's get this work ___ before lunch.",
+       "options": [
+        "finished",
+        "to finish",
+        "finishes",
+        "finish"
+       ],
+       "answer": 0,
+       "explain": "*get* + thing + third form.",
+       "explain_ru": "*get* + предмет + третья форма."
+      },
+      {
+       "t": "choice",
+       "q": "My parents don't let me ___ out after ten.",
+       "options": [
+        "gone",
+        "going",
+        "go",
+        "to go"
+       ],
+       "answer": 2,
+       "explain": "*let* without *to*.",
+       "explain_ru": "*let* без *to*."
+      },
+      {
+       "t": "choice",
+       "q": "Did you hear? Bob and Ann ___ last weekend!",
+       "options": [
+        "get to marry",
+        "got marry",
+        "got married",
+        "got to married"
+       ],
+       "answer": 2,
+       "explain": "*get married*.",
+       "explain_ru": "*get married*."
+      }
+     ]
+    },
+    {
+     "id": "pv-get-done-p2",
+     "title": "Practice 2: Persuade, order, allow",
+     "title_ru": "Практика 2: Уговорить, заставить, разрешить",
+     "intro_ru": "Выбор ответа, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"I got Dad to buy a dog.\" What happened?",
+       "options": [
+        "I bought it myself.",
+        "Dad persuaded me.",
+        "Dad refused.",
+        "I persuaded him."
+       ],
+       "answer": 3,
+       "explain": "*get somebody to do* = persuade.",
+       "explain_ru": "*get somebody to do* = уговорить."
+      },
+      {
+       "t": "choice",
+       "q": "\"The teacher made us rewrite the test.\" How did the students feel, probably?",
+       "options": [
+        "They persuaded the teacher.",
+        "They were allowed to go.",
+        "They asked for it.",
+        "They had no choice."
+       ],
+       "answer": 3,
+       "explain": "*make* = no choice.",
+       "explain_ru": "*make* = нет выбора."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She got her friends help with the move.",
+       "answers": [
+        "She got her friends to help with the move."
+       ],
+       "explain": "*get* + person + *to*.",
+       "explain_ru": "*get* + человек + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My mum let me to stay up late.",
+       "answers": [
+        "My mum let me stay up late."
+       ],
+       "explain": "*let* without *to*.",
+       "explain_ru": "*let* без *to*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue.\nA: Where are you going?\nB: To the garage. I need to get my car ___ (check). It makes a strange noise.\nA: Get Oleg ___ (look) at it. He's great with cars!\nB: I can't. I had him ___ (fix) it last month, and he didn't let me ___ (pay)!",
+       "a": [
+        "checked",
+        "to look",
+        "fix",
+        "pay"
+       ],
+       "dlg": true,
+       "explain": "Thing → third form; *get* + person + *to*; *have, let* without *to*.",
+       "explain_ru": "Предмет → третья форма; *get* + человек + *to*; *have, let* без *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мне нужно починить телефон. (в мастерской, get)»",
+       "answers": [
+        "I need to get my phone fixed.",
+        "I need to get my phone repaired.",
+        "I have to get my phone fixed.",
+        "I have to get my phone repaired.",
+        "I must get my phone fixed.",
+        "I must get my phone repaired."
+       ],
+       "ai": true,
+       "explain": "*get my phone fixed*.",
+       "explain_ru": "*get my phone fixed*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about your week: what do you need to get done? What did somebody make you do or let you do? What did you get somebody to do?",
+       "model": "I need to get my bike fixed before Saturday. On Monday our teacher made us write a long test. My parents let me go to a concert on Wednesday. I got my sister to lend me her jacket. Tonight I must get my room cleaned at last!",
+       "explain": "Check: *get* + person + *to do*.",
+       "explain_ru": "Проверьте: *get* + человек + *to do*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "You look tired. Get somebody ___ you.",
+      "options": [
+       "help",
+       "helping",
+       "helped",
+       "to help"
+      ],
+      "answer": 3,
+      "explain": "*get* + person + *to*.",
+      "explain_ru": "*get* + человек + *to*."
+     },
+     {
+      "t": "choice",
+      "q": "I must get these photos ___ for my visa.",
+      "options": [
+       "prints",
+       "printed",
+       "print",
+       "to print"
+      ],
+      "answer": 1,
+      "explain": "Thing → third form.",
+      "explain_ru": "Предмет → третья форма."
+     },
+     {
+      "t": "choice",
+      "q": "The sad film made everyone ___ .",
+      "options": [
+       "crying",
+       "to cry",
+       "cry",
+       "cried"
+      ],
+      "answer": 2,
+      "explain": "*make* + base verb.",
+      "explain_ru": "*make* + начальная форма."
+     },
+     {
+      "t": "choice",
+      "q": "He ___ caught because he left his phone there.",
+      "options": [
+       "got",
+       "made",
+       "let",
+       "had"
+      ],
+      "answer": 0,
+      "explain": "*got caught* = was caught.",
+      "explain_ru": "*got caught* = попался."
+     },
+     {
+      "t": "typed",
+      "q": "How much does it cost to get a suit ___ (clean)?",
+      "answers": [
+       "cleaned"
+      ],
+      "explain": "*get* + thing + third form.",
+      "explain_ru": "*get* + предмет + третья форма."
+     },
+     {
+      "t": "typed",
+      "q": "The doctor had me ___ (take) three tests.",
+      "answers": [
+       "take"
+      ],
+      "explain": "*have* + person + base verb.",
+      "explain_ru": "*have* + человек + начальная форма."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: They made him to apologise.",
+      "answers": [
+       "They made him apologise.",
+       "They made him apologize."
+      ],
+      "explain": "*make* without *to*.",
+      "explain_ru": "*make* без *to*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I finally got my computer work.",
+      "answers": [
+       "I finally got my computer to work.",
+       "I finally got my computer working."
+      ],
+      "explain": "*get it to work*.",
+      "explain_ru": "*get it to work*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pv-advanced",
+   "title": "Advanced Passive Structures",
+   "title_ru": "Сложные формы пассива",
+   "desc": "Passive infinitives, passive gerunds and complex passive constructions.",
+   "desc_ru": "Пассивные инфинитивы, герундии и сложные конструкции.",
+   "level": "C1",
+   "sections": [
+    {
+     "h": "When there are two verbs",
+     "h_ru": "Когда глаголов два",
+     "b": [
+      {
+       "t": "p",
+       "x": "After some verbs we need an infinitive (*want to do*) or an *-ing* form (*enjoy doing*). Both have passive forms.",
+       "x_ru": "После одних глаголов нужен инфинитив (*want to do*), после других — форма на *-ing* (*enjoy doing*). У обоих есть пассив."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Active",
+        "Passive"
+       ],
+       "head_ru": [
+        "Форма",
+        "Актив",
+        "Пассив"
+       ],
+       "x": [
+        [
+         "Infinitive",
+         "to help",
+         "*to be helped*"
+        ],
+        [
+         "Perfect infinitive",
+         "to have helped",
+         "*to have been helped*"
+        ],
+        [
+         "Gerund",
+         "helping",
+         "*being helped*"
+        ],
+        [
+         "Perfect gerund",
+         "having helped",
+         "*having been helped*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Инфинитив",
+         "to help",
+         "*to be helped*"
+        ],
+        [
+         "Перфектный инфинитив",
+         "to have helped",
+         "*to have been helped*"
+        ],
+        [
+         "Герундий",
+         "helping",
+         "*being helped*"
+        ],
+        [
+         "Перфектный герундий",
+         "having helped",
+         "*having been helped*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Passive infinitive",
+     "h_ru": "Пассивный инфинитив",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Nobody wants *to be forgotten*.",
+        "She hopes *to be chosen* for the team.",
+        "He was the first *to be interviewed*.",
+        "I'm happy *to have been invited*. (the invitation came earlier)"
+       ],
+       "tr": [
+        "Никто не хочет, чтобы его забыли.",
+        "Она надеется, что её выберут в команду.",
+        "Он был первым, с кем провели собеседование.",
+        "Я рад, что меня пригласили."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Passive gerund",
+     "h_ru": "Пассивный герундий",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "I hate *being told* what to do.",
+        "He's afraid *of being laughed at*.",
+        "*Being chosen* was a surprise."
+       ],
+       "tr": [
+        "Ненавижу, когда мне говорят, что делать.",
+        "Он боится, что над ним будут смеяться.",
+        "То, что меня выбрали, было сюрпризом."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Russian uses «когда меня…», «чтобы меня…», «что меня…». English needs only one short form: *being told, to be told*.",
+       "x_ru": "В русском нужны «когда меня…», «чтобы меня…», «что меня…». Английскому хватает одной короткой формы: *being told, to be told*."
+      }
+     ]
+    },
+    {
+     "h": "Verbs with prepositions",
+     "h_ru": "Глаголы с предлогами",
+     "b": [
+      {
+       "t": "p",
+       "x": "The preposition stays with the verb at the end: *look after* → *The children are looked after by a nanny. This problem must be dealt with.*",
+       "x_ru": "Предлог остаётся при глаголе: *look after* → *The children are looked after by a nanny. This problem must be dealt with.*"
+      }
+     ]
+    },
+    {
+     "h": "Make in the passive",
+     "h_ru": "Make в пассиве",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Make* has no *to* in the active, but it gets *to* in the passive: *They made him wait → He was made to wait.* The same is true of *see* and *hear*: *She was seen to leave.*",
+       "x_ru": "У *make* в активе нет *to*, но в пассиве оно появляется: *They made him wait → He was made to wait.* Так же *see* и *hear*: *She was seen to leave.*"
+      }
+     ]
+    },
+    {
+     "h": "Need doing",
+     "h_ru": "Need doing",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Need* + *-ing* has a passive meaning: *The grass needs cutting = needs to be cut.*",
+       "x_ru": "*Need* + *-ing* имеет пассивное значение: *The grass needs cutting = needs to be cut.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I don't like to be tell what to do.",
+         "I don't like to be told what to do.",
+         "Third form: *told*.",
+         "Третья форма: *told*."
+        ],
+        [
+         "He was made wait.",
+         "He was made to wait.",
+         "Passive *make* + *to*.",
+         "*make* в пассиве + *to*."
+        ],
+        [
+         "She's afraid of be fired.",
+         "She's afraid of being fired.",
+         "After a preposition: *being*.",
+         "После предлога: *being*."
+        ],
+        [
+         "The baby was looked by her aunt.",
+         "The baby was looked after by her aunt.",
+         "Keep the preposition.",
+         "Сохраняем предлог."
+        ],
+        [
+         "He admitted being arrested twice before he was twenty. (earlier, formal)",
+         "He admitted having been arrested twice before he was twenty.",
+         "Clearly earlier → *having been*.",
+         "Явно раньше → *having been*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*to be done, to have been done*.",
+        "*being done, having been done*.",
+        "*was made to do*.",
+        "Keep the preposition: *was looked after*."
+       ],
+       "x_ru": [
+        "*to be done, to have been done*.",
+        "*being done, having been done*.",
+        "*was made to do*.",
+        "Сохраняйте предлог: *was looked after*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "pv-advanced-p1",
+     "title": "Practice 1: Choose the form",
+     "title_ru": "Практика 1: Выберите форму",
+     "intro_ru": "Пропуски и выбор ответа.",
+     "intro": "Gap-fill and multiple choice.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "I don't want to ___ (disturb). I'm working.",
+       "answers": [
+        "be disturbed"
+       ],
+       "explain": "*want to be* + third form.",
+       "explain_ru": "*want to be* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "My cat loves being ___ (brush).",
+       "answers": [
+        "brushed"
+       ],
+       "explain": "*being* + third form.",
+       "explain_ru": "*being* + третья форма."
+      },
+      {
+       "t": "typed",
+       "q": "She left the party without ___ (see). (nobody saw her)",
+       "answers": [
+        "being seen"
+       ],
+       "explain": "Preposition + *being*.",
+       "explain_ru": "Предлог + *being*."
+      },
+      {
+       "t": "choice",
+       "q": "The prisoners were made ___ all day.",
+       "options": [
+        "to work",
+        "working",
+        "work",
+        "worked"
+       ],
+       "answer": 0,
+       "explain": "*were made to*.",
+       "explain_ru": "*were made to*."
+      },
+      {
+       "t": "choice",
+       "q": "He seems ___ about the changes last week.",
+       "options": [
+        "to have been told",
+        "to be tell",
+        "to tell",
+        "being told"
+       ],
+       "answer": 0,
+       "explain": "Earlier → *to have been told*.",
+       "explain_ru": "Раньше → *to have been told*."
+      },
+      {
+       "t": "choice",
+       "q": "These animals are well ___ .",
+       "options": [
+        "after looked",
+        "look after",
+        "looked",
+        "looked after"
+       ],
+       "answer": 3,
+       "explain": "Keep *after*.",
+       "explain_ru": "Сохраняем *after*."
+      },
+      {
+       "t": "choice",
+       "q": "These curtains need ___ .",
+       "options": [
+        "washed",
+        "being wash",
+        "washing",
+        "to wash"
+       ],
+       "answer": 2,
+       "explain": "*need washing* = need to be washed.",
+       "explain_ru": "*need washing* = нужно постирать."
+      }
+     ]
+    },
+    {
+     "id": "pv-advanced-p2",
+     "title": "Practice 2: Transform and correct",
+     "title_ru": "Практика 2: Преобразуйте и исправьте",
+     "intro_ru": "Пропуски, исправление ошибок, выбор ответа, текст с пропусками, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, multiple choice, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Rewrite: They made us sing. → We were made ___ .",
+       "answers": [
+        "to sing"
+       ],
+       "explain": "Passive *make* + *to*.",
+       "explain_ru": "*make* в пассиве + *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite: I hate it when people lie to me. → I hate ___ to.",
+       "answers": [
+        "being lied"
+       ],
+       "explain": "*being lied to*.",
+       "explain_ru": "*being lied to*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I look forward to be invited to your wedding.",
+       "answers": [
+        "I look forward to being invited to your wedding.",
+        "I'm looking forward to being invited to your wedding."
+       ],
+       "explain": "*look forward to* + *being*.",
+       "explain_ru": "*look forward to* + *being*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: She was the first woman to be give this prize.",
+       "answers": [
+        "She was the first woman to be given this prize."
+       ],
+       "explain": "Third form: *given*.",
+       "explain_ru": "Третья форма: *given*."
+      },
+      {
+       "t": "choice",
+       "q": "\"He remembers being taken to the circus.\" What does he remember?",
+       "options": [
+        "Somebody took him to the circus.",
+        "He forgot the circus.",
+        "He must go to the circus.",
+        "He took somebody to the circus."
+       ],
+       "answer": 0,
+       "explain": "Passive gerund.",
+       "explain_ru": "Пассивный герундий."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text.\nNew actors must get used to ___ (criticise). Everyone hopes ___ (notice) by a famous director, but only a few are lucky. Lena claims ___ (offer) a role in Hollywood last year. Now she complains of ___ (follow) by photographers.",
+       "a": [
+        [
+         "being criticised",
+         "being criticized"
+        ],
+        "to be noticed",
+        "to have been offered",
+        "being followed"
+       ],
+       "explain": "Preposition → *being*; *hope, claim* → *to*.",
+       "explain_ru": "Предлог → *being*; *hope, claim* → *to*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Я не люблю, когда меня перебивают.»",
+       "answers": [
+        "I don't like being interrupted.",
+        "I don't like to be interrupted.",
+        "I do not like being interrupted.",
+        "I hate being interrupted.",
+        "I don't like it when people interrupt me."
+       ],
+       "ai": true,
+       "explain": "*being interrupted*.",
+       "explain_ru": "*being interrupted*."
+      },
+      {
+       "t": "write",
+       "q": "Write five sentences about yourself: what do you like and hate being asked, told or given? What do you hope to be offered or chosen for? What were you made to do as a child?",
+       "model": "I love being given books for my birthday. I hate being asked about my marks. As a child, I was made to eat soup every day. I hope to be offered a place at a good university. I'm still proud of having been chosen as team captain.",
+       "explain": "Check: *being done, to be done, made to do*.",
+       "explain_ru": "Проверьте: *being done, to be done, made to do*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Nobody enjoys ___ at.",
+      "options": [
+       "shouting",
+       "to be shout",
+       "being shouted",
+       "be shouted"
+      ],
+      "answer": 2,
+      "explain": "*enjoy* + *being*.",
+      "explain_ru": "*enjoy* + *being*."
+     },
+     {
+      "t": "choice",
+      "q": "The matter will have to be ___ with at once.",
+      "options": [
+       "deal",
+       "deals",
+       "dealing",
+       "dealt"
+      ],
+      "answer": 3,
+      "explain": "*be dealt with*.",
+      "explain_ru": "*be dealt with*."
+     },
+     {
+      "t": "choice",
+      "q": "I'm proud ___ to represent my school.",
+      "options": [
+       "to choose",
+       "to be chose",
+       "to have been chosen",
+       "having choose"
+      ],
+      "answer": 2,
+      "explain": "Earlier: *to have been chosen*.",
+      "explain_ru": "Раньше: *to have been chosen*."
+     },
+     {
+      "t": "choice",
+      "q": "As a child he was made ___ the piano.",
+      "options": [
+       "practising",
+       "practise",
+       "practised",
+       "to practise"
+      ],
+      "answer": 3,
+      "explain": "*was made to*.",
+      "explain_ru": "*was made to*."
+     },
+     {
+      "t": "typed",
+      "q": "The dog is afraid of being ___ (leave) alone.",
+      "answers": [
+       "left"
+      ],
+      "explain": "*being* + *left*.",
+      "explain_ru": "*being* + *left*."
+     },
+     {
+      "t": "typed",
+      "q": "These documents are ___ (sign) before Friday. (formal rule: \"are to …\")",
+      "answers": [
+       "to be signed"
+      ],
+      "explain": "*are to be signed*.",
+      "explain_ru": "*are to be signed*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He was heard shout in the street.",
+      "answers": [
+       "He was heard to shout in the street.",
+       "He was heard shouting in the street."
+      ],
+      "explain": "*was heard to / shouting*.",
+      "explain_ru": "*was heard to / shouting*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I hope to be accept by the college.",
+      "answers": [
+       "I hope to be accepted by the college."
+      ],
+      "explain": "Third form.",
+      "explain_ru": "Третья форма."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "passive-voice-test-1",
+   "kind": "test",
+   "title": "Test 1: Passive Basics",
+   "title_ru": "Тест 1: основы пассива",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 3",
+   "afterLabel_ru": "После мини-темы 3",
+   "note": "Recommended after mini-topics 1–3. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–3. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "pv-present",
+    "pv-past",
+    "pv-tenses"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "Honey ___ by bees.",
+     "options": [
+      "are made",
+      "made",
+      "is made",
+      "is making"
+     ],
+     "answer": 2,
+     "explain": "Present fact.",
+     "explain_ru": "Факт в настоящем."
+    },
+    {
+     "t": "choice",
+     "q": "The first Olympic Games ___ in Greece.",
+     "options": [
+      "were held",
+      "were hold",
+      "held",
+      "was held"
+     ],
+     "answer": 0,
+     "explain": "Plural, past.",
+     "explain_ru": "Множественное, прошедшее."
+    },
+    {
+     "t": "choice",
+     "q": "The bridge ___ next summer.",
+     "options": [
+      "will repaired",
+      "is repaired been",
+      "will be repaired",
+      "will be repairing"
+     ],
+     "answer": 2,
+     "explain": "Future.",
+     "explain_ru": "Будущее."
+    },
+    {
+     "t": "choice",
+     "q": "Someone is in the bathroom: the shower ___ .",
+     "options": [
+      "is using",
+      "has used",
+      "is being used",
+      "is been used"
+     ],
+     "answer": 2,
+     "explain": "Now.",
+     "explain_ru": "Сейчас."
+    },
+    {
+     "t": "choice",
+     "q": "The accident ___ on a quiet road.",
+     "options": [
+      "happened",
+      "is happened",
+      "has been happened",
+      "was happened"
+     ],
+     "answer": 0,
+     "explain": "*happen* has no passive.",
+     "explain_ru": "У *happen* нет пассива."
+    },
+    {
+     "t": "typed",
+     "q": "These cakes ___ (bake) this morning. They're still warm! (past)",
+     "answers": [
+      "were baked"
+     ],
+     "explain": "*were baked*.",
+     "explain_ru": "*were baked*."
+    },
+    {
+     "t": "typed",
+     "q": "How often ___ (the bins / empty)? (present)",
+     "answers": [
+      "are the bins emptied"
+     ],
+     "explain": "*are* + subject + third form.",
+     "explain_ru": "*are* + подлежащее + третья форма."
+    },
+    {
+     "t": "typed",
+     "q": "I'm sorry, your flight ___ (cancel). You need a new ticket. (result)",
+     "answers": [
+      "has been cancelled",
+      "has been canceled"
+     ],
+     "explain": "Result → *has been*.",
+     "explain_ru": "Результат → *has been*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: My brother born in winter.",
+     "answers": [
+      "My brother was born in winter."
+     ],
+     "explain": "*was born*.",
+     "explain_ru": "*was born*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The letter is wrote in French.",
+     "answers": [
+      "The letter is written in French.",
+      "The letter was written in French."
+     ],
+     "explain": "Third form: *written*.",
+     "explain_ru": "Третья форма: *written*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The hospital is building now.",
+     "answers": [
+      "The hospital is being built now."
+     ],
+     "explain": "*is being built*.",
+     "explain_ru": "*is being built*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Нас пригласили на свадьбу. (недавно, важен результат или прошлое)»",
+     "answers": [
+      "We were invited to a wedding.",
+      "We have been invited to a wedding.",
+      "We've been invited to a wedding.",
+      "We were invited to the wedding.",
+      "We have been invited to the wedding.",
+      "We've been invited to the wedding."
+     ],
+     "ai": true,
+     "explain": "«Нас пригласили» → passive.",
+     "explain_ru": "«Нас пригласили» → пассив."
+    }
+   ]
+  },
+  {
+   "id": "passive-voice-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Passive So Far",
+   "title_ru": "Промежуточный экзамен: пассив, части 1–2",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок и перевод.",
+   "afterLabel": "After mini-topic 6",
+   "afterLabel_ru": "После мини-темы 6",
+   "note": "Recommended after mini-topics 1–6. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–6. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "pv-present",
+    "pv-past",
+    "pv-tenses",
+    "pv-modals",
+    "pv-active-passive",
+    "pv-reporting"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "Paper ___ from wood.",
+     "options": [
+      "is making",
+      "is made",
+      "makes",
+      "made"
+     ],
+     "answer": 1,
+     "explain": "A fact → *is made*.",
+     "explain_ru": "Факт → *is made*."
+    },
+    {
+     "t": "choice",
+     "q": "The song ___ by a girl of twelve in 2015.",
+     "options": [
+      "was written",
+      "was wrote",
+      "wrote",
+      "has written"
+     ],
+     "answer": 0,
+     "explain": "Past.",
+     "explain_ru": "Прошедшее."
+    },
+    {
+     "t": "choice",
+     "q": "The kitchen is a mess because it ___ .",
+     "options": [
+      "is being painted",
+      "will paint",
+      "has painted",
+      "is painting"
+     ],
+     "answer": 0,
+     "explain": "In progress.",
+     "explain_ru": "В процессе."
+    },
+    {
+     "t": "choice",
+     "q": "This door must ___ locked at all times.",
+     "options": [
+      "keep",
+      "being kept",
+      "kept",
+      "be kept"
+     ],
+     "answer": 3,
+     "explain": "*must be kept*.",
+     "explain_ru": "*must be kept*."
+    },
+    {
+     "t": "choice",
+     "q": "We ___ a free dessert because it was my birthday.",
+     "options": [
+      "was given",
+      "were given",
+      "were giving",
+      "gave"
+     ],
+     "answer": 1,
+     "explain": "We received it.",
+     "explain_ru": "Мы это получили."
+    },
+    {
+     "t": "choice",
+     "q": "He is said ___ in a castle.",
+     "options": [
+      "living",
+      "live",
+      "that he lives",
+      "to live"
+     ],
+     "answer": 3,
+     "explain": "*is said to*.",
+     "explain_ru": "*is said to*."
+    },
+    {
+     "t": "choice",
+     "q": "My keys ___ . I can't get in!",
+     "options": [
+      "has been stolen",
+      "are stealing",
+      "have been stolen",
+      "have stolen"
+     ],
+     "answer": 2,
+     "explain": "Result.",
+     "explain_ru": "Результат."
+    },
+    {
+     "t": "choice",
+     "q": "The train ___ twenty minutes late.",
+     "options": [
+      "is arrived",
+      "has been arrived",
+      "was arrived",
+      "arrived"
+     ],
+     "answer": 3,
+     "explain": "No passive with *arrive*.",
+     "explain_ru": "У *arrive* нет пассива."
+    },
+    {
+     "t": "typed",
+     "q": "The new museum ___ (open) by the mayor next week. (use will)",
+     "answers": [
+      "will be opened"
+     ],
+     "explain": "*will be opened*.",
+     "explain_ru": "*will be opened*."
+    },
+    {
+     "t": "typed",
+     "q": "___ (your car / repair) yet?",
+     "answers": [
+      "Has your car been repaired"
+     ],
+     "explain": "*Has … been repaired*.",
+     "explain_ru": "*Has … been repaired*."
+    },
+    {
+     "t": "typed",
+     "q": "The parcel might have been ___ (send) to the wrong address.",
+     "answers": [
+      "sent"
+     ],
+     "explain": "*might have been sent*.",
+     "explain_ru": "*might have been sent*."
+    },
+    {
+     "t": "typed",
+     "q": "Rewrite: It is believed that they are in Spain. → They are believed ___ in Spain.",
+     "answers": [
+      "to be"
+     ],
+     "explain": "*believed to be*.",
+     "explain_ru": "*believed to be*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Where were you borned?",
+     "answers": [
+      "Where were you born?"
+     ],
+     "explain": "*born*.",
+     "explain_ru": "*born*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The plants should watered twice a week.",
+     "answers": [
+      "The plants should be watered twice a week."
+     ],
+     "explain": "*should be watered*.",
+     "explain_ru": "*should be watered*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: It says that he was a spy. (people say)",
+     "answers": [
+      "It is said that he was a spy.",
+      "He is said to have been a spy.",
+      "It's said that he was a spy."
+     ],
+     "explain": "*It is said that*.",
+     "explain_ru": "*It is said that*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Письмо ещё не отправили.»",
+     "answers": [
+      "The letter hasn't been sent yet.",
+      "The letter has not been sent yet.",
+      "The letter hasn't yet been sent."
+     ],
+     "ai": true,
+     "explain": "*hasn't been sent yet*.",
+     "explain_ru": "*hasn't been sent yet*."
+    }
+   ]
+  },
+  {
+   "id": "passive-voice-final",
+   "kind": "final",
+   "title": "Final Exam: Passive Voice",
+   "title_ru": "Итоговый экзамен: страдательный залог",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 9",
+   "afterLabel_ru": "После мини-темы 9",
+   "note": "Recommended after all 9 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (9). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "Breakfast ___ from seven to ten.",
+     "options": [
+      "is serving",
+      "serves",
+      "is served",
+      "served is"
+     ],
+     "answer": 2,
+     "explain": "Present fact.",
+     "explain_ru": "Факт в настоящем."
+    },
+    {
+     "t": "choice",
+     "q": "My favourite mug ___ by the cat yesterday.",
+     "options": [
+      "is broken been",
+      "was broken",
+      "was broke",
+      "broke"
+     ],
+     "answer": 1,
+     "explain": "Past.",
+     "explain_ru": "Прошедшее."
+    },
+    {
+     "t": "choice",
+     "q": "We can't cross: the bridge ___ .",
+     "options": [
+      "is repairing",
+      "has repaired",
+      "repaired",
+      "is being repaired"
+     ],
+     "answer": 3,
+     "explain": "Now.",
+     "explain_ru": "Сейчас."
+    },
+    {
+     "t": "choice",
+     "q": "By 2050 many new cities ___ .",
+     "options": [
+      "will be build",
+      "will have built",
+      "have been building",
+      "will have been built"
+     ],
+     "answer": 3,
+     "explain": "Before a future time.",
+     "explain_ru": "К моменту в будущем."
+    },
+    {
+     "t": "choice",
+     "q": "These pills must not ___ by children.",
+     "options": [
+      "taken",
+      "be took",
+      "being taken",
+      "be taken"
+     ],
+     "answer": 3,
+     "explain": "modal + *be*.",
+     "explain_ru": "модальный + *be*."
+    },
+    {
+     "t": "choice",
+     "q": "The children ___ ice cream after lunch. They were so happy!",
+     "options": [
+      "were giving",
+      "gave",
+      "were given",
+      "was given"
+     ],
+     "answer": 2,
+     "explain": "They received it.",
+     "explain_ru": "Они получили."
+    },
+    {
+     "t": "choice",
+     "q": "It ___ that the president will resign.",
+     "options": [
+      "is expecting",
+      "expected is",
+      "expects",
+      "is expected"
+     ],
+     "answer": 3,
+     "explain": "*It is expected that*.",
+     "explain_ru": "*It is expected that*."
+    },
+    {
+     "t": "choice",
+     "q": "The old man is believed ___ his money in the garden years ago.",
+     "options": [
+      "to have hidden",
+      "to hide",
+      "hiding",
+      "that he hid"
+     ],
+     "answer": 0,
+     "explain": "Earlier → *to have hidden*.",
+     "explain_ru": "Раньше → *to have hidden*."
+    },
+    {
+     "t": "choice",
+     "q": "I didn't paint the room myself. I ___ .",
+     "options": [
+      "have it paint",
+      "painted it",
+      "had painted it",
+      "had it painted"
+     ],
+     "answer": 3,
+     "explain": "*have it done*.",
+     "explain_ru": "*have it done*."
+    },
+    {
+     "t": "choice",
+     "q": "How can I get my dog ___ jumping on people?",
+     "options": [
+      "stopped",
+      "stop",
+      "stops",
+      "to stop"
+     ],
+     "answer": 3,
+     "explain": "*get* + *to stop*.",
+     "explain_ru": "*get* + *to stop*."
+    },
+    {
+     "t": "choice",
+     "q": "I don't remember ___ about the meeting.",
+     "options": [
+      "being told",
+      "telling",
+      "to be tell",
+      "be told"
+     ],
+     "answer": 0,
+     "explain": "*remember being told*.",
+     "explain_ru": "*remember being told*."
+    },
+    {
+     "t": "typed",
+     "q": "Where ___ (these photos / take)? I love the sea! (past)",
+     "answers": [
+      "were these photos taken"
+     ],
+     "explain": "*were … taken*.",
+     "explain_ru": "*were … taken*."
+    },
+    {
+     "t": "typed",
+     "q": "The work ___ (not / finish) yet. (result)",
+     "answers": [
+      "hasn't been finished",
+      "has not been finished",
+      "isn't finished",
+      "is not finished"
+     ],
+     "explain": "*yet* → perfect.",
+     "explain_ru": "*yet* → перфект."
+    },
+    {
+     "t": "typed",
+     "q": "When I got to the station, my train ___ (already / cancel).",
+     "answers": [
+      "had already been cancelled",
+      "had already been canceled"
+     ],
+     "explain": "Earlier in the past.",
+     "explain_ru": "Раньше другого события в прошлом."
+    },
+    {
+     "t": "typed",
+     "q": "My sister has her nails ___ (do) every month.",
+     "answers": [
+      "done"
+     ],
+     "explain": "*has … done*.",
+     "explain_ru": "*has … done*."
+    },
+    {
+     "t": "typed",
+     "q": "The boys were made ___ (clean) the classroom.",
+     "answers": [
+      "to clean"
+     ],
+     "explain": "*were made to*.",
+     "explain_ru": "*were made to*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: This castle is built 500 years ago.",
+     "answers": [
+      "This castle was built 500 years ago."
+     ],
+     "explain": "*ago* → *was*.",
+     "explain_ru": "*ago* → *was*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: What was happened to your hand?",
+     "answers": [
+      "What happened to your hand?",
+      "What has happened to your hand?"
+     ],
+     "explain": "No passive with *happen*.",
+     "explain_ru": "У *happen* нет пассива."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The rubbish should be take out every evening.",
+     "answers": [
+      "The rubbish should be taken out every evening."
+     ],
+     "explain": "Third form: *taken*.",
+     "explain_ru": "Третья форма: *taken*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: She had cut her hair by a famous hairdresser.",
+     "answers": [
+      "She had her hair cut by a famous hairdresser."
+     ],
+     "explain": "*had her hair cut*.",
+     "explain_ru": "*had her hair cut*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text.\nThe Amber Room is one of the great mysteries of history. It ___ (create) in the 18th century and ___ (give) to Peter the Great. During the war it ___ (steal), and it has never ___ (find). Today visitors can see a copy, and the original is thought ___ (destroy) in a fire long ago.",
+     "a": [
+      "was created",
+      [
+       "was given",
+       "given"
+      ],
+      "was stolen",
+      "been found",
+      "to have been destroyed"
+     ],
+     "explain": "Past, perfect and *is thought to have been*.",
+     "explain_ru": "Прошедшее, перфект и *is thought to have been*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Этот фильм нужно посмотреть на большом экране.»",
+     "answers": [
+      "This film should be seen on a big screen.",
+      "This film must be seen on a big screen.",
+      "This film should be watched on a big screen.",
+      "This film must be watched on a big screen.",
+      "This film needs to be seen on a big screen.",
+      "This film has to be seen on a big screen.",
+      "This movie should be watched on a big screen.",
+      "This movie must be seen on a big screen."
+     ],
+     "ai": true,
+     "explain": "modal + *be* + third form.",
+     "explain_ru": "модальный + *be* + третья форма."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about your town, a famous object or a product: its history, what is happening to it now and what will be done in the future. Use at least five passive forms and one \"have something done\".",
+     "model": "Our theatre was built in 1905 by a rich merchant. It was damaged during the war and was closed for ten years. Since then it has been repaired three times. At the moment new seats are being put in. The director is having the walls painted dark red. The theatre is said to have a ghost! It will be opened again in September, and tickets can already be bought online.",
+     "explain": "Check the form of *be* in each tense.",
+     "explain_ru": "Проверьте форму *be* в каждом времени."
+    }
+   ]
+  }
+ ]
+}
