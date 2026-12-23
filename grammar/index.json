@@ -675,6 +675,124 @@
           "level": "C1"
         }
       ]
+    },
+    {
+      "id": "passive-voice",
+      "title": "Passive Voice and Causative Structures",
+      "title_ru": "Страдательный залог и каузативные конструкции",
+      "desc": "The passive in all tenses, reporting passives, have and get something done.",
+      "desc_ru": "Пассив во всех временах, конструкции It is said, have и get something done.",
+      "icon": "swap",
+      "file": "grammar/passive-voice.json",
+      "lessons": [
+        {
+          "id": "pv-present",
+          "title": "Present Simple Passive",
+          "title_ru": "Пассив в Present Simple",
+          "level": "A2"
+        },
+        {
+          "id": "pv-past",
+          "title": "Past Simple Passive",
+          "title_ru": "Пассив в Past Simple",
+          "level": "A2"
+        },
+        {
+          "id": "pv-tenses",
+          "title": "Passive in Different Tenses",
+          "title_ru": "Пассив в разных временах",
+          "level": "B1"
+        },
+        {
+          "id": "pv-modals",
+          "title": "Passive with Modal Verbs",
+          "title_ru": "Пассив с модальными глаголами",
+          "level": "B1"
+        },
+        {
+          "id": "pv-active-passive",
+          "title": "Active vs Passive Voice",
+          "title_ru": "Актив или пассив",
+          "level": "B1"
+        },
+        {
+          "id": "pv-reporting",
+          "title": "Reporting Passive",
+          "title_ru": "Пассив для передачи мнений",
+          "level": "B2"
+        },
+        {
+          "id": "pv-have-done",
+          "title": "Have Something Done",
+          "title_ru": "Have something done",
+          "level": "B2"
+        },
+        {
+          "id": "pv-get-done",
+          "title": "Get Something Done",
+          "title_ru": "Get something done",
+          "level": "B2"
+        },
+        {
+          "id": "pv-advanced",
+          "title": "Advanced Passive Structures",
+          "title_ru": "Сложные формы пассива",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "id": "reported-speech",
+      "title": "Reported Speech",
+      "title_ru": "Косвенная речь",
+      "desc": "Reported statements, questions and commands, say and tell, reporting verbs.",
+      "desc_ru": "Утверждения, вопросы и просьбы в косвенной речи, say и tell, глаголы передачи речи.",
+      "icon": "message",
+      "file": "grammar/reported-speech.json",
+      "lessons": [
+        {
+          "id": "rs-statements",
+          "title": "Reported Statements",
+          "title_ru": "Утверждения в косвенной речи",
+          "level": "B1"
+        },
+        {
+          "id": "rs-tense-time",
+          "title": "Tense and Time Changes",
+          "title_ru": "Изменение времён и слов времени",
+          "level": "B1"
+        },
+        {
+          "id": "rs-questions",
+          "title": "Reported Questions",
+          "title_ru": "Вопросы в косвенной речи",
+          "level": "B1"
+        },
+        {
+          "id": "rs-commands",
+          "title": "Reported Commands and Requests",
+          "title_ru": "Просьбы и приказы в косвенной речи",
+          "level": "B1"
+        },
+        {
+          "id": "rs-say-tell",
+          "title": "Say vs Tell",
+          "title_ru": "Say или tell",
+          "level": "B1"
+        },
+        {
+          "id": "rs-reporting-verbs",
+          "title": "Reporting Verbs",
+          "title_ru": "Глаголы передачи речи",
+          "level": "B2"
+        },
+        {
+          "id": "rs-advanced",
+          "title": "Advanced Reporting Patterns",
+          "title_ru": "Сложные модели передачи речи",
+          "level": "B2–C1"
+        }
+      ]
     }
   ]
 }
