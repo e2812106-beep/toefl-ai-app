@@ -286,6 +286,136 @@
       ]
     },
     {
+      "id": "nouns-quantifiers",
+      "title": "Nouns and Quantifiers",
+      "title_ru": "Существительные и количество",
+      "desc": "Plurals, countable and uncountable nouns, some, any, much, many, few, little and more.",
+      "desc_ru": "Множественное число, исчисляемые и неисчисляемые, some, any, much, many, few, little и другие.",
+      "icon": "cards",
+      "file": "grammar/nouns-quantifiers.json",
+      "lessons": [
+        {
+          "id": "nq-plurals",
+          "title": "Singular and Plural Nouns",
+          "title_ru": "Единственное и множественное число",
+          "level": "A1"
+        },
+        {
+          "id": "nq-countable",
+          "title": "Countable and Uncountable Nouns",
+          "title_ru": "Исчисляемые и неисчисляемые существительные",
+          "level": "A1"
+        },
+        {
+          "id": "nq-some-any",
+          "title": "Some and Any",
+          "title_ru": "Some и any",
+          "level": "A1"
+        },
+        {
+          "id": "nq-much-many",
+          "title": "Much, Many and A Lot Of",
+          "title_ru": "Much, many и a lot of",
+          "level": "A1"
+        },
+        {
+          "id": "nq-few-little",
+          "title": "A Few, Few, A Little and Little",
+          "title_ru": "A few, few, a little и little",
+          "level": "A2"
+        },
+        {
+          "id": "nq-too-enough",
+          "title": "Too Much, Too Many and Enough",
+          "title_ru": "Too much, too many и enough",
+          "level": "A2"
+        },
+        {
+          "id": "nq-both-either",
+          "title": "All, Both, Either and Neither",
+          "title_ru": "All, both, either и neither",
+          "level": "B1"
+        },
+        {
+          "id": "nq-each-every",
+          "title": "Each and Every",
+          "title_ru": "Each и every",
+          "level": "B1"
+        },
+        {
+          "id": "nq-another-other",
+          "title": "Another, Other, Others and The Other",
+          "title_ru": "Another, other, others и the other",
+          "level": "B1–B2"
+        },
+        {
+          "id": "nq-advanced",
+          "title": "Advanced Quantifiers",
+          "title_ru": "Сложные выражения количества",
+          "level": "B2–C1"
+        }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "title": "Pronouns and Possessives",
+      "title_ru": "Местоимения и принадлежность",
+      "desc": "I / me, my / mine, this / those, myself, someone, each other and clear reference.",
+      "desc_ru": "I / me, my / mine, this / those, myself, someone, each other и ясность текста.",
+      "icon": "user",
+      "file": "grammar/pronouns.json",
+      "lessons": [
+        {
+          "id": "pr-subject-object",
+          "title": "Subject and Object Pronouns",
+          "title_ru": "Личные местоимения: I и me",
+          "level": "A1"
+        },
+        {
+          "id": "pr-possessive-adj",
+          "title": "Possessive Adjectives",
+          "title_ru": "Притяжательные прилагательные: my, your, his",
+          "level": "A1"
+        },
+        {
+          "id": "pr-possessive-pron",
+          "title": "Possessive Pronouns",
+          "title_ru": "Притяжательные местоимения: mine, yours",
+          "level": "A1"
+        },
+        {
+          "id": "pr-demonstrative",
+          "title": "Demonstrative Pronouns",
+          "title_ru": "Указательные местоимения: this, that",
+          "level": "A1"
+        },
+        {
+          "id": "pr-reflexive",
+          "title": "Reflexive Pronouns",
+          "title_ru": "Возвратные местоимения: myself, yourself",
+          "level": "A2"
+        },
+        {
+          "id": "pr-indefinite",
+          "title": "Indefinite Pronouns",
+          "title_ru": "Неопределённые местоимения: someone, nothing",
+          "level": "A2"
+        },
+        {
+          "id": "pr-reciprocal",
+          "title": "Reciprocal Pronouns",
+          "title_ru": "Взаимные местоимения: each other",
+          "level": "B1"
+        },
+        {
+          "id": "pr-reference",
+          "title": "Pronoun Reference and Clarity",
+          "title_ru": "Ясность местоимений в тексте",
+          "level": "B2"
+        }
+      ]
+    },
+    {
       "id": "word-order",
       "title": "Word Order",
       "title_ru": "Порядок слов",

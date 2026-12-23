@@ -1,0 +1,5903 @@
+{
+ "version": 1,
+ "id": "nouns-quantifiers",
+ "title": "Nouns and Quantifiers",
+ "title_ru": "Существительные и количество",
+ "desc": "Learn how English nouns work and how to say how much and how many: from cats and children to the majority of people.",
+ "desc_ru": "Как устроены английские существительные и как говорить о количестве: от cats и children до the majority of people.",
+ "icon": "cards",
+ "blocks": [
+  {
+   "id": "block-1",
+   "title": "How Nouns Work",
+   "title_ru": "Как устроены существительные",
+   "desc": "Plural forms, and things we can and can't count.",
+   "desc_ru": "Множественное число и то, что можно и нельзя посчитать.",
+   "lessons": [
+    "nq-plurals",
+    "nq-countable"
+   ],
+   "assess": "nouns-quantifiers-test-1"
+  },
+  {
+   "id": "block-2",
+   "title": "Some, Any, Much, Many",
+   "title_ru": "Some, any, much, many",
+   "desc": "Everyday words for quantity.",
+   "desc_ru": "Повседневные слова для количества.",
+   "lessons": [
+    "nq-some-any",
+    "nq-much-many",
+    "nq-few-little"
+   ],
+   "assess": "nouns-quantifiers-midterm"
+  },
+  {
+   "id": "block-3",
+   "title": "Too Much, Both, Every",
+   "title_ru": "Too much, both, every",
+   "desc": "Quantities that are too big or just right, and words for two or for every member of a group.",
+   "desc_ru": "Слишком много или в самый раз, а также слова для двух предметов и для каждого члена группы.",
+   "lessons": [
+    "nq-too-enough",
+    "nq-both-either",
+    "nq-each-every"
+   ],
+   "assess": "nouns-quantifiers-test-2"
+  },
+  {
+   "id": "block-4",
+   "title": "Others and Advanced Quantity",
+   "title_ru": "Others и сложные выражения количества",
+   "desc": "Another, other, the others, and precise words for formal English.",
+   "desc_ru": "Another, other, the others и точные слова для формального английского.",
+   "lessons": [
+    "nq-another-other",
+    "nq-advanced"
+   ],
+   "assess": "nouns-quantifiers-final"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "nq-plurals",
+   "title": "Singular and Plural Nouns",
+   "title_ru": "Единственное и множественное число",
+   "desc": "Regular and irregular plurals, spelling rules and common exceptions.",
+   "desc_ru": "Правильные и неправильные формы множественного числа, правописание и частые исключения.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "One or more than one",
+     "h_ru": "Один или больше",
+     "b": [
+      {
+       "t": "p",
+       "x": "A *singular* noun is one thing: *a cat*. A *plural* noun is two or more: *two cats*. Usually we just add *-s*.",
+       "x_ru": "Существительное в *единственном* числе — один предмет: *a cat*. Во *множественном* — два и больше: *two cats*. Обычно просто добавляем *-s*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I have one *brother* and two *sisters*.",
+        "These *books* are new."
+       ],
+       "tr": [
+        "У меня один брат и две сестры.",
+        "Эти книги новые."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Spelling rules",
+     "h_ru": "Правила написания",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Ending",
+        "Rule",
+        "Examples"
+       ],
+       "head_ru": [
+        "Окончание",
+        "Правило",
+        "Примеры"
+       ],
+       "x": [
+        [
+         "most nouns",
+         "+ *-s*",
+         "*car → cars, day → days*"
+        ],
+        [
+         "*-s, -ss, -sh, -ch, -x*",
+         "+ *-es*",
+         "*bus → buses, watch → watches, box → boxes*"
+        ],
+        [
+         "consonant + *y*",
+         "*-y → -ies*",
+         "*city → cities, baby → babies*"
+        ],
+        [
+         "some words in *-f / -fe*",
+         "*→ -ves*",
+         "*knife → knives, life → lives, leaf → leaves*"
+        ],
+        [
+         "some words in *-o*",
+         "+ *-es*",
+         "*potato → potatoes, tomato → tomatoes, hero → heroes*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "большинство слов",
+         "+ *-s*",
+         "*car → cars, day → days*"
+        ],
+        [
+         "*-s, -ss, -sh, -ch, -x*",
+         "+ *-es*",
+         "*bus → buses, watch → watches, box → boxes*"
+        ],
+        [
+         "согласная + *y*",
+         "*-y → -ies*",
+         "*city → cities, baby → babies*"
+        ],
+        [
+         "некоторые слова на *-f / -fe*",
+         "*→ -ves*",
+         "*knife → knives, life → lives, leaf → leaves*"
+        ],
+        [
+         "некоторые слова на *-o*",
+         "+ *-es*",
+         "*potato → potatoes, tomato → tomatoes, hero → heroes*"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Vowel + *y* takes only *-s*: *boy → boys, key → keys*. And many words in *-o* do too: *photo → photos, piano → pianos*.",
+       "x_ru": "После гласной + *y* ставим просто *-s*: *boy → boys, key → keys*. Многие слова на *-o* тоже: *photo → photos, piano → pianos*."
+      }
+     ]
+    },
+    {
+     "h": "Irregular plurals",
+     "h_ru": "Неправильные формы",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some very common words change in their own way. Learn them as pairs.",
+       "x_ru": "Некоторые очень частые слова меняются по-своему. Учите их парами."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "man → men",
+        "woman → women",
+        "child → children",
+        "person → people",
+        "foot → feet",
+        "tooth → teeth",
+        "mouse → mice"
+       ],
+       "tr": [
+        "мужчина",
+        "женщина",
+        "ребёнок",
+        "человек",
+        "ступня",
+        "зуб",
+        "мышь"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "A few words don't change at all: *one sheep, two sheep; one fish, two fish; one series, two series*.",
+       "x_ru": "Несколько слов совсем не меняются: *one sheep, two sheep; one fish, two fish; one series, two series*."
+      }
+     ]
+    },
+    {
+     "h": "Always plural",
+     "h_ru": "Всегда во множественном числе",
+     "b": [
+      {
+       "t": "p",
+       "x": "Things with two equal parts are always plural: *trousers, jeans, glasses, scissors*. They take *are*, not *is*. To count them, use *a pair of*.",
+       "x_ru": "Предметы из двух одинаковых частей всегда во множественном числе: *trousers, jeans, glasses, scissors*. С ними нужно *are*, а не *is*. Чтобы посчитать, используйте *a pair of*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "My jeans *are* dirty.",
+        "I need *a pair of* scissors."
+       ],
+       "tr": [
+        "Мои джинсы грязные.",
+        "Мне нужны ножницы."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*People* and *police* have no *-s*, but the verb is plural: *People are kind. The police are here.*",
+       "x_ru": "*People* и *police* — без *-s*, но глагол во множественном числе: *People are kind. The police are here.*"
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some words are plural in Russian but singular in English: «деньги» = *money is*, «новости» = *the news is*, «волосы» = *her hair is*, «часы» (one) = *a watch*.",
+       "x_ru": "Некоторые слова в русском множественные, а в английском — в единственном числе: «деньги» = *money is*, «новости» = *the news is*, «волосы» = *her hair is*, «часы» (одни) = *a watch*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "There are three childs in the room.",
+         "There are three children in the room.",
+         "Irregular: *child → children*.",
+         "Неправильная форма: *child → children*."
+        ],
+        [
+         "I know many peoples here.",
+         "I know many people here.",
+         "*People* is already plural.",
+         "*People* уже множественное число."
+        ],
+        [
+         "Your glasses is on the table.",
+         "Your glasses are on the table.",
+         "*Glasses* is always plural.",
+         "*Glasses* всегда во множественном числе."
+        ],
+        [
+         "She visited five citys.",
+         "She visited five cities.",
+         "Consonant + *y* → *-ies*.",
+         "Согласная + *y* → *-ies*."
+        ],
+        [
+         "The news are bad.",
+         "The news is bad.",
+         "*News* is singular.",
+         "*News* — единственное число."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Usually *-s*; *-es* after *s, sh, ch, x*; *city → cities*.",
+        "Irregular: *men, women, children, people, feet, teeth*.",
+        "*Trousers, glasses, scissors* + *are*.",
+        "*News, money, hair* + *is*."
+       ],
+       "x_ru": [
+        "Обычно *-s*; *-es* после *s, sh, ch, x*; *city → cities*.",
+        "Неправильные: *men, women, children, people, feet, teeth*.",
+        "*Trousers, glasses, scissors* + *are*.",
+        "*News, money, hair* + *is*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-plurals-p1",
+     "title": "Practice 1: Plural forms",
+     "title_ru": "Практика 1: Формы множественного числа",
+     "intro_ru": "Пропуски, выбор ответа и текст с пропусками.",
+     "intro": "Gap-fill, multiple choice and text completion.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "We need two ___ (box) for the toys.",
+       "answers": [
+        "boxes"
+       ],
+       "explain": "*-x* → *-es*.",
+       "explain_ru": "*-x* → *-es*."
+      },
+      {
+       "t": "typed",
+       "q": "All the ___ (woman) in my family are tall.",
+       "answers": [
+        "women"
+       ],
+       "explain": "*woman → women*.",
+       "explain_ru": "*woman → women*."
+      },
+      {
+       "t": "typed",
+       "q": "Brush your ___ (tooth) before bed.",
+       "answers": [
+        "teeth"
+       ],
+       "explain": "*tooth → teeth*.",
+       "explain_ru": "*tooth → teeth*."
+      },
+      {
+       "t": "typed",
+       "q": "The ___ (baby) are sleeping.",
+       "answers": [
+        "babies"
+       ],
+       "explain": "Consonant + *y* → *-ies*.",
+       "explain_ru": "Согласная + *y* → *-ies*."
+      },
+      {
+       "t": "choice",
+       "q": "Be careful, those ___ are very sharp.",
+       "options": [
+        "knife",
+        "knifes",
+        "knives",
+        "knive"
+       ],
+       "answer": 2,
+       "explain": "*knife → knives*.",
+       "explain_ru": "*knife → knives*."
+      },
+      {
+       "t": "choice",
+       "q": "How many ___ are there on the farm?",
+       "options": [
+        "sheepes",
+        "sheep",
+        "sheeps",
+        "a sheep"
+       ],
+       "answer": 1,
+       "explain": "*Sheep* doesn't change.",
+       "explain_ru": "*Sheep* не меняется."
+      },
+      {
+       "t": "choice",
+       "q": "Where ___ my trousers?",
+       "options": [
+        "am",
+        "be",
+        "are",
+        "is"
+       ],
+       "answer": 2,
+       "explain": "*Trousers* is always plural.",
+       "explain_ru": "*Trousers* всегда во множественном числе."
+      },
+      {
+       "t": "gaps",
+       "q": "Write the plurals.\none key – two ___ ; one potato – two ___ ; one person – two ___ ; one leaf – two ___",
+       "a": [
+        "keys",
+        "potatoes",
+        "people",
+        "leaves"
+       ],
+       "explain": "Vowel + *y* → *-s*; *potatoes*; *people*; *leaves*.",
+       "explain_ru": "Гласная + *y* → *-s*; *potatoes*; *people*; *leaves*."
+      }
+     ]
+    },
+    {
+     "id": "nq-plurals-p2",
+     "title": "Practice 2: Errors, sentences and translation",
+     "title_ru": "Практика 2: Ошибки, предложения и перевод",
+     "intro_ru": "Исправление ошибок, трансформация предложений, перевод и письменное задание.",
+     "intro": "Error correction, sentence transformation, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: My foots are cold.",
+       "answers": [
+        "My feet are cold."
+       ],
+       "explain": "*foot → feet*.",
+       "explain_ru": "*foot → feet*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The people is waiting outside.",
+       "answers": [
+        "The people are waiting outside.",
+        "People are waiting outside."
+       ],
+       "explain": "*People* + *are*.",
+       "explain_ru": "*People* + *are*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I bought two new watchs.",
+       "answers": [
+        "I bought two new watches."
+       ],
+       "explain": "*-ch* → *-es*.",
+       "explain_ru": "*-ch* → *-es*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it plural: The child is hungry.",
+       "answers": [
+        "The children are hungry.",
+        "Children are hungry."
+       ],
+       "explain": "*children* + *are*.",
+       "explain_ru": "*children* + *are*."
+      },
+      {
+       "t": "typed",
+       "q": "Make it plural: This man is a doctor.",
+       "answers": [
+        "These men are doctors."
+       ],
+       "explain": "*these men*, *are*, *doctors* without *a*.",
+       "explain_ru": "*these men*, *are*, *doctors* без *a*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Эти люди — мои друзья.»",
+       "answers": [
+        "These people are my friends."
+       ],
+       "ai": true,
+       "explain": "*people* + *are*.",
+       "explain_ru": "*people* + *are*."
+      },
+      {
+       "t": "write",
+       "q": "Write four sentences. Use one of these plural words in each sentence.",
+       "pic": [
+        [
+         "👨",
+         "men"
+        ],
+        [
+         "🧒",
+         "children"
+        ],
+        [
+         "🐟",
+         "fish"
+        ],
+        [
+         "👓",
+         "glasses"
+        ]
+       ],
+       "model": "The two men are talking in the street. The children are playing with a ball. There are three fish in the bowl. My glasses are on my desk.",
+       "explain": "Check: plural nouns take *are*.",
+       "explain_ru": "Проверьте: с множественным числом нужно *are*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "There were a lot of ___ at the concert.",
+      "options": [
+       "person",
+       "people",
+       "persones",
+       "peoples"
+      ],
+      "answer": 1,
+      "explain": "*person → people*.",
+      "explain_ru": "*person → people*."
+     },
+     {
+      "t": "choice",
+      "q": "Two ___ stopped at the traffic light.",
+      "options": [
+       "bus",
+       "busies",
+       "buses",
+       "buss"
+      ],
+      "answer": 2,
+      "explain": "*-s* → *-es*.",
+      "explain_ru": "*-s* → *-es*."
+     },
+     {
+      "t": "choice",
+      "q": "I'm afraid of ___ .",
+      "options": [
+       "mices",
+       "mouse",
+       "mice",
+       "mouses"
+      ],
+      "answer": 2,
+      "explain": "*mouse → mice*.",
+      "explain_ru": "*mouse → mice*."
+     },
+     {
+      "t": "choice",
+      "q": "The scissors ___ in the kitchen.",
+      "options": [
+       "is",
+       "has",
+       "are",
+       "be"
+      ],
+      "answer": 2,
+      "explain": "Always plural.",
+      "explain_ru": "Всегда во множественном числе."
+     },
+     {
+      "t": "choice",
+      "q": "Her hair ___ very long.",
+      "options": [
+       "have",
+       "is",
+       "were",
+       "are"
+      ],
+      "answer": 1,
+      "explain": "*Hair* is singular in English.",
+      "explain_ru": "*Hair* в английском — единственное число."
+     },
+     {
+      "t": "typed",
+      "q": "These ___ (story) are for children.",
+      "answers": [
+       "stories"
+      ],
+      "explain": "Consonant + *y* → *-ies*.",
+      "explain_ru": "Согласная + *y* → *-ies*."
+     },
+     {
+      "t": "typed",
+      "q": "We took hundreds of ___ (photo).",
+      "answers": [
+       "photos"
+      ],
+      "explain": "*photo → photos*.",
+      "explain_ru": "*photo → photos*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Those mans are my uncles.",
+      "answers": [
+       "Those men are my uncles."
+      ],
+      "explain": "*man → men*.",
+      "explain_ru": "*man → men*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-countable",
+   "title": "Countable and Uncountable Nouns",
+   "title_ru": "Исчисляемые и неисчисляемые существительные",
+   "desc": "Things we count, things we don't, and how this changes articles and verbs.",
+   "desc_ru": "Что можно посчитать, что нельзя и как это влияет на артикли и глаголы.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "Can you count it?",
+     "h_ru": "Можно ли это посчитать?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Countable nouns* are separate things: *one apple, two apples*. *Uncountable nouns* are things we see as a whole, without separate pieces: *water, rice, money, music*.",
+       "x_ru": "*Исчисляемые существительные* — отдельные предметы: *one apple, two apples*. *Неисчисляемые* — то, что мы видим как целое, без отдельных частей: *water, rice, money, music*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Countable",
+        "Uncountable"
+       ],
+       "head_ru": [
+        "",
+        "Исчисляемые",
+        "Неисчисляемые"
+       ],
+       "x": [
+        [
+         "Singular",
+         "*a* chair",
+         "water (no *a*)"
+        ],
+        [
+         "Plural",
+         "chair*s*",
+         "no plural"
+        ],
+        [
+         "Verb",
+         "The chair *is* / The chairs *are*",
+         "The water *is*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Единственное число",
+         "*a* chair",
+         "water (без *a*)"
+        ],
+        [
+         "Множественное число",
+         "chair*s*",
+         "нет"
+        ],
+        [
+         "Глагол",
+         "The chair *is* / The chairs *are*",
+         "The water *is*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Typical uncountable nouns",
+     "h_ru": "Типичные неисчисляемые",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "Food and drink: *bread, rice, cheese, meat, milk, coffee, sugar*",
+        "Materials: *wood, glass, paper, gold*",
+        "Ideas: *time, love, help, work, fun*",
+        "Groups of things: *money, furniture, luggage, homework*"
+       ],
+       "x_ru": [
+        "Еда и напитки: *bread, rice, cheese, meat, milk, coffee, sugar*",
+        "Материалы: *wood, glass, paper, gold*",
+        "Абстрактные понятия: *time, love, help, work, fun*",
+        "Собирательные: *money, furniture, luggage, homework*"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Words that surprise Russian speakers",
+     "h_ru": "Слова, которые удивляют русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "These words can be counted or are plural in Russian, but in English they are uncountable: no *a*, no *-s*, always *is*.",
+       "x_ru": "Эти слова в русском можно посчитать или поставить во множественное число, а в английском они неисчисляемые: без *a*, без *-s*, всегда *is*."
+      },
+      {
+       "t": "chips",
+       "x": [
+        "advice",
+        "information",
+        "news",
+        "money",
+        "furniture",
+        "luggage",
+        "homework",
+        "knowledge",
+        "bread"
+       ],
+       "tr": [
+        "совет, советы",
+        "информация",
+        "новости",
+        "деньги",
+        "мебель",
+        "багаж",
+        "домашнее задание",
+        "знания",
+        "хлеб"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "This *information is* useful.",
+        "Her *advice was* very good."
+       ],
+       "tr": [
+        "Эта информация полезная.",
+        "Её советы были очень хорошими."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to count the uncountable",
+     "h_ru": "Как посчитать неисчисляемое",
+     "b": [
+      {
+       "t": "p",
+       "x": "Use *a … of*: a container, a piece or a measure. Then you can make it plural.",
+       "x_ru": "Используйте *a … of*: ёмкость, кусок или меру. Её уже можно поставить во множественное число."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Phrase",
+        "Meaning"
+       ],
+       "head_ru": [
+        "Выражение",
+        "Значение"
+       ],
+       "x": [
+        [
+         "*a glass of* water, *two cups of* tea",
+         "containers"
+        ],
+        [
+         "*a piece of* advice / news / furniture",
+         "one item"
+        ],
+        [
+         "*a loaf of* bread, *a slice of* cheese",
+         "parts"
+        ],
+        [
+         "*a kilo of* rice, *a litre of* milk",
+         "measures"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*a glass of* water, *two cups of* tea",
+         "ёмкости"
+        ],
+        [
+         "*a piece of* advice / news / furniture",
+         "один совет / новость / предмет"
+        ],
+        [
+         "*a loaf of* bread, *a slice of* cheese",
+         "части"
+        ],
+        [
+         "*a kilo of* rice, *a litre of* milk",
+         "меры"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Two meanings",
+     "h_ru": "Два значения",
+     "b": [
+      {
+       "t": "p",
+       "x": "Some words are both, with different meanings: *coffee* (a drink) – *two coffees* (two cups in a café); *glass* (material) – *a glass* (for drinking); *paper* (material) – *a paper* (newspaper); *time* – *three times*.",
+       "x_ru": "Некоторые слова бывают и такими, и такими, с разным значением: *coffee* (напиток) – *two coffees* (две чашки в кафе); *glass* (стекло) – *a glass* (стакан); *paper* (бумага) – *a paper* (газета); *time* (время) – *three times* (три раза)."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Can you give me an advice?",
+         "Can you give me some advice?",
+         "*Advice* is uncountable.",
+         "*Advice* — неисчисляемое."
+        ],
+        [
+         "The money are on the table.",
+         "The money is on the table.",
+         "*Money* + *is*.",
+         "*Money* + *is*."
+        ],
+        [
+         "I have a lot of homeworks.",
+         "I have a lot of homework.",
+         "No plural.",
+         "Нет множественного числа."
+        ],
+        [
+         "We bought a new furniture.",
+         "We bought some new furniture.",
+         "No *a*. Or: *a piece of furniture*.",
+         "Без *a*. Или: *a piece of furniture*."
+        ],
+        [
+         "I'd like two breads.",
+         "I'd like two loaves of bread.",
+         "Count the loaves.",
+         "Считаем буханки: *loaves*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Countable: *a / an*, plural with *-s*.",
+        "Uncountable: no *a*, no *-s*, verb *is*.",
+        "*Advice, information, news, money, furniture* are uncountable.",
+        "Count with *a glass of, a piece of, a kilo of*."
+       ],
+       "x_ru": [
+        "Исчисляемые: *a / an*, множественное число с *-s*.",
+        "Неисчисляемые: без *a*, без *-s*, глагол *is*.",
+        "*Advice, information, news, money, furniture* — неисчисляемые.",
+        "Считаем с помощью *a glass of, a piece of, a kilo of*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-countable-p1",
+     "title": "Practice 1: Countable or uncountable?",
+     "title_ru": "Практика 1: Исчисляемое или нет?",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Which word is uncountable?",
+       "options": [
+        "sandwich",
+        "egg",
+        "carrot",
+        "rice"
+       ],
+       "answer": 3,
+       "explain": "We don't say *one rice, two rices*.",
+       "explain_ru": "Мы не говорим *one rice, two rices*."
+      },
+      {
+       "t": "choice",
+       "q": "Which word is countable?",
+       "options": [
+        "bread",
+        "furniture",
+        "luggage",
+        "suitcase"
+       ],
+       "answer": 3,
+       "explain": "*One suitcase, two suitcases*.",
+       "explain_ru": "*One suitcase, two suitcases*."
+      },
+      {
+       "t": "choice",
+       "q": "The information on this website ___ correct.",
+       "options": [
+        "weren't",
+        "don't",
+        "aren't",
+        "isn't"
+       ],
+       "answer": 3,
+       "explain": "Uncountable → *is / isn't*.",
+       "explain_ru": "Неисчисляемое → *is / isn't*."
+      },
+      {
+       "t": "choice",
+       "q": "She gave me a ___ of good advice.",
+       "options": [
+        "loaf",
+        "piece",
+        "pair",
+        "cup"
+       ],
+       "answer": 1,
+       "explain": "*a piece of advice*.",
+       "explain_ru": "*a piece of advice*."
+      },
+      {
+       "t": "typed",
+       "q": "There ___ (be) milk in the fridge, so we can make pancakes now.",
+       "answers": [
+        "is"
+       ],
+       "explain": "*Milk* → *is*.",
+       "explain_ru": "*Milk* → *is*."
+      },
+      {
+       "t": "typed",
+       "q": "How much money ___ (be) in your bag now?",
+       "answers": [
+        "is"
+       ],
+       "explain": "*Money* → *is*.",
+       "explain_ru": "*Money* → *is*."
+      },
+      {
+       "t": "gaps",
+       "q": "Choose from: glass, loaf, slice, kilo.\nI bought a ___ of bread and a ___ of potatoes. Then I had a ___ of juice and a ___ of cake in a café.",
+       "a": [
+        "loaf",
+        "kilo",
+        "glass",
+        "slice"
+       ],
+       "explain": "Containers, parts and measures.",
+       "explain_ru": "Ёмкости, части и меры."
+      }
+     ]
+    },
+    {
+     "id": "nq-countable-p2",
+     "title": "Practice 2: Errors, dialogue and translation",
+     "title_ru": "Практика 2: Ошибки, диалог и перевод",
+     "intro_ru": "Исправление ошибок, диалог, выбор ответа, перевод и письменное задание.",
+     "intro": "Error correction, dialogue completion, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The news were surprising.",
+       "answers": [
+        "The news was surprising.",
+        "The news is surprising."
+       ],
+       "explain": "*News* is singular.",
+       "explain_ru": "*News* — единственное число."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Do you have any informations about the hotel?",
+       "answers": [
+        "Do you have any information about the hotel?",
+        "Do you have information about the hotel?"
+       ],
+       "explain": "No *-s*.",
+       "explain_ru": "Без *-s*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We need a new luggage.",
+       "answers": [
+        "We need new luggage.",
+        "We need some new luggage.",
+        "We need a new piece of luggage.",
+        "We need a new suitcase."
+       ],
+       "explain": "No *a* with *luggage*.",
+       "explain_ru": "С *luggage* нет *a*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Write is, are, a or – (a dash) if nothing is needed.\nA: What's for dinner?\nB: There ___ chicken and there ___ some tomatoes.\nA: Great, I'll make ___ salad. Do we have ___ bread?\nB: Yes, in the box.",
+       "a": [
+        "is",
+        "are",
+        "a",
+        [
+         "–",
+         "-",
+         "—",
+         "no article",
+         "nothing"
+        ]
+       ],
+       "dlg": true,
+       "explain": "*Chicken* and *bread* as food are uncountable.",
+       "explain_ru": "*Chicken* и *bread* как еда — неисчисляемые."
+      },
+      {
+       "t": "choice",
+       "q": "\"Two coffees, please.\" What does the speaker want?",
+       "options": [
+        "two kinds of coffee beans",
+        "two coffee shops",
+        "two cups of coffee",
+        "two kilos of coffee"
+       ],
+       "answer": 2,
+       "explain": "In a café *a coffee* = a cup of coffee.",
+       "explain_ru": "В кафе *a coffee* = чашка кофе."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Мне нужен твой совет.»",
+       "answers": [
+        "I need your advice.",
+        "I need some advice from you."
+       ],
+       "ai": true,
+       "explain": "*advice*, no *-s*.",
+       "explain_ru": "*advice*, без *-s*."
+      },
+      {
+       "t": "write",
+       "q": "What is in your fridge or kitchen? Write four sentences with \"There is…\" and \"There are…\".",
+       "model": "There is some cheese in my fridge. There are six eggs. There is a bottle of milk. There are three apples on the table, but there isn't any bread.",
+       "explain": "*There is* + uncountable or one thing; *there are* + plural.",
+       "explain_ru": "*There is* + неисчисляемое или один предмет; *there are* + множественное число."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I have ___ to do tonight.",
+      "options": [
+       "a lot of homework",
+       "a homework",
+       "many homework",
+       "a lot of homeworks"
+      ],
+      "answer": 0,
+      "explain": "*Homework* has no plural.",
+      "explain_ru": "У *homework* нет множественного числа."
+     },
+     {
+      "t": "choice",
+      "q": "All our furniture ___ old.",
+      "options": [
+       "are",
+       "is",
+       "were",
+       "have"
+      ],
+      "answer": 1,
+      "explain": "*Furniture* → *is*.",
+      "explain_ru": "*Furniture* → *is*."
+     },
+     {
+      "t": "choice",
+      "q": "Would you like ___ of tea?",
+      "options": [
+       "a loaf",
+       "a slice",
+       "a pair",
+       "a cup"
+      ],
+      "answer": 3,
+      "explain": "*a cup of tea*.",
+      "explain_ru": "*a cup of tea*."
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is correct?",
+      "options": [
+       "This bread smells good.",
+       "This bread smell good.",
+       "These breads smells good.",
+       "A bread smells good."
+      ],
+      "answer": 0,
+      "explain": "Uncountable: *this*, *smells*.",
+      "explain_ru": "Неисчисляемое: *this*, *smells*."
+     },
+     {
+      "t": "choice",
+      "q": "I've seen this film three ___ .",
+      "options": [
+       "the time",
+       "times",
+       "time",
+       "a time"
+      ],
+      "answer": 1,
+      "explain": "*three times* = countable meaning.",
+      "explain_ru": "*three times* = «три раза», исчисляемое."
+     },
+     {
+      "t": "typed",
+      "q": "Your money ___ (be) on the desk, take it.",
+      "answers": [
+       "is"
+      ],
+      "explain": "*Money* → *is*.",
+      "explain_ru": "*Money* → *is*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He gave me two advices.",
+      "answers": [
+       "He gave me two pieces of advice."
+      ],
+      "explain": "Count the *pieces*.",
+      "explain_ru": "Считаем *pieces*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Her knowledges of maths are excellent.",
+      "answers": [
+       "Her knowledge of maths is excellent.",
+       "Her knowledge of math is excellent."
+      ],
+      "explain": "No plural, verb *is*.",
+      "explain_ru": "Нет множественного числа, глагол *is*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-some-any",
+   "title": "Some and Any",
+   "title_ru": "Some и any",
+   "desc": "Positive sentences, negatives, questions, offers and requests.",
+   "desc_ru": "Утверждения, отрицания, вопросы, предложения и просьбы.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "An unknown quantity",
+     "h_ru": "Неизвестное количество",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Some* and *any* mean «a certain quantity»; we don't say how much. We use both with *plural nouns* (*some eggs*) and *uncountable nouns* (*some milk*).",
+       "x_ru": "*Some* и *any* обозначают «некоторое количество»; точно мы его не называем. Оба слова ставим с *множественным числом* (*some eggs*) и с *неисчисляемыми* (*some milk*)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Word",
+        "Example"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Слово",
+        "Пример"
+       ],
+       "x": [
+        [
+         "Positive (+)",
+         "*some*",
+         "We have *some* apples."
+        ],
+        [
+         "Negative (–)",
+         "*any*",
+         "We don't have *any* apples."
+        ],
+        [
+         "Question (?)",
+         "*any*",
+         "Do you have *any* apples?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение (+)",
+         "*some*",
+         "We have *some* apples."
+        ],
+        [
+         "Отрицание (–)",
+         "*any*",
+         "We don't have *any* apples."
+        ],
+        [
+         "Вопрос (?)",
+         "*any*",
+         "Do you have *any* apples?"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "With one countable thing use *a / an*, not *some*: *I have an apple*.",
+       "x_ru": "С одним исчисляемым предметом нужен *a / an*, а не *some*: *I have an apple*."
+      }
+     ]
+    },
+    {
+     "h": "Some in questions",
+     "h_ru": "Some в вопросах",
+     "b": [
+      {
+       "t": "p",
+       "x": "Use *some* in a question when you *offer* or *ask for* something. You expect the answer «yes».",
+       "x_ru": "В вопросе ставим *some*, когда *предлагаем* что-то или *просим*. Мы ждём ответа «да»."
+      },
+      {
+       "t": "eg",
+       "label": "Offers",
+       "label_ru": "Предложения",
+       "x": [
+        "Would you like *some* tea?",
+        "Do you want *some* help?"
+       ],
+       "tr": [
+        "Хочешь чаю?",
+        "Тебе помочь?"
+       ]
+      },
+      {
+       "t": "eg",
+       "label": "Requests",
+       "label_ru": "Просьбы",
+       "x": [
+        "Can I have *some* water, please?",
+        "Could you lend me *some* money?"
+       ],
+       "tr": [
+        "Можно мне воды, пожалуйста?",
+        "Не одолжишь мне денег?"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Any in positive sentences",
+     "h_ru": "Any в утверждениях",
+     "b": [
+      {
+       "t": "p",
+       "x": "In a positive sentence *any* means *it doesn't matter which*: «любой».",
+       "x_ru": "В утвердительном предложении *any* значит «любой», *неважно какой*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "You can take *any* bus. They all go to the centre.",
+        "Call me at *any* time."
+       ],
+       "tr": [
+        "Можно сесть на любой автобус. Они все идут в центр.",
+        "Звони мне в любое время."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "We also use *any* after words with a negative meaning, such as *never, without, hardly*: *She left without any money.*",
+       "x_ru": "*Any* ставим и после слов с отрицательным смыслом: *never, without, hardly*: *She left without any money.*"
+      }
+     ]
+    },
+    {
+     "h": "Not any = no",
+     "h_ru": "Not any = no",
+     "b": [
+      {
+       "t": "p",
+       "x": "*I don't have any time* = *I have no time*. Use only *one* negative: not *I don't have no time*.",
+       "x_ru": "*I don't have any time* = *I have no time*. Отрицание должно быть *одно*: не *I don't have no time*."
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "In Russian there is often no word here: «У меня есть вопросы», «Хочешь чаю?». In English *some / any* sounds natural: *I have some questions. Would you like some tea?*",
+       "x_ru": "В русском здесь часто нет отдельного слова: «У меня есть вопросы», «Хочешь чаю?». В английском естественно звучит *some / any*: *I have some questions. Would you like some tea?*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I don't have some money.",
+         "I don't have any money.",
+         "Negative → *any*.",
+         "Отрицание → *any*."
+        ],
+        [
+         "There are any cookies on the plate. Take one.",
+         "There are some cookies on the plate. Take one.",
+         "Positive → *some*.",
+         "Утверждение → *some*."
+        ],
+        [
+         "I don't know nobody and I don't have no friends here.",
+         "I don't know anybody and I don't have any friends here.",
+         "Only one negative.",
+         "Только одно отрицание."
+        ],
+        [
+         "Would you like any coffee?",
+         "Would you like some coffee?",
+         "An offer → *some*.",
+         "Предложение → *some*."
+        ],
+        [
+         "I need some pen.",
+         "I need a pen.",
+         "One thing → *a*.",
+         "Один предмет → *a*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "(+) *some*, (–) *any*, (?) *any*.",
+        "Offers and requests: *some*.",
+        "*any* in a positive sentence = it doesn't matter which.",
+        "*not any* = *no*; only one negative."
+       ],
+       "x_ru": [
+        "(+) *some*, (–) *any*, (?) *any*.",
+        "Предложения и просьбы: *some*.",
+        "*any* в утверждении = любой.",
+        "*not any* = *no*; только одно отрицание."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-some-any-p1",
+     "title": "Practice 1: Some or any?",
+     "title_ru": "Практика 1: Some или any?",
+     "intro_ru": "Пропуски, выбор ответа и текст с пропусками.",
+     "intro": "Gap-fill, multiple choice and text completion.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "There aren't ___ chairs in this room. (some / any)",
+       "answers": [
+        "any"
+       ],
+       "explain": "Negative → *any*.",
+       "explain_ru": "Отрицание → *any*."
+      },
+      {
+       "t": "typed",
+       "q": "I bought ___ flowers for my mum. (some / any)",
+       "answers": [
+        "some"
+       ],
+       "explain": "Positive → *some*.",
+       "explain_ru": "Утверждение → *some*."
+      },
+      {
+       "t": "typed",
+       "q": "Are there ___ good cafés near here? (some / any)",
+       "answers": [
+        "any"
+       ],
+       "explain": "Question → *any*.",
+       "explain_ru": "Вопрос → *any*."
+      },
+      {
+       "t": "choice",
+       "q": "Would you like ___ more cake?",
+       "options": [
+        "a",
+        "some",
+        "any",
+        "an"
+       ],
+       "answer": 1,
+       "explain": "An offer → *some*.",
+       "explain_ru": "Предложение → *some*."
+      },
+      {
+       "t": "choice",
+       "q": "We went out without ___ umbrellas.",
+       "options": [
+        "no",
+        "any",
+        "some",
+        "a"
+       ],
+       "answer": 1,
+       "explain": "*without any*.",
+       "explain_ru": "*without any*."
+      },
+      {
+       "t": "choice",
+       "q": "You can choose ___ colour you like. They all cost the same.",
+       "options": [
+        "an",
+        "some",
+        "no",
+        "any"
+       ],
+       "answer": 3,
+       "explain": "It doesn't matter which.",
+       "explain_ru": "Любой, неважно какой."
+      },
+      {
+       "t": "choice",
+       "q": "There's ___ sugar left. We have to buy more.",
+       "options": [
+        "any",
+        "some",
+        "no",
+        "not"
+       ],
+       "answer": 2,
+       "explain": "*There's no…* = *There isn't any…*",
+       "explain_ru": "*There's no…* = *There isn't any…*"
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with some or any.\nI want to make soup. I have ___ carrots and ___ rice, but I don't have ___ onions. Are there ___ shops open now?",
+       "a": [
+        "some",
+        "some",
+        "any",
+        "any"
+       ],
+       "explain": "(+) *some*, (–) and (?) *any*.",
+       "explain_ru": "(+) *some*, (–) и (?) *any*."
+      }
+     ]
+    },
+    {
+     "id": "nq-some-any-p2",
+     "title": "Practice 2: Real conversations",
+     "title_ru": "Практика 2: Живые разговоры",
+     "intro_ru": "Диалог, исправление ошибок, трансформация предложений, перевод и письменное задание.",
+     "intro": "Dialogue completion, error correction, sentence transformation, translation and writing.",
+     "items": [
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue with some or any.\nWaiter: Would you like ___ dessert?\nLily: Yes, please. Do you have ___ ice cream?\nWaiter: I'm sorry, we don't have ___ ice cream today. But we have ___ very good apple pie.\nLily: Great! And can I have ___ tea, please?",
+       "a": [
+        "some",
+        "any",
+        "any",
+        "some",
+        "some"
+       ],
+       "dlg": true,
+       "explain": "Offer and request → *some*.",
+       "explain_ru": "Предложение и просьба → *some*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I haven't got some brothers or sisters.",
+       "answers": [
+        "I haven't got any brothers or sisters."
+       ],
+       "explain": "Negative → *any*.",
+       "explain_ru": "Отрицание → *any*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: We don't have no homework today.",
+       "answers": [
+        "We don't have any homework today.",
+        "We have no homework today."
+       ],
+       "explain": "Only one negative.",
+       "explain_ru": "Только одно отрицание."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"any\": There is no butter in the fridge.",
+       "answers": [
+        "There isn't any butter in the fridge.",
+        "There is not any butter in the fridge.",
+        "There's not any butter in the fridge."
+       ],
+       "explain": "*no* = *not any*.",
+       "explain_ru": "*no* = *not any*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Можно мне молока, пожалуйста?»",
+       "answers": [
+        "Can I have some milk, please?",
+        "Could I have some milk, please?",
+        "May I have some milk, please?",
+        "Can I have some milk please?"
+       ],
+       "ai": true,
+       "explain": "A request → *some*.",
+       "explain_ru": "Просьба → *some*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У меня нет вопросов.»",
+       "answers": [
+        "I don't have any questions.",
+        "I have no questions.",
+        "I haven't got any questions.",
+        "I haven't any questions."
+       ],
+       "ai": true,
+       "explain": "*not any* or *no*.",
+       "explain_ru": "*not any* или *no*."
+      },
+      {
+       "t": "write",
+       "q": "You are planning a picnic with a friend. Write four or five sentences: what you have, what you don't have, and one offer or question.",
+       "model": "We have some bread and some cheese. I bought some strawberries too. We don't have any water. Do you have any plastic cups? Would you like some music? I can bring my speaker.",
+       "explain": "Check: (+) *some*, (–) *any*, offers *some*.",
+       "explain_ru": "Проверьте: (+) *some*, (–) *any*, предложения *some*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I can't find ___ clean socks.",
+      "options": [
+       "some",
+       "any",
+       "a",
+       "no"
+      ],
+      "answer": 1,
+      "explain": "Negative *can't* → *any*.",
+      "explain_ru": "Отрицание *can't* → *any*."
+     },
+     {
+      "t": "choice",
+      "q": "Could I have ___ information about the trip?",
+      "options": [
+       "an",
+       "some",
+       "any",
+       "a"
+      ],
+      "answer": 1,
+      "explain": "A request → *some*.",
+      "explain_ru": "Просьба → *some*."
+     },
+     {
+      "t": "choice",
+      "q": "He has ___ friends in Canada. He writes to them every week.",
+      "options": [
+       "no",
+       "any",
+       "some",
+       "a"
+      ],
+      "answer": 2,
+      "explain": "Positive → *some*.",
+      "explain_ru": "Утверждение → *some*."
+     },
+     {
+      "t": "choice",
+      "q": "___ student can join the club. It's open to everybody.",
+      "options": [
+       "Any of",
+       "Some",
+       "No",
+       "Any"
+      ],
+      "answer": 3,
+      "explain": "*Any* = it doesn't matter which.",
+      "explain_ru": "*Any* = любой."
+     },
+     {
+      "t": "choice",
+      "q": "She never eats ___ meat.",
+      "options": [
+       "any",
+       "some",
+       "no",
+       "a"
+      ],
+      "answer": 0,
+      "explain": "*never* → *any*.",
+      "explain_ru": "*never* → *any*."
+     },
+     {
+      "t": "typed",
+      "q": "There isn't ___ snow this winter. (some / any)",
+      "answers": [
+       "any"
+      ],
+      "explain": "Negative → *any*.",
+      "explain_ru": "Отрицание → *any*."
+     },
+     {
+      "t": "typed",
+      "q": "Here are ___ photos from our holiday. Look! (some / any)",
+      "answers": [
+       "some"
+      ],
+      "explain": "Positive → *some*.",
+      "explain_ru": "Утверждение → *some*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: There aren't no buses at night.",
+      "answers": [
+       "There aren't any buses at night.",
+       "There are no buses at night."
+      ],
+      "explain": "Only one negative.",
+      "explain_ru": "Только одно отрицание."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-much-many",
+   "title": "Much, Many and A Lot Of",
+   "title_ru": "Much, many и a lot of",
+   "desc": "Big quantities with countable and uncountable nouns.",
+   "desc_ru": "Большое количество с исчисляемыми и неисчисляемыми существительными.",
+   "level": "A1",
+   "sections": [
+    {
+     "h": "How many or how much?",
+     "h_ru": "How many или how much?",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian has one word: «много», «сколько». English chooses by the noun: *many* with things we *count*, *much* with things we *don't count*.",
+       "x_ru": "В русском одно слово: «много», «сколько». Английский выбирает по существительному: *many* — с тем, что *считают*, *much* — с тем, что *не считают*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "many + plural",
+        "much + uncountable"
+       ],
+       "head_ru": [
+        "many + множественное число",
+        "much + неисчисляемое"
+       ],
+       "x": [
+        [
+         "*How many* friends do you have?",
+         "*How much* time do you have?"
+        ],
+        [
+         "There aren't *many* trees here.",
+         "There isn't *much* water here."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*How many* friends do you have?",
+         "*How much* time do you have?"
+        ],
+        [
+         "There aren't *many* trees here.",
+         "There isn't *much* water here."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "*How much?* alone asks about the price: *How much is this bag? How much are these shoes?*",
+       "x_ru": "*How much?* само по себе спрашивает о цене: *How much is this bag? How much are these shoes?*"
+      }
+     ]
+    },
+    {
+     "h": "A lot of",
+     "h_ru": "A lot of",
+     "b": [
+      {
+       "t": "p",
+       "x": "*A lot of* (or *lots of*) works with *both* kinds of nouns. In positive sentences it is the normal choice.",
+       "x_ru": "*A lot of* (или *lots of*) подходит к *обоим* видам существительных. В утверждениях это обычный выбор."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "She has *a lot of* friends.",
+        "We have *a lot of* work today."
+       ],
+       "tr": [
+        "У неё много друзей.",
+        "У нас сегодня много работы."
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Sentence",
+        "Natural choice"
+       ],
+       "head_ru": [
+        "Предложение",
+        "Естественный выбор"
+       ],
+       "x": [
+        [
+         "Positive (+)",
+         "*a lot of* books, *a lot of* money"
+        ],
+        [
+         "Negative (–)",
+         "*not many* books, *not much* money"
+        ],
+        [
+         "Question (?)",
+         "*many* books? *much* money?"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Утверждение (+)",
+         "*a lot of* books, *a lot of* money"
+        ],
+        [
+         "Отрицание (–)",
+         "*not many* books, *not much* money"
+        ],
+        [
+         "Вопрос (?)",
+         "*many* books? *much* money?"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*A lot of* is also possible in negatives and questions. But *much* in a positive sentence usually sounds wrong: say *I have a lot of time*, not *I have much time*.",
+       "x_ru": "*A lot of* возможно и в отрицаниях, и в вопросах. А вот *much* в утверждении обычно звучит неправильно: говорите *I have a lot of time*, а не *I have much time*."
+      }
+     ]
+    },
+    {
+     "h": "Without a noun",
+     "h_ru": "Без существительного",
+     "b": [
+      {
+       "t": "p",
+       "x": "Drop *of* when there is no noun: *Do you read? — Yes, a lot.* We also use *a lot* and *much* with verbs: *I like it a lot. I don't travel much.*",
+       "x_ru": "Если существительного нет, *of* убираем: *Do you read? — Yes, a lot.* *A lot* и *much* употребляются и с глаголами: *I like it a lot. I don't travel much.*"
+      }
+     ]
+    },
+    {
+     "h": "After so, too, very",
+     "h_ru": "После so, too, very",
+     "b": [
+      {
+       "t": "p",
+       "x": "After *so, too, as* and *very* use *much* or *many*, never *a lot of*: *so many people, too much sugar*.",
+       "x_ru": "После *so, too, as* и *very* ставим *much* или *many*, но не *a lot of*: *so many people, too much sugar*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "How much brothers do you have?",
+         "How many brothers do you have?",
+         "We count brothers.",
+         "Братьев считаем."
+        ],
+        [
+         "I don't have many money.",
+         "I don't have much money.",
+         "*Money* is uncountable.",
+         "*Money* — неисчисляемое."
+        ],
+        [
+         "There are much cars in the street.",
+         "There are a lot of cars in the street.",
+         "Plural: *a lot of* or *many*.",
+         "Множественное число: *a lot of* или *many*."
+        ],
+        [
+         "She has a lot friends.",
+         "She has a lot of friends.",
+         "Before a noun: *a lot of*.",
+         "Перед существительным: *a lot of*."
+        ],
+        [
+         "Thank you! I like it a lot of.",
+         "Thank you! I like it a lot.",
+         "No noun after it → no *of*.",
+         "Нет существительного → нет *of*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*many* + plural, *much* + uncountable.",
+        "Positive sentences: *a lot of* with both.",
+        "*How much is it?* = the price.",
+        "*I like it a lot* (no *of*)."
+       ],
+       "x_ru": [
+        "*many* + множественное число, *much* + неисчисляемое.",
+        "Утверждения: *a lot of* с обоими видами.",
+        "*How much is it?* = вопрос о цене.",
+        "*I like it a lot* (без *of*)."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-much-many-p1",
+     "title": "Practice 1: Much, many or a lot of?",
+     "title_ru": "Практика 1: Much, many или a lot of?",
+     "intro_ru": "Пропуски, выбор ответа и текст с пропусками.",
+     "intro": "Gap-fill, multiple choice and text completion.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "How ___ people live in your town?",
+       "answers": [
+        "many"
+       ],
+       "explain": "We count people.",
+       "explain_ru": "Людей считаем."
+      },
+      {
+       "t": "typed",
+       "q": "How ___ sugar do you take in your coffee?",
+       "answers": [
+        "much"
+       ],
+       "explain": "*Sugar* is uncountable.",
+       "explain_ru": "*Sugar* — неисчисляемое."
+      },
+      {
+       "t": "typed",
+       "q": "There aren't ___ parks in this area.",
+       "answers": [
+        "many",
+        "a lot of",
+        "lots of",
+        "any"
+       ],
+       "explain": "Plural → *many*.",
+       "explain_ru": "Множественное число → *many*."
+      },
+      {
+       "t": "choice",
+       "q": "How ___ are these sunglasses?",
+       "options": [
+        "many",
+        "long",
+        "much",
+        "a lot"
+       ],
+       "answer": 2,
+       "explain": "The price → *How much*.",
+       "explain_ru": "Цена → *How much*."
+      },
+      {
+       "t": "choice",
+       "q": "We have ___ time, so don't hurry.",
+       "options": [
+        "much of",
+        "a lot of",
+        "many",
+        "a lot"
+       ],
+       "answer": 1,
+       "explain": "Positive sentence → *a lot of*.",
+       "explain_ru": "Утверждение → *a lot of*."
+      },
+      {
+       "t": "choice",
+       "q": "He talks ___ .",
+       "options": [
+        "many",
+        "a lot",
+        "lots of",
+        "a lot of"
+       ],
+       "answer": 1,
+       "explain": "With a verb, no *of*.",
+       "explain_ru": "С глаголом, без *of*."
+      },
+      {
+       "t": "choice",
+       "q": "I don't drink ___ water in winter.",
+       "options": [
+        "much",
+        "lots",
+        "many",
+        "a lot"
+       ],
+       "answer": 0,
+       "explain": "Negative + uncountable → *much*.",
+       "explain_ru": "Отрицание + неисчисляемое → *much*."
+      },
+      {
+       "t": "gaps",
+       "q": "Write How much or How many.\n___ eggs do we need? — Three. ___ flour? — 200 grams. ___ does it all cost? — About five dollars.",
+       "a": [
+        "How many",
+        "How much",
+        "How much"
+       ],
+       "explain": "Eggs: count. Flour: uncountable. Price: *How much*.",
+       "explain_ru": "Яйца считаем. Мука — неисчисляемое. Цена — *How much*."
+      }
+     ]
+    },
+    {
+     "id": "nq-much-many-p2",
+     "title": "Practice 2: Questions, errors and translation",
+     "title_ru": "Практика 2: Вопросы, ошибки и перевод",
+     "intro_ru": "Трансформация предложений, исправление ошибок, диалог, перевод и письменное задание.",
+     "intro": "Sentence transformation, error correction, dialogue completion, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Make a question: I have three cousins. (How…?)",
+       "answers": [
+        "How many cousins do you have?",
+        "How many cousins have you got?"
+       ],
+       "explain": "*How many* + plural + *do you have*.",
+       "explain_ru": "*How many* + множественное число + *do you have*."
+      },
+      {
+       "t": "typed",
+       "q": "Make a question: The tickets cost ten euros. (How…?)",
+       "answers": [
+        "How much do the tickets cost?",
+        "How much are the tickets?"
+       ],
+       "explain": "The price → *How much*.",
+       "explain_ru": "Цена → *How much*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I have much friends at school.",
+       "answers": [
+        "I have a lot of friends at school.",
+        "I have many friends at school.",
+        "I have lots of friends at school."
+       ],
+       "explain": "*Friends* is plural.",
+       "explain_ru": "*Friends* — множественное число."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: There isn't many milk in the bottle.",
+       "answers": [
+        "There isn't much milk in the bottle."
+       ],
+       "explain": "*Milk* is uncountable.",
+       "explain_ru": "*Milk* — неисчисляемое."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the dialogue. Use much, many or a lot.\nA: Do you have ___ homework tonight?\nB: Yes, ___ ! And you?\nA: Not ___ , just two exercises. How ___ pages did you write yesterday?\nB: Six!",
+       "a": [
+        [
+         "much",
+         "a lot of"
+        ],
+        "a lot",
+        "much",
+        "many"
+       ],
+       "dlg": true,
+       "explain": "*Homework* is uncountable, *pages* are countable.",
+       "explain_ru": "*Homework* — неисчисляемое, *pages* — исчисляемое."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Сколько денег тебе нужно?»",
+       "answers": [
+        "How much money do you need?"
+       ],
+       "ai": true,
+       "explain": "*Money* → *How much*.",
+       "explain_ru": "*Money* → *How much*."
+      },
+      {
+       "t": "write",
+       "q": "Describe your town in four or five sentences. What is there a lot of? What is there not much or not many of?",
+       "model": "There are a lot of cafés in my town, and there is a lot of traffic. There aren't many museums. There isn't much snow in winter. A lot of tourists visit us in May.",
+       "explain": "Check: *many* + plural, *much* + uncountable, *a lot of* + both.",
+       "explain_ru": "Проверьте: *many* + множественное, *much* + неисчисляемое, *a lot of* + оба вида."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "How ___ days are there in February?",
+      "options": [
+       "any",
+       "a lot",
+       "much",
+       "many"
+      ],
+      "answer": 3,
+      "explain": "We count days.",
+      "explain_ru": "Дни считаем."
+     },
+     {
+      "t": "choice",
+      "q": "There is ___ snow on the roof.",
+      "options": [
+       "many",
+       "a lot of",
+       "a lot",
+       "lots"
+      ],
+      "answer": 1,
+      "explain": "Positive + uncountable.",
+      "explain_ru": "Утверждение + неисчисляемое."
+     },
+     {
+      "t": "choice",
+      "q": "She doesn't have ___ experience.",
+      "options": [
+       "a lot",
+       "lots",
+       "much",
+       "many"
+      ],
+      "answer": 2,
+      "explain": "*Experience* (опыт) is uncountable.",
+      "explain_ru": "*Experience* (опыт) — неисчисляемое."
+     },
+     {
+      "t": "choice",
+      "q": "Why are there so ___ people here today?",
+      "options": [
+       "lots",
+       "many",
+       "a lot of",
+       "much"
+      ],
+      "answer": 1,
+      "explain": "*so many* + plural.",
+      "explain_ru": "*so many* + множественное число."
+     },
+     {
+      "t": "choice",
+      "q": "Did you enjoy the party? — Yes, ___ !",
+      "options": [
+       "lots of",
+       "a lot of",
+       "a lot",
+       "many"
+      ],
+      "answer": 2,
+      "explain": "No noun → *a lot*.",
+      "explain_ru": "Нет существительного → *a lot*."
+     },
+     {
+      "t": "typed",
+      "q": "How ___ does this phone cost?",
+      "answers": [
+       "much"
+      ],
+      "explain": "The price.",
+      "explain_ru": "Цена."
+     },
+     {
+      "t": "typed",
+      "q": "I don't know ___ songs in English.",
+      "answers": [
+       "many",
+       "a lot of",
+       "lots of",
+       "any"
+      ],
+      "explain": "*Songs* → *many*.",
+      "explain_ru": "*Songs* → *many*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: How many homework do you have?",
+      "answers": [
+       "How much homework do you have?"
+      ],
+      "explain": "*Homework* is uncountable.",
+      "explain_ru": "*Homework* — неисчисляемое."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-few-little",
+   "title": "A Few, Few, A Little and Little",
+   "title_ru": "A few, few, a little и little",
+   "desc": "Small quantities, and how one small a changes the feeling.",
+   "desc_ru": "Малое количество и как маленькое a меняет настроение.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "Few or little?",
+     "h_ru": "Few или little?",
+     "b": [
+      {
+       "t": "p",
+       "x": "First look at the noun. *Few* goes with *plural* nouns, *little* with *uncountable* nouns, just like *many* and *much*.",
+       "x_ru": "Сначала посмотрите на существительное. *Few* — с *множественным числом*, *little* — с *неисчисляемыми*, точно так же, как *many* и *much*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "(a) few + plural",
+        "(a) little + uncountable"
+       ],
+       "head_ru": [
+        "(a) few + множественное",
+        "(a) little + неисчисляемое"
+       ],
+       "x": [
+        [
+         "*a few* friends, *few* shops",
+         "*a little* milk, *little* time"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*a few* friends, *few* shops",
+         "*a little* milk, *little* time"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "The power of a",
+     "h_ru": "Сила артикля a",
+     "b": [
+      {
+       "t": "p",
+       "x": "Now the feeling. With *a* the meaning is positive: *some, not many, but enough*. Without *a* it is negative: *almost none, not enough*.",
+       "x_ru": "Теперь настроение. С *a* смысл положительный: *немного, но есть (хватит)*. Без *a* — отрицательный: *мало, почти нет (не хватает)*."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Positive: some",
+        "Negative: almost none"
+       ],
+       "head_ru": [
+        "Положительно: немного есть",
+        "Отрицательно: мало"
+       ],
+       "x": [
+        [
+         "I have *a few* friends here, so I'm not lonely.",
+         "I have *few* friends here, so I often feel lonely."
+        ],
+        [
+         "We have *a little* time. Let's have coffee.",
+         "We have *little* time. Hurry up!"
+        ]
+       ],
+       "x_ru": [
+        [
+         "I have *a few* friends here, so I'm not lonely.",
+         "I have *few* friends here, so I often feel lonely."
+        ],
+        [
+         "We have *a little* time. Let's have coffee.",
+         "We have *little* time. Hurry up!"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Russian works the same way: *a few / a little* = «несколько, немного»; *few / little* = «мало».",
+       "x_ru": "В русском так же: *a few / a little* = «несколько, немного»; *few / little* = «мало»."
+      }
+     ]
+    },
+    {
+     "h": "In everyday speech",
+     "h_ru": "В повседневной речи",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Few* and *little* without *a* sound formal. In conversation people say *not many* and *not much*, or add *very / only*:",
+       "x_ru": "*Few* и *little* без *a* звучат формально. В разговоре говорят *not many* и *not much* или добавляют *very / only*:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "There are*n't many* seats left.",
+        "He has *very little* patience.",
+        "I speak *only a little* French."
+       ],
+       "tr": [
+        "Осталось мало мест.",
+        "У него очень мало терпения.",
+        "Я лишь немного говорю по-французски."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "More patterns",
+     "h_ru": "Другие модели",
+     "b": [
+      {
+       "t": "ul",
+       "x": [
+        "*a little* with verbs and adjectives: *I'm a little tired. She smiled a little.*",
+        "*a few* with time: *a few minutes ago, in a few days*.",
+        "*a few of / a little of* + *the, my, them*: *a few of my friends*.",
+        "*quite a few* means «довольно много», not few!"
+       ],
+       "x_ru": [
+        "*a little* с глаголами и прилагательными: *I'm a little tired. She smiled a little.*",
+        "*a few* со временем: *a few minutes ago, in a few days*.",
+        "*a few of / a little of* + *the, my, them*: *a few of my friends*.",
+        "*quite a few* значит «довольно много», а не «мало»!"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I need a few sugar.",
+         "I need a little sugar.",
+         "*Sugar* is uncountable.",
+         "*Sugar* — неисчисляемое."
+        ],
+        [
+         "There are a little people in the café.",
+         "There are a few people in the café.",
+         "*People* is plural.",
+         "*People* — множественное число."
+        ],
+        [
+         "I have few minutes, sit down and tell me.",
+         "I have a few minutes, sit down and tell me.",
+         "Positive meaning → *a few*.",
+         "Положительный смысл → *a few*."
+        ],
+        [
+         "A few of friends came.",
+         "A few friends came. / A few of my friends came.",
+         "*of* only before *the, my, them*.",
+         "*of* только перед *the, my, them*."
+        ],
+        [
+         "I'm little nervous.",
+         "I'm a little nervous.",
+         "*a little* + adjective.",
+         "*a little* + прилагательное."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*few* + plural, *little* + uncountable.",
+        "*a few / a little* = some (positive).",
+        "*few / little* = almost none (negative).",
+        "In speech: *not many, not much, very few, only a little*."
+       ],
+       "x_ru": [
+        "*few* + множественное, *little* + неисчисляемое.",
+        "*a few / a little* = немного есть (положительно).",
+        "*few / little* = мало (отрицательно).",
+        "В речи: *not many, not much, very few, only a little*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-few-little-p1",
+     "title": "Practice 1: Choose the right word",
+     "title_ru": "Практика 1: Выберите нужное слово",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Can I ask you ___ questions? It won't take long.",
+       "options": [
+        "a little",
+        "little",
+        "a few",
+        "few of"
+       ],
+       "answer": 2,
+       "explain": "Plural, positive.",
+       "explain_ru": "Множественное, положительный смысл."
+      },
+      {
+       "t": "choice",
+       "q": "Put ___ salt in the soup. Not too much!",
+       "options": [
+        "few",
+        "little of",
+        "a little",
+        "a few"
+       ],
+       "answer": 2,
+       "explain": "*Salt* is uncountable.",
+       "explain_ru": "*Salt* — неисчисляемое."
+      },
+      {
+       "t": "choice",
+       "q": "The exam was so hard that ___ students passed. The teacher was sad.",
+       "options": [
+        "little",
+        "few",
+        "a little",
+        "a few"
+       ],
+       "answer": 1,
+       "explain": "Almost none → *few*.",
+       "explain_ru": "Почти никто → *few*."
+      },
+      {
+       "t": "choice",
+       "q": "We have ___ water left, and the next village is far away. It's a problem!",
+       "options": [
+        "few",
+        "little",
+        "a few",
+        "a little"
+       ],
+       "answer": 1,
+       "explain": "Not enough → *little*.",
+       "explain_ru": "Не хватает → *little*."
+      },
+      {
+       "t": "typed",
+       "q": "I'll be ready in a ___ minutes.",
+       "answers": [
+        "few"
+       ],
+       "explain": "*Minutes* → *few*.",
+       "explain_ru": "*Minutes* → *few*."
+      },
+      {
+       "t": "typed",
+       "q": "She speaks a ___ Japanese, so she can order food there.",
+       "answers": [
+        "little"
+       ],
+       "explain": "A language is uncountable.",
+       "explain_ru": "Язык — неисчисляемое."
+      },
+      {
+       "t": "choice",
+       "q": "I'm ___ hungry. Let's get a snack.",
+       "options": [
+        "a little",
+        "few",
+        "a few",
+        "a little of"
+       ],
+       "answer": 0,
+       "explain": "*a little* + adjective.",
+       "explain_ru": "*a little* + прилагательное."
+      }
+     ]
+    },
+    {
+     "id": "nq-few-little-p2",
+     "title": "Practice 2: Meaning and errors",
+     "title_ru": "Практика 2: Значение и ошибки",
+     "intro_ru": "Выбор ответа, исправление ошибок, текст с пропусками, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, text completion, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "\"Few people came to my party.\" How does the speaker feel?",
+       "options": [
+        "disappointed",
+        "proud",
+        "surprised by the crowd",
+        "happy"
+       ],
+       "answer": 0,
+       "explain": "*Few* = almost nobody.",
+       "explain_ru": "*Few* = почти никто."
+      },
+      {
+       "t": "choice",
+       "q": "\"There were quite a few people at the beach.\" How many were there?",
+       "options": [
+        "rather a lot",
+        "nobody",
+        "exactly three",
+        "almost nobody"
+       ],
+       "answer": 0,
+       "explain": "*Quite a few* = rather many.",
+       "explain_ru": "*Quite a few* = довольно много."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: There is a few milk in my coffee.",
+       "answers": [
+        "There is a little milk in my coffee.",
+        "There's a little milk in my coffee."
+       ],
+       "explain": "*Milk* → *a little*.",
+       "explain_ru": "*Milk* → *a little*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I met a little friends in the park.",
+       "answers": [
+        "I met a few friends in the park.",
+        "I met a few of my friends in the park."
+       ],
+       "explain": "*Friends* → *a few*.",
+       "explain_ru": "*Friends* → *a few*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Use a few, few, a little or little.\nMy first week in Oslo was hard. I knew very ___ people and I had ___ money, so I ate only bread. But then I met ___ nice neighbours. They helped me ___ every day.",
+       "a": [
+        "few",
+        "little",
+        "a few",
+        "a little"
+       ],
+       "explain": "Problems: *few, little*. Good things: *a few, a little*.",
+       "explain_ru": "Проблемы: *few, little*. Хорошее: *a few, a little*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У нас есть немного времени.»",
+       "answers": [
+        "We have a little time.",
+        "We have got a little time.",
+        "We've got a little time.",
+        "We have some time."
+       ],
+       "ai": true,
+       "explain": "«Немного» → *a little*.",
+       "explain_ru": "«Немного» → *a little*."
+      },
+      {
+       "t": "write",
+       "q": "Write four sentences about your week. Use a few, a little, not many and not much.",
+       "model": "I saw a few friends on Saturday. I did a little cooking, but I burned the rice. There weren't many people at the gym. I didn't have much time for books.",
+       "explain": "Look at each noun: can you count it?",
+       "explain_ru": "Посмотрите на каждое существительное: можно ли его посчитать?"
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "There are ___ eggs left, so we can make an omelette.",
+      "options": [
+       "a little",
+       "few",
+       "a few",
+       "little"
+      ],
+      "answer": 2,
+      "explain": "Enough for an omelette → *a few*.",
+      "explain_ru": "На омлет хватит → *a few*."
+     },
+     {
+      "t": "choice",
+      "q": "He has ___ interest in politics. He never watches the news.",
+      "options": [
+       "little",
+       "a little",
+       "a few",
+       "few"
+      ],
+      "answer": 0,
+      "explain": "Almost none, uncountable.",
+      "explain_ru": "Почти нет, неисчисляемое."
+     },
+     {
+      "t": "choice",
+      "q": "Only ___ of the players speak English.",
+      "options": [
+       "a little",
+       "little",
+       "few",
+       "a few"
+      ],
+      "answer": 3,
+      "explain": "*Only a few of the…*",
+      "explain_ru": "*Only a few of the…*"
+     },
+     {
+      "t": "choice",
+      "q": "Which sentence is positive?",
+      "options": [
+       "I have little money, sadly.",
+       "I have a little money. Let's eat out.",
+       "I have no money.",
+       "I have few coins and no cards."
+      ],
+      "answer": 1,
+      "explain": "*A little* = some, enough.",
+      "explain_ru": "*A little* = немного есть, хватит."
+     },
+     {
+      "t": "typed",
+      "q": "Would you like a ___ more soup?",
+      "answers": [
+       "little"
+      ],
+      "explain": "*Soup* is uncountable.",
+      "explain_ru": "*Soup* — неисчисляемое."
+     },
+     {
+      "t": "typed",
+      "q": "They got married a ___ years ago.",
+      "answers": [
+       "few"
+      ],
+      "explain": "*Years* → *few*.",
+      "explain_ru": "*Years* → *few*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: I feel few better today.",
+      "answers": [
+       "I feel a little better today."
+      ],
+      "explain": "*a little* + comparative.",
+      "explain_ru": "*a little* + сравнительная степень."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We have a little problems with the car.",
+      "answers": [
+       "We have a few problems with the car.",
+       "We have a little problem with the car."
+      ],
+      "explain": "Plural → *a few*.",
+      "explain_ru": "Множественное число → *a few*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-too-enough",
+   "title": "Too Much, Too Many and Enough",
+   "title_ru": "Too much, too many и enough",
+   "desc": "More than we want, or as much as we need.",
+   "desc_ru": "Больше, чем хочется, или ровно столько, сколько нужно.",
+   "level": "A2",
+   "sections": [
+    {
+     "h": "Too means a problem",
+     "h_ru": "Too — это проблема",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Too much* and *too many* mean *more than is good*. The choice is the one you know: *many* + plural, *much* + uncountable.",
+       "x_ru": "*Too much* и *too many* значат *больше, чем нужно*, и это плохо. Выбор уже знаком: *many* + множественное число, *much* + неисчисляемое."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "There are *too many* cars in the centre.",
+        "I ate *too much* cake and now I feel sick."
+       ],
+       "tr": [
+        "В центре слишком много машин.",
+        "Я съел слишком много торта, и теперь мне плохо."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Before an adjective or adverb use only *too*: *too hot, too quickly* (not *too much hot*).",
+       "x_ru": "Перед прилагательным или наречием — только *too*: *too hot, too quickly* (не *too much hot*)."
+      },
+      {
+       "t": "note",
+       "x": "*Too* is not *very*. *The tea is very hot* (but I can drink it). *The tea is too hot* (I can't drink it).",
+       "x_ru": "*Too* — это не *very*. *The tea is very hot* (но пить можно). *The tea is too hot* (пить нельзя)."
+      }
+     ]
+    },
+    {
+     "h": "Enough: the right quantity",
+     "h_ru": "Enough: достаточно",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Enough* means *as much as we need*. Its place in the sentence is important:",
+       "x_ru": "*Enough* значит *столько, сколько нужно*. Важно его место в предложении:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Position",
+        "Example"
+       ],
+       "head_ru": [
+        "Место",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*enough* + noun",
+         "We have *enough* chairs / *enough* time."
+        ],
+        [
+         "adjective / adverb + *enough*",
+         "It isn't *warm enough*. You don't drive *carefully enough*."
+        ],
+        [
+         "verb + *enough*",
+         "I don't sleep *enough*."
+        ]
+       ],
+       "x_ru": [
+        [
+         "*enough* + существительное",
+         "We have *enough* chairs / *enough* time."
+        ],
+        [
+         "прилагательное / наречие + *enough*",
+         "It isn't *warm enough*. You don't drive *carefully enough*."
+        ],
+        [
+         "глагол + *enough*",
+         "I don't sleep *enough*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Too… to and enough to",
+     "h_ru": "Too… to и enough to",
+     "b": [
+      {
+       "t": "p",
+       "x": "After both words we can say *for somebody* and *to do something*:",
+       "x_ru": "После обоих слов можно добавить *for somebody* и *to do something*:"
+      },
+      {
+       "t": "eg",
+       "x": [
+        "This bag is *too heavy for me to carry*.",
+        "She's *old enough to vote*.",
+        "We don't have *enough money to buy* a car."
+       ],
+       "tr": [
+        "Эта сумка слишком тяжёлая, я не могу её нести.",
+        "Она достаточно взрослая, чтобы голосовать.",
+        "Нам не хватает денег, чтобы купить машину."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "«Не хватает» is usually *not enough*: «Мне не хватает времени» = *I don't have enough time*. And don't put *enough* before an adjective: «достаточно большой» = *big enough*, not *enough big*.",
+       "x_ru": "«Не хватает» — это обычно *not enough*: «Мне не хватает времени» = *I don't have enough time*. И не ставьте *enough* перед прилагательным: «достаточно большой» = *big enough*, а не *enough big*."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "There is too many noise here.",
+         "There is too much noise here.",
+         "*Noise* is uncountable.",
+         "*Noise* — неисчисляемое."
+        ],
+        [
+         "This coat is too much expensive.",
+         "This coat is too expensive.",
+         "*too* + adjective.",
+         "*too* + прилагательное."
+        ],
+        [
+         "He isn't enough tall to play.",
+         "He isn't tall enough to play.",
+         "Adjective + *enough*.",
+         "Прилагательное + *enough*."
+        ],
+        [
+         "We don't have money enough for the tickets.",
+         "We don't have enough money for the tickets.",
+         "*enough* + noun.",
+         "*enough* + существительное."
+        ],
+        [
+         "I'm too happy to see you!",
+         "I'm very happy to see you!",
+         "*Too* is always a problem.",
+         "*Too* — это всегда проблема."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*too many* + plural, *too much* + uncountable, *too* + adjective.",
+        "*enough* + noun, but adjective + *enough*.",
+        "*too heavy to carry, old enough to drive*.",
+        "*too* = a problem, *very* = just strong."
+       ],
+       "x_ru": [
+        "*too many* + множественное, *too much* + неисчисляемое, *too* + прилагательное.",
+        "*enough* + существительное, но прилагательное + *enough*.",
+        "*too heavy to carry, old enough to drive*.",
+        "*too* = проблема, *very* = просто «очень»."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-too-enough-p1",
+     "title": "Practice 1: Too, too much, too many, enough",
+     "title_ru": "Практика 1: Too, too much, too many, enough",
+     "intro_ru": "Выбор ответа, пропуски и порядок слов.",
+     "intro": "Multiple choice, gap-fill and word order.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "You drink ___ coffee. It's bad for you.",
+       "options": [
+        "too",
+        "too many",
+        "enough of",
+        "too much"
+       ],
+       "answer": 3,
+       "explain": "*Coffee* is uncountable.",
+       "explain_ru": "*Coffee* — неисчисляемое."
+      },
+      {
+       "t": "choice",
+       "q": "There were ___ people on the bus. I couldn't breathe!",
+       "options": [
+        "enough",
+        "too",
+        "too many",
+        "too much"
+       ],
+       "answer": 2,
+       "explain": "*People* is plural.",
+       "explain_ru": "*People* — множественное число."
+      },
+      {
+       "t": "choice",
+       "q": "These shoes are ___ small for me.",
+       "options": [
+        "enough",
+        "too many",
+        "too much",
+        "too"
+       ],
+       "answer": 3,
+       "explain": "*too* + adjective.",
+       "explain_ru": "*too* + прилагательное."
+      },
+      {
+       "t": "choice",
+       "q": "I'm not ___ to reach that shelf.",
+       "options": [
+        "enough tall",
+        "too much tall",
+        "tall enough",
+        "tall too"
+       ],
+       "answer": 2,
+       "explain": "Adjective + *enough*.",
+       "explain_ru": "Прилагательное + *enough*."
+      },
+      {
+       "t": "typed",
+       "q": "We can't make a cake. We don't have ___ eggs.",
+       "answers": [
+        "enough",
+        "any"
+       ],
+       "explain": "*enough* + noun.",
+       "explain_ru": "*enough* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "She's only three. She's ___ young to go to school.",
+       "answers": [
+        "too"
+       ],
+       "explain": "*too* + adjective + *to*.",
+       "explain_ru": "*too* + прилагательное + *to*."
+      },
+      {
+       "t": "order",
+       "answer": "Is there enough food for everyone?",
+       "explain": "*enough* + noun.",
+       "explain_ru": "*enough* + существительное."
+      },
+      {
+       "t": "typed",
+       "q": "I can't sleep. There's too ___ light in this room.",
+       "answers": [
+        "much"
+       ],
+       "explain": "*Light* is uncountable here.",
+       "explain_ru": "*Light* здесь неисчисляемое."
+      }
+     ]
+    },
+    {
+     "id": "nq-too-enough-p2",
+     "title": "Practice 2: Transform, correct, translate",
+     "title_ru": "Практика 2: Преобразуйте, исправьте, переведите",
+     "intro_ru": "Пропуски, исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Rewrite with \"too\": The box isn't light enough to lift. → The box is ___ to lift. (heavy)",
+       "answers": [
+        "too heavy"
+       ],
+       "explain": "*not light enough* = *too heavy*.",
+       "explain_ru": "*not light enough* = *too heavy*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"enough\": He's too young to drive. → He isn't ___ to drive. (old)",
+       "answers": [
+        "old enough"
+       ],
+       "explain": "*too young* = *not old enough*.",
+       "explain_ru": "*too young* = *not old enough*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I have too much things to do today.",
+       "answers": [
+        "I have too many things to do today."
+       ],
+       "explain": "*Things* is plural.",
+       "explain_ru": "*Things* — множественное число."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The water is enough warm to swim.",
+       "answers": [
+        "The water is warm enough to swim.",
+        "The water's warm enough to swim."
+       ],
+       "explain": "Adjective + *enough*.",
+       "explain_ru": "Прилагательное + *enough*."
+      },
+      {
+       "t": "choice",
+       "q": "\"The coffee is too hot.\" What is the speaker thinking?",
+       "options": [
+        "It's quite warm and nice.",
+        "I can't drink it yet.",
+        "I love it like this.",
+        "It's cold."
+       ],
+       "answer": 1,
+       "explain": "*Too* = a problem.",
+       "explain_ru": "*Too* = проблема."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «У меня недостаточно денег.»",
+       "answers": [
+        "I don't have enough money.",
+        "I haven't got enough money.",
+        "I do not have enough money."
+       ],
+       "ai": true,
+       "explain": "*enough* + noun.",
+       "explain_ru": "*enough* + существительное."
+      },
+      {
+       "t": "write",
+       "q": "What is wrong with your town, school or flat? Write four sentences with too, too much, too many and not enough.",
+       "model": "There is too much traffic in my town. There are too many shops and not enough trees. The buses are too slow. My flat isn't big enough for a dog.",
+       "explain": "Check the place of *enough*.",
+       "explain_ru": "Проверьте место слова *enough*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "I put ___ salt in the soup, and nobody could eat it.",
+      "options": [
+       "too",
+       "too many",
+       "too much",
+       "enough"
+      ],
+      "answer": 2,
+      "explain": "*Salt* + a problem.",
+      "explain_ru": "*Salt* + проблема."
+     },
+     {
+      "t": "choice",
+      "q": "Is your English ___ to watch films?",
+      "options": [
+       "good enough",
+       "too good",
+       "enough well",
+       "enough good"
+      ],
+      "answer": 0,
+      "explain": "Adjective + *enough*.",
+      "explain_ru": "Прилагательное + *enough*."
+     },
+     {
+      "t": "choice",
+      "q": "It's ___ late to call her now. She's asleep.",
+      "options": [
+       "very much",
+       "too",
+       "too much",
+       "enough"
+      ],
+      "answer": 1,
+      "explain": "*too* + adjective.",
+      "explain_ru": "*too* + прилагательное."
+     },
+     {
+      "t": "choice",
+      "q": "We didn't have ___ to see the whole museum.",
+      "options": [
+       "enough time",
+       "enough of time",
+       "too time",
+       "time enough of"
+      ],
+      "answer": 0,
+      "explain": "*enough* + noun.",
+      "explain_ru": "*enough* + существительное."
+     },
+     {
+      "t": "choice",
+      "q": "You worry ___ . Relax!",
+      "options": [
+       "too many",
+       "too much",
+       "too",
+       "enough of"
+      ],
+      "answer": 1,
+      "explain": "Verb + *too much*.",
+      "explain_ru": "Глагол + *too much*."
+     },
+     {
+      "t": "typed",
+      "q": "There are ___ many mistakes in this text. Write it again.",
+      "answers": [
+       "too"
+      ],
+      "explain": "*too many* + plural.",
+      "explain_ru": "*too many* + множественное число."
+     },
+     {
+      "t": "typed",
+      "q": "He didn't run fast ___ , so he lost.",
+      "answers": [
+       "enough"
+      ],
+      "explain": "Adverb + *enough*.",
+      "explain_ru": "Наречие + *enough*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: This film is too much long.",
+      "answers": [
+       "This film is too long."
+      ],
+      "explain": "No *much* before an adjective.",
+      "explain_ru": "Перед прилагательным нет *much*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-both-either",
+   "title": "All, Both, Either and Neither",
+   "title_ru": "All, both, either и neither",
+   "desc": "Talking about everything, about two things together and about a choice between two.",
+   "desc_ru": "Говорим обо всём, о двух предметах вместе и о выборе между двумя.",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Two or more than two?",
+     "h_ru": "Два или больше двух?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Meaning",
+        "Two",
+        "Three or more"
+       ],
+       "head_ru": [
+        "Значение",
+        "Два",
+        "Три и больше"
+       ],
+       "x": [
+        [
+         "100%",
+         "*both*",
+         "*all*"
+        ],
+        [
+         "one, it doesn't matter which",
+         "*either*",
+         "*any*"
+        ],
+        [
+         "0%",
+         "*neither*",
+         "*none*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "100%",
+         "*both*",
+         "*all*"
+        ],
+        [
+         "один, неважно какой",
+         "*either*",
+         "*any*"
+        ],
+        [
+         "0%",
+         "*neither*",
+         "*none*"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Both* my parents are teachers.",
+        "*All* my friends live near me.",
+        "We can go on Saturday or Sunday. *Either* day is fine.",
+        "*Neither* answer is correct."
+       ],
+       "tr": [
+        "Оба моих родителя — учителя.",
+        "Все мои друзья живут рядом.",
+        "Можно поехать в субботу или в воскресенье. Подойдёт любой из дней.",
+        "Ни один из двух ответов не верный."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which noun and which verb?",
+     "h_ru": "Какое существительное и какой глагол?",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Pattern",
+        "Example"
+       ],
+       "head_ru": [
+        "Модель",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*both* + plural + plural verb",
+         "*Both shops are* closed."
+        ],
+        [
+         "*either / neither* + singular + singular verb",
+         "*Neither shop is* open."
+        ],
+        [
+         "… *of* + *the / my / these* + plural",
+         "*Both of the shops, neither of my sisters*"
+        ],
+        [
+         "… *of* + *us / you / them*",
+         "*both of us, all of them, neither of you*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*both* + множественное + глагол мн. ч.",
+         "*Both shops are* closed."
+        ],
+        [
+         "*either / neither* + единственное + глагол ед. ч.",
+         "*Neither shop is* open."
+        ],
+        [
+         "… *of* + *the / my / these* + множественное",
+         "*Both of the shops, neither of my sisters*"
+        ],
+        [
+         "… *of* + *us / you / them*",
+         "*both of us, all of them, neither of you*"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "After *neither of…* a singular verb is correct in formal English (*Neither of them is ready*). In speech people often use a plural (*are*).",
+       "x_ru": "После *neither of…* в формальном английском верен глагол в единственном числе (*Neither of them is ready*). В речи часто ставят множественное (*are*)."
+      }
+     ]
+    },
+    {
+     "h": "Both… and, either… or, neither… nor",
+     "h_ru": "Both… and, either… or, neither… nor",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "She speaks *both* French *and* German.",
+        "You can pay *either* by card *or* in cash.",
+        "He *neither* smokes *nor* drinks."
+       ],
+       "tr": [
+        "Она говорит и по-французски, и по-немецки.",
+        "Можно заплатить либо картой, либо наличными.",
+        "Он не курит и не пьёт."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*Neither* is already negative, so the verb is positive: *Neither of us knew* (not *didn't know*). After a negative verb use *either*: *I don't like either of them.*",
+       "x_ru": "*Neither* уже содержит отрицание, поэтому глагол утвердительный: *Neither of us knew* (не *didn't know*). После отрицательного глагола нужно *either*: *I don't like either of them.*"
+      }
+     ]
+    },
+    {
+     "h": "Where all and both go",
+     "h_ru": "Место all и both",
+     "b": [
+      {
+       "t": "p",
+       "x": "With a verb, *all* and *both* go in the middle, like *always*: *We all agree. They are both tired. They have all left.*",
+       "x_ru": "С глаголом *all* и *both* стоят в середине, как *always*: *We all agree. They are both tired. They have all left.*"
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Both of my brothers doesn't drive.",
+         "Neither of my brothers drives.",
+         "0% of two → *neither*.",
+         "Ни один из двух → *neither*."
+        ],
+        [
+         "All people in my family is tall.",
+         "All the people in my family are tall.",
+         "Plural verb.",
+         "Глагол во множественном числе."
+        ],
+        [
+         "Neither of them didn't call.",
+         "Neither of them called.",
+         "One negative is enough.",
+         "Достаточно одного отрицания."
+        ],
+        [
+         "I like both them.",
+         "I like both of them.",
+         "*of* before *us, you, them*.",
+         "*of* перед *us, you, them*."
+        ],
+        [
+         "Either days are good for me.",
+         "Either day is good for me.",
+         "*either* + singular.",
+         "*either* + единственное число."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Two: *both, either, neither*. More: *all, any, none*.",
+        "*both* + plural; *either / neither* + singular.",
+        "*both… and, either… or, neither… nor*.",
+        "*neither* already means «not»: no second negative."
+       ],
+       "x_ru": [
+        "Два: *both, either, neither*. Больше: *all, any, none*.",
+        "*both* + множественное; *either / neither* + единственное.",
+        "*both… and, either… or, neither… nor*.",
+        "*neither* уже значит «не»: второго отрицания нет."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-both-either-p1",
+     "title": "Practice 1: Choose and complete",
+     "title_ru": "Практика 1: Выберите и дополните",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I have two cats. ___ of them are black.",
+       "options": [
+        "All",
+        "Every",
+        "Both",
+        "Either"
+       ],
+       "answer": 2,
+       "explain": "Two → *both*.",
+       "explain_ru": "Два → *both*."
+      },
+      {
+       "t": "choice",
+       "q": "He made five cakes, and ___ of them were delicious.",
+       "options": [
+        "neither",
+        "all",
+        "either",
+        "both"
+       ],
+       "answer": 1,
+       "explain": "Five → *all*.",
+       "explain_ru": "Пять → *all*."
+      },
+      {
+       "t": "choice",
+       "q": "Tea or coffee? — ___ , thanks. I'm not thirsty.",
+       "options": [
+        "None of",
+        "Both",
+        "Neither",
+        "Either"
+       ],
+       "answer": 2,
+       "explain": "0 of two → *neither*.",
+       "explain_ru": "Ни то ни другое → *neither*."
+      },
+      {
+       "t": "choice",
+       "q": "You can sit on ___ side of the table.",
+       "options": [
+        "neither of",
+        "either",
+        "both",
+        "all"
+       ],
+       "answer": 1,
+       "explain": "*either* + singular.",
+       "explain_ru": "*either* + единственное число."
+      },
+      {
+       "t": "typed",
+       "q": "She can play ___ the piano and the violin.",
+       "answers": [
+        "both"
+       ],
+       "explain": "*both… and*.",
+       "explain_ru": "*both… and*."
+      },
+      {
+       "t": "typed",
+       "q": "We can ___ walk or take a taxi.",
+       "answers": [
+        "either"
+       ],
+       "explain": "*either… or*.",
+       "explain_ru": "*either… or*."
+      },
+      {
+       "t": "typed",
+       "q": "Neither my father ___ my mother likes fish.",
+       "answers": [
+        "nor"
+       ],
+       "explain": "*neither… nor*.",
+       "explain_ru": "*neither… nor*."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text with both, neither or all.\nI have two sisters, Ina and Kate. ___ of them are students. ___ of them eats meat, because they are vegetarians. We ___ love music, even our dog!",
+       "a": [
+        "Both",
+        "Neither",
+        "all"
+       ],
+       "explain": "Two + yes → *both*; two + no → *neither*; everyone → *all*.",
+       "explain_ru": "Два + да → *both*; два + нет → *neither*; все → *all*."
+      }
+     ]
+    },
+    {
+     "id": "nq-both-either-p2",
+     "title": "Practice 2: Transform, correct, translate",
+     "title_ru": "Практика 2: Преобразуйте, исправьте, переведите",
+     "intro_ru": "Пропуски, трансформация предложений, исправление ошибок, перевод и письменное задание.",
+     "intro": "Gap-fill, sentence transformation, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Join with \"neither… nor\": Tom isn't tall. Tom isn't short. → Tom is ___ tall nor short.",
+       "answers": [
+        "neither"
+       ],
+       "explain": "*neither… nor*.",
+       "explain_ru": "*neither… nor*."
+      },
+      {
+       "t": "typed",
+       "q": "Join with \"both… and\": The hotel was cheap. The hotel was clean.",
+       "answers": [
+        "The hotel was both cheap and clean."
+       ],
+       "explain": "*both cheap and clean*.",
+       "explain_ru": "*both cheap and clean*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Neither of us can't swim.",
+       "answers": [
+        "Neither of us can swim."
+       ],
+       "explain": "*Neither* is already negative.",
+       "explain_ru": "*Neither* уже отрицание."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I don't know neither of these men.",
+       "answers": [
+        "I don't know either of these men.",
+        "I know neither of these men."
+       ],
+       "explain": "Negative verb → *either*.",
+       "explain_ru": "Отрицательный глагол → *either*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: They both are doctors, and both of children study medicine.",
+       "answers": [
+        "They are both doctors, and both of the children study medicine.",
+        "They are both doctors, and both children study medicine.",
+        "They are both doctors, and both the children study medicine.",
+        "They are both doctors, and both of their children study medicine."
+       ],
+       "explain": "*both* after *are*; *both of the children*.",
+       "explain_ru": "*both* после *are*; *both of the children*."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Ни один из них не позвонил. (их двое)»",
+       "answers": [
+        "Neither of them called.",
+        "Neither of them phoned.",
+        "Neither of them has called.",
+        "Neither of them rang."
+       ],
+       "ai": true,
+       "explain": "Two people → *neither of them* + positive verb.",
+       "explain_ru": "Двое → *neither of them* + утвердительный глагол."
+      },
+      {
+       "t": "write",
+       "q": "Compare two friends or relatives. Write four or five sentences with both, neither, either and all.",
+       "model": "My cousins Dan and Alex are twins. Both of them love football. Neither of them likes cooking. If you need help, you can ask either of them. We all spend the summer together.",
+       "explain": "Check the verb: *both are*, *neither is*.",
+       "explain_ru": "Проверьте глагол: *both are*, *neither is*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "There are two exits. You can use ___ one.",
+      "options": [
+       "all",
+       "either",
+       "neither of",
+       "both"
+      ],
+      "answer": 1,
+      "explain": "One of two, any.",
+      "explain_ru": "Любой из двух."
+     },
+     {
+      "t": "choice",
+      "q": "___ of my grandparents are still alive: all four!",
+      "options": [
+       "Either",
+       "Both",
+       "Neither",
+       "All"
+      ],
+      "answer": 3,
+      "explain": "Four → *all*.",
+      "explain_ru": "Четверо → *all*."
+     },
+     {
+      "t": "choice",
+      "q": "Neither restaurant ___ open on Mondays.",
+      "options": [
+       "aren't",
+       "isn't",
+       "is",
+       "are"
+      ],
+      "answer": 2,
+      "explain": "*neither* + singular, positive verb.",
+      "explain_ru": "*neither* + единственное число, утвердительный глагол."
+     },
+     {
+      "t": "choice",
+      "q": "The film was ___ funny nor interesting.",
+      "options": [
+       "either",
+       "not",
+       "neither",
+       "both"
+      ],
+      "answer": 2,
+      "explain": "*neither… nor*.",
+      "explain_ru": "*neither… nor*."
+     },
+     {
+      "t": "choice",
+      "q": "We ___ the same music.",
+      "options": [
+       "both like",
+       "like both of",
+       "are both like",
+       "both likes"
+      ],
+      "answer": 0,
+      "explain": "*both* before the main verb.",
+      "explain_ru": "*both* перед основным глаголом."
+     },
+     {
+      "t": "typed",
+      "q": "I've read two of his books, but I didn't like ___ of them.",
+      "answers": [
+       "either"
+      ],
+      "explain": "Negative verb + *either*.",
+      "explain_ru": "Отрицательный глагол + *either*."
+     },
+     {
+      "t": "typed",
+      "q": "___ of us wants to move, so we'll both stay here.",
+      "answers": [
+       "Neither"
+      ],
+      "explain": "0 of two.",
+      "explain_ru": "Ни один из двух."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Both my brother is married.",
+      "answers": [
+       "Both my brothers are married.",
+       "Both of my brothers are married."
+      ],
+      "explain": "*both* + plural.",
+      "explain_ru": "*both* + множественное число."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-each-every",
+   "title": "Each and Every",
+   "title_ru": "Each и every",
+   "desc": "One by one or all together: two words for каждый.",
+   "desc_ru": "По одному или все вместе: два слова для «каждый».",
+   "level": "B1",
+   "sections": [
+    {
+     "h": "Two words for one Russian word",
+     "h_ru": "Два слова вместо одного",
+     "b": [
+      {
+       "t": "p",
+       "x": "Both *each* and *every* mean «каждый», and both take a *singular* noun and a *singular* verb.",
+       "x_ru": "И *each*, и *every* значат «каждый», и оба требуют существительного и глагола *в единственном числе*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*Every* student *has* a card.",
+        "*Each* student *has* a card."
+       ],
+       "tr": [
+        "У каждого студента есть карта.",
+        "У каждого студента есть карта."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Often you can use either word. The difference is how we look at the group.",
+       "x_ru": "Часто подходят оба слова. Разница в том, как мы смотрим на группу."
+      },
+      {
+       "t": "table",
+       "head": [
+        "each: one by one",
+        "every: the whole group"
+       ],
+       "head_ru": [
+        "each: по одному",
+        "every: вся группа"
+       ],
+       "x": [
+        [
+         "We think about the members *separately*: *Each child got a different present.*",
+         "We think about *all* of them: *Every child loves presents.*"
+        ],
+        [
+         "Often a small number, from *two*",
+         "Usually a bigger number, *three* or more"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Думаем о членах группы *по отдельности*: *Each child got a different present.*",
+         "Думаем обо *всех сразу*: *Every child loves presents.*"
+        ],
+        [
+         "Часто небольшое число, от *двух*",
+         "Обычно больше, от *трёх*"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Only each",
+     "h_ru": "Только each",
+     "b": [
+      {
+       "t": "p",
+       "x": "Four situations where *every* is impossible:",
+       "x_ru": "Четыре случая, где *every* невозможно:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "With *two* things: *She had a bag in each hand.*",
+        "Before *of*: *each of the students, each of us*.",
+        "Alone, without a noun: *Each is different.*",
+        "After the subject or at the end: *They each got a letter. The tickets cost $5 each.*",
+        "Repeated time: *every day, every two weeks, every other day* (через день).",
+        "After *almost, nearly, not*: *almost every house, not every bird can fly*."
+       ],
+       "x_ru": [
+        "Когда предметов *два*: *She had a bag in each hand.*",
+        "Перед *of*: *each of the students, each of us*.",
+        "Без существительного: *Each is different.*",
+        "После подлежащего или в конце: *They each got a letter. The tickets cost $5 each.*",
+        "Повторение во времени: *every day, every two weeks, every other day* (через день).",
+        "После *almost, nearly, not*: *almost every house, not every bird can fly*."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Only every",
+     "h_ru": "Только every",
+     "b": [
+      {
+       "t": "note",
+       "x": "*Every day* (two words) = «каждый день». *Everyday* (one word) is an adjective: *everyday clothes* = «повседневная одежда».",
+       "x_ru": "*Every day* (два слова) = «каждый день». *Everyday* (одно слово) — прилагательное: *everyday clothes* = «повседневная одежда»."
+      }
+     ]
+    },
+    {
+     "h": "Every or all?",
+     "h_ru": "Every или all?",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Every* + singular, *all* + plural: *Every room has a view. = All the rooms have a view.* With time they differ: *every day* = «каждый день», *all day* = «весь день».",
+       "x_ru": "*Every* + единственное, *all* + множественное: *Every room has a view. = All the rooms have a view.* Со временем смысл разный: *every day* = «каждый день», *all day* = «весь день»."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "Every students have a laptop.",
+         "Every student has a laptop.",
+         "Singular noun and verb.",
+         "Существительное и глагол в единственном числе."
+        ],
+        [
+         "Every of us was tired.",
+         "Each of us was tired.",
+         "Before *of*: *each* (or *every one*).",
+         "Перед *of*: *each* (или *every one*)."
+        ],
+        [
+         "She had a ring on every hand.",
+         "She had a ring on each hand.",
+         "Two hands → *each*.",
+         "Две руки → *each*."
+        ],
+        [
+         "I go there every days.",
+         "I go there every day.",
+         "*every* + singular.",
+         "*every* + единственное число."
+        ],
+        [
+         "He slept every day yesterday.",
+         "He slept all day yesterday.",
+         "The whole day → *all day*.",
+         "Весь день → *all day*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Both take a singular noun and verb.",
+        "*each*: separately, two or more, *each of*, *$5 each*.",
+        "*every*: the whole group, *every day*, *almost every*.",
+        "*every day* ≠ *all day* ≠ *everyday*."
+       ],
+       "x_ru": [
+        "Оба слова — с единственным числом.",
+        "*each*: по отдельности, от двух, *each of*, *$5 each*.",
+        "*every*: вся группа, *every day*, *almost every*.",
+        "*every day* ≠ *all day* ≠ *everyday*."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-each-every-p1",
+     "title": "Practice 1: Each, every or all",
+     "title_ru": "Практика 1: Each, every или all",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I take the dog for a walk ___ morning.",
+       "options": [
+        "each of",
+        "all",
+        "every of",
+        "every"
+       ],
+       "answer": 3,
+       "explain": "Repeated time → *every*.",
+       "explain_ru": "Повторение → *every*."
+      },
+      {
+       "t": "choice",
+       "q": "There are shops on ___ side of the street.",
+       "options": [
+        "all",
+        "every",
+        "each",
+        "both of"
+       ],
+       "answer": 2,
+       "explain": "Two sides → *each*.",
+       "explain_ru": "Две стороны → *each*."
+      },
+      {
+       "t": "choice",
+       "q": "___ of the players got a medal.",
+       "options": [
+        "Each",
+        "Every the",
+        "Every",
+        "All the"
+       ],
+       "answer": 0,
+       "explain": "Before *of* → *each*.",
+       "explain_ru": "Перед *of* → *each*."
+      },
+      {
+       "t": "choice",
+       "q": "Every seat ___ taken.",
+       "options": [
+        "have been",
+        "are",
+        "were",
+        "was"
+       ],
+       "answer": 3,
+       "explain": "Singular verb.",
+       "explain_ru": "Глагол в единственном числе."
+      },
+      {
+       "t": "choice",
+       "q": "Almost ___ house in the village has a garden.",
+       "options": [
+        "each of",
+        "all",
+        "each",
+        "every"
+       ],
+       "answer": 3,
+       "explain": "*almost every*.",
+       "explain_ru": "*almost every*."
+      },
+      {
+       "t": "choice",
+       "q": "These pens cost two euros ___ .",
+       "options": [
+        "each",
+        "all",
+        "every",
+        "every one of"
+       ],
+       "answer": 0,
+       "explain": "At the end → *each*.",
+       "explain_ru": "В конце → *each*."
+      },
+      {
+       "t": "typed",
+       "q": "The buses run ___ ten minutes, all day long.",
+       "answers": [
+        "every"
+       ],
+       "explain": "*every ten minutes* = раз в десять минут.",
+       "explain_ru": "*every ten minutes* = раз в десять минут."
+      }
+     ]
+    },
+    {
+     "id": "nq-each-every-p2",
+     "title": "Practice 2: Meaning, errors and translation",
+     "title_ru": "Практика 2: Значение, ошибки и перевод",
+     "intro_ru": "Выбор ответа, исправление ошибок, трансформация предложений, перевод и письменное задание.",
+     "intro": "Multiple choice, error correction, sentence transformation, translation and writing.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "What does \"every other day\" mean?",
+       "options": [
+        "on Monday, Wednesday, Friday…",
+        "all day",
+        "every day",
+        "on one day only"
+       ],
+       "answer": 0,
+       "explain": "*Every other day* = through one day.",
+       "explain_ru": "*Every other day* = через день."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Every of my friends speaks English.",
+       "answers": [
+        "Each of my friends speaks English.",
+        "Every one of my friends speaks English.",
+        "All of my friends speak English.",
+        "All my friends speak English."
+       ],
+       "explain": "*each of*.",
+       "explain_ru": "*each of*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Each children has their own desk.",
+       "answers": [
+        "Each child has their own desk.",
+        "Each child has his own desk.",
+        "Each child has his or her own desk.",
+        "Each child has a desk.",
+        "Each child has their own desk."
+       ],
+       "explain": "*each* + singular.",
+       "explain_ru": "*each* + единственное число."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: It rained every day yesterday, from morning to night.",
+       "answers": [
+        "It rained all day yesterday, from morning to night."
+       ],
+       "explain": "The whole day → *all day*.",
+       "explain_ru": "Весь день → *all day*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"every\": All the rooms have a balcony.",
+       "answers": [
+        "Every room has a balcony."
+       ],
+       "explain": "*every* + singular noun and verb.",
+       "explain_ru": "*every* + существительное и глагол в ед. числе."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Каждый из нас сделал ошибку.»",
+       "answers": [
+        "Each of us made a mistake.",
+        "Each of us has made a mistake.",
+        "Every one of us made a mistake."
+       ],
+       "ai": true,
+       "explain": "*each of us*.",
+       "explain_ru": "*each of us*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about your routine and your family. Use every day, every other day, each of us and all day.",
+       "model": "I have breakfast with my family every day. Each of us eats something different. I go to the pool every other day. On Sundays we stay at home all day. Almost every evening we watch a film.",
+       "explain": "Check: a singular noun after *every* and *each*.",
+       "explain_ru": "Проверьте: единственное число после *every* и *each*."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "She carried a suitcase in ___ hand.",
+      "options": [
+       "each",
+       "all",
+       "both",
+       "every"
+      ],
+      "answer": 0,
+      "explain": "Two hands, singular noun.",
+      "explain_ru": "Две руки, существительное в ед. числе."
+     },
+     {
+      "t": "choice",
+      "q": "___ language in the world has its own rules.",
+      "options": [
+       "Each of",
+       "All",
+       "Every of",
+       "Every"
+      ],
+      "answer": 3,
+      "explain": "The whole group.",
+      "explain_ru": "Вся группа."
+     },
+     {
+      "t": "choice",
+      "q": "They ___ received a certificate.",
+      "options": [
+       "each of",
+       "every",
+       "each",
+       "every one"
+      ],
+      "answer": 2,
+      "explain": "After the subject → *each*.",
+      "explain_ru": "После подлежащего → *each*."
+     },
+     {
+      "t": "choice",
+      "q": "I've been waiting for you ___ morning! It's 12 o'clock.",
+      "options": [
+       "all",
+       "each",
+       "every",
+       "whole"
+      ],
+      "answer": 0,
+      "explain": "The whole morning.",
+      "explain_ru": "Всё утро."
+     },
+     {
+      "t": "choice",
+      "q": "Not ___ student agrees with this rule.",
+      "options": [
+       "each of",
+       "all",
+       "every",
+       "each"
+      ],
+      "answer": 2,
+      "explain": "*not every*.",
+      "explain_ru": "*not every*."
+     },
+     {
+      "t": "typed",
+      "q": "Each of the questions ___ (have) four answers.",
+      "answers": [
+       "has"
+      ],
+      "explain": "*each of* + singular verb.",
+      "explain_ru": "*each of* + глагол в ед. числе."
+     },
+     {
+      "t": "typed",
+      "q": "The Olympic Games take place ___ four years.",
+      "answers": [
+       "every"
+      ],
+      "explain": "Repeated time.",
+      "explain_ru": "Повторение во времени."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Every countries have a flag.",
+      "answers": [
+       "Every country has a flag."
+      ],
+      "explain": "Singular noun and verb.",
+      "explain_ru": "Единственное число."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-another-other",
+   "title": "Another, Other, Others and The Other",
+   "title_ru": "Another, other, others и the other",
+   "desc": "How to speak about additional and remaining people and things.",
+   "desc_ru": "Как говорить о дополнительных и оставшихся людях и предметах.",
+   "level": "B1–B2",
+   "sections": [
+    {
+     "h": "Four forms",
+     "h_ru": "Четыре формы",
+     "b": [
+      {
+       "t": "table",
+       "head": [
+        "Form",
+        "Goes with",
+        "Meaning",
+        "Example"
+       ],
+       "head_ru": [
+        "Форма",
+        "С чем",
+        "Значение",
+        "Пример"
+       ],
+       "x": [
+        [
+         "*another*",
+         "singular",
+         "one more / a different one",
+         "*another* cup"
+        ],
+        [
+         "*other*",
+         "plural or uncountable",
+         "different, more",
+         "*other* cups, *other* information"
+        ],
+        [
+         "*others*",
+         "no noun",
+         "other people or things",
+         "Some like it, *others* don't."
+        ],
+        [
+         "*the other(s)*",
+         "singular / plural",
+         "the last one(s) of a known group",
+         "one sock… *the other* sock"
+        ]
+       ],
+       "x_ru": [
+        [
+         "*another*",
+         "ед. число",
+         "ещё один / другой",
+         "*another* cup"
+        ],
+        [
+         "*other*",
+         "мн. число или неисчисляемое",
+         "другие",
+         "*other* cups, *other* information"
+        ],
+        [
+         "*others*",
+         "без существительного",
+         "другие (люди, вещи)",
+         "Some like it, *others* don't."
+        ],
+        [
+         "*the other(s)*",
+         "ед. / мн. число",
+         "оставшийся (-иеся) из известной группы",
+         "one sock… *the other* sock"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Another: one more or a different one",
+     "h_ru": "Another: ещё один или другой",
+     "b": [
+      {
+       "t": "eg",
+       "x": [
+        "Can I have *another* biscuit? (one more)",
+        "This knife is dirty. Bring me *another* one. (a different one)"
+       ],
+       "tr": [
+        "Можно мне ещё одно печенье?",
+        "Этот нож грязный. Принеси мне другой."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "*Another* is *an + other* written as one word, so it goes with a *singular* noun. One exception: with a number or *few* it can mean «ещё»: *another two weeks, another ten dollars*.",
+       "x_ru": "*Another* — это *an + other*, написанное слитно, поэтому после него *единственное число*. Одно исключение: с числом или *few* оно значит «ещё»: *another two weeks, another ten dollars*."
+      }
+     ]
+    },
+    {
+     "h": "The other and the others",
+     "h_ru": "The other и the others",
+     "b": [
+      {
+       "t": "p",
+       "x": "Use *the* when the group is known and we speak about *what remains*.",
+       "x_ru": "*The* нужен, когда группа известна и мы говорим о том, *что осталось*."
+      },
+      {
+       "t": "eg",
+       "x": [
+        "I have two sisters. One is a nurse, and *the other* is a pilot.",
+        "Only three students are here. Where are *the others*?"
+       ],
+       "tr": [
+        "У меня две сестры. Одна медсестра, а другая лётчица.",
+        "Здесь только трое студентов. Где остальные?"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "With *two* things: *one… the other*. With *many*: *one… another… the others*. In general: *some people… others…*",
+       "x_ru": "Если предметов *два*: *one… the other*. Если *много*: *one… another… the others*. В общем: *some people… others…*"
+      }
+     ]
+    },
+    {
+     "h": "Useful phrases",
+     "h_ru": "Полезные выражения",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "each other",
+        "one after another",
+        "the other day",
+        "on the other hand",
+        "every other week",
+        "in other words"
+       ],
+       "tr": [
+        "друг друга",
+        "один за другим",
+        "на днях",
+        "с другой стороны",
+        "раз в две недели",
+        "другими словами"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "A tip for Russian speakers",
+     "h_ru": "Совет для русскоязычных",
+     "b": [
+      {
+       "t": "p",
+       "x": "Russian «другой» covers all of these. Ask two questions: *Is there a noun after it?* (no noun, plural → *others*) and *Is it the last one of the group?* (yes → *the other*).",
+       "x_ru": "Русское «другой» покрывает все эти слова. Задайте два вопроса: *Есть ли после него существительное?* (нет, множественное → *others*) и *Это последний из группы?* (да → *the other*)."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "I need others shoes.",
+         "I need other shoes.",
+         "Before a noun: no *-s*.",
+         "Перед существительным нет *-s*."
+        ],
+        [
+         "Can I have other coffee? (one more)",
+         "Can I have another coffee?",
+         "One more → *another*.",
+         "Ещё один → *another*."
+        ],
+        [
+         "One of my eyes is blue, and another is green.",
+         "One of my eyes is blue, and the other is green.",
+         "Two things: *one… the other*.",
+         "Два предмета: *one… the other*."
+        ],
+        [
+         "Another people think differently.",
+         "Other people think differently.",
+         "*People* is plural → *other*.",
+         "*People* — множественное → *other*."
+        ],
+        [
+         "Some like cats, another like dogs.",
+         "Some like cats, others like dogs.",
+         "Plural without a noun → *others*.",
+         "Множественное без существительного → *others*."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "*another* + singular; *another ten minutes*.",
+        "*other* + plural; *others* without a noun.",
+        "*the other* = the second of two; *the others* = the rest.",
+        "*some… others…*, *one… the other…*"
+       ],
+       "x_ru": [
+        "*another* + единственное число; *another ten minutes*.",
+        "*other* + множественное; *others* без существительного.",
+        "*the other* = второй из двух; *the others* = остальные.",
+        "*some… others…*, *one… the other…*"
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-another-other-p1",
+     "title": "Practice 1: Choose the right form",
+     "title_ru": "Практика 1: Выберите нужную форму",
+     "intro_ru": "Выбор ответа, пропуски и текст с пропусками.",
+     "intro": "Multiple choice, gap-fill and text completion.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "I'm still hungry. Can I have ___ sandwich?",
+       "options": [
+        "others",
+        "the others",
+        "other",
+        "another"
+       ],
+       "answer": 3,
+       "explain": "One more, singular.",
+       "explain_ru": "Ещё один, единственное число."
+      },
+      {
+       "t": "choice",
+       "q": "Do you have these shoes in ___ colours?",
+       "options": [
+        "the others",
+        "another",
+        "other",
+        "others"
+       ],
+       "answer": 2,
+       "explain": "Plural noun → *other*.",
+       "explain_ru": "Существительное во мн. числе → *other*."
+      },
+      {
+       "t": "choice",
+       "q": "Some people work at home, while ___ prefer an office.",
+       "options": [
+        "other",
+        "the other",
+        "others",
+        "another"
+       ],
+       "answer": 2,
+       "explain": "No noun → *others*.",
+       "explain_ru": "Нет существительного → *others*."
+      },
+      {
+       "t": "choice",
+       "q": "He had a cup in one hand and a phone in ___ .",
+       "options": [
+        "others",
+        "the other",
+        "other",
+        "another"
+       ],
+       "answer": 1,
+       "explain": "The second of two hands.",
+       "explain_ru": "Вторая из двух рук."
+      },
+      {
+       "t": "choice",
+       "q": "Two of the ten eggs were broken, but ___ were fine.",
+       "options": [
+        "others",
+        "another",
+        "the other",
+        "the others"
+       ],
+       "answer": 3,
+       "explain": "The rest of a known group.",
+       "explain_ru": "Остальные из известной группы."
+      },
+      {
+       "t": "typed",
+       "q": "We need ___ twenty minutes to finish. (ещё)",
+       "answers": [
+        "another"
+       ],
+       "explain": "*another* + number + plural.",
+       "explain_ru": "*another* + число + множественное."
+      },
+      {
+       "t": "typed",
+       "q": "I saw your brother in the park the ___ day.",
+       "answers": [
+        "other"
+       ],
+       "explain": "*the other day* = a few days ago.",
+       "explain_ru": "*the other day* = на днях."
+      },
+      {
+       "t": "gaps",
+       "q": "Complete the text. Use another, other, others or the other.\nLook at this photo. One girl is singing and ___ girl is playing the guitar; there are only two of them. Some people are dancing, ___ are eating. There are ___ photos from that day too. Do you want to see ___ one?",
+       "a": [
+        "the other",
+        "others",
+        "other",
+        "another"
+       ],
+       "explain": "Two → *the other*; no noun → *others*; plural → *other*; one more → *another*.",
+       "explain_ru": "Двое → *the other*; без существительного → *others*; множественное → *other*; ещё одно → *another*."
+      }
+     ]
+    },
+    {
+     "id": "nq-another-other-p2",
+     "title": "Practice 2: Errors, meaning and translation",
+     "title_ru": "Практика 2: Ошибки, значение и перевод",
+     "intro_ru": "Исправление ошибок, выбор ответа, перевод и письменное задание.",
+     "intro": "Error correction, multiple choice, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Correct the sentence: I have two pens. One is blue, and another is black.",
+       "answers": [
+        "I have two pens. One is blue, and the other is black.",
+        "I have two pens. One is blue and the other one is black."
+       ],
+       "explain": "The second of two.",
+       "explain_ru": "Вторая из двух."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: Do you have any others questions?",
+       "answers": [
+        "Do you have any other questions?"
+       ],
+       "explain": "No *-s* before a noun.",
+       "explain_ru": "Перед существительным нет *-s*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: This plate is broken. Can you give me other one?",
+       "answers": [
+        "This plate is broken. Can you give me another one?",
+        "This plate is broken. Can you give me another?"
+       ],
+       "explain": "*another one*.",
+       "explain_ru": "*another one*."
+      },
+      {
+       "t": "choice",
+       "q": "\"Where are the others?\" What does the speaker mean?",
+       "options": [
+        "the rest of our group",
+        "nobody in particular",
+        "some different people",
+        "one more person"
+       ],
+       "answer": 0,
+       "explain": "*The others* = the rest of a known group.",
+       "explain_ru": "*The others* = остальные из известной группы."
+      },
+      {
+       "t": "choice",
+       "q": "\"Shall we meet another day?\" What is the speaker suggesting?",
+       "options": [
+        "the same day",
+        "two days",
+        "a different day",
+        "the last day"
+       ],
+       "answer": 2,
+       "explain": "*Another* = a different one.",
+       "explain_ru": "*Another* = другой."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Остальные студенты уже ушли.»",
+       "answers": [
+        "The other students have already left.",
+        "The other students have already gone.",
+        "The other students already left."
+       ],
+       "ai": true,
+       "explain": "The rest + noun → *the other*.",
+       "explain_ru": "Остальные + существительное → *the other*."
+      },
+      {
+       "t": "write",
+       "q": "Write four or five sentences about your family or class. Use one… the other, some… others, another.",
+       "model": "There are twelve people in my class. Some want to study abroad, others want to stay here. I have two best friends: one is from Baku, and the other is from Minsk. Next month another student is joining us.",
+       "explain": "Check: a noun after *other / another*, no noun after *others*.",
+       "explain_ru": "Проверьте: после *other / another* — существительное, после *others* — нет."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "Would you like ___ cup of tea?",
+      "options": [
+       "others",
+       "other",
+       "the others",
+       "another"
+      ],
+      "answer": 3,
+      "explain": "One more.",
+      "explain_ru": "Ещё одну."
+     },
+     {
+      "t": "choice",
+      "q": "One of the twins is quiet, and ___ is very noisy.",
+      "options": [
+       "others",
+       "the other",
+       "other",
+       "another"
+      ],
+      "answer": 1,
+      "explain": "The second of two.",
+      "explain_ru": "Второй из двух."
+     },
+     {
+      "t": "choice",
+      "q": "I don't like this song. Play some ___ music.",
+      "options": [
+       "other",
+       "others",
+       "the others",
+       "another"
+      ],
+      "answer": 0,
+      "explain": "Uncountable → *other*.",
+      "explain_ru": "Неисчисляемое → *other*."
+     },
+     {
+      "t": "choice",
+      "q": "Anna and Mark are here, but where are ___ ?",
+      "options": [
+       "other",
+       "the others",
+       "others",
+       "another"
+      ],
+      "answer": 1,
+      "explain": "The rest, no noun.",
+      "explain_ru": "Остальные, без существительного."
+     },
+     {
+      "t": "choice",
+      "q": "It will take ___ three days.",
+      "options": [
+       "others",
+       "another",
+       "other",
+       "the other"
+      ],
+      "answer": 1,
+      "explain": "*another* + number.",
+      "explain_ru": "*another* + число."
+     },
+     {
+      "t": "typed",
+      "q": "Some birds can swim, and ___ can't.",
+      "answers": [
+       "others"
+      ],
+      "explain": "Plural, no noun.",
+      "explain_ru": "Множественное, без существительного."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: We should learn from another countries.",
+      "answers": [
+       "We should learn from other countries."
+      ],
+      "explain": "*other* + plural.",
+      "explain_ru": "*other* + множественное число."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: Think about others people.",
+      "answers": [
+       "Think about other people.",
+       "Think about others."
+      ],
+      "explain": "No *-s* before a noun.",
+      "explain_ru": "Перед существительным нет *-s*."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nq-advanced",
+   "title": "Advanced Quantifiers",
+   "title_ru": "Сложные выражения количества",
+   "desc": "A great deal of, a large proportion of, the majority of, hardly any and other precise words.",
+   "desc_ru": "A great deal of, a large proportion of, the majority of, hardly any и другие точные выражения.",
+   "level": "B2–C1",
+   "sections": [
+    {
+     "h": "Beyond a lot of",
+     "h_ru": "Не только a lot of",
+     "b": [
+      {
+       "t": "p",
+       "x": "In essays and reports *a lot of* sounds too simple. English has more precise and more formal expressions. First, as always, look at the noun.",
+       "x_ru": "В эссе и отчётах *a lot of* звучит слишком просто. В английском есть более точные и формальные выражения. Сначала, как всегда, смотрим на существительное."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Noun",
+        "A large quantity",
+        "A small quantity"
+       ],
+       "head_ru": [
+        "Существительное",
+        "Большое количество",
+        "Малое количество"
+       ],
+       "x": [
+        [
+         "Plural",
+         "*a large number of, a wide range of, numerous, countless*",
+         "*a small number of, a handful of, hardly any*"
+        ],
+        [
+         "Uncountable",
+         "*a great deal of, a large amount of*",
+         "*a small amount of, hardly any*"
+        ],
+        [
+         "Both",
+         "*plenty of, a lack of* (= not enough)",
+         "*hardly any, a limited number / amount of*"
+        ]
+       ],
+       "x_ru": [
+        [
+         "Множественное",
+         "*a large number of, a wide range of, numerous, countless*",
+         "*a small number of, a handful of, hardly any*"
+        ],
+        [
+         "Неисчисляемое",
+         "*a great deal of, a large amount of*",
+         "*a small amount of, hardly any*"
+        ],
+        [
+         "Оба вида",
+         "*plenty of, a lack of* (= нехватка)",
+         "*hardly any, a limited number / amount of*"
+        ]
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "The project took *a great deal of* time.",
+        "*A large number of* visitors were disappointed.",
+        "There were *hardly any* seats left."
+       ],
+       "tr": [
+        "Проект занял очень много времени.",
+        "Большое число посетителей было разочаровано.",
+        "Мест почти не осталось."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Parts of a whole",
+     "h_ru": "Части целого",
+     "b": [
+      {
+       "t": "chips",
+       "x": [
+        "the (vast) majority of",
+        "a minority of",
+        "a large proportion of",
+        "a third of",
+        "half (of)",
+        "most (of)"
+       ],
+       "tr": [
+        "(подавляющее) большинство",
+        "меньшинство",
+        "значительная часть",
+        "треть",
+        "половина",
+        "большинство"
+       ]
+      },
+      {
+       "t": "eg",
+       "x": [
+        "*The majority of* students work part-time.",
+        "*A large proportion of* the money is spent on rent."
+       ],
+       "tr": [
+        "Большинство студентов подрабатывает.",
+        "Значительная часть денег уходит на аренду."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Which verb?",
+     "h_ru": "Какой глагол?",
+     "b": [
+      {
+       "t": "p",
+       "x": "With *the majority of, half of, a third of, most of, a proportion of* the verb agrees with *the noun after «of»*:",
+       "x_ru": "С *the majority of, half of, a third of, most of, a proportion of* глагол согласуется с *существительным после «of»*:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Noun after of",
+        "Verb"
+       ],
+       "head_ru": [
+        "Существительное после of",
+        "Глагол"
+       ],
+       "x": [
+        [
+         "Half of the *students*",
+         "*are* from abroad."
+        ],
+        [
+         "Half of the *water*",
+         "*is* polluted."
+        ]
+       ],
+       "x_ru": [
+        [
+         "Half of the *students*",
+         "*are* from abroad."
+        ],
+        [
+         "Half of the *water*",
+         "*is* polluted."
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "And remember: *a number of people are…* but *the number of people is…*",
+       "x_ru": "И помните: *a number of people are…*, но *the number of people is…*"
+      }
+     ]
+    },
+    {
+     "h": "Most or most of?",
+     "h_ru": "Most или most of?",
+     "b": [
+      {
+       "t": "p",
+       "x": "In general: *most people* (no *of*, no *the*). A specific group: *most of the people in my class, most of them*. The same with *some, many, few*.",
+       "x_ru": "В общем: *most people* (без *of* и без *the*). Конкретная группа: *most of the people in my class, most of them*. Так же с *some, many, few*."
+      }
+     ]
+    },
+    {
+     "h": "Hardly any",
+     "h_ru": "Hardly any",
+     "b": [
+      {
+       "t": "p",
+       "x": "*Hardly any* means «почти нет». The meaning is negative, but the verb is *positive*: *We have hardly any time* (not *don't have hardly any*).",
+       "x_ru": "*Hardly any* значит «почти нет». Смысл отрицательный, но глагол *утвердительный*: *We have hardly any time* (не *don't have hardly any*)."
+      }
+     ]
+    },
+    {
+     "h": "Common mistakes",
+     "h_ru": "Частые ошибки",
+     "b": [
+      {
+       "t": "mistakes",
+       "x": [
+        [
+         "A great deal of tourists visit Rome.",
+         "A large number of tourists visit Rome.",
+         "*A great deal of* + uncountable only.",
+         "*A great deal of* — только с неисчисляемыми."
+        ],
+        [
+         "A large amount of people agreed.",
+         "A large number of people agreed.",
+         "People: *number*, not *amount*.",
+         "Люди: *number*, а не *amount*."
+        ],
+        [
+         "The most people like music.",
+         "Most people like music.",
+         "In general: no *the*.",
+         "Вообще: без *the*."
+        ],
+        [
+         "Majority of students passed.",
+         "The majority of students passed.",
+         "*The majority of*.",
+         "*The majority of*."
+        ],
+        [
+         "There weren't hardly any mistakes.",
+         "There were hardly any mistakes.",
+         "Only one negative.",
+         "Только одно отрицание."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Key points",
+     "h_ru": "Главное",
+     "b": [
+      {
+       "t": "tips",
+       "x": [
+        "Plural: *a large number of*. Uncountable: *a great deal of, a large amount of*.",
+        "*the majority of / half of* + noun decides the verb.",
+        "*most people*, but *most of the people here*.",
+        "*hardly any* = almost no, with a positive verb."
+       ],
+       "x_ru": [
+        "Множественное: *a large number of*. Неисчисляемое: *a great deal of, a large amount of*.",
+        "*the majority of / half of* + существительное определяет глагол.",
+        "*most people*, но *most of the people here*.",
+        "*hardly any* = почти нет, с утвердительным глаголом."
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "id": "nq-advanced-p1",
+     "title": "Practice 1: Precise choices",
+     "title_ru": "Практика 1: Точный выбор",
+     "intro_ru": "Выбор ответа и пропуски.",
+     "intro": "Multiple choice and gap-fill.",
+     "items": [
+      {
+       "t": "choice",
+       "q": "Scientists have collected ___ data on this disease.",
+       "options": [
+        "a great deal of",
+        "numerous",
+        "a handful of",
+        "a large number of"
+       ],
+       "answer": 0,
+       "explain": "*Data* here is uncountable.",
+       "explain_ru": "*Data* здесь неисчисляемое."
+      },
+      {
+       "t": "choice",
+       "q": "___ species disappear every year.",
+       "options": [
+        "A large number of",
+        "A large amount of",
+        "Much",
+        "A great deal of"
+       ],
+       "answer": 0,
+       "explain": "*Species* is plural.",
+       "explain_ru": "*Species* — множественное число."
+      },
+      {
+       "t": "choice",
+       "q": "Half of the apples ___ rotten.",
+       "options": [
+        "has been",
+        "were",
+        "was",
+        "is"
+       ],
+       "answer": 1,
+       "explain": "The verb agrees with *apples*.",
+       "explain_ru": "Глагол согласуется с *apples*."
+      },
+      {
+       "t": "choice",
+       "q": "Two thirds of the land ___ used for farming.",
+       "options": [
+        "have been",
+        "is",
+        "are",
+        "were"
+       ],
+       "answer": 1,
+       "explain": "The verb agrees with *land*.",
+       "explain_ru": "Глагол согласуется с *land*."
+      },
+      {
+       "t": "choice",
+       "q": "___ in my country speak two languages.",
+       "options": [
+        "Most of people",
+        "The most people",
+        "Most the people",
+        "Most people"
+       ],
+       "answer": 3,
+       "explain": "In general → *most people*.",
+       "explain_ru": "Вообще → *most people*."
+      },
+      {
+       "t": "choice",
+       "q": "The desert gets ___ rain.",
+       "options": [
+        "hardly no",
+        "hardly some",
+        "not hardly any",
+        "hardly any"
+       ],
+       "answer": 3,
+       "explain": "*hardly any* = almost no.",
+       "explain_ru": "*hardly any* = почти нет."
+      },
+      {
+       "t": "typed",
+       "q": "The vast ___ of voters supported the new law; only 8% were against it.",
+       "answers": [
+        "majority"
+       ],
+       "explain": "*the vast majority of*.",
+       "explain_ru": "*the vast majority of*."
+      }
+     ]
+    },
+    {
+     "id": "nq-advanced-p2",
+     "title": "Practice 2: Formal rewriting",
+     "title_ru": "Практика 2: Формальный вариант",
+     "intro_ru": "Пропуски, исправление ошибок, перевод и письменное задание.",
+     "intro": "Gap-fill, error correction, translation and writing.",
+     "items": [
+      {
+       "t": "typed",
+       "q": "Rewrite with \"hardly\": There was almost no traffic. → There was ___ any traffic.",
+       "answers": [
+        "hardly"
+       ],
+       "explain": "*almost no* = *hardly any*.",
+       "explain_ru": "*almost no* = *hardly any*."
+      },
+      {
+       "t": "typed",
+       "q": "Rewrite with \"majority\": Most residents were happy with the plan. → The ___ residents were happy with the plan.",
+       "answers": [
+        "majority of",
+        "majority of the"
+       ],
+       "explain": "*Most* = *the majority of*.",
+       "explain_ru": "*Most* = *the majority of*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: A large amount of studies support this idea.",
+       "answers": [
+        "A large number of studies support this idea.",
+        "A great number of studies support this idea."
+       ],
+       "explain": "*Studies* is plural → *number*.",
+       "explain_ru": "*Studies* — множественное → *number*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The most of my friends have a car.",
+       "answers": [
+        "Most of my friends have a car.",
+        "Most of my friends have cars."
+       ],
+       "explain": "*Most of my…*, no *the*.",
+       "explain_ru": "*Most of my…*, без *the*."
+      },
+      {
+       "t": "typed",
+       "q": "Correct the sentence: The number of tourists are growing.",
+       "answers": [
+        "The number of tourists is growing."
+       ],
+       "explain": "*The number of* + singular verb.",
+       "explain_ru": "*The number of* + глагол в ед. числе."
+      },
+      {
+       "t": "typed",
+       "q": "Translate into English: «Большинство людей любит музыку.»",
+       "answers": [
+        "Most people like music.",
+        "Most people love music.",
+        "The majority of people like music.",
+        "The majority of people love music."
+       ],
+       "ai": true,
+       "explain": "*Most people* + plural verb.",
+       "explain_ru": "*Most people* + глагол во мн. числе."
+      },
+      {
+       "t": "write",
+       "q": "Write a short report (4–6 sentences) about how people in your town travel to work. Use the majority of, a large number of, hardly any and a small proportion of.",
+       "model": "The majority of people in my town drive to work. A large number of students take the bus. Only a small proportion of residents cycle, because there are hardly any cycle paths. As a result, drivers spend a great deal of time in traffic.",
+       "explain": "Check the noun after each expression and the verb.",
+       "explain_ru": "Проверьте существительное после каждого выражения и глагол."
+      }
+     ]
+    }
+   ],
+   "test": {
+    "pass": 70,
+    "items": [
+     {
+      "t": "choice",
+      "q": "The repair will cost ___ money.",
+      "options": [
+       "numerous",
+       "a great deal of",
+       "a large number of",
+       "many"
+      ],
+      "answer": 1,
+      "explain": "Uncountable → *a great deal of*.",
+      "explain_ru": "Неисчисляемое → *a great deal of*."
+     },
+     {
+      "t": "choice",
+      "q": "A third of the students ___ late today.",
+      "options": [
+       "has been",
+       "was",
+       "is",
+       "were"
+      ],
+      "answer": 3,
+      "explain": "Agrees with *students*.",
+      "explain_ru": "Согласуется с *students*."
+     },
+     {
+      "t": "choice",
+      "q": "___ the water in this river is clean enough to drink.",
+      "options": [
+       "Most",
+       "The most of",
+       "Majority of",
+       "Most of"
+      ],
+      "answer": 3,
+      "explain": "Specific water → *most of the*.",
+      "explain_ru": "Конкретная вода → *most of the*."
+     },
+     {
+      "t": "choice",
+      "q": "There is a ___ of clean water in the region, so people buy bottles.",
+      "options": [
+       "range",
+       "number",
+       "majority",
+       "lack"
+      ],
+      "answer": 3,
+      "explain": "*a lack of* = not enough.",
+      "explain_ru": "*a lack of* = нехватка."
+     },
+     {
+      "t": "choice",
+      "q": "The shop sells a wide ___ of products.",
+      "options": [
+       "deal",
+       "amount",
+       "half",
+       "range"
+      ],
+      "answer": 3,
+      "explain": "*a wide range of* + plural.",
+      "explain_ru": "*a wide range of* + множественное число."
+     },
+     {
+      "t": "typed",
+      "q": "We made hardly ___ mistakes.",
+      "answers": [
+       "any"
+      ],
+      "explain": "*hardly any*.",
+      "explain_ru": "*hardly any*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: The majority of the visitors was from Asia.",
+      "answers": [
+       "The majority of the visitors were from Asia."
+      ],
+      "explain": "Agrees with *visitors*.",
+      "explain_ru": "Согласуется с *visitors*."
+     },
+     {
+      "t": "typed",
+      "q": "Correct the sentence: He has a great deal of friends.",
+      "answers": [
+       "He has a large number of friends.",
+       "He has a great number of friends.",
+       "He has a lot of friends.",
+       "He has many friends.",
+       "He has plenty of friends."
+      ],
+      "explain": "*Friends* is plural.",
+      "explain_ru": "*Friends* — множественное число."
+     }
+    ]
+   }
+  }
+ ],
+ "assessments": [
+  {
+   "id": "nouns-quantifiers-test-1",
+   "kind": "test",
+   "title": "Test 1: How Nouns Work",
+   "title_ru": "Тест 1: как устроены существительные",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 2",
+   "afterLabel_ru": "После мини-темы 2",
+   "note": "Recommended after mini-topics 1–2. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–2. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "nq-plurals",
+    "nq-countable"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "There are six ___ in this story.",
+     "options": [
+      "thiefs",
+      "thieves",
+      "thievies",
+      "thief"
+     ],
+     "answer": 1,
+     "explain": "*thief → thieves*.",
+     "explain_ru": "*thief → thieves*."
+    },
+    {
+     "t": "choice",
+     "q": "The police ___ looking for two men.",
+     "options": [
+      "has",
+      "are",
+      "was",
+      "is"
+     ],
+     "answer": 1,
+     "explain": "*Police* + plural verb.",
+     "explain_ru": "*Police* + глагол во множественном числе."
+    },
+    {
+     "t": "choice",
+     "q": "Good news ___ fast.",
+     "options": [
+      "have travelled",
+      "travel",
+      "travels",
+      "are travelling"
+     ],
+     "answer": 2,
+     "explain": "*News* is singular.",
+     "explain_ru": "*News* — единственное число."
+    },
+    {
+     "t": "choice",
+     "q": "I'd like a ___ of jeans for my birthday.",
+     "options": [
+      "piece",
+      "loaf",
+      "pair",
+      "slice"
+     ],
+     "answer": 2,
+     "explain": "*a pair of jeans*.",
+     "explain_ru": "*a pair of jeans*."
+    },
+    {
+     "t": "choice",
+     "q": "Which one can you put after \"two\"?",
+     "options": [
+      "butter",
+      "meat",
+      "cheeseburgers",
+      "cheese"
+     ],
+     "answer": 2,
+     "explain": "Countable plural.",
+     "explain_ru": "Исчисляемое во множественном числе."
+    },
+    {
+     "t": "typed",
+     "q": "My grandparents have nine ___ (grandchild).",
+     "answers": [
+      "grandchildren"
+     ],
+     "explain": "*child → children*.",
+     "explain_ru": "*child → children*."
+    },
+    {
+     "t": "typed",
+     "q": "I washed the ___ (dish) after lunch.",
+     "answers": [
+      "dishes"
+     ],
+     "explain": "*-sh* → *-es*.",
+     "explain_ru": "*-sh* → *-es*."
+    },
+    {
+     "t": "typed",
+     "q": "The homework ___ (be) very easy yesterday.",
+     "answers": [
+      "was"
+     ],
+     "explain": "*Homework* → singular verb.",
+     "explain_ru": "*Homework* → глагол в единственном числе."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: My hairs are too long.",
+     "answers": [
+      "My hair is too long."
+     ],
+     "explain": "*Hair* is uncountable.",
+     "explain_ru": "*Hair* — неисчисляемое."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We saw two mouses in the garden.",
+     "answers": [
+      "We saw two mice in the garden."
+     ],
+     "explain": "*mouse → mice*.",
+     "explain_ru": "*mouse → mice*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text. Use the right form of the word.\nOn Sunday we cooked for ten ___ (person). We peeled twenty ___ (potato) and cooked two kilos of ___ (rice). All the ___ (fish) were fresh.",
+     "a": [
+      "people",
+      "potatoes",
+      "rice",
+      "fish"
+     ],
+     "explain": "*people, potatoes*; *rice* and *fish* don't change.",
+     "explain_ru": "*people, potatoes*; *rice* и *fish* не меняются."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Эта мебель очень дорогая.»",
+     "answers": [
+      "This furniture is very expensive."
+     ],
+     "ai": true,
+     "explain": "*Furniture* → *this*, *is*.",
+     "explain_ru": "*Furniture* → *this*, *is*."
+    }
+   ]
+  },
+  {
+   "id": "nouns-quantifiers-midterm",
+   "kind": "midterm",
+   "title": "Midterm: Nouns, Some, Any, Much, Many",
+   "title_ru": "Промежуточный экзамен: существительные, some, any, much, many",
+   "desc": "16 mixed questions on everything so far: multiple choice, gap-fill, error correction, dialogue completion, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (16) по всему пройденному: выбор ответа, пропуски, исправление ошибок, диалог, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 5",
+   "afterLabel_ru": "После мини-темы 5",
+   "note": "Recommended after mini-topics 1–5. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 1–5. Пройти можно в любое время.",
+   "minutes": 15,
+   "pass": 70,
+   "after": [
+    "nq-plurals",
+    "nq-countable",
+    "nq-some-any",
+    "nq-much-many",
+    "nq-few-little"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "The ___ are playing in the snow.",
+     "options": [
+      "children",
+      "childs",
+      "child",
+      "childrens"
+     ],
+     "answer": 0,
+     "explain": "*child → children*.",
+     "explain_ru": "*child → children*."
+    },
+    {
+     "t": "choice",
+     "q": "This luggage ___ too heavy.",
+     "options": [
+      "are",
+      "have",
+      "is",
+      "be"
+     ],
+     "answer": 2,
+     "explain": "*Luggage* is uncountable.",
+     "explain_ru": "*Luggage* — неисчисляемое."
+    },
+    {
+     "t": "choice",
+     "q": "Can I have ___ juice, please?",
+     "options": [
+      "many",
+      "a",
+      "some",
+      "any"
+     ],
+     "answer": 2,
+     "explain": "A request → *some*.",
+     "explain_ru": "Просьба → *some*."
+    },
+    {
+     "t": "choice",
+     "q": "How ___ times a week do you train?",
+     "options": [
+      "many",
+      "a lot",
+      "often",
+      "much"
+     ],
+     "answer": 0,
+     "explain": "*Times* (разы) → *many*.",
+     "explain_ru": "*Times* (разы) → *many*."
+    },
+    {
+     "t": "choice",
+     "q": "Wait! I'll be back in ___ seconds.",
+     "options": [
+      "a few",
+      "few",
+      "a little",
+      "little"
+     ],
+     "answer": 0,
+     "explain": "Plural, positive.",
+     "explain_ru": "Множественное, положительный смысл."
+    },
+    {
+     "t": "choice",
+     "q": "There's ___ traffic at this hour, so the trip is quick.",
+     "options": [
+      "few",
+      "many",
+      "little",
+      "a few"
+     ],
+     "answer": 2,
+     "explain": "Uncountable, almost none.",
+     "explain_ru": "Неисчисляемое, почти нет."
+    },
+    {
+     "t": "choice",
+     "q": "I don't have ___ ideas. Can you help?",
+     "options": [
+      "some",
+      "much",
+      "no",
+      "any"
+     ],
+     "answer": 3,
+     "explain": "Negative + plural → *any*.",
+     "explain_ru": "Отрицание + множественное число → *any*."
+    },
+    {
+     "t": "choice",
+     "q": "Let me give you ___ .",
+     "options": [
+      "a piece of advice",
+      "two advice",
+      "an advice",
+      "advices"
+     ],
+     "answer": 0,
+     "explain": "*a piece of advice*.",
+     "explain_ru": "*a piece of advice*."
+    },
+    {
+     "t": "typed",
+     "q": "My ___ (tooth) hurt when I drink cold water.",
+     "answers": [
+      "teeth"
+     ],
+     "explain": "*tooth → teeth*.",
+     "explain_ru": "*tooth → teeth*."
+    },
+    {
+     "t": "typed",
+     "q": "How ___ cheese do we need for the pizza?",
+     "answers": [
+      "much"
+     ],
+     "explain": "*Cheese* is uncountable.",
+     "explain_ru": "*Cheese* — неисчисляемое."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: There are any messages for you. Look.",
+     "answers": [
+      "There are some messages for you. Look."
+     ],
+     "explain": "Positive → *some*.",
+     "explain_ru": "Утверждение → *some*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: We don't have many bread.",
+     "answers": [
+      "We don't have much bread.",
+      "We don't have a lot of bread."
+     ],
+     "explain": "*Bread* is uncountable.",
+     "explain_ru": "*Bread* — неисчисляемое."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Your trousers is on the chair.",
+     "answers": [
+      "Your trousers are on the chair."
+     ],
+     "explain": "*Trousers* + *are*.",
+     "explain_ru": "*Trousers* + *are*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue. Use some, any, much, many or a lot of.\nA: How ___ guests are coming tonight?\nB: Twelve. Do we have ___ drinks?\nA: Yes, we have ___ orange juice, but we don't have ___ glasses. Only five!\nB: I'll ask our neighbours.",
+     "a": [
+      "many",
+      "any",
+      [
+       "some",
+       "a lot of"
+      ],
+      [
+       "many",
+       "enough"
+      ]
+     ],
+     "dlg": true,
+     "explain": "Guests and glasses: count. Juice: don't count.",
+     "explain_ru": "Гостей и стаканы считаем, сок — нет."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text with a few, few, a little or little.\nI have ___ free time on Fridays, so I play chess with ___ friends. We don't play well: there are ___ good players in our club, almost none, and we get very ___ help.",
+     "a": [
+      "a little",
+      "a few",
+      "few",
+      "little"
+     ],
+     "explain": "Positive: *a little, a few*; almost none: *few, little*.",
+     "explain_ru": "Положительно: *a little, a few*; почти нет: *few, little*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Сколько людей было на концерте?»",
+     "answers": [
+      "How many people were at the concert?",
+      "How many people were there at the concert?"
+     ],
+     "ai": true,
+     "explain": "*People* → *How many*.",
+     "explain_ru": "*People* → *How many*."
+    }
+   ]
+  },
+  {
+   "id": "nouns-quantifiers-test-2",
+   "kind": "test",
+   "title": "Test 2: Too Much, Both, Every",
+   "title_ru": "Тест 2: too much, both, every",
+   "desc": "12 mixed questions on this block: multiple choice, gap-fill, error correction, text completion and translation.",
+   "desc_ru": "Смешанные вопросы (12) по этому блоку: выбор ответа, пропуски, исправление ошибок, текст с пропусками и перевод.",
+   "afterLabel": "After mini-topic 8",
+   "afterLabel_ru": "После мини-темы 8",
+   "note": "Recommended after mini-topics 6–8. You can take it at any time.",
+   "note_ru": "Рекомендуется после мини-тем 6–8. Пройти можно в любое время.",
+   "minutes": 10,
+   "pass": 70,
+   "after": [
+    "nq-too-enough",
+    "nq-both-either",
+    "nq-each-every"
+   ],
+   "items": [
+    {
+     "t": "choice",
+     "q": "The music is ___ loud. I can't hear you.",
+     "options": [
+      "too many",
+      "too",
+      "too much",
+      "enough"
+     ],
+     "answer": 1,
+     "explain": "*too* + adjective.",
+     "explain_ru": "*too* + прилагательное."
+    },
+    {
+     "t": "choice",
+     "q": "I've got two jackets, but ___ of them is warm.",
+     "options": [
+      "either",
+      "both",
+      "none",
+      "neither"
+     ],
+     "answer": 3,
+     "explain": "0 of two → *neither*.",
+     "explain_ru": "Ни одна из двух → *neither*."
+    },
+    {
+     "t": "choice",
+     "q": "___ of these three keys opens the door.",
+     "options": [
+      "Either",
+      "None",
+      "Both",
+      "Neither"
+     ],
+     "answer": 1,
+     "explain": "0 of three → *none*.",
+     "explain_ru": "Ни один из трёх → *none*."
+    },
+    {
+     "t": "choice",
+     "q": "The rooms cost $60 ___ .",
+     "options": [
+      "every",
+      "each",
+      "all",
+      "both"
+     ],
+     "answer": 1,
+     "explain": "At the end → *each*.",
+     "explain_ru": "В конце → *each*."
+    },
+    {
+     "t": "choice",
+     "q": "Is there ___ for everybody?",
+     "options": [
+      "enough rooms space",
+      "too room",
+      "room enough of",
+      "enough room"
+     ],
+     "answer": 3,
+     "explain": "*enough* + noun (*room* = место).",
+     "explain_ru": "*enough* + существительное (*room* = место)."
+    },
+    {
+     "t": "typed",
+     "q": "You can have ___ soup or salad, but not both.",
+     "answers": [
+      "either"
+     ],
+     "explain": "*either… or*.",
+     "explain_ru": "*either… or*."
+    },
+    {
+     "t": "typed",
+     "q": "The soup isn't hot ___ . Can you warm it up?",
+     "answers": [
+      "enough"
+     ],
+     "explain": "Adjective + *enough*.",
+     "explain_ru": "Прилагательное + *enough*."
+    },
+    {
+     "t": "typed",
+     "q": "She calls her mother every ___ (day / days).",
+     "answers": [
+      "day"
+     ],
+     "explain": "*every* + singular.",
+     "explain_ru": "*every* + единственное число."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: There are too much rules here.",
+     "answers": [
+      "There are too many rules here."
+     ],
+     "explain": "*Rules* is plural.",
+     "explain_ru": "*Rules* — множественное число."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Every of the boys has a bike.",
+     "answers": [
+      "Each of the boys has a bike.",
+      "Every one of the boys has a bike.",
+      "Every boy has a bike.",
+      "Each boy has a bike."
+     ],
+     "explain": "*each of*.",
+     "explain_ru": "*each of*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the text. Use both, neither, each or enough.\nWe have two bathrooms, but ___ of them are small. ___ of them has a window. There aren't ___ shelves, so ___ of us keeps our things in a box.",
+     "a": [
+      "both",
+      "Neither",
+      "enough",
+      "each"
+     ],
+     "explain": "Two + yes, two + no, quantity, separately.",
+     "explain_ru": "Два + да, два + нет, количество, по отдельности."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Эта сумка слишком большая для меня.»",
+     "answers": [
+      "This bag is too big for me.",
+      "This bag is too large for me.",
+      "This bag's too big for me."
+     ],
+     "ai": true,
+     "explain": "*too* + adjective + *for me*.",
+     "explain_ru": "*too* + прилагательное + *for me*."
+    }
+   ]
+  },
+  {
+   "id": "nouns-quantifiers-final",
+   "kind": "final",
+   "title": "Final Exam: Nouns and Quantifiers",
+   "title_ru": "Итоговый экзамен: существительные и количество",
+   "desc": "23 mixed questions on the whole topic: multiple choice, gap-fill, error correction, dialogue completion, text completion, translation and writing.",
+   "desc_ru": "Смешанные вопросы (23) по всей теме: выбор ответа, пропуски, исправление ошибок, диалог, текст с пропусками, перевод и письменное задание.",
+   "afterLabel": "After mini-topic 10",
+   "afterLabel_ru": "После мини-темы 10",
+   "note": "Recommended after all 10 mini-topics. 80% to pass.",
+   "note_ru": "Рекомендуется после всех мини-тем (10). Для сдачи нужно 80%.",
+   "minutes": 30,
+   "pass": 80,
+   "after": "all",
+   "items": [
+    {
+     "t": "choice",
+     "q": "The ___ of these trees turn red in autumn.",
+     "options": [
+      "leafes",
+      "leaf",
+      "leafs",
+      "leaves"
+     ],
+     "answer": 3,
+     "explain": "*leaf → leaves*.",
+     "explain_ru": "*leaf → leaves*."
+    },
+    {
+     "t": "choice",
+     "q": "Where ___ the money I gave you?",
+     "options": [
+      "are",
+      "have",
+      "is",
+      "were"
+     ],
+     "answer": 2,
+     "explain": "*Money* → *is*.",
+     "explain_ru": "*Money* → *is*."
+    },
+    {
+     "t": "choice",
+     "q": "Would you like ___ help with those bags?",
+     "options": [
+      "some",
+      "a",
+      "any",
+      "many"
+     ],
+     "answer": 0,
+     "explain": "An offer → *some*.",
+     "explain_ru": "Предложение → *some*."
+    },
+    {
+     "t": "choice",
+     "q": "I've got ___ work to do before Friday.",
+     "options": [
+      "a lot",
+      "a few",
+      "many",
+      "a lot of"
+     ],
+     "answer": 3,
+     "explain": "Uncountable, positive.",
+     "explain_ru": "Неисчисляемое, утверждение."
+    },
+    {
+     "t": "choice",
+     "q": "She was lonely because she had ___ friends there.",
+     "options": [
+      "few",
+      "little",
+      "a little",
+      "a few"
+     ],
+     "answer": 0,
+     "explain": "Almost none → *few*.",
+     "explain_ru": "Почти нет → *few*."
+    },
+    {
+     "t": "choice",
+     "q": "There's ___ on the road today. We'll be late.",
+     "options": [
+      "too many traffic",
+      "enough of traffic",
+      "too much traffic",
+      "too traffic"
+     ],
+     "answer": 2,
+     "explain": "Uncountable → *too much*.",
+     "explain_ru": "Неисчисляемое → *too much*."
+    },
+    {
+     "t": "choice",
+     "q": "I tried two keys, but ___ worked.",
+     "options": [
+      "either",
+      "both of",
+      "none",
+      "neither"
+     ],
+     "answer": 3,
+     "explain": "0 of two.",
+     "explain_ru": "Ни один из двух."
+    },
+    {
+     "t": "choice",
+     "q": "There is a lamp on ___ side of the bed.",
+     "options": [
+      "every",
+      "all",
+      "both",
+      "each"
+     ],
+     "answer": 3,
+     "explain": "Two sides, singular noun.",
+     "explain_ru": "Две стороны, единственное число."
+    },
+    {
+     "t": "choice",
+     "q": "One of my two dogs is big; ___ is tiny.",
+     "options": [
+      "the other",
+      "others",
+      "other",
+      "another"
+     ],
+     "answer": 0,
+     "explain": "The second of two.",
+     "explain_ru": "Вторая из двух."
+    },
+    {
+     "t": "choice",
+     "q": "A large ___ of energy is lost through the windows.",
+     "options": [
+      "range",
+      "number",
+      "majority",
+      "amount"
+     ],
+     "answer": 3,
+     "explain": "Uncountable → *amount*.",
+     "explain_ru": "Неисчисляемое → *amount*."
+    },
+    {
+     "t": "typed",
+     "q": "How ___ furniture did you buy?",
+     "answers": [
+      "much"
+     ],
+     "explain": "*Furniture* is uncountable.",
+     "explain_ru": "*Furniture* — неисчисляемое."
+    },
+    {
+     "t": "typed",
+     "q": "I'm not old ___ to drive.",
+     "answers": [
+      "enough"
+     ],
+     "explain": "Adjective + *enough*.",
+     "explain_ru": "Прилагательное + *enough*."
+    },
+    {
+     "t": "typed",
+     "q": "Neither Kate ___ Sam eats meat.",
+     "answers": [
+      "nor"
+     ],
+     "explain": "*neither… nor*.",
+     "explain_ru": "*neither… nor*."
+    },
+    {
+     "t": "typed",
+     "q": "Some students were early, and ___ were late.",
+     "answers": [
+      "others"
+     ],
+     "explain": "No noun → *others*.",
+     "explain_ru": "Без существительного → *others*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: Every rooms are full.",
+     "answers": [
+      "Every room is full."
+     ],
+     "explain": "*every* + singular.",
+     "explain_ru": "*every* + единственное число."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: I don't have no idea.",
+     "answers": [
+      "I don't have any idea.",
+      "I have no idea."
+     ],
+     "explain": "Only one negative.",
+     "explain_ru": "Только одно отрицание."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: He gave us a lot of useful informations.",
+     "answers": [
+      "He gave us a lot of useful information."
+     ],
+     "explain": "No *-s*.",
+     "explain_ru": "Без *-s*."
+    },
+    {
+     "t": "typed",
+     "q": "Correct the sentence: The most tourists come in July.",
+     "answers": [
+      "Most tourists come in July.",
+      "Most of the tourists come in July."
+     ],
+     "explain": "In general: *most tourists*.",
+     "explain_ru": "Вообще: *most tourists*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the dialogue. Use some, any, much, many, a few or enough.\nA: We need ___ food for the trip.\nB: How ___ people are going?\nA: Six. Is there ___ bread at home?\nB: No, but there are ___ tins of fish. And we don't have ___ cheese: just one small piece.\nA: That's not ___ for six people!",
+     "a": [
+      "some",
+      "many",
+      [
+       "any",
+       "enough"
+      ],
+      [
+       "a few",
+       "some"
+      ],
+      "much",
+      "enough"
+     ],
+     "dlg": true,
+     "explain": "(+) *some*, people *many*, (?) *any*, tins *a few*, cheese *much*.",
+     "explain_ru": "(+) *some*, люди *many*, (?) *any*, банки *a few*, сыр *much*."
+    },
+    {
+     "t": "gaps",
+     "q": "Complete the report with one word in each gap.\nThe ___ of students (85%) live at home. ___ of them pays rent by themselves, but almost ___ student has a part-time job. Half of the money they earn ___ spent on food.",
+     "a": [
+      "majority",
+      "None",
+      "every",
+      "is"
+     ],
+     "explain": "*the majority of*; *none of them pays*; *almost every*; *half of the money is*.",
+     "explain_ru": "*the majority of*; *none of them pays*; *almost every*; *half of the money is*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Можно мне ещё одну чашку кофе?»",
+     "answers": [
+      "Can I have another cup of coffee?",
+      "Could I have another cup of coffee?",
+      "May I have another cup of coffee?",
+      "Can I have one more cup of coffee?"
+     ],
+     "ai": true,
+     "explain": "One more → *another*.",
+     "explain_ru": "Ещё одну → *another*."
+    },
+    {
+     "t": "typed",
+     "q": "Translate into English: «Оба моих брата живут в Лондоне.»",
+     "answers": [
+      "Both my brothers live in London.",
+      "Both of my brothers live in London."
+     ],
+     "ai": true,
+     "explain": "*both* + plural.",
+     "explain_ru": "*both* + множественное число."
+    },
+    {
+     "t": "write",
+     "q": "Write 6–8 sentences about eating habits in your country. Use at least six words for quantity (most, a lot of, a few, not much, too much, hardly any, both, every…).",
+     "model": "Most people in my country drink tea every day. We eat a lot of bread and a great deal of soup, especially in winter. Both children and adults love sweets, so some people eat too much sugar. There aren't many vegetarians, only a few of my friends don't eat meat. Hardly any families eat out every week, because restaurants are too expensive.",
+     "explain": "Check: countable or uncountable, and the verb.",
+     "explain_ru": "Проверьте: исчисляемое или нет, и глагол."
+    }
+   ]
+  }
+ ]
+}
