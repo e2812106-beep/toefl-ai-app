@@ -33,6 +33,7 @@ function pgMiss(w){
 const pgDown=()=>PGS?"Practise it again soon.":"The word goes down a level and comes back in Today's practice tomorrow.";
 const pgBack=()=>PGS?"Back to "+PGS.back:"Back to Words";
 function pgNote(n,verb,what){
+ if(typeof skMark=="function")skMark("x"); // every results page calls this once: a finished word game counts for the streak
  if(!PGS)return n?`Words you ${verb} went down a level and come back in Today's practice tomorrow.`:`Right ${what} don't move words up: Today's practice does that.`;
  const un=PGM.filter(w=>!hasV(w)).length;
  return n?`Save the words you ${verb} to My words, and Today's practice will bring them back.${un?` <button class="lnk" data-pgsv>Save ${un} ${un==1?"word":"words"} to My words</button>`:" They are all in My words already."}`

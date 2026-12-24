@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### Tutorial for new students and a streak that follows the plan (2026-12-24)
+Eldar asked for a tutorial at the first opening: questions about the goal, level and time, a question at the student's level, saving a word, the streak and a tour of the pages. While planning it, Claude saw that a streak day always needed an AI Reading task, which doesn't suit "English for myself" or "5 minutes a day", so Eldar chose a streak that follows the student's answers. How it works: `docs/tutorial.md`.
+
 ### Admin screen (2026-12-23)
 Eldar asked for a private screen under Profile. Claude proposed four parts and Eldar agreed to all: the list of students, one student's page, AI use today, managing students (PRs 113–116). It has its own password, checked by the Worker. The texts students write were left out on purpose. How it works: `docs/admin.md`.
 

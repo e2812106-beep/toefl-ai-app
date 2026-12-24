@@ -138,7 +138,7 @@ function alScript(k,r,again){
    stop=lsSpeak(r.lines,r.speakers,()=>{if(tok!==GEN)return;stop=null;if(!played){played=true;draw()}else{p.disabled=false;const s2=document.getElementById("als");if(s2)s2.textContent="Tap to listen again."}})};
   const kk=document.getElementById("alk");if(kk)kk.onclick=()=>{played=true;showTr=true;draw()};
   app.querySelectorAll(".opt[data-j]").forEach(b=>b.onclick=()=>{if(checked)return;got[+b.dataset.j]=+b.dataset.m;draw()});
-  const c=document.getElementById("alc");if(c)c.onclick=()=>{checked=true;guard=false;draw();srSay(`${r.questions.filter((q,j)=>got[j]===q.answer).length} of ${r.questions.length} correct`)};
+  const c=document.getElementById("alc");if(c)c.onclick=()=>{checked=true;guard=false;skMark("x");draw();srSay(`${r.questions.filter((q,j)=>got[j]===q.answer).length} of ${r.questions.length} correct`)};
   const b=document.getElementById("alb");if(b)b.onclick=goBack;
   const nn=document.getElementById("aln");if(nn)nn.onclick=()=>{if(stop)stop();again()};
  };
@@ -148,7 +148,7 @@ function alScript(k,r,again){
 function alResponse(items,again){
  const tok=GEN,say=prCanSay(),got=[];let i=0;
  const end=()=>{
-  guard=false;const n=items.filter((x,j)=>got[j]===x.answer).length;
+  guard=false;skMark("x");const n=items.filter((x,j)=>got[j]===x.answer).length;
   app.innerHTML=lsShell("AI Training · Listening","Listen and Choose a Response",`<div class="wc pr-sc"><b>${n} / ${items.length}</b><span class="muted">correct</span></div>
   <div class="lc">${items.map((x,j)=>`<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${esc(x.prompt)}</b><span>${got[j]===x.answer?"✓ ":"✗ "}${esc(x.options[x.answer])}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`).join("")}</div>
   <div class="row" style="margin:0;gap:10px"><button class="btn alt" id="alb">Back</button><button class="btn" id="aln">New task</button></div>`);
@@ -201,6 +201,7 @@ function asRepeat(r,again,o){
   const said=res.filter(Boolean),cnt=o?S.length:said.length,avg=said.length?Math.round(10*said.reduce((a,x)=>a+x.band,0)/cnt)/10:0;
   if(xm){o.done(avg,S.map((_,j)=>res[j]||null));return}
   guard=false;
+  if(said.length)skMark("x");
   if(o&&o.done&&said.length)o.done(avg);
   app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking","Listen and Repeat",`<div class="wc pr-sc"><b>${avg} / 5</b><span class="muted">average for the ${cnt} sentences (words only, not pronunciation)${o&&said.length<cnt?". Skipped ones count as 0.":""}</span></div>
   <div class="lc">${S.map((t,j)=>{const x=res[j];return `<div class="in-row" style="cursor:default;align-items:flex-start"><span class="in-tx"><b>${x?asMarked(t,x.ok):esc(t)}</b><span>${x?x.band+" / 5"+(x.said?" · you said: "+esc(x.said):""):"skipped"}</span></span><button class="in-play" data-j="${j}" aria-label="Play again">${inIcon("sound")}</button></div>`}).join("")}</div>
@@ -245,6 +246,7 @@ function asInterview(r,again,o){
  const end=()=>{
   if(xm){o.done(res);return}
   guard=false;const sc=res.filter(x=>x&&typeof x.score=="number"),avg=sc.length?Math.round(10*sc.reduce((a,x)=>a+x.score,0)/sc.length)/10:null;
+  if(res.some(x=>x!==undefined&&!(x&&x.skip)))skMark("x");
   if(o&&o.done&&res.some(x=>x!==undefined&&!(x&&x.skip)))o.done(avg==null?true:avg); // nothing answered = not done
   app.innerHTML=lsShell(o?o.eyebrow:"AI Training · Speaking",o?"Take an Interview":"Interview: "+(r.topic||""),`<div class="wc pr-sc"><b>${avg==null?"–":avg+" / 5"}</b><span class="muted">${avg==null?"no answers were checked":"AI estimate for the "+sc.length+" answers (content and language, not pronunciation)"}</span></div>
   <div class="lc">${Q.map((q,j)=>`<div class="in-row" style="cursor:default"><span class="in-tx"><b>${esc(qText(q,j))}</b><span>${res[j]&&res[j].skip?"skipped · 0 / 5":res[j]&&typeof res[j].score=="number"?res[j].score+" / 5":"not checked"}</span></span></div>`).join("")}</div>

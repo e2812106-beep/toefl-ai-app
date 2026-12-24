@@ -17,7 +17,7 @@ const EMPTYD={v:[],vd:{},p:[],la:{},ad:{},g:{},k:{},x:{}};
 // like "sum3" or "done|3:words"), and each piece is [when it last changed, value]. A removed piece
 // is [when it was removed]. When two devices are merged, the newer change of each piece wins.
 // SY.xt remembers on this device when each piece last changed. XS is the box as it was at the last check.
-const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last",sr:"toefl_srs",ru:"toefl_run",sn:"toefl_seen",fx:"toefl_full"};
+const XB={pl:"toefl_plan",w:"toefl_writing",em:"toefl_email",ds:"toefl_discussion",gl:"toefl_grlang",go:"toefl_goal",la:"toefl_last",sr:"toefl_srs",ru:"toefl_run",sn:"toefl_seen",fx:"toefl_full",me:"toefl_me"};
 const XSLOW={pl:1,em:1,ds:1,fx:1}; // boxes the student types into: wait 10 seconds before saving to the cloud
 const xRead=b=>{try{if(b==="gl"){const l=localStorage.getItem(XB.gl);return l?{lang:l}:{}}const o=JSON.parse(localStorage.getItem(XB[b])||"{}");return o&&typeof o=="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
 // {done:{"3:words":1}, sum3:"..."} → {"done|3:words":1, "sum3":"..."} and back
@@ -54,7 +54,7 @@ function mergeDoc(a,b){
  const pm={};
  [...arr(a.p),...arr(b.p)].forEach(x=>{if(x&&Array.isArray(x.s)&&x.s.length==2&&x.s.every(y=>y&&y.t>0))pm[x.d]=x});
  const p=Object.keys(pm).map(k=>pm[k]).sort((x,y)=>x.d-y.d).slice(-200);
- const gn=x=>({t:x.t||0,o:x.o||0,pr:Array.isArray(x.pr)?[...x.pr].sort():[],sc:typeof x.sc=="number"?x.sc:null,ok:x.ok?1:0}),g={};  [obj(a.g),obj(b.g)].forEach(s=>{for(const k in s){const x=s[k];if(!x||typeof x!="object")continue;const u=gn(x),y=g[k];if(!y){g[k]=u;continue}const nw=u.t>=y.t?u:y,od=nw===u?y:u,os=[u.o,y.o].filter(Boolean);g[k]={t:Math.max(u.t,y.t),o:os.length?Math.min(...os):0,pr:[...new Set([...u.pr,...y.pr])].sort(),sc:nw.sc!=null?nw.sc:od.sc,ok:u.ok||y.ok?1:0}}});  const k={};[obj(a.k),obj(b.k)].forEach(s=>{for(const d in s){const x=obj(s[d]),y=k[d]||{};if(/^\d{4}-\d\d-\d\d$/.test(d))k[d]={w:x.w||y.w?1:0,v:x.v||y.v?1:0,t:x.t||y.t?1:0}}});
+ const gn=x=>({t:x.t||0,o:x.o||0,pr:Array.isArray(x.pr)?[...x.pr].sort():[],sc:typeof x.sc=="number"?x.sc:null,ok:x.ok?1:0}),g={};  [obj(a.g),obj(b.g)].forEach(s=>{for(const k in s){const x=s[k];if(!x||typeof x!="object")continue;const u=gn(x),y=g[k];if(!y){g[k]=u;continue}const nw=u.t>=y.t?u:y,od=nw===u?y:u,os=[u.o,y.o].filter(Boolean);g[k]={t:Math.max(u.t,y.t),o:os.length?Math.min(...os):0,pr:[...new Set([...u.pr,...y.pr])].sort(),sc:nw.sc!=null?nw.sc:od.sc,ok:u.ok||y.ok?1:0}}});  const k={};[obj(a.k),obj(b.k)].forEach(s=>{for(const d in s){const x=obj(s[d]),y=k[d]||{};if(/^\d{4}-\d\d-\d\d$/.test(d)){const o=k[d]={w:x.w||y.w?1:0,v:x.v||y.v?1:0,t:x.t||y.t?1:0};if(x.g||y.g)o.g=1;if(x.x||y.x)o.x=1;const n=[x.n,y.n].filter(z=>typeof z=="string"&&/^[wvtgx]{1,5}$/.test(z)).sort()[0];if(n)o.n=n}}});
  // boxes: piece by piece, the newer change wins (if both are equally old, b wins). A writing score beats a plain "done" mark.
  const ok=e=>Array.isArray(e)&&(e.length==1||e.length==2)&&typeof e[0]=="number",x={};
  for(const bx in XB){const A=obj(obj(a.x)[bx]),B=obj(obj(b.x)[bx]),o={};
@@ -156,8 +156,8 @@ function limitDialog(){
 }
 function wipe(){
  const nb=document.getElementById("nmo");if(nb)nb.remove();
- admForget();
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ tourEnd();admForget();
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full","toefl_me"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);SNL=null;stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
 }
 // ----- The student's own name: asked once, at the first sign-in (or the next time the app is opened, for older accounts) -----
@@ -169,7 +169,7 @@ function nameNote(r){
 }
 function nameSet(name){
  ACC.label=String(name);lsSet("toefl_session",JSON.stringify(ACC));
- if(R[idx]===home||R[idx]===profile){const l=document.getElementById("lf");if(!l)R[idx]()} // show it now, but not over the sign-in form
+ if(R[idx]===home||R[idx]===profile||document.getElementById("tux")){const l=document.getElementById("lf");if(!l)R[idx]()} // show it now, but not over the sign-in form
 }
 function nameAsk(){
  const o=document.createElement("div"),acc=ACC;o.id="nmo";o.className="ov";
@@ -210,7 +210,7 @@ function login(msg){
   lsSet("toefl_session",JSON.stringify(ACC));
   b.textContent="Loading your progress\u2026";
   await syncNow();
-  home();
+  home();tuMaybe(); // a new student starts with the tutorial (js/tutorial.js)
  };
  inp.focus();
 }
