@@ -63,6 +63,11 @@ const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first
  const ld=(await call("TESTB","load")).j;assert.equal(ld.askName,false);assert.equal(ld.label,"Анна О'Нил-Петрова");
  const nm=(await call("TESTA","admin_student",{token,id:2})).j;assert.equal(nm.label,"Анна О'Нил-Петрова");assert.equal(nm.given,"Student B");
  assert.equal((await call("TESTA","setname",{name:"Hacked"})).j.label,"Teacher");
+ // Eldar corrects a name: the student gets it and isn't asked again
+ for(const label of ["","  ","x".repeat(41),5])assert.equal((await call("TESTA","admin_update",{token,id:2,label})).s,400);
+ assert.equal((await call("TESTA","admin_update",{token,id:1,label:"X"})).s,400);
+ await call("TESTA","admin_update",{token,id:2,label:" Anna  P "});
+ const en=(await call("TESTB","load")).j;assert.equal(en.label,"Anna P");assert.equal(en.askName,false);assert.equal((await call("TESTA","admin_student",{token,id:2})).j.given,"Student B");
  // a stolen token is useless with a student's code
  assert.equal((await call("TESTB","admin_list",{token})).s,403);
  // wrong passwords lock the sign-in, even for the right one; the open session keeps working
