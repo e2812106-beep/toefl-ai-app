@@ -20,29 +20,63 @@ function wSrc(){
  if(k=="savedTests"||k=="listenTests"||(k=="examMenu"&&n=="Random exam"))return n?"from "+(n.startsWith("Listening \u00B7 ")?"Listening "+n.slice(12):n=="Random exam"?"a Random exam":"Reading "+n):"from a TOEFL test";
  return {textMenu:"from AI Training",planMenu:"from the 8-week plan",writingMenu:"from Writing practice",bsMenu:"from Writing practice",emMenu:"from Writing practice",dsMenu:"from Writing practice",wtPage:"from Writing templates",stPage:"from Speaking templates",guide:"from the Exam guide",grammar:"from Grammar",gLib:"from Grammar",acad:"from the Academic list",acadLists:"from the Academic list",home:"from the Today screen",tutorial:"from the tutorial"}[k]||"";
 }
-function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
+function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));twMark("tw-on",null)}
 function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px";
- // On a page with buttons fixed above the tab bar (.in-acts, the academic word page) the popup must not hide behind them:
+ // The popup must not hide behind the tab bar, or the buttons fixed above it (.in-acts, the academic word page):
  // open it above the word, or scroll the page if there is no room above.
- const a=document.querySelector(".in-acts"),over=a?r.bottom+16+p.offsetHeight-a.getBoundingClientRect().top:0;
+ const a=document.querySelector(".in-acts")||document.querySelector("#tabs:not([hidden])"),over=r.bottom+16+p.offsetHeight-(a?a.getBoundingClientRect().top:innerHeight);
  if(over>0){if(r.top-p.offsetHeight-16>0)p.style.top=(r.top+scrollY-p.offsetHeight-8)+"px";else scrollBy(0,over)}}
 document.addEventListener("click",e=>{
  const sp=e.target.closest(".w");
  if(sp){const o=sp.closest(".opt,.sn");if(o&&!o.classList.contains("locked")){closePop();return}if(sp.dataset.aw!=null)awPop(sp);else lookup(sp);return} // awPop: a word of an Academic word family (js/academic.js)
- if(!e.target.closest(".pop"))closePop();
+ if(e.target.closest(".pop"))return;
+ closePop();
+ const r=twAt(e);if(r)lookup(r);
 },true);
+// ===== EVERY OTHER WORD (2026-12-24) =====
+// Plain English text is tappable too, without <span class="w"> around each word: a tap looks for the word under the
+// finger (twAt) and opens the same popup. Not on: the TOEFL exam (Full Exam, the sections and their results), the five
+// main screens, the Admin screen, grammar explanations, and anything inside an element with the attribute data-nt.
+// Buttons and links keep doing their own job, except answers that are already checked (.locked or aria-disabled).
+const TWOFF=["home","examMenu","mockMenu","savedTests","listenTests","speakTests","fullExam","writingMenu","bsMenu","emMenu","dsMenu","grammar","profile","adminPage"];
+const TWNO="[data-nt],.gr-sec,.gr-fb,.gr-air,.pl-words.hide",TWBTN="button,a,input,textarea,select,label,summary,audio,[role=button],.sn";
+const twOn=()=>!!ACC&&!!WH[idx]&&!TWOFF.includes(WH[idx])&&R[idx]!==vocab; // a screen opened from Words without its own key is fine, the Words tab itself is not
+// The word under the mouse or finger, as a Range (or null).
+function twAt(e){
+ const t=e.target;if(!t.closest||!app.contains(t)||!twOn()||t.closest(TWNO))return null;
+ const b=t.closest(TWBTN);if(b&&!b.matches(".locked,[aria-disabled=true]"))return null;
+ const sel=getSelection();if(e.type=="click"&&sel&&!sel.isCollapsed)return null; // the student is selecting text
+ const x=e.clientX,y=e.clientY,r=document.createRange(),hit=()=>[...r.getClientRects()].some(q=>x>=q.left&&x<=q.right&&y>=q.top-3&&y<=q.bottom+3);
+ for(const n of t.childNodes){
+  if(n.nodeType!=3)continue;
+  r.selectNodeContents(n);if(!hit())continue;
+  for(const m of n.data.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)){
+   const a=m.index,z=a+m[0].length;r.setStart(n,a);r.setEnd(n,z);
+   if(!hit())continue;
+   const box=k=>k&&k.nodeName=="INPUT"; // half a word with a box for the missing letters
+   return (z==n.length&&box(n.nextSibling))||(a==0&&box(n.previousSibling))?null:r;
+  }
+ }
+ return null}
+// Colour behind the chosen word and the word under the mouse. Older browsers have no CSS.highlights: only the colour is missing.
+function twMark(k,r){if(typeof Highlight=="undefined"||!CSS.highlights)return;r?CSS.highlights.set(k,new Highlight(r)):CSS.highlights.delete(k)}
+app.addEventListener("click",()=>{}); // iPhone sends taps on plain text only when something around the text listens for them
+if(window.matchMedia&&matchMedia("(hover:hover)").matches)document.addEventListener("mousemove",e=>{const r=e.target.closest&&!e.target.closest(".w")?twAt(e):null;app.classList.toggle("twh",!!r);twMark("tw-hover",r)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closePop()});
 function ctxOf(sp){
+ const rg=sp instanceof Range?sp:null;if(rg)sp=rg.startContainer.parentElement;
  const own=sp.closest("[data-ctx]");if(own)return own.dataset.ctx;
- const b=sp.closest("p,.passage,.q,.opt,.card,h1,h2")||sp.parentElement;
- const r=document.createRange();r.selectNodeContents(b);r.setEnd(sp,0);
+ let b=sp.closest("p,.passage,.q,.opt,.card,h1,h2")||sp.parentElement;
+ if(rg)for(b=sp;b!==app&&getComputedStyle(b).display=="inline";)b=b.parentElement; // plain text: the block the word is in
+ const r=document.createRange();r.selectNodeContents(b);if(rg)r.setEnd(rg.startContainer,rg.startOffset);else r.setEnd(sp,0);
  const pos=r.toString().length,t=b.textContent;
  const a=Math.max(t.lastIndexOf(".",pos-1),t.lastIndexOf("?",pos-1),t.lastIndexOf("!",pos-1),t.lastIndexOf("\n",pos-1))+1;
  let e=t.slice(pos).search(/[.!?\n]/);e=e<0?t.length:pos+e+1;
- return t.slice(a,e).trim().slice(0,600)||sp.textContent}
+ return t.slice(a,e).trim().slice(0,600)||(rg?rg.toString():sp.textContent)}
+// sp = a <span class="w">, or a Range (a word of plain text, from twAt)
 async function lookup(sp){
- closePop();sp.classList.add("on");
- const word=sp.textContent,ctx=ctxOf(sp);
+ const rg=sp instanceof Range;closePop();if(rg)twMark("tw-on",sp);else sp.classList.add("on");
+ const word=rg?sp.toString():sp.textContent,ctx=ctxOf(sp);
  const p=document.createElement("div");p.className="pop";p.id="pop";document.body.appendChild(p);
  p.innerHTML=`<b>${esc(word)}</b><p class="muted" style="margin:6px 0 0">Translating…</p>`;place(p,sp);
  try{

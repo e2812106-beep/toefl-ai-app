@@ -2,7 +2,7 @@
 // ===== AI PRACTICE =====
 const WARN="The exercises you will see are AI-generated and will use your free daily limits. Proceed with caution.";
 function confirmScreen(title,onOk){
- app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><b class="warn">Warning</b><p style="margin:6px 0 0">${WARN}</p></div><div class="row"><button class="btn alt" id="no">Cancel</button><button class="btn" id="ok">Confirm</button></div>`;
+ app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><b class="warn">Warning</b><p style="margin:6px 0 0">${wrap(WARN)}</p></div><div class="row"><button class="btn alt" id="no">Cancel</button><button class="btn" id="ok">Confirm</button></div>`;
  document.getElementById("ok").onclick=onOk;document.getElementById("no").onclick=goBack;
 }
 function loading(m){app.innerHTML=`<h1>Please wait</h1><div class="card"><span class="muted">${m} This can take up to 30 seconds.</span></div>`}

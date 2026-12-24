@@ -32,6 +32,8 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
 .sn{cursor:pointer;border-radius:3px}.sn:hover{background:color-mix(in srgb,var(--gold) 25%,transparent)}.sn.sel{background:color-mix(in srgb,var(--gold) 45%,transparent)}.mk{color:var(--teal)}.ok{color:var(--teal)}
 
 .w{cursor:pointer;border-radius:3px}.w:focus-visible,.sn:focus-visible{outline:2px solid var(--teal);outline-offset:1px}.opt:not(.locked) .w{cursor:inherit}.opt:not(.locked) .w:hover{background:none}.w:hover,.w.on{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+/* Words in plain text (twAt in js/words.js): the word under the mouse and the chosen word */
+::highlight(tw-hover),::highlight(tw-on){background-color:color-mix(in srgb,var(--gold) 40%,transparent)}#app.twh,#app.twh *{cursor:pointer}/* Tells phones that text can be tapped, so a tap on a line next to a button isn't moved to the button */#app :is(p,li,td,h1,h2,h3,div,span,b):active{--tap:1}#app{-webkit-tap-highlight-color:transparent}#app button,#app a,#app summary{-webkit-tap-highlight-color:initial}
 .pop{position:absolute;z-index:20;width:290px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 12px 32px rgba(14,59,44,.18);font:15px/1.45 Inter,system-ui,sans-serif}
 .pop .tr{font:800 21px var(--hf);color:var(--g700)}
 .sbar{display:flex;margin:6px 0 14px}.sbar input{flex:1;min-width:0;padding:13px 16px;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-right:0;border-radius:999px 0 0 999px}.sbar button{display:flex;align-items:center;padding:0 18px;background:var(--btn);color:#fff;border:0;border-radius:0 999px 999px 0;cursor:pointer}.sbar input:focus-visible,.sbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -515,7 +517,7 @@ body.syo .in-acts{bottom:calc(165px + env(safe-area-inset-bottom,0px))}body.syo 
 .pr-opts{display:flex;flex-direction:column;gap:10px}
 .pr-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line3);border-radius:16px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
 .pr-opt em{flex:none;font:600 13px Inter,system-ui,sans-serif;font-style:normal}
-.pr-opt:disabled{cursor:default;opacity:1}.pr-opt.off{color:var(--muted)}
+.pr-opt[aria-disabled=true],.fg-s[aria-disabled=true],.fg-w[aria-disabled=true]{cursor:default}.pr-opt.off{color:var(--muted)}
 .pr-opt.good{border-color:var(--ok);background:var(--g50);color:var(--g900)}
 .pr-opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--bad)}
 .pr-fb{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--g50);color:var(--g900);font-size:14px;line-height:1.45}

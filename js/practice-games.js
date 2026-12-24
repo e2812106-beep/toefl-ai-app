@@ -190,7 +190,7 @@ function fillGap(){rs("fillGap");
    if(busy||b.disabled||cur<0)return;
    const s=app.querySelector(`.fg-s[data-i="${cur}"]`);
    if(+b.dataset.i===cur){
-    done.add(cur);b.disabled=true;b.classList.add("ok");s.classList.add("ok");s.disabled=true;const g=document.getElementById("fgg"+cur);g.textContent=R3[cur].gap.answer;g.classList.add("ok");
+    done.add(cur);b.disabled=true;b.classList.add("ok");s.classList.add("ok");s.setAttribute("aria-disabled","true");const g=document.getElementById("fgg"+cur);g.textContent=R3[cur].gap.answer;g.classList.add("ok");
     sayWord(R3[cur].x.word);
     if(done.size==R3.length){cur=-1;mark();app.querySelector(".fg-bank").hidden=true;const n=document.getElementById("fgn");n.hidden=false;const t1=Date.now();n.onclick=()=>{if(Date.now()-t1>350){ri++;draw()}};n.focus({preventScroll:true})}
     else{cur=nextOpen();mark()}
@@ -256,7 +256,7 @@ function hearChoose(){rs("hearChoose");
    const right=done&&prNorm(sel)==prNorm(x.word);
    app.innerHTML=shell2(`Word ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
    <div class="wc pr-card"><div class="pr-ls"><button class="pr-play" id="hcp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">${done?"":"Tap to hear it again. Which word did you hear?"}</p></div>${done?`<div class="pr-rv" style="text-align:center"><p class="pr-ru">${esc(x.word)}</p><p class="muted" style="margin:0">${esc(x.translation||"")}</p></div>`:""}</div>
-   <div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(prNorm(o)==prNorm(x.word)?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?" disabled":""}><span>${esc(o)}</span>${done&&prNorm(o)==prNorm(x.word)?"<em>✓ You heard this</em>":done&&o===sel?"<em>✗ Your answer</em>":""}</button>`).join("")}</div>
+   <div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(prNorm(o)==prNorm(x.word)?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?' aria-disabled="true"':""}><span>${esc(o)}</span>${done&&prNorm(o)==prNorm(x.word)?"<em>✓ You heard this</em>":done&&o===sel?"<em>✗ Your answer</em>":""}</button>`).join("")}</div>
    ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well heard.":pgDown()}</span></div>`:""}
    <div class="pr-act">${done?`<button class="btn" id="hcn">Next word</button>`:`<button class="lnk" id="hcd">I don't know</button>`}</div>`);
    stop();document.getElementById("hcp").onclick=()=>sayWord(x.word);
@@ -314,7 +314,7 @@ function dictation(){rs("dictation");
    app.innerHTML=shell2(`Word ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
    <div class="wc pr-card"><div class="pr-ls"><button class="pr-play" id="dcp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">${done?"":"Tap to hear it again. Type the word you hear."}</p>
    ${done||hint?`<p class="pr-ru" style="margin:0">${esc(x.translation||"")}</p>`:`<button class="lnk" id="dch">Show the meaning</button>`}</div>
-   ${done&&!right?`<div class="pr-rv" style="text-align:center"><p class="pr-ru dc-w">${dcDiff(typed,x.word).map(([ch,k])=>k?esc(ch):`<mark>${esc(ch)}</mark>`).join("")}</p></div>`:""}</div>
+   ${done&&!right?`<div class="pr-rv" style="text-align:center"><p class="pr-ru dc-w" data-nt>${dcDiff(typed,x.word).map(([ch,k])=>k?esc(ch):`<mark>${esc(ch)}</mark>`).join("")}</p></div>`:""}</div>
    <form id="dcf" class="pr-tf"><label for="dci" class="muted">Your answer</label><input id="dci" class="pr-in${state=="form"?" amb":done?right?" ok":" no":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type the word"${done?" readonly":""}></form>
    ${state=="form"?`<div class="pr-fb amb" role="status"><b>Right word, different form</b><span>Type the word the way it was saved. Try once more. No penalty.</span></div>`
     :done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite: "+esc(x.word)}</b><span>${right?"Well spelled.":(typed?"The letters you missed are marked. ":"")+pgDown()}</span></div>`:""}
@@ -396,7 +396,7 @@ function buildSentence(){rs("buildSentence");
    const used=new Set(line);
    app.innerHTML=shell3(`Sentence ${i+1} of ${list.length}`,`<div class="pb"><i style="width:${100*i/list.length}%"></i></div>
    <div class="wc pr-card" style="text-align:left"><p class="muted" style="margin:0">Make a sentence with</p><div class="pr-wt" style="justify-content:flex-start;gap:10px"><div class="pr-big" style="font-size:26px">${esc(x.word)}</div><span class="muted">${esc(x.translation||"")}</span></div>${it.own&&x.example_ru?`<p class="muted" style="margin:0;font-size:15px">${esc(x.example_ru)}</p>`:""}</div>
-   <div class="sb-line${done?right?" ok":" no":""}" aria-label="Your sentence">${line.length?line.map((k,n)=>`<button class="fg-w sb-c" data-n="${n}"${done?" disabled":""}>${esc(bank[k].t)}</button>`).join(""):`<span class="muted">Tap the words below in the right order.</span>`}${line.length==bank.length&&mark?`<span class="sb-end">${esc(mark)}</span>`:""}</div>
+   <div class="sb-line${done?right?" ok":" no":""}" aria-label="Your sentence">${line.length?line.map((k,n)=>`<button class="fg-w sb-c" data-n="${n}"${done?' aria-disabled="true"':""}>${esc(bank[k].t)}</button>`).join(""):`<span class="muted">Tap the words below in the right order.</span>`}${line.length==bank.length&&mark?`<span class="sb-end">${esc(mark)}</span>`:""}</div>
    ${done?`<div class="pr-fb${right?"":" bad"}" role="status"><b>${right?"✓ Correct":"Not quite"}</b><span>${right?"Well built.":"The right order:<br><b style=\"color:var(--ink)\">"+bold(it.text,x.word)+"</b><br>"+pgDown()}</span></div>`
     :`<div class="fg-bank sb-bank">${bank.map(o=>`<button class="fg-w${used.has(o.k)?" ok":""}" data-k="${o.k}"${used.has(o.k)?" disabled":""}>${esc(o.t)}</button>`).join("")}</div>`}
    <div class="pr-act">${done?`<button class="btn" id="sbn">${i+1<list.length?"Next sentence":"See results"}</button>`:`<button class="lnk" id="sbd">I don't know</button><button class="btn" id="sbk"${line.length<bank.length?" disabled":""}>Check</button>`}</div>`);

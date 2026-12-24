@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### Every word can be tapped (2026-12-24)
+Eldar asked for every word in the app to be clickable, except on the TOEFL exam, the main screens and the grammar explanations. Before, only some texts were (each word there has its own `<span class="w">`). Now a tap on any other text finds the word under the finger, without changing the page. How it works: `docs/files.md`, *Click any word*. Checked answer buttons in the word exercises and AI Training use `aria-disabled` instead of `disabled`, so their words can be tapped too. The popup also no longer opens behind the tab bar.
+
 ### Tutorial for new students and a streak that follows the plan (2026-12-24)
 Eldar asked for a tutorial at the first opening: questions about the goal, level and time, a question at the student's level, saving a word, the streak and a tour of the pages. While planning it, Claude saw that a streak day always needed an AI Reading task, which doesn't suit "English for myself" or "5 minutes a day", so Eldar chose a streak that follows the student's answers. How it works: `docs/tutorial.md`.
 
