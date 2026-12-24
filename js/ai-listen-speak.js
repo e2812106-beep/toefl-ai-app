@@ -264,7 +264,7 @@ function asInterview(r,again,o){
   ${state=="rec"?`<div class="wc"><div style="display:flex;justify-content:space-between"><span class="muted">Speak now</span><b class="timer" id="astm">0:${AS_SECS}</b></div><p style="margin:8px 0 0" id="ast"></p></div>`:""}
   ${state=="type"?`<form id="asf" class="pr-tf"><label for="asi" class="muted">${rec?"Check the text and fix it if the phone misheard you":"Say your answer aloud (45 seconds), then type what you said"}</label><textarea id="asi" class="pr-in pr-ta" rows="5" maxlength="2000" spellcheck="false"></textarea></form>`:""}
   ${state=="wait"?`<div class="wc"><p style="margin:0 0 8px">${esc(ans)}</p><p class="muted" style="margin:0" role="status">The AI is listening to your answer…</p></div>`:""}
-  ${state=="fb"?asFb(ans,fb,q):""}
+  ${state=="fb"?asFb(ans,fb,q,!!o):""}
   <div class="row" style="margin:0;gap:10px">${state=="rec"?`<button class="btn" id="asd">Done</button>`:state=="type"?`<button class="lnk" id="ask">Skip</button><button class="btn" id="asc">${xm?i+1<Q.length?"Next question":"Finish":"Get AI feedback"}</button>`:state=="fb"?`<button class="btn" id="asx">${i+1<Q.length?"Next question":"See results"}</button>`:state=="wait"?"":`<button class="lnk" id="ask">Skip</button>${rec?`<button class="btn" id="asr">${ico("mic")}Start answering</button>`:`<button class="btn" id="ast2">Write my answer</button>`}`}</div>`);
   const p=document.getElementById("asp");if(p)p.onclick=()=>{if(xm){p.disabled=true;heard[i]=1}q.audio&&o?spPlay(q.audio,ok=>{if(!ok&&tok===GEN){say=false;draw(state,ans,fb)}}):lsSpeak([{s:0,t:q.q}],[{g:"f"}])};
   const w=document.getElementById("asw");if(w)w.onclick=()=>{document.getElementById("asq").textContent=q.q;document.getElementById("asq").classList.remove("muted");w.remove()};
@@ -289,8 +289,8 @@ function asInterview(r,again,o){
  };
  guard=xm?"full exam":"exercise";draw("");
 }
-function asFb(ans,f,q){
+function asFb(ans,f,q,mock){ // mock: a saved Speaking test, where words can't be tapped
  return `<div class="wc"><p class="eyebrow" style="margin-top:0">WHAT YOU SAID</p><p style="margin:0">${esc(ans)}</p></div>
  ${f.err?`<div class="pr-fb amb" role="status"><span>${esc(f.err)}</span></div>`:`<div class="wc"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p><span class="big">${esc(String(f.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">An estimate from the words only. Pronunciation and fluency are not scored.</p><p style="margin:0">${esc(f.feedback)}</p>${f.better?`<details class="ga" style="margin:10px 0 0"><summary>A stronger version of your answer</summary><p style="margin:6px 0 0">${esc(f.better)}</p></details>`:""}</div>`}
- ${q.sample?`<details class="wc"><summary>Sample answer</summary><p style="margin:8px 0 0">${wrap(q.sample)}</p><button class="lnk" onclick="lsSpeak([{s:0,t:this.dataset.t}],[{g:'f'}])" data-t="${esc(q.sample)}">${inIcon("sound")} Listen to it</button></details>`:""}`;
+ ${q.sample?`<details class="wc"><summary>Sample answer</summary><p style="margin:8px 0 0">${mock?esc(q.sample):wrap(q.sample)}</p><button class="lnk" onclick="lsSpeak([{s:0,t:this.dataset.t}],[{g:'f'}])" data-t="${esc(q.sample)}">${inIcon("sound")} Listen to it</button></details>`:""}`;
 }
