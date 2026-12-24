@@ -12,7 +12,7 @@ function loadPlan(){if(!PLD)PLD=fetch("plan.json?v=2").then(r=>{if(!r.ok)throw n
 
 const PLSEC=[["words","Key words"],["reading","Reading"],["summary","Summary"],["letters","Missing letters"],["lecture","Listening"],["speak","Speak & write"],["rev","Revision"]];
 const plDone=(n,k)=>!!(PL.dn&&PL.dn[n+":"+k]);
-function plMark(n,k){PL.dn=PL.dn||{};PL.dn[n+":"+k]=1;savePL();const s=document.querySelector(`[data-sec="${k}"] .pl-tick`);if(s)s.hidden=false}
+function plMark(n,k){PL.dn=PL.dn||{};PL.dn[n+":"+k]=1;savePL();skMark("x");const s=document.querySelector(`[data-sec="${k}"] .pl-tick`);if(s)s.hidden=false}
 const plProg=n=>PLSEC.filter(([k])=>plDone(n,k)).length;
 const plWords=t=>(String(t).trim().match(/\S+/g)||[]).length;
 const plNorm=t=>String(t||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' -]/g,"").replace(/\s+/g," ").trim();

@@ -14,9 +14,9 @@ async function admKey(pass){
  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("your-english-studio-admin"),iterations:600000},k,256);
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
-// Days in a row with all three daily tasks, from another student's streak days (like skCur in js/streak.js)
+// Days in a row with all daily tasks done, from another student's streak days (like skCur in js/streak.js)
 function admStreak(k){
- const ok=d=>{const x=k&&k[skKey(d)];return !!(x&&x.w&&x.v&&x.t)},d=new Date();let n=0;
+ const ok=d=>skFull(k&&k[skKey(d)]),d=new Date();let n=0;
  if(!ok(d))d.setDate(d.getDate()-1);
  while(ok(d)){n++;d.setDate(d.getDate()-1)}
  return n;

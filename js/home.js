@@ -57,6 +57,11 @@ function contInfo(){
   if(v[0]=="run"){const r=runOf(v[1],v[2]);if(r)return {src:v[1]=="listening"?"Listening":"Reading",sub:"Paused test",t:r.test,p:(r.mod-1)/2+(r.n?(r.i||0)/r.n/2:0),st:runLine(r),go:()=>runResume(v[1]),btn:"Continue"}}
   if((v[0]=="em"||v[0]=="ds")&&(W[v[0]]||{})[v[1]]==null&&(v[0]=="em"?emDrafts():dsDrafts())[v[1]]){const i=v[1],k=v[0];return {src:"Writing",sub:"Your draft is saved",t:v[2],p:null,st:"",go:()=>go(()=>(k=="em"?emRun:dsRun)(i))}}
  }
+ const me=meGet();
+ if(me.f=="en"){ // "English for myself": suggest grammar lessons instead of the TOEFL plan
+  if(!Object.keys(GP).length){const f=meFirst(me);return {src:"",sub:"Your first lesson",t:f.t,p:null,st:"",go:()=>go(f.go),btn:"Start"}}
+  return {src:"Grammar",sub:"Grammar",t:"Choose your next lesson",p:null,st:"",go:()=>go(grammar),btn:"Open Grammar"};
+ }
  if(!PLAN_ON)return {src:"",sub:"TOEFL practice",t:"Try a Reading test",p:null,st:"",go:()=>go(savedTests),btn:"Open Reading tests"};
  let n=1;while(n<=16&&plProg(n)>=PLSEC.length)n++;
  if(n>16)return {src:"",sub:"8-week plan complete",t:"Try a full mock test",p:null,st:"",go:()=>go(mockMenu),btn:"Open mock exams"};
@@ -80,10 +85,9 @@ function sinceTxt(){
 // Reads a word aloud with the device's own voice (no AI, nothing sent anywhere).
 function sayWord(w){try{const u=new SpeechSynthesisUtterance(w);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 async function fillWord(){  const tok=GEN,box=document.getElementById("wdb");  try{   const ws=await loadAcad();   if(tok!==GEN||!box)return;   const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);   const w=ws[(day*7919)%ws.length],ex=w.examples[0]||"",saved=()=>hasV(w.word);   box.innerHTML=`<p class="wn">${esc(w.word)} <span>${esc(w.pos)}</span></p><p class="ru">${esc(w.ru)}</p><p class="ex">${wrap(ex)}</p>${w.ex_ru?`<p class="ru" style="font-size:14px">${esc(w.ex_ru)}</p>`:""}<button class="obtn" id="wsv"></button>`;   const s=document.getElementById("wsd");if(s){s.hidden=false;s.onclick=()=>sayWord(w.word)}   const b=document.getElementById("wsv"),paint=()=>{b.textContent=saved()?"Saved ✓":"Save to my words";b.disabled=saved()};   paint();   b.onclick=()=>{V.push({word:w.word,pos:w.pos,translation:w.ru.slice(0,60),example:ex,example_ru:w.ex_ru||"",src:"Word of the day"});saveV();skMark("w");paint();goalsPaint()};  }catch(e){if(tok===GEN&&box)box.innerHTML=`<p class="ru">Couldn't load the word. Check your connection.</p>`} }
-// Today's goals = the three daily streak tasks (SKT in js/streak.js).
-const GOALS={w:["Save a new word","1 min"],v:["Review your words","5 min"],t:["Read one AI text","8 min"]};
-function goalsHTML(){const tx=SK[skKey(new Date())]||{};return SKT.map(([f,,,s])=>`<button class="lr${tx[f]?" ok":""}" data-s="${s}"><span class="ck">${tx[f]?ico("check"):""}</span><span class="tt2">${GOALS[f][0]}<span class="sr">${tx[f]?" (done)":" (not done yet)"}</span></span>${tx[f]?"":`<span class="rt">${GOALS[f][1]}</span>`}</button>`).join("")}
-function goalsPaint(){const g=document.getElementById("gls"),n=document.getElementById("gln");if(!g)return;const tx=SK[skKey(new Date())]||{};g.innerHTML=goalsHTML();n.textContent=SKT.filter(t=>tx[t[0]]).length+" of 3 done";g.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go({vocab,textMenu}[b.dataset.s]))}
+// Today's goals = today's streak tasks (SKT and skNow in js/streak.js).
+function goalsHTML(){const d=skNow();return [...d.n].map(f=>{const t=skTask(f,d.n),ok=skHas(d.x,f,d.n);return `<button class="lr${ok?" ok":""}" data-s="${t[2]}"><span class="ck">${ok?ico("check"):""}</span><span class="tt2">${t[3]}<span class="sr">${ok?" (done)":" (not done yet)"}</span></span>${ok?"":`<span class="rt">${t[4]}</span>`}</button>`}).join("")}
+function goalsPaint(){const g=document.getElementById("gls"),n=document.getElementById("gln");if(!g)return;const d=skNow();g.innerHTML=goalsHTML();n.textContent=d.n.length-d.left+" of "+d.n.length+" done";g.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>skGo(b.dataset.s))}
 const firstName=()=>String(ACC&&ACC.label||"Student").trim().split(/\s+/)[0];
 function home(){rs("home");
  if(!ACC){login();return}
@@ -105,9 +109,9 @@ function home(){rs("home");
 // Profile tab: account, exam goal (coming soon), streak, stats, AI allowance, settings, sign out.
 function profile(){rs("profile");
  if(!ACC){login();return}
- const tk=skKey(new Date()),tx=SK[tk]||{},left=SKT.filter(t=>!tx[t[0]]).length,cur=skCur(),best=skBest();
+ const tk=skKey(new Date()),left=skNow().left,cur=skCur(),best=skBest();
  const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
- const days=["M","T","W","T","F","S","S"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=skKey(d),x=SK[k],c=skDone(k)?"on":k===tk?"now":x&&(x.w||x.v||x.t)?"part":"";return `<div><b class="${k===tk?"now":""}">${l}</b><i class="${c}"></i></div>`}).join("");
+ const days=["M","T","W","T","F","S","S"].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=skKey(d),x=SK[k],c=skDone(k)?"on":k===tk?"now":skSome(x)?"part":"";return `<div><b class="${k===tk?"now":""}">${l}</b><i class="${c}"></i></div>`}).join("");
  const lessons=Object.keys(GP).filter(k=>GP[k]&&GP[k].ok&&!/midterm|final|-exam$|-test-\d+$/.test(k)).length;
  const lang=GRLANG==="ru"?"ru":"en",g=goalGet(),dl=g.date?daysLeft(g.date):0;
  app.innerHTML=`<div class="pg">
@@ -120,6 +124,8 @@ function profile(){rs("profile");
   <button class="lr" id="pp">${ico("chart")}<span class="lab">My progress</span>${ico("go","chev")}</button>
   <div class="lr">${ico("contrast")}<span class="lab">Appearance</span><span class="seg" role="group" aria-label="Appearance">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<button data-th="${k}" aria-pressed="${themePref()===k}">${l}</button>`).join("")}</span></div>
   <div class="lr">${ico("lang")}<span class="lab">Explanations<small class="lsub">Grammar, test mistakes, writing feedback</small></span><span class="seg" role="group" aria-label="Explanations language">${[["en","EN"],["ru","RU"]].map(([k,l])=>`<button data-lg="${k}" aria-pressed="${lang===k}">${l}</button>`).join("")}</span></div>
+  <button class="lr" id="sp">${ico("target")}<span class="lab">My study plan<small class="lsub">${esc(meLine())}</small></span>${ico("go","chev")}</button>
+  <button class="lr" id="tut">${ico("info")}<span class="lab">Show the tutorial again</span>${ico("go","chev")}</button>
   ${instApp()?"":`<button class="lr" id="ia">${ico("phone")}<span class="lab">Install the app<small class="lsub">Add it to your phone's home screen</small></span>${ico("go","chev")}</button>`}
   <button class="lr" id="bg">${ico("alert")}<span class="lab">Report a problem</span>${ico("go","chev")}</button>
   <button class="lr out" id="so">${ico("out")}<span class="lab">Sign out</span></button>
@@ -135,6 +141,7 @@ function profile(){rs("profile");
  document.getElementById("tc").onclick=()=>go(progress);document.getElementById("wc").onclick=()=>go(myVocab);document.getElementById("pp").onclick=()=>go(progress);
  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);app.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{GRLANG=b.dataset.lg==="ru"?"ru":"en";lsSet("toefl_grlang",GRLANG);xNote("gl");app.querySelectorAll("[data-lg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ document.getElementById("sp").onclick=()=>go(studyPage);document.getElementById("tut").onclick=()=>tuStart();
  const ia=document.getElementById("ia");if(ia)ia.onclick=()=>go(installPage);
  document.getElementById("so").onclick=signOut;document.getElementById("bg").onclick=()=>window.open("https://forms.yandex.ru/u/6ae48c1ac45c07ddb60f479b","_blank","noopener");
 }

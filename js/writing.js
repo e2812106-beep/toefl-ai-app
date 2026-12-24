@@ -13,7 +13,7 @@ const wRaw=()=>{try{const d=JSON.parse(localStorage.getItem("toefl_writing")||"{
 const wK=ti=>TED+":"+ti;
 const wOwn=o=>{const r={};for(const k in o||{}){const m=/^(\d+):(\d+)$/.exec(k);if(m&&+m[1]===TED)r[m[2]]=o[k]}return r};
 const wDone=()=>{const d=wRaw(),o={};for(const p in d)o[p]=d[p]&&typeof d[p]=="object"?wOwn(d[p]):d[p];return o};
-function wMark(part,ti,val){const d=wRaw(),k=wK(ti);d[part]=d[part]&&typeof d[part]=="object"?d[part]:{};if(val===true&&d[part][k]!=null)return;d[part][k]=val;lsSet("toefl_writing",JSON.stringify(d));xNote("w")}
+function wMark(part,ti,val){skMark("x");const d=wRaw(),k=wK(ti);d[part]=d[part]&&typeof d[part]=="object"?d[part]:{};if(val===true&&d[part][k]!=null)return;d[part][k]=val;lsSet("toefl_writing",JSON.stringify(d));xNote("w")}
 // "✓ Done" text for a test card (with the last score if there is one)
 const wTick=(v,of)=>v==null?"":"\u2713 Done"+(typeof v=="number"?" \u00B7 "+v+" / "+of:"");
 const wCount=(part,n)=>{const d=wDone()[part]||{};return Object.keys(d).filter(k=>+k<n).length};
@@ -245,7 +245,7 @@ async function emRun(ti,G){rs(G?"aiWriteMenu":"emMenu");
  if(d.tests[ti])lastNote(["em",ti,"Write an E-mail \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(emMenu);return}
  if(!G)seenMark("e",ti); // js/seen.js
- const wMk=G?()=>{}:wMark,save=G?()=>{}:emSave;
+ const wMk=G?()=>skMark("x"):wMark,save=G?()=>{}:emSave;
  let left=EML.minutes*60,stop=false;scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
  <div class="card" style="margin-top:12px"><p class="em-sit">${wrap(T.situation)}</p><p style="margin:0 0 6px"><b>${wrap(T.task)}</b></p><ul class="em-pts">${T.points.map(p=>`<li>${wrap(p)}</li>`).join("")}</ul><p class="muted" style="font-size:14px;margin:0">Tap any word to translate it.</p></div>
@@ -318,7 +318,7 @@ async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
  if(d.tests[ti])lastNote(["ds",ti,"Academic Discussion \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(dsMenu);return}
  if(!G)seenMark("d",ti); // js/seen.js
- const wMk=G?()=>{}:wMark,save=G?()=>{}:dsSave;
+ const wMk=G?()=>skMark("x"):wMark,save=G?()=>{}:dsSave;
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
  const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;
  const D=T.directions||{},SM=(T.samples||[]).filter(x=>x&&x.text);

@@ -204,7 +204,7 @@ function saveRun(){
  const pr=runGet(S.sec);if(pr&&pr.name===S.name)runPut(S.sec,null); // the test is finished, so it is no longer paused
  // nh: the test has no hard Module 2, so the easy route didn't limit the score (testBand in js/home.js doesn't cap it)
  P.push({d:Date.now(),e:TED,name:S.name||"Test",s:S.scores.map(x=>({r:x.r,t:x.t})),level:S.level,...(S.noHard?{nh:1}:{})});
- P=P.slice(-200);saveP();
+ P=P.slice(-200);saveP();skMark("x");
 }
 function endMod(){
  stopTick();if(S.sec=="listening")lStop();
