@@ -7,7 +7,7 @@ function shell(){const on=!!ACC&&!guard;syncBar();document.body.classList.toggle
  document.querySelectorAll(".tab").forEach(b=>{const a=b.dataset.tab==TAB;b.classList.toggle("on",a);b.setAttribute("aria-current",a?"page":"false")})}
 new MutationObserver(shell).observe(app,{childList:true});
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;const f={today:home,toefl:examMenu,grammar:grammar,vocab:vocab,account:profile}[b.dataset.tab];if(R[idx]!==f)go(f)});
-function rs(k){TAB=TM[k]||TAB;try{sessionStorage.setItem("toefl_where",k)}catch(e){}}
+function rs(k){TAB=TM[k]||TAB;WH[idx]=k;try{sessionStorage.setItem("toefl_where",k)}catch(e){}}
 const CH={
  examMenu:[home,examMenu],
  savedTests:[home,examMenu,mockMenu,savedTests],listenTests:[home,examMenu,mockMenu,listenTests],speakTests:[home,examMenu,mockMenu,speakTests],mockMenu:[home,examMenu,mockMenu],fullExam:[home,examMenu,fullExam],  guide:[home,examMenu,guide],planMenu:[home,examMenu,planMenu],

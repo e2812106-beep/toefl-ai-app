@@ -1,8 +1,10 @@
 // Moving between screens (go, swap, goBack) and the browser/phone Back button.
 // ===== NAVIGATION (browser back button) =====
 let R=[],idx=0,guard=false,ign=0,GEN=0;
+// WH[i] = the screen key (rs in js/main.js) of history step i. A new screen keeps the key of the one it was opened from until it sets its own. Used by twOn (js/words.js).
+const WH=[];
 const goBack=()=>history.back();
-function go(fn){R.length=idx+1;R.push(fn);idx++;history.pushState({i:idx},"");guard=false;GEN++;closePop();fn()}
+function go(fn){R.length=idx+1;R.push(fn);idx++;WH[idx]=WH[idx-1];history.pushState({i:idx},"");guard=false;GEN++;closePop();fn()}
 function swap(fn){R[idx]=fn;guard=false;GEN++;closePop();fn()}
  function toExams(){let k=-1;for(let i=idx-1;i>=0;i--)if(R[i]===examMenu){k=i;break}k>=0?history.go(k-idx):go(examMenu)}
 // "Leave this test?" A Reading or Listening test can also be saved to continue later (runSave in js/exam.js):

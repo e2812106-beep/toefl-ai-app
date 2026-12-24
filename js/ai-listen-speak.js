@@ -129,7 +129,7 @@ function alScript(k,r,again){
   app.innerHTML=lsShell("AI Training · "+ALK[k][0],r.title,`
   ${say?`<div class="wc" style="display:flex;align-items:center;gap:14px"><button class="pr-play" id="alp" aria-label="Play the recording"${played&&!checked?" disabled":""}>${ico("sound")}</button><p class="muted" style="margin:0" id="als" role="status">${!played?"Tap to listen. It plays once, then the questions appear.":checked?"Tap to listen again.":"Played. Answer the questions."}</p></div>`:`<div class="wc warn"><p style="margin:0">${lsNoVoice}</p></div>`}
   ${showTr&&!checked?tr():""}
-  ${played?r.questions.map((q,j)=>`<div><p class="q" style="margin:0 0 8px"><b>${j+1}.</b> ${esc(q.q)}</p>${q.options.map((o,m)=>`<button class="opt${checked?" locked":""}${checked&&m==q.answer?" good":checked&&m===got[j]?" bad":!checked&&m===got[j]?" sel":""}" data-j="${j}" data-m="${m}"${checked?" disabled":""}><b>${"ABCD"[m]}.</b> ${esc(o)}</button>`).join("")}</div>`).join(""):""}
+  ${played?r.questions.map((q,j)=>`<div><p class="q" style="margin:0 0 8px"><b>${j+1}.</b> ${esc(q.q)}</p>${q.options.map((o,m)=>`<button class="opt${checked?" locked":""}${checked&&m==q.answer?" good":checked&&m===got[j]?" bad":!checked&&m===got[j]?" sel":""}" data-j="${j}" data-m="${m}"${checked?' aria-disabled="true"':""}><b>${"ABCD"[m]}.</b> ${esc(o)}</button>`).join("")}</div>`).join(""):""}
   ${checked?`<div class="wc pr-sc"><b>${n} / ${r.questions.length}</b><span class="muted">correct</span></div>${tr()}`:""}
   <div class="row" style="margin:0;gap:10px">${checked?`<button class="btn alt" id="alb">Back</button><button class="btn" id="aln">New task</button>`:played?`<button class="btn" id="alc"${got.filter(x=>x!=null).length<r.questions.length?" disabled":""}>Check answers</button>`:""}</div>
   ${!played?`<button class="lnk" id="alk" style="align-self:center">Can't listen now? Read the script instead</button>`:""}`);
@@ -160,7 +160,7 @@ function alResponse(items,again){
   const x=items[i],done=got[i]!=null,show=heard||!say||done;
   app.innerHTML=lsShell("AI Training · Listening",`Item ${i+1} of ${items.length}`,`<div class="pb"><i style="width:${100*i/items.length}%"></i></div>
   <div class="wc" style="display:flex;align-items:center;gap:14px">${say?`<button class="pr-play" id="alp" aria-label="Play the sentence">${ico("sound")}</button>`:""}<p style="margin:0" class="${done||!say?"":"muted"}">${done||!say?esc(x.prompt):"Tap to hear what the person says. Then choose the best response."}</p></div>
-  ${show?x.options.map((o,m)=>`<button class="opt${done?" locked":""}${done&&m==x.answer?" good":done&&m===got[i]?" bad":""}" data-m="${m}"${done?" disabled":""}><b>${"ABCD"[m]}.</b> ${esc(o)}</button>`).join(""):""}
+  ${show?x.options.map((o,m)=>`<button class="opt${done?" locked":""}${done&&m==x.answer?" good":done&&m===got[i]?" bad":""}" data-m="${m}"${done?' aria-disabled="true"':""}><b>${"ABCD"[m]}.</b> ${esc(o)}</button>`).join(""):""}
   ${done?`<div class="row" style="margin:0"><button class="btn" id="alx">${i+1<items.length?"Next item":"See results"}</button></div>`:""}`);
   const p=document.getElementById("alp");if(p)p.onclick=()=>{lsSpeak([{s:0,t:x.prompt}],[{g:i%2?"m":"f"}],()=>{if(tok===GEN&&!show)draw(true)})};
   app.querySelectorAll(".opt[data-m]").forEach(b=>b.onclick=()=>{if(got[i]!=null)return;got[i]=+b.dataset.m;draw(true)});

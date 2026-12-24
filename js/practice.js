@@ -138,11 +138,11 @@ function wReview(early){
    if(!showWord)sayWord(x.word);
    const prompt=step==2?`<div class="pr-big">${esc(x.translation||"")}</div><span class="muted">${esc(x.pos||"")}</span><p class="muted pr-ask">Choose the English word.</p>`
     :!showWord?`<div class="pr-ls"><button class="pr-play" id="prp" aria-label="Play the word again">${ico("sound")}</button><p class="muted" style="margin:0">Listen, then choose the meaning.</p><button class="lnk" id="prw">Can't listen now? Show the word</button></div>`
-    :`<div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div><p class="muted pr-ask">Choose the meaning.</p>`;
+    :`<div class="pr-wt" data-nt><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div><p class="muted pr-ask">Choose the meaning.</p>`;
    const paint=(sel)=>{
     const right=done&&sel===key;
     app.innerHTML=`<div class="pg pr" id="prx">${head}<div class="wc pr-card">${done?`<div class="pr-wt"><div><div class="pr-big">${esc(x.word)}</div><span class="muted">${esc(x.pos||"")}</span></div><button class="ibtn" id="prs" aria-label="Play ${esc(x.word)}">${ico("sound")}</button></div>`+reveal():prompt}</div>
-    ${done&&right?"":`<div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(o===key?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?" disabled":""}><span>${esc(o)}</span>${done&&o===key?'<em>✓ Correct</em>':done&&o===sel?'<em>✗ Your answer</em>':""}</button>`).join("")}</div>`}
+    ${done&&right?"":`<div class="pr-opts">${opts.map((o,k)=>`<button class="pr-opt${done?(o===key?" good":o===sel?" bad":" off"):""}" data-k="${k}"${done?' aria-disabled="true"':""}><span>${esc(o)}</span>${done&&o===key?'<em>✓ Correct</em>':done&&o===sel?'<em>✗ Your answer</em>':""}</button>`).join("")}</div>`}
     ${done?fb(right,right?"Correct":sel==null?"The answer: "+key:"Not quite",paint.msg):""}
     <div class="pr-act">${done?`<button class="btn" id="prn">Next word</button>`:`<button class="lnk" id="prd">I don't know</button>`}</div></div>`;
     document.getElementById("prc").onclick=goBack;
