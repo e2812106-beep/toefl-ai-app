@@ -14,6 +14,8 @@ Eldar's private screen: **Profile → Admin screen**. Agreed on 2026-12-23, buil
 - **Hiding the button protects nothing**, because the code is public. Every check is in the Worker.
 - **What students save is untrusted.** Show it only through `esc()` or as a number through `admNum()`. Otherwise a student could run code on Eldar's screen.
 
+**Names:** each student writes their own name once (`nameAsk` in `js/account.js`, Worker task `setname`): at the first sign-in, or at the next opening for accounts made before 2026-12-24. It replaces the name Eldar typed, which stays in the column `given` and is shown on the student's page. To let a student write it again, set `given` to NULL in the D1 console.
+
 `scores()` in `js/home.js` works out the estimate for the student's own Today screen and for this screen, so both always show the same number.
 
 The free AI allowance (10,000 units a day, `FREE_NEURONS` in the Worker) is shared by the whole Cloudflare account. If all students' daily limits together are higher, AI can run out for everyone; the screen says so.
