@@ -127,6 +127,7 @@ function adminStudent(id){
   ${secHead("Reading, Listening and Full Exam results")}
   <div class="lc" id="at"></div>
   ${r.admin?"":`${secHead("Manage")}
+  <form class="wc" id="mf"><label class="fl" for="mn">Edit name</label><div style="display:flex;gap:10px"><input class="fld" id="mn" maxlength="40" autocomplete="off" value="${esc(r.label)}" style="flex:1;min-width:0"><button class="btn" id="mns" type="submit" style="flex:none;margin:0">Save</button></div><p class="muted" id="mnm" role="status" style="margin:10px 0 0;font-size:14px">${r.named?"The student sees the new name too.":"This student hasn't written their own name yet. When they do, it replaces this one."}</p></form>
   <div class="wc"><label class="fl" for="ml">AI units a day</label><div style="display:flex;gap:10px"><input class="fld" type="number" id="ml" min="0" max="10000" step="100" inputmode="numeric" value="${admNum(r.limit)}" style="flex:1;min-width:0"><button class="btn" id="ms" style="flex:none;margin:0">Save</button></div><p class="muted" id="mm" role="status" style="margin:10px 0 0;font-size:14px">Most students have 1,000. 0 turns AI off.</p></div>
   <div class="lc sl"><button class="lr" id="mc">${ico("lock")}<span class="lab">Make a new code<small class="lsub">If the old one is lost. The progress stays.</small></span>${ico("go","chev")}</button>
   <button class="lr${r.active?" out":""}" id="mp">${ico(r.active?"out":"play")}<span class="lab">${r.active?"Pause this account":"Switch this account on again"}<small class="lsub">${r.active?"The student can't sign in. Nothing is deleted.":"The student can sign in with the same code."}</small></span></button></div>`}</div>`;
@@ -163,6 +164,14 @@ async function admDo(task){
 }
 function admManage(id,r){
  const el=x=>document.getElementById(x),name=String(r.label);
+ el("mf").onsubmit=async e=>{
+  e.preventDefault();
+  const label=el("mn").value.trim(),tok=GEN,b=el("mns"),m=el("mnm");
+  if(!label){m.textContent="Enter a name.";return}
+  if(label===name){m.textContent="This is already the name.";return}
+  b.disabled=true;const x=await admDo({task:"admin_update",id,label});b.disabled=false;
+  if(x&&tok===GEN)swap(()=>adminStudent(id));
+ };
  el("ms").onclick=async()=>{
   const v=el("ml").value.trim(),n=+v,m=el("mm"),b=el("ms");
   if(v===""||!Number.isInteger(n)||n<0||n>10000){m.textContent="Enter a whole number from 0 to 10,000.";return}

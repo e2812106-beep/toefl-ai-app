@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-24, **Students write their own name**._
+_Last updated: 2026-12-24, **Edit a student's name on the admin screen**._
 
 ---
 
@@ -25,7 +25,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
-| **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, make a new code, pause an account, change an AI limit. |
+| **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, edit a name, make a new code, pause an account, change an AI limit. |
 | **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-24. At the first sign-in the app asks the student's name once, and the admin screen shows it. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
 
 ---

@@ -6,7 +6,7 @@ Eldar's private screen: **Profile → Admin screen**. Agreed on 2026-12-23, buil
 1. All students (last save, streak, quiet for a week).
 2. One student's page (estimate and target, exam date, test scores, grammar lessons, saved words).
 3. AI use today (per student and in total).
-4. Manage students (add, new code, pause, AI limit).
+4. Manage students (add, edit name, new code, pause, AI limit).
 
 ## Rules
 - **Never show the texts students write** (e-mails, posts, interview answers). Some students are teenagers, and `privacy.html` promises it. The Worker must not even send them.
@@ -14,7 +14,7 @@ Eldar's private screen: **Profile → Admin screen**. Agreed on 2026-12-23, buil
 - **Hiding the button protects nothing**, because the code is public. Every check is in the Worker.
 - **What students save is untrusted.** Show it only through `esc()` or as a number through `admNum()`. Otherwise a student could run code on Eldar's screen.
 
-**Names:** each student writes their own name once (`nameAsk` in `js/account.js`, Worker task `setname`): at the first sign-in, or at the next opening for accounts made before 2026-12-24. It replaces the name Eldar typed, which stays in the column `given` and is shown on the student's page. To let a student write it again, set `given` to NULL in the D1 console.
+**Names:** each student writes their own name once (`nameAsk` in `js/account.js`, Worker task `setname`): at the first sign-in, or at the next opening for accounts made before 2026-12-24. It replaces the name Eldar typed, which stays in the column `given` and is shown on the student's page. Eldar can correct a name at the bottom of the student's page (*Edit name*); the student's app shows it after its next cloud load. To let a student write it again, set `given` to NULL in the D1 console.
 
 `scores()` in `js/home.js` works out the estimate for the student's own Today screen and for this screen, so both always show the same number.
 

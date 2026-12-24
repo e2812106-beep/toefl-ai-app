@@ -271,7 +271,7 @@ async function adminJob(env, task, b, who) {
     if (!x) return [{ error: "no such student" }, 404];
     const js = (t, d) => { try { return JSON.parse(t) || d; } catch { return d; } };
     return [{
-      id: x.id, label: x.label, given: x.given || "", admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
+      id: x.id, label: x.label, given: x.given || "", named: x.given != null, admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
       words: x.words, acad: x.acad, k: js(x.k, {}), p: js(x.p, []), g: js(x.g, {}), w: js(x.w, {}), go: js(x.go, {}), fx: js(x.fx, {}),
     }, 200];
   }
@@ -288,9 +288,9 @@ async function adminJob(env, task, b, who) {
   }
   // ----- managing students. A code is sent only here, once, when it is made. -----
   const okLimit = (x) => Number.isInteger(x) && x >= 0 && x <= FREE_NEURONS;
+  const label = typeof b.label === "string" ? b.label.replace(/\s+/g, " ").trim() : "", okLabel = !!label && label.length <= 40;
   if (task === "admin_add") {
-    const label = typeof b.label === "string" ? b.label.replace(/\s+/g, " ").trim() : "";
-    if (!label || label.length > 40 || !okLimit(b.limit)) return [{ error: "bad input" }, 400];
+    if (!okLabel || !okLimit(b.limit)) return [{ error: "bad input" }, 400];
     for (let n = 0; n < 5; n++) { // a code that is already taken changes nothing, so another one is tried
       const code = newCode();
       const r = await env.DB.prepare("INSERT INTO students (code, label, daily_limit) VALUES (?, ?, ?) ON CONFLICT(code) DO NOTHING").bind(code, label, b.limit).run();
@@ -313,6 +313,7 @@ async function adminJob(env, task, b, who) {
     }
     if (typeof b.active === "boolean") await env.DB.prepare("UPDATE students SET active = ? WHERE id = ?").bind(b.active ? 1 : 0, s.id).run();
     else if (okLimit(b.limit)) await env.DB.prepare("UPDATE students SET daily_limit = ? WHERE id = ?").bind(b.limit, s.id).run();
+    else if (okLabel) await env.DB.prepare("UPDATE students SET label = ? WHERE id = ?").bind(label, s.id).run(); // the student's devices get it at their next load
     else return [{ error: "bad input" }, 400];
     return [{ ok: true }, 200];
   }
