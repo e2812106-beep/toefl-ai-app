@@ -36,10 +36,10 @@ document.addEventListener("click",e=>{
 // ===== EVERY OTHER WORD (2026-12-24) =====
 // Plain English text is tappable too, without <span class="w"> around each word: a tap looks for the word under the
 // finger (twAt) and opens the same popup. Not on: the TOEFL exam (Full Exam, the sections and their results), the five
-// main screens, the Admin screen, grammar explanations, and anything inside an element with the attribute data-nt.
+// main screens, the Admin screen, the name at the top of a screen (h1 and the small line with it), grammar explanations, and anything inside an element with the attribute data-nt.
 // Buttons and links keep doing their own job, except answers that are already checked (.locked or aria-disabled).
 const TWOFF=["home","examMenu","mockMenu","savedTests","listenTests","speakTests","fullExam","writingMenu","bsMenu","emMenu","dsMenu","grammar","profile","adminPage"];
-const TWNO="[data-nt],.gr-sec,.gr-fb,.gr-air,.pl-words.hide",TWBTN="button,a,input,textarea,select,label,summary,audio,[role=button],.sn";
+const TWNO="[data-nt],h1,.in-top,.in-ht .eyebrow,.ph .eyebrow,#app>.eyebrow,.gr-sec,.gr-fb,.gr-air,.pl-words.hide",TWBTN="button,a,input,textarea,select,label,summary,audio,[role=button],.sn";
 const twOn=()=>!!ACC&&!!WH[idx]&&!TWOFF.includes(WH[idx])&&R[idx]!==vocab; // a screen opened from Words without its own key is fine, the Words tab itself is not
 // The word under the mouse or finger, as a Range (or null).
 function twAt(e){

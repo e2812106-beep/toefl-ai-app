@@ -145,7 +145,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **Speaking tests reuse the AI Training Speaking screens**, and their marks are saved in `toefl_writing` (2026-12-15).
 
 **Words**
-- **Every word can be tapped** to translate and save it (2026-12-24), except on the TOEFL exam (Full Exam and the sections), the main screens and the grammar explanations. Each new word uses a little of the daily AI allowance. In Today's practice the asked word can be tapped only after the answer.
+- **Every word can be tapped** to translate and save it (2026-12-24), except on the TOEFL exam (Full Exam and the sections), the main screens, the names at the top of screens and the grammar explanations. Each new word uses a little of the daily AI allowance. In Today's practice the asked word can be tapped only after the answer.
 - **Vocabulary rules:** Today's practice is checked by the app. Right: up one level (1, 2, 4, 8, 16 days). Wrong: down one level, due tomorrow. Details in `docs/vocabulary.md`.
 - **Exercise library:** a mistake drops a word one level, once per word per game; right answers don't raise levels.
 - **"Learned" = a 16-day review gap** (`LEARNED_DAYS`), because that is the longest gap.
