@@ -281,7 +281,7 @@ async function fxResults(){
  const pts=x=>x.score==null?"not marked yet":x.score+" / 5";
  const box=(t,s,body)=>`<details class="wc"><summary><b>${t}</b> \u00B7 ${s}</summary><div style="margin-top:10px">${body}</div></details>`;
  const ans=(x,fixT)=>`<p class="lb" style="margin:0">Your answer</p><p class="em-text" style="margin:4px 0 10px">${esc(x.text||x.a||"No answer")}</p>${x.fb?`<p style="margin:0 0 10px">${esc(x.fb)}</p>`:""}${x.fix?`<details class="ga"><summary>${fixT}</summary><div class="em-text" style="margin-top:6px">${esc(x.fix.replace(/\\n/g,"\n"))}</div></details>`:""}`;
- const smp=t=>t?`<details class="ga" style="margin:10px 0 0"><summary>Sample answer</summary><div class="em-text" style="margin-top:6px">${wrap(t)}</div></details>`:"";
+ const smp=t=>t?`<details class="ga" style="margin:10px 0 0"><summary>Sample answer</summary><div class="em-text" style="margin-top:6px">${esc(t)}</div></details>`:"";
  const B=it("b"),E=it("e"),Ds=it("d"),Q=it("sr"),I=it("si");
  app.innerHTML=`<div class="pg">${backHead("TOEFL \u00B7 Mock exam","Full Exam "+c.n,"Finished exam \u00B7 started "+fxWhen(c.id))}
  <div class="wc" style="text-align:center"><p class="lb" style="margin:0">Overall estimate</p><p style="margin:6px 0 0"><b class="big">${fxB(b.O)}</b> / 6</p>${b.O==null?`<p class="muted" style="margin:6px 0 0">It appears when all your answers are marked.</p>`:""}</div>

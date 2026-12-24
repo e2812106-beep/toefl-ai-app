@@ -245,10 +245,11 @@ async function emRun(ti,G){rs(G?"aiWriteMenu":"emMenu");
  if(d.tests[ti])lastNote(["em",ti,"Write an E-mail \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(emMenu);return}
  if(!G)seenMark("e",ti); // js/seen.js
+ const tw=G?wrap:esc; // words can be tapped only in AI Training, not in the Mock exam (Eldar's rule, docs/files.md)
  const wMk=G?()=>skMark("x"):wMark,save=G?()=>{}:emSave;
  let left=EML.minutes*60,stop=false;scrollTo(0,0);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Write an E-mail</span><span class="timer" id="t">${fmt(left)}</span></div>
- <div class="card" style="margin-top:12px"><p class="em-sit">${wrap(T.situation)}</p><p style="margin:0 0 6px"><b>${wrap(T.task)}</b></p><ul class="em-pts">${T.points.map(p=>`<li>${wrap(p)}</li>`).join("")}</ul><p class="muted" style="font-size:14px;margin:0">Tap any word to translate it.</p></div>
+ <div class="card" style="margin-top:12px"><p class="em-sit">${tw(T.situation)}</p><p style="margin:0 0 6px"><b>${tw(T.task)}</b></p><ul class="em-pts">${T.points.map(p=>`<li>${tw(p)}</li>`).join("")}</ul>${G?`<p class="muted" style="font-size:14px;margin:0">Tap any word to translate it.</p>`:""}</div>
  <label class="eyebrow" for="emta">YOUR E-MAIL</label>
  <textarea id="emta" class="em-ta" spellcheck="false" autocomplete="off" placeholder="Dear ...,&#10;&#10;I am writing because ..."></textarea>
  <div class="em-info"><span id="emwc">0 words</span><span id="emsv" class="muted"></span></div>
@@ -264,7 +265,7 @@ async function emRun(ti,G){rs(G?"aiWriteMenu":"emMenu");
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(EML.minutes*60-left)};
  const reveal=()=>{
   const b=document.getElementById("emsm");if(b.innerHTML)return;
-  b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${wrap(T.sample)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap any word to translate it and save it to your vocabulary. The sample has ${emCount(T.sample)} words.</p></div>`;
+  b.innerHTML=`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">SAMPLE ANSWER</p><div class="em-text">${tw(T.sample)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">${G?"Tap any word to translate it and save it to your vocabulary. ":""}The sample has ${emCount(T.sample)} words.</p></div>`;
   const r=document.getElementById("rv");r.disabled=true;r.textContent="Sample answer shown below"};
  document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMk("em",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("ck").onclick=async e=>{
@@ -318,13 +319,14 @@ async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
  if(d.tests[ti])lastNote(["ds",ti,"Academic Discussion \u00B7 "+d.tests[ti].name]); // for "Continue where you left off" on Today
  const T=G||d.tests[ti];if(!T){swap(dsMenu);return}
  if(!G)seenMark("d",ti); // js/seen.js
+ const tw=G?wrap:esc; // words can be tapped only in AI Training, not in the Mock exam (Eldar's rule, docs/files.md)
  const wMk=G?()=>skMark("x"):wMark,save=G?()=>{}:dsSave;
  let left=DSC.minutes*60,stop=false;scrollTo(0,0);
- const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${wrap(p.text||"")}</p></div>`;
+ const post=(p,prof)=>`<div class="ds-post${prof?" prof":""}"><div class="ds-who"><span class="ds-av">${esc((p.name||"?").replace(/^(Dr|Prof(essor)?)\.?\s+/i,"").charAt(0))}</span><b>${esc(p.name||"")}</b>${prof?'<span class="ds-tag">Professor</span>':""}</div><p class="em-text" style="margin:0">${tw(p.text||"")}</p></div>`;
  const D=T.directions||{},SM=(T.samples||[]).filter(x=>x&&x.text);
  app.innerHTML=`<div class="bar bs-bar"><span>${esc(T.name)} · Academic Discussion</span><span class="timer" id="t">${fmt(left)}</span></div>
- ${D.head?`<details class="card ds-dir"${dsDrafts()[ti]?"":" open"}><summary>Directions</summary><p>${wrap(D.head)}</p>${D.bullets&&D.bullets.length?`<ul class="em-pts">${D.bullets.map(b=>`<li>${wrap(b)}</li>`).join("")}</ul>`:""}${D.note?`<p style="margin:0"><b>${wrap(D.note)}</b></p>`:""}</details>`:""}
- <div class="card" style="margin-top:12px">${post(T.professor||{},true)}${(T.students||[]).map(s=>post(s)).join("")}<p class="muted" style="font-size:14px;margin:8px 0 0">Tap any word to translate it.</p></div>
+ ${D.head?`<details class="card ds-dir"${dsDrafts()[ti]?"":" open"}><summary>Directions</summary><p>${tw(D.head)}</p>${D.bullets&&D.bullets.length?`<ul class="em-pts">${D.bullets.map(b=>`<li>${tw(b)}</li>`).join("")}</ul>`:""}${D.note?`<p style="margin:0"><b>${tw(D.note)}</b></p>`:""}</details>`:""}
+ <div class="card" style="margin-top:12px">${post(T.professor||{},true)}${(T.students||[]).map(s=>post(s)).join("")}${G?`<p class="muted" style="font-size:14px;margin:8px 0 0">Tap any word to translate it.</p>`:""}</div>
  <label class="eyebrow" for="emta">YOUR RESPONSE</label>
  <textarea id="emta" class="em-ta" spellcheck="false" autocomplete="off" placeholder="While I appreciate the points made by both ..."></textarea>
  <div class="em-info"><span id="emwc">0 / 120 words</span><span id="emsv" class="muted"></span></div>
@@ -341,7 +343,7 @@ async function dsRun(ti,G){rs(G?"aiWriteMenu":"dsMenu");
  const endClock=()=>{if(stop)return;stop=true;const t=document.getElementById("t");if(t)t.textContent="Time used "+fmt(DSC.minutes*60-left)};
  const reveal=()=>{
   const b=document.getElementById("emsm");if(b.innerHTML||!SM.length)return;
-  b.innerHTML=SM.map(x=>`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">${esc(x.label||"Sample answer").toUpperCase()}</p><div class="em-text">${wrap(x.text)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">${emCount(x.text)} words${/template/i.test(x.label||"")?` \u00B7 <a href="#" class="bs-link" data-tpl>see the templates</a>`:""}</p></div>`).join("")+`<p class="muted" style="font-size:14px;margin:0 2px 10px">Tap any word in a sample to translate it and save it to your vocabulary.</p>`;
+  b.innerHTML=SM.map(x=>`<div class="card em-sample"><p class="eyebrow" style="margin-top:0">${esc(x.label||"Sample answer").toUpperCase()}</p><div class="em-text">${tw(x.text)}</div><p class="muted" style="font-size:14px;margin:10px 0 0">${emCount(x.text)} words${/template/i.test(x.label||"")?` \u00B7 <a href="#" class="bs-link" data-tpl>see the templates</a>`:""}</p></div>`).join("")+(G?`<p class="muted" style="font-size:14px;margin:0 2px 10px">Tap any word in a sample to translate it and save it to your vocabulary.</p>`:"");
   b.querySelectorAll("[data-tpl]").forEach(a=>a.onclick=ev=>{ev.preventDefault();go(wtPage)});
   const r=document.getElementById("rv");r.disabled=true;r.textContent=SM.length>1?"Sample answers shown below":"Sample answer shown below"};
  document.getElementById("rv").onclick=()=>{endClock();reveal();if(emCount(ta.value)>=5)wMk("ds",ti,true);document.getElementById("emsm").scrollIntoView({behavior:"smooth",block:"start"})};
