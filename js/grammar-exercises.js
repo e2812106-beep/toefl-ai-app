@@ -151,6 +151,8 @@ function grRunPage(cfg) {
     });
     const pc = tot ? 100 * ok / tot : 0, passed = test && tot > 0 && pc >= cfg.pass - 1e-9;
     if (cfg.onCheck) cfg.onCheck(ok, tot, pc, passed);
+    // Daily streak: a mini-test, midterm, final or exam = "a grammar lesson"; Random practice = "one more task". The practice sets inside a lesson are part of that lesson.
+    if (cfg.kind !== "practice") skMark("g"); else if (cfg.again) skMark("x");
     guard = false;
     const sc = document.getElementById("grs"); sc.hidden = false;
     const again = `<div class="row" style="margin:12px 0 0"><button class="btn alt" id="gra">${test ? grS("Retake", "Пройти ещё раз") : grS("Try again", "Попробовать ещё раз")}</button></div>`;

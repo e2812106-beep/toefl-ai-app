@@ -579,3 +579,17 @@ body.syo .pr{padding-bottom:180px}
 .pl-wg-t{background:color-mix(in srgb,var(--gold) 25%,var(--surface));color:var(--ink)}.pl-wg-s{background:var(--line2);color:var(--ink)}
 .pl-ru{font-size:14px;color:var(--dg);font-weight:600;margin-top:2px}.pl-col{font-size:14px;margin:2px 0}.pl-col b{font-weight:600;color:var(--muted)}
 .pl-words.hide .pl-ru,.pl-words.hide .pl-col{filter:blur(6px);cursor:pointer}.pl-words.hide .peek .pl-ru,.pl-words.hide .peek .pl-col{filter:none}
+/* Tutorial and study plan (js/tutorial.js, js/study.js) */
+.tu-top{display:flex;align-items:center;gap:14px}.tu-top .pb{flex:1}.tu-top .lnk{flex:none;min-height:44px}
+.tu h1{margin:0 0 8px}
+.tu-t{display:block;font:700 17px/1.3 var(--hf)}.tu-s{display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:1.4;color:var(--muted)}
+.tu-ch .opt:last-child{margin-bottom:0}.wc .tu-ch{margin:0 0 14px}
+.tu-pas{margin:0;max-height:none}
+.tu-glow{padding:1px 4px;background:color-mix(in srgb,var(--gold) 40%,transparent);font-weight:700;animation:tuglow 1.4s ease-in-out infinite}
+@keyframes tuglow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent)}}
+.tu-toast{width:max-content;max-width:calc(100% - 32px);white-space:normal;text-align:center}
+.tour{position:fixed;inset:0;z-index:29;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(104px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.35)}
+.tour .card{width:100%;max-width:420px;margin:0;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.tu-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tu-hd b{font:700 20px var(--hf)}
+#tabs.touring .tab{opacity:.35}#tabs.touring .tab.spot{opacity:1}#tabs.touring .spot .tp{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tu-glow{animation:none;outline:2px solid var(--gold)}}

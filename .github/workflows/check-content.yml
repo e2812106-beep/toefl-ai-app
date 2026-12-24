@@ -14,3 +14,4 @@ jobs:
       - run: node design-vocabulary/checks/practice.check.js
       - run: node tools/check-voices.js
       - run: node tools/check-admin.js
+      - run: node tools/check-tutorial.js

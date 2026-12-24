@@ -44,7 +44,7 @@ function fxKeep(run){const c=fxGet();if(!c)return;c.run=run;fxPut(c);lastNote(["
 // Saves the result of the open part and moves on to the next one
 function fxDone(st,res){
  const c=fxGet();if(!c||c.st!==st)return;
- c.res[st]=res;c.st=FXP[FXP.indexOf(st)+1]||"mark";delete c.run;delete c.left;delete c.fill;delete c.txt;delete c.sp;
+ skMark("x");c.res[st]=res;c.st=FXP[FXP.indexOf(st)+1]||"mark";delete c.run;delete c.left;delete c.fill;delete c.txt;delete c.sp;
  fxPut(c);lastNote(["fx"]);FXS=null;swap(fxNext);scrollTo(0,0);
 }
 // Called by endMod (js/exam.js) after Module 2

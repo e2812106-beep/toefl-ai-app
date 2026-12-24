@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-24, **Edit a student's name on the admin screen**._
+_Last updated: 2026-12-24, **Tutorial for new students, and a streak that follows the study plan**._
 
 ---
 
@@ -25,7 +25,8 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
-| **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, edit a name, make a new code, pause an account, change an AI limit. |
+| **Tutorial** | For new students, after the code and the name (2026-12-24): language, focus (TOEFL or English), level, 1–3 questions to check it, saving a first word, goal, minutes a day, the streak, a tour of the tabs and a first step. No AI. |
+| **Profile** | Exam goal, My study plan, Show the tutorial again, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, edit a name, make a new code, pause an account, change an AI limit. |
 | **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-24. At the first sign-in the app asks the student's name once, and the admin screen shows it. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
 
 ---
@@ -35,6 +36,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | Item | What's needed | From whom |
 |---|---|---|
 | **Big testing round** (under way) | Eldar goes through [the testing list](https://claude.ai/artifact/LajbcMc7seprxAg6EM3zVB): 11 parts, on an Android phone and a laptop. It replaces separate phone checks after each feature. Claude already tested the rest on the live site on 2026-12-16 (the start of the list says what). Not covered: a real iPhone. | Eldar tests and reports; Claude fixes |
+| **Read through the tutorial** (optional) | Claude wrote the 10 short texts, questions and Russian. Open it with Profile → Show the tutorial again. A teacher's eye is welcome. | Eldar |
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
 | **Look at the 3 exam-only tests** (optional) | Claude wrote them and the voices are computer-made (Kokoro). Nobody else has solved them or listened to the recordings yet. Take a Full Exam and report anything that sounds wrong or has two right answers. | Eldar |
 | **Read through sublists 4–10** (optional) | Eldar sent the words; Claude wrote the translations, definitions and examples (2026-12-23). A teacher's eye on the Russian is welcome. | Eldar |
@@ -59,6 +61,8 @@ The big steps from now to selling the app, in this order:
 
 ### Smaller ideas
 - **"About 12 min left" on the Continue card** (Today). Eldar wants it later. It could use a rough minutes value per 8-week plan step and per grammar lesson step.
+- **Today screen for "English for myself".** These students still see the TOEFL estimate card; it could show grammar or word progress instead.
+- **Show each student's focus, level and plan on the admin screen.** Needs a small Worker change and a line in `privacy.html`.
 - **Reading and Listening scores as one progress picture.** The progress page counts tests, but a student can't see whether they're improving over time or by skill.
 - **Link the Speaking templates page from the Speaking Section.**
 - **Offline support** (a service worker that caches the 8-week plan and audio). It must not keep old copies of the app after an update.
@@ -97,7 +101,7 @@ The big steps from now to selling the app, in this order:
 ### Saving and sync
 - **Two devices editing the same thing.** The newest change of each piece wins; texts are not combined. Devices with a wrong clock can win when they shouldn't.
 - **Cloud space is 200,000 characters per student** (a Worker setting). About 700–900 saved words with examples fill it; the whole 8-week plan plus every writing test may use about 100,000. Near the limit the app drops old drafts, then old results. Raising it means changing `worker/worker.js` and `SAVE_MAX` in `js/account.js` together, then deploying the Worker.
-- **The streak uses the device's local date**, and its AI Training task counts only Reading (`skMark("t")` is only in the Reading tasks).
+- **The streak uses the device's local date**, and its AI Training task counts only Reading (`skMark("t")` is only in the Reading tasks). On the 30-minute plan the other sections count as the "one more task".
 
 ### Working on the app
 - **AI and sign-in can't be tested on localhost**, only on the live site after merging.
@@ -151,7 +155,8 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 
 **App**
 - **Admin screen** (2026-12-23): only Eldar's account, plus a separate password checked by the Worker. It never shows the texts students write. Each student writes their own name once (2026-12-24); students who already used the app are asked at their next opening. Details in `docs/admin.md`.
-- **Daily streak** = save a word + finish Today's practice + finish an AI Training Reading task.
+- **Daily streak follows the study plan** (2026-12-24). 5 min: save a word + Today's practice. 15 min: also an AI Training Reading task (TOEFL) or a grammar lesson (English). 30 min: also one more task the student chooses. Students who used the app before keep the old three tasks (the same as 15 min TOEFL) until they choose a plan. A changed plan starts the next day, and old days never change.
+- **The tutorial starts by itself only for a student with no saved progress.** It uses no AI and can be skipped. Its level is only a suggestion; the student can keep their own choice.
 - **One *Explanations* setting** (EN / RU) for Grammar and all AI explanations and feedback. Corrected texts and the "here:" meaning stay in English.
 - **Sync everything except *Appearance***, since a phone can be dark while a computer is light. The newest change wins; a real score beats a plain "done" mark.
 - **Failed cloud saves are shown** in a bar, never hidden.
