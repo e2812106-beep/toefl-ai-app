@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-23, **Admin screen, all four parts**._
+_Last updated: 2026-12-24, **Students write their own name**._
 
 ---
 
@@ -26,7 +26,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
 | **Profile** | Exam goal, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, make a new code, pause an account, change an AI limit. |
-| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-23. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
+| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-24. At the first sign-in the app asks the student's name once, and the admin screen shows it. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
 
 ---
 
@@ -150,7 +150,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **The academic word page keeps its small "Next word" link.**
 
 **App**
-- **Admin screen** (2026-12-23): only Eldar's account, plus a separate password checked by the Worker. It never shows the texts students write. Details in `docs/admin.md`.
+- **Admin screen** (2026-12-23): only Eldar's account, plus a separate password checked by the Worker. It never shows the texts students write. Each student writes their own name once (2026-12-24); students who already used the app are asked at their next opening. Details in `docs/admin.md`.
 - **Daily streak** = save a word + finish Today's practice + finish an AI Training Reading task.
 - **One *Explanations* setting** (EN / RU) for Grammar and all AI explanations and feedback. Corrected texts and the "here:" meaning stay in English.
 - **Sync everything except *Appearance***, since a phone can be dark while a computer is light. The newest change wins; a real score beats a plain "done" mark.

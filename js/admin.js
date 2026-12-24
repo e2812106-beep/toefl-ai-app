@@ -117,6 +117,7 @@ function adminStudent(id){
   const rd=c.p.filter(x=>!isListen(x)),ls=c.p.filter(isListen),tests=[...c.p.map(x=>({d:x.d,t:/^Listening · /.test(x.name)?x.name:"Reading · "+x.name,s:`${x.s[0].r+x.s[1].r} of ${x.s[0].t+x.s[1].t} correct`,b:testBand(x)})),...c.fx.map(x=>({d:x.d,t:"Full Exam "+(x.n||""),s:"All sections",b:x.O}))].sort((a,b)=>b.d-a.d);
   let all=false;
   app.innerHTML=`<div class="pg">${backHead("Admin",r.label,(r.active?"":"Paused · ")+(r.saved?"Last saved: "+admWhen(r.saved).toLowerCase():"Not started yet")+(n?` · ${n}-day streak`:""))}
+  ${r.given&&r.given!==r.label?`<p class="muted" style="margin:0;font-size:14px">You added this student as “${esc(r.given)}”.</p>`:""}
   <div class="in-stats"><div><b>${bandTxt(sc.overall)}</b><span>Estimate</span></div><div><b>${bandTxt(c.target)}</b><span>Target</span></div><div><b>${c.date?(dl<0?"Passed":dl==0?"Today":cnt(dl,"day")):"–"}</b><span>${c.date?"Exam: "+esc(admDate(c.date+"T00:00")):"No exam date"}</span></div></div>
   ${secHead("TOEFL sections","Average of the last 3 results")}
   <div class="lc">${line("doc","Reading",cnt(rd.length,"test")+" done",band(sc.R))}${line("head","Listening",cnt(ls.length,"test")+" done",band(sc.L))}${line("pencil","Writing",`Sentences ${num("bs")} · E-mail ${num("em")} · Discussion ${num("ds")}`,band(sc.W))}${line("mic","Speaking",`Repeat ${num("spr")} · Interview ${num("spi")}`,band(sc.S))}</div>
@@ -180,7 +181,7 @@ function admManage(id,r){
 }
 function adminAdd(){
  const head=backHead("Admin","Add a student");
- app.innerHTML=`<div class="pg">${head}<form class="wc" id="nf"><label class="fl" for="nn">Name</label><input class="fld" id="nn" maxlength="40" autocomplete="off"><p class="muted" style="margin:6px 0 0;font-size:14px">The student sees this name in the app. A first name is enough.</p>
+ app.innerHTML=`<div class="pg">${head}<form class="wc" id="nf"><label class="fl" for="nn">Name</label><input class="fld" id="nn" maxlength="40" autocomplete="off"><p class="muted" style="margin:6px 0 0;font-size:14px">A name for you. At the first sign-in the student writes their own name, and it replaces this one.</p>
  <label class="fl" for="nl" style="margin-top:16px">AI units a day</label><input class="fld" type="number" id="nl" min="0" max="10000" step="100" inputmode="numeric" value="1000"><p class="warn" id="nm" role="alert" style="margin:10px 0 0" hidden></p>
  <button class="btn" id="nb" type="submit" style="width:100%;margin-top:16px">Add and make a code</button></form></div>`;
  const nn=document.getElementById("nn"),m=document.getElementById("nm"),b=document.getElementById("nb"),tok=GEN;

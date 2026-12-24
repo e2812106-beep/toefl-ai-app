@@ -119,6 +119,7 @@ async function syncNow(){
   for(let n=0;n<3;n++){
    const r=await callAI({task:"load"});
    if(ACC!==acc){err="";return}
+   nameNote(r);
    const cloud=r&&r.data&&typeof r.data=="object"?r.data:EMPTYD;
    const merged=slimDoc(mergeDoc({v:V,vd:SY.vd,p:P,la:AL,ad:SY.ad,g:GP,k:SK,x:xLocal()},cloud));
    const pl0=st(PL);applyDoc(merged);SYSIZE=docSize(merged);
@@ -154,9 +155,38 @@ function limitDialog(){
  document.body.appendChild(o);const ok=document.getElementById("limok");ok.onclick=()=>o.remove();ok.focus();
 }
 function wipe(){
+ const nb=document.getElementById("nmo");if(nb)nb.remove();
  admForget();
  ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);SNL=null;stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
+}
+// ----- The student's own name: asked once, at the first sign-in (or the next time the app is opened, for older accounts) -----
+// Every load tells the current name (it may have been written on another device) and whether to ask for it.
+function nameNote(r){
+ if(!ACC||!r)return;
+ if(r.label&&r.label!==ACC.label)nameSet(r.label);
+ if(r.askName===true&&!guard&&!document.getElementById("nmo"))nameAsk(); // never during a test
+}
+function nameSet(name){
+ ACC.label=String(name);lsSet("toefl_session",JSON.stringify(ACC));
+ if(R[idx]===home||R[idx]===profile){const l=document.getElementById("lf");if(!l)R[idx]()} // show it now, but not over the sign-in form
+}
+function nameAsk(){
+ const o=document.createElement("div"),acc=ACC;o.id="nmo";o.className="ov";
+ o.innerHTML=`<form class="card" role="dialog" aria-modal="true" aria-labelledby="nmh"><b id="nmh">What is your name?</b><p class="muted" style="margin:6px 0 12px">Write your first name and last name. Your teacher will see them too.</p><label class="in-sr" for="nmi">Your name</label><input class="fld" id="nmi" maxlength="40" autocomplete="name" autocapitalize="words" spellcheck="false"><p class="warn" id="nmm" role="alert" style="margin:10px 0 0" hidden></p><button class="btn" id="nmb" type="submit" style="width:100%;margin-top:14px">Save my name</button></form>`;
+ document.body.appendChild(o);
+ const i=document.getElementById("nmi"),b=document.getElementById("nmb"),m=document.getElementById("nmm"),say=t=>{m.textContent=t;m.hidden=!t};
+ o.addEventListener("keydown",e=>{if(e.key!="Tab")return;e.preventDefault();(document.activeElement===i?b:i).focus()}); // Tab stays inside the box
+ o.firstChild.onsubmit=async e=>{
+  e.preventDefault();say("");
+  const name=i.value.normalize("NFC").replace(/\s+/g," ").trim();
+  if(!/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(name)){say(name?"Please use only letters.":"Please write your name.");return}
+  b.disabled=true;b.textContent="Saving\u2026";
+  try{const r=await callAI({task:"setname",name});if(ACC!==acc)return;o.remove();nameSet(r.label||name)}
+  // No connection: let the student work. The app asks again at the next save or opening.
+  catch(err){if(ACC!==acc)return;b.disabled=false;b.textContent="Save my name";say("Couldn't save. Check your connection and try again.");if(!document.getElementById("nml")){const l=document.createElement("button");l.type="button";l.id="nml";l.className="btn alt";l.style.cssText="width:100%;margin-top:8px";l.textContent="Later";l.onclick=()=>o.remove();o.firstChild.appendChild(l)}}
+ };
+ i.focus();
 }
 function endSession(msg){wipe();R.length=1;R[0]=home;idx=0;guard=false;login(msg)}
 async function signOut(){

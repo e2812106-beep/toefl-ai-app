@@ -29,8 +29,9 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 
 | `task` | Used for |
 |---|---|
-| `login` | Check a 5-character code → returns `label` (name) and `admin` |
-| `load` / `save` | Get / store the student's progress (`data`, `ver`) |
+| `login` | Check a 5-character code → returns `label` (name), `admin` and `askName` (true until the student has written their own name) |
+| `setname` | The student's own `name` (letters only, up to 40), once; returns the `label` now in use |
+| `load` / `save` | Get / store the student's progress (`data`, `ver`); `load` also returns `label` and `askName` |
 | `lookup` | Translate a clicked word in its sentence; also returns `meaning` (what it means in this text, shown as "here: …" in the popup) |
 | `define` | Dictionary search |
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (AI Training → Reading) |
@@ -65,7 +66,7 @@ This is worked out from the code. It is not an exact copy of the real table defi
 
 | Table | Columns the code uses |
 |---|---|
-| `students` | `id`, `code` (5 characters, A–Z and 2–9), `label` (name shown in the app), `is_admin`, `daily_limit` (empty = 1000), `active` (1 = can sign in) |
+| `students` | `id`, `code` (5 characters, A–Z and 2–9), `label` (name shown in the app), `is_admin`, `daily_limit` (empty = 1000), `active` (1 = can sign in), `given` (the teacher's name for the student, kept when the student writes their own; empty = not written yet. Added 2026-12-24) |
 | `progress` | `student_id` (unique), `data` (the student's progress as JSON text), `ver` (version number, goes up by 1 on each save), `updated_at` |
 | `login_fails` | `ip` (unique), `n` (wrong attempts), `ts` (time of first failure) |
 | `ai_usage` | `student_id`, `day` (e.g. `2026-11-30`, UTC), `used` (Neurons used that day); unique on (`student_id`, `day`) |

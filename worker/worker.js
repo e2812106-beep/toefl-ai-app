@@ -6,7 +6,8 @@
 // student's own sentence with a saved word right?), "writegen" (AI Training → Writing: a new E-mail or Academic Discussion task),
 // "listengen" (AI Training → Listening: a script and questions; the app reads the script aloud), "speakgen" and "speakcheck"
 // (AI Training → Speaking: Listen and Repeat sentences or interview questions, and feedback on a spoken interview answer).
-// Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress).
+// Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress),
+// "setname" (the student writes their own name, once).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
 // Admin screen: the "admin_..." jobs (adminJob below) work only for a code with is_admin = 1 AND after the admin password was entered.
 // Needs a D1 database bound to this Worker with the variable name DB (tables: students, progress, login_fails, ai_usage, known_ips,
@@ -167,7 +168,7 @@ async function authenticate(env, req, code) {
   const now = Math.floor(Date.now() / 1000);
   const c = typeof code === "string" ? code.trim().toUpperCase() : "";
   const s = CODE_RE.test(c)
-    ? await env.DB.prepare("SELECT id, label, is_admin, daily_limit FROM students WHERE code = ? AND active = 1").bind(c).first()
+    ? await env.DB.prepare("SELECT id, label, is_admin, daily_limit, given FROM students WHERE code = ? AND active = 1").bind(c).first()
     : null;
   const f = await env.DB.prepare("SELECT n, ts FROM login_fails WHERE ip = ?").bind(ip).first();
   const locked = !!(f && f.n >= 10 && now - f.ts < 3600);
@@ -178,7 +179,8 @@ async function authenticate(env, req, code) {
       try { k = await env.DB.prepare("SELECT ts FROM known_ips WHERE student_id = ? AND ip_hash = ?").bind(s.id, h).first(); } catch { k = null; }
       if (!k || now - k.ts > 30 * 86400) return { error: "too many attempts", status: 429 };
     }
-    return { id: s.id, label: s.label, admin: !!s.is_admin, limit: s.daily_limit == null ? 1000 : Number(s.daily_limit), ipHash: h, now };
+    // askName: the student hasn't written their own name yet ("given" keeps the teacher's name after they do)
+    return { id: s.id, label: s.label, admin: !!s.is_admin, askName: s.given == null && !s.is_admin, limit: s.daily_limit == null ? 1000 : Number(s.daily_limit), ipHash: h, now };
   }
   if (locked) return { error: "too many attempts", status: 429 };
   if (!f || now - f.ts >= 3600) await env.DB.prepare("INSERT OR REPLACE INTO login_fails (ip, n, ts) VALUES (?, 1, ?)").bind(ip, now).run();
@@ -260,7 +262,7 @@ async function adminJob(env, task, b, who) {
   // (drafts, exam answers), and of the Full Exams only the bands ("h|..." pieces).
   if (task === "admin_student") {
     if (!Number.isInteger(b.id)) return [{ error: "bad input" }, 400];
-    const x = await env.DB.prepare(`SELECT s.id, s.label, s.is_admin, s.active, s.created_at, s.daily_limit, p.updated_at AS saved,
+    const x = await env.DB.prepare(`SELECT s.id, s.label, s.given, s.is_admin, s.active, s.created_at, s.daily_limit, p.updated_at AS saved,
       json_extract(p.data, '$.k') AS k, json_extract(p.data, '$.p') AS p, json_extract(p.data, '$.g') AS g,
       json_extract(p.data, '$.x.w') AS w, json_extract(p.data, '$.x.go') AS go,
       (SELECT json_group_object(key, json(value)) FROM json_each(p.data, '$.x.fx') WHERE key LIKE 'h|%' AND type = 'array') AS fx,
@@ -269,7 +271,7 @@ async function adminJob(env, task, b, who) {
     if (!x) return [{ error: "no such student" }, 404];
     const js = (t, d) => { try { return JSON.parse(t) || d; } catch { return d; } };
     return [{
-      id: x.id, label: x.label, admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
+      id: x.id, label: x.label, given: x.given || "", admin: !!x.is_admin, active: !!x.active, created: x.created_at, limit: x.daily_limit, saved: x.saved || 0,
       words: x.words, acad: x.acad, k: js(x.k, {}), p: js(x.p, []), g: js(x.g, {}), w: js(x.w, {}), go: js(x.go, {}), fx: js(x.fx, {}),
     }, 200];
   }
@@ -368,7 +370,7 @@ export default {
     };
 
     if (task === "login") {
-      try { await rememberNetwork(env, who); return reply({ ok: true, label: who.label, admin: who.admin, quota: { used: await getUsed(), limit: who.limit } }); }
+      try { await rememberNetwork(env, who); return reply({ ok: true, label: who.label, admin: who.admin, askName: who.askName, quota: { used: await getUsed(), limit: who.limit } }); }
       catch (e) { return reply({ error: "database error", ...detail(e) }, 500); }
     }
     if (task === "load" || task === "save") {
@@ -378,7 +380,7 @@ export default {
           const row = await env.DB.prepare("SELECT data, ver FROM progress WHERE student_id = ?").bind(who.id).first();
           let data = null;
           if (row) { try { data = JSON.parse(row.data); } catch { data = null; } }
-          return reply({ data, ver: row ? row.ver : 0, quota: { used: await getUsed(), limit: who.limit } });
+          return reply({ data, ver: row ? row.ver : 0, label: who.label, askName: who.askName, quota: { used: await getUsed(), limit: who.limit } });
         }
         const data = b.data, base = Number(b.base) || 0;
         if (!data || typeof data !== "object" || Array.isArray(data)) return reply({ error: "bad data" }, 400);
@@ -396,6 +398,15 @@ export default {
       }
     }
 
+    // The student's own name, asked once by the app. It replaces the teacher's name, which is kept in "given" for the admin screen.
+    if (task === "setname") {
+      const name = typeof b.name === "string" ? b.name.normalize("NFC").replace(/\s+/g, " ").trim() : "";
+      if (name.length > 40 || !/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(name)) return reply({ error: "bad name" }, 400);
+      try {
+        const r = await env.DB.prepare("UPDATE students SET given = label, label = ? WHERE id = ? AND given IS NULL AND is_admin = 0").bind(name, who.id).run();
+        return reply({ ok: true, label: r.meta.changes ? name : who.label }); // already written on another device: that name stays
+      } catch (e) { return reply({ error: "database error", ...detail(e) }, 500); }
+    }
     if (typeof task === "string" && task.startsWith("admin_")) {
       try { return reply(...(await adminJob(env, task, b, who))); }
       catch (e) { return reply({ error: "database error", ...detail(e) }, 500); }

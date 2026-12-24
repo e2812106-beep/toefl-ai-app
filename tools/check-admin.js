@@ -2,7 +2,7 @@
 // Run from the project folder: node tools/check-admin.js (needs Node 22.13 or newer)
 const fs=require("fs"),os=require("os"),path=require("path"),assert=require("assert"),{DatabaseSync}=require("node:sqlite");
 const db=new DatabaseSync(":memory:");
-db.exec(`CREATE TABLE students (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, label TEXT NOT NULL, is_admin INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL DEFAULT (strftime('%s','now')), daily_limit INTEGER NOT NULL DEFAULT 1000);
+db.exec(`CREATE TABLE students (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, label TEXT NOT NULL, is_admin INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL DEFAULT (strftime('%s','now')), daily_limit INTEGER NOT NULL DEFAULT 1000, given TEXT);
 CREATE TABLE progress (student_id INTEGER PRIMARY KEY, data TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL DEFAULT (strftime('%s','now')));
 CREATE TABLE login_fails (ip TEXT PRIMARY KEY, n INTEGER NOT NULL, ts INTEGER NOT NULL);
 CREATE TABLE ai_usage (student_id INTEGER NOT NULL, day TEXT NOT NULL, used REAL NOT NULL DEFAULT 0, PRIMARY KEY (student_id, day));
@@ -55,6 +55,14 @@ const DB={prepare(sql){const st=db.prepare(sql),mk=a=>({bind:(...x)=>mk(x),first
  for(const x of [{active:false},{limit:5},{active:1}])assert.equal((await call("TESTA","admin_update",{token,id:1,...x})).s,400); // never the admin's own account
  assert.equal((await call("TESTA","admin_newcode",{token,id:1})).s,400);assert.equal((await call("TESTA","admin_update",{token,id:3,active:1})).s,400);
  assert.equal(db.prepare("SELECT count(*) n FROM progress WHERE student_id=2").get().n,1);
+ // the student's own name: once, letters only, and the teacher's name is kept
+ assert.equal((await call("TESTB","login")).j.askName,true);assert.equal((await call("TESTA","login")).j.askName,false);
+ for(const name of ["","  ","<b>x</b>","123","x".repeat(41),5,null])assert.equal((await call("TESTB","setname",{name})).s,400);
+ assert.equal((await call("TESTB","setname",{name:"  Анна   О'Нил-Петрова "})).j.label,"Анна О'Нил-Петрова");
+ assert.equal((await call("TESTB","setname",{name:"Other"})).j.label,"Анна О'Нил-Петрова");
+ const ld=(await call("TESTB","load")).j;assert.equal(ld.askName,false);assert.equal(ld.label,"Анна О'Нил-Петрова");
+ const nm=(await call("TESTA","admin_student",{token,id:2})).j;assert.equal(nm.label,"Анна О'Нил-Петрова");assert.equal(nm.given,"Student B");
+ assert.equal((await call("TESTA","setname",{name:"Hacked"})).j.label,"Teacher");
  // a stolen token is useless with a student's code
  assert.equal((await call("TESTB","admin_list",{token})).s,403);
  // wrong passwords lock the sign-in, even for the right one; the open session keeps working
