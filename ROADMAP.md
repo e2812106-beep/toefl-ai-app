@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-24, **Tutorial for new students, and a streak that follows the study plan**._
+_Last updated: 2026-12-24, **Every word can be tapped**._
 
 ---
 
@@ -23,7 +23,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud, with its most natural voice since 2026-12-23) and Speaking |
 | **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
-| **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice) |
+| **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice). Tap almost any word in the app to translate and save it (2026-12-24) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
 | **Tutorial** | For new students, after the code and the name (2026-12-24): language, focus (TOEFL or English), level, 1–3 questions to check it, saving a first word, goal, minutes a day, the streak, a tour of the tabs and a first step. No AI. |
 | **Profile** | Exam goal, My study plan, Show the tutorial again, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, edit a name, make a new code, pause an account, change an AI limit. |
@@ -145,6 +145,7 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **Speaking tests reuse the AI Training Speaking screens**, and their marks are saved in `toefl_writing` (2026-12-15).
 
 **Words**
+- **Every word can be tapped** to translate and save it (2026-12-24), except on the TOEFL exam (Full Exam and the sections), the main screens and the grammar explanations. Each new word uses a little of the daily AI allowance. In Today's practice the asked word can be tapped only after the answer.
 - **Vocabulary rules:** Today's practice is checked by the app. Right: up one level (1, 2, 4, 8, 16 days). Wrong: down one level, due tomorrow. Details in `docs/vocabulary.md`.
 - **Exercise library:** a mistake drops a word one level, once per word per game; right answers don't raise levels.
 - **"Learned" = a 16-day review gap** (`LEARNED_DAYS`), because that is the longest gap.

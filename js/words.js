@@ -22,9 +22,9 @@ function wSrc(){
 }
 function closePop(){const p=document.getElementById("pop");if(p)p.remove();document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));twMark("tw-on",null)}
 function place(p,sp){const r=sp.getBoundingClientRect(),w=p.offsetWidth||270;p.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-w-8))+"px";p.style.top=(r.bottom+scrollY+8)+"px";
- // On a page with buttons fixed above the tab bar (.in-acts, the academic word page) the popup must not hide behind them:
+ // The popup must not hide behind the tab bar, or the buttons fixed above it (.in-acts, the academic word page):
  // open it above the word, or scroll the page if there is no room above.
- const a=document.querySelector(".in-acts"),over=a?r.bottom+16+p.offsetHeight-a.getBoundingClientRect().top:0;
+ const a=document.querySelector(".in-acts")||document.querySelector("#tabs:not([hidden])"),over=r.bottom+16+p.offsetHeight-(a?a.getBoundingClientRect().top:innerHeight);
  if(over>0){if(r.top-p.offsetHeight-16>0)p.style.top=(r.top+scrollY-p.offsetHeight-8)+"px";else scrollBy(0,over)}}
 document.addEventListener("click",e=>{
  const sp=e.target.closest(".w");
