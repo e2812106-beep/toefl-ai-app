@@ -47,11 +47,13 @@ const daysLeft=d=>{const [y,m,dd]=d.split("-").map(Number),t=new Date();t.setHou
 const longDate=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
 // v = ["pl", topic number, topic name] | ["gr", lesson id, lesson title, topic id] | ["em" or "ds", test index, title]. Saved as one piece.
 function lastNote(v){lsSet("toefl_last",JSON.stringify({v}));xNote("la")}
+// "Step 3 of 7 · Summary": the step where the student stopped (plAt in js/plan.js)
+const plStep=n=>{const k=plAt(n);return `Step ${plNo(k)} of ${PLSEC.length} \u00B7 ${plName(k)}`};
 // What the Continue card shows: the last activity if it isn't finished, otherwise the next 8-week plan topic.
 function contInfo(){
  const v=lsObj("toefl_last").v,W=wDone();
  if(Array.isArray(v)){
-  if(v[0]=="pl"&&PLAN_ON&&plProg(v[1])<PLSEC.length){const n=v[1],d=plProg(n);return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:v[2]||`Topic ${n}`,p:d/PLSEC.length,st:`Step ${d+1} of ${PLSEC.length}`,go:()=>go(()=>planTopic(n))}}
+  if(v[0]=="pl"&&PLAN_ON&&plProg(v[1])<PLSEC.length){const n=v[1],d=plProg(n);return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:v[2]||`Topic ${n}`,p:d/PLSEC.length,st:plStep(n),go:()=>go(()=>planTopic(n))}}
   if(v[0]=="gr"){const r=grRec(v[1])||{},pr=(r.pr||[]).length,d=(r.o?1:0)+Math.min(2,pr)+(r.ok?1:0);if(d<4){const stg=d<1?"learn":d<3?"practice":"test";return {src:"Grammar",sub:"Grammar lesson",t:v[2],p:d/4,st:`Step ${d+1} of 4 \u00B7 ${["Learn","Practice 1","Practice 2","Mini-test"][d]}`,go:()=>go(()=>grLesson(v[3],v[1],stg))}}}
   if(v[0]=="fx"){const c=fxOpen();if(c)return {src:"Full Exam",sub:"Paused exam",t:"Full Exam "+c.n,p:FXP.indexOf(c.st)<0?1:FXP.indexOf(c.st)/FXP.length,st:c.st=="mark"?"Marking not finished":"Next: "+FXI[c.st][0],go:()=>go(fxNext),btn:"Continue"}}
   if(v[0]=="run"){const r=runOf(v[1],v[2]);if(r)return {src:v[1]=="listening"?"Listening":"Reading",sub:"Paused test",t:r.test,p:(r.mod-1)/2+(r.n?(r.i||0)/r.n/2:0),st:runLine(r),go:()=>runResume(v[1]),btn:"Continue"}}
@@ -66,7 +68,7 @@ function contInfo(){
  let n=1;while(n<=16&&plProg(n)>=PLSEC.length)n++;
  if(n>16)return {src:"",sub:"8-week plan complete",t:"Try a full mock test",p:null,st:"",go:()=>go(mockMenu),btn:"Open mock exams"};
  const d=plProg(n);
- return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:d?`Topic ${n}`:(n==1?"Start the 8-week plan":`Topic ${n}`),p:d/PLSEC.length,st:`Step ${d+1} of ${PLSEC.length}`,go:()=>go(()=>planTopic(n)),btn:d||n>1?"Resume":"Start"};
+ return {src:"8-week plan",sub:`Week ${Math.ceil(n/2)} \u00B7 Topic ${n}`,t:d?`Topic ${n}`:(n==1?"Start the 8-week plan":`Topic ${n}`),p:d/PLSEC.length,st:plStep(n),go:()=>go(()=>planTopic(n)),btn:d||n>1?"Resume":"Start"};
 }
 // Edit goal: exam date and target score
 function goalPage(){rs("goalPage");
@@ -173,7 +175,7 @@ function progress(){rs("progress");
   const a=x.s[0],b=x.s[1],tr=a.r+b.r,tt=a.t+b.t,p=pc(tr,tt);
   const when=new Date(x.d).toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
   return `<div class="card"><b>${esc(x.name)}</b> <span class="muted">${esc(when)}</span><div class="big" style="font-size:28px;margin:6px 0">${tr}/${tt} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">(${p}%)</span></div><div class="pb" style="height:6px"><i style="width:${p}%"></i></div><p style="margin:8px 0 0">Module 1: ${a.r}/${a.t} (${pc(a.r,a.t)}%)<br>Module 2${x.level?" ("+esc(x.level)+" version)":""}: ${b.r}/${b.t} (${pc(b.r,b.t)}%)</p></div>`}).join("");
- app.innerHTML=`<h1>My progress</h1><div class="sg" style="margin:0 0 12px"><div class="sc3"><b>${P.length}</b><span>tests finished</span></div><div class="sc3"><b>${V.length}</b><span>words saved</span></div><div class="sc3"><b id="apn">${Object.keys(AL).length}</b><span>academic words learned</span></div></div><h2 style="font:700 18px var(--hf);margin:22px 0 10px">Score history</h2>${rows||'<div class="card">No finished tests yet. Finish a Saved test or a Random exam and your results will appear here.</div>'}<p class="muted" id="sys">${syncStatusHTML()}</p><div class="row"><button class="btn alt" id="hm">Back</button></div>`;
- document.getElementById("hm").onclick=goBack;
+ app.innerHTML=`<h1>My progress</h1><div class="sg" style="margin:0 0 12px"><div class="sc3"><b>${P.length}</b><span>tests finished</span></div><div class="sc3"><b>${V.length}</b><span>words saved</span></div><div class="sc3"><b id="apn">${Object.keys(AL).length}</b><span>academic words learned</span></div></div><h2 style="font:700 18px var(--hf);margin:22px 0 10px">Score history</h2>${rows||'<div class="card">No finished tests yet. Finish a Saved test or a Random exam and your results will appear here.</div>'}<div id="ppl"></div><p class="muted" id="sys">${syncStatusHTML()}</p><div class="row"><button class="btn alt" id="hm">Back</button></div>`;
+ document.getElementById("hm").onclick=goBack;plProgress(document.getElementById("ppl"));
  loadAcad().then(()=>{const e=document.getElementById("apn");if(tok===GEN&&e)e.textContent=AW.filter(w=>isL(w.id)).length}).catch(()=>{});
 }

@@ -12,7 +12,7 @@ function loadPlan(){if(!PLD)PLD=fetch("plan.json?v=2").then(r=>{if(!r.ok)throw n
 
 const PLSEC=[["words","Key words"],["reading","Reading"],["summary","Summary"],["letters","Missing letters"],["lecture","Listening"],["speak","Speak & write"],["rev","Revision"]];
 const plDone=(n,k)=>!!(PL.dn&&PL.dn[n+":"+k]);
-function plMark(n,k){PL.dn=PL.dn||{};PL.dn[n+":"+k]=1;savePL();skMark("x");const s=document.querySelector(`[data-sec="${k}"] .pl-tick`);if(s)s.hidden=false}
+function plMark(n,k){PL.dn=PL.dn||{};PL.dn[n+":"+k]=1;savePL();skMark("x");const s=document.querySelector(`[data-sec="${k}"] .pl-tick`);if(s)s.hidden=false;plPaint()}
 const plProg=n=>PLSEC.filter(([k])=>plDone(n,k)).length;
 const plWords=t=>(String(t).trim().match(/\S+/g)||[]).length;
 const plNorm=t=>String(t||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' -]/g,"").replace(/\s+/g," ").trim();
@@ -21,6 +21,47 @@ const $p=id=>document.getElementById(id);
 // and save it to My vocabulary. Tags like <mark> and entities like &amp; are left alone.
 const plWrap=h=>String(h).split(/(<[^>]*>)/).map(x=>x[0]==="<"?x:x.replace(/&[#a-z0-9]+;|[A-Za-z]+(?:['’][A-Za-z]+)*/gi,m=>m[0]==="&"?m:`<span class="w" tabindex="0">${m}</span>`)).join("");
 const plW=t=>plWrap(esc(t));
+
+// ----- progress and results of a topic -----
+// Has the student done anything in step k? (used for "Started" and to find where they stopped)
+const PLKEY={reading:["r2_"],summary:["s2_"],letters:["f2_"],lecture:["l2_","c2_","n2_","lo2_"],speak:["w2_","sq2_"],rev:["m2_","g2_"]};
+const plHas=(n,k)=>plDone(n,k)||(PLKEY[k]||[]).some(p=>Object.keys(PL).some(x=>(x===p+n||x.startsWith(p+n+"-"))&&String(PL[x]).trim()!==""));
+const plStarted=n=>!!PL["at2_"+n]||PLSEC.some(([k])=>plHas(n,k));
+// The step to continue with: where the student last worked (at2_), or the next step after it that isn't done. null = all 7 are done.
+function plAt(n){
+ const K=PLSEC.map(x=>x[0]);let i=K.indexOf(PL["at2_"+n]);
+ if(i<0)i=K.reduce((a,k,j)=>plHas(n,k)?j:a,0);
+ return K.slice(i).find(k=>!plDone(n,k))||K.find(k=>!plDone(n,k))||null;
+}
+const plNo=k=>PLSEC.findIndex(x=>x[0]===k)+1,plName=k=>PLSEC[plNo(k)-1][1];
+function plSetAt(n,k){if(PL["at2_"+n]===k)return;PL["at2_"+n]=k;savePL()}
+// Did the student use this key word (or a form of it, or a word from its family) in the text? prGap is in js/practice.js
+const plUsed=(text,w)=>[w.w,...String(w.fam||"").split(",").map(x=>x.replace(/\(.*?\)/g,"").trim()).filter(x=>/^[A-Za-z]/.test(x))].some(x=>!!prGap(text,x));
+// The results of a topic, worked out from the saved answers: one row per step {k, r, t (right / total, only when checked), s (text)},
+// plus the total and the words the student missed in Revision.
+function plRes(t){
+ const n=t.n,rq=PL.rq||{},one=(kind,qs)=>{const key=kind+"2_"+n,v=i=>PL[key+"-"+i];
+  return {ck:!!rq[key],t:qs.length,a:qs.filter((_,i)=>v(i)!=null&&v(i)!=="").length,r:qs.filter((q,i)=>v(i)!=null&&v(i)!==""&&Number(v(i))==="ABCDE".indexOf(q.answer)).length}};
+ const rows=[],add=(k,o)=>rows.push({k,...o}),quiz=(k,L)=>{const c=L.filter(x=>x.ck),a=L.reduce((m,x)=>m+x.a,0),all=L.reduce((m,x)=>m+x.t,0);
+  add(k,c.length?{r:c.reduce((m,x)=>m+x.r,0),t:c.reduce((m,x)=>m+x.t,0),s:c.length<L.length?(L[0].ck?"conversation not checked yet":"talk not checked yet"):""}:{s:a?`${a} of ${all} answered, not checked yet`:""})};
+ add("words",{s:plDone(n,"words")?`${t.words.length} words studied`:""});
+ quiz("reading",[one("r",t.reading.qs)]);
+ const sum=String(PL["s2_"+n]||"");add("summary",{s:sum.trim()?`${plWords(sum)} words written, ${t.words.filter(w=>plUsed(sum,w)).length} key words used${PL["sa2_"+n]?`, main ideas ${PL["sa2_"+n]}`:""}`:""});
+ const L=t.fill.parts.filter(p=>typeof p!="string");
+ add("letters",plDone(n,"letters")?{r:L.filter((p,i)=>String(PL[`f2_${n}-${i}`]||"").toLowerCase()===p.miss.toLowerCase()).length,t:L.length,s:""}:{s:""});
+ quiz("lecture",[one("l",t.lecture.qs),...(t.conv?[one("c",t.conv.qs)]:[])]);
+ const wr=String(PL["w2_"+n]||""),sc=(k,l)=>PL[k+n]!=null?l+" "+PL[k+n]+" / 5":"";add("speak",{s:[sc("sq2_","Speaking"),sc("wq2_","Writing")||(wr.trim()?`${plWords(wr)} words written`:"")].filter(Boolean).join(", ")});
+ // Revision: A (matching) and B (gaps) are counted only after Check. md2_ is new (2026-12-27); before it, only the number of checks was saved.
+ const W=t.words,gB=!!PL["gd2_"+n],mA=!!PL["md2_"+n]||(PL["rv2_"+n]||0)>(gB?1:0)&&W.every((_,i)=>PL[`m2_${n}-${i}`]);
+ const okA=i=>PL[`m2_${n}-${i}`]===W[i].w,okB=i=>plNorm(PL[`g2_${n}-${i}`])===plNorm(W[i].a);
+ add("rev",mA||gB?{r:W.reduce((m,_,i)=>m+(mA&&okA(i)?1:0)+(gB&&okB(i)?1:0),0),t:W.length*(mA+gB),s:mA&&gB?"":mA?"part B not checked yet":"part A not checked yet"}:{s:""});
+ const c=rows.filter(x=>x.t);
+ return {rows,r:c.reduce((m,x)=>m+x.r,0),t:c.reduce((m,x)=>m+x.t,0),miss:W.filter((_,i)=>mA&&!okA(i)||gB&&!okB(i)).map(w=>w.w)};
+}
+const plRowTxt=(n,x)=>x.t?`<b>${x.r}/${x.t}</b>${x.s?` <span class="muted">(${esc(x.s)})</span>`:""}`:x.s?`${plDone(n,x.k)?"✓ ":""}${esc(x.s)}`:plDone(n,x.k)?"✓ Done":`<span class="muted">${plHas(n,x.k)?"Started":"Not done yet"}</span>`;
+const plPct=(r,t)=>t?Math.round(100*r/t):0;
+// Redraws the progress card, the status of each step and the result card of the open topic. planTopic sets it; on other screens it does nothing.
+let plDraw=null;const plPaint=()=>{if(plDraw)plDraw()};
 
 // Shown when plan.json can't be downloaded
 function plFail(){app.innerHTML=`<h1>8-week plan</h1><div class="card warn">Couldn't load the plan. Check your connection and try again.</div><div class="row"><button class="btn alt" id="bk">Back</button></div>`;$p("bk").onclick=goBack}
@@ -40,7 +81,7 @@ async function planMenu(){rs("planMenu");
   <div class="gq"><b>Every day</b><span>5 minutes: hide the definitions and test yourself on old words</span></div></div>`;
  for(let w=1;w<=8;w++){
   h+=`<h2 class="gh">Week ${w}</h2>`;
-  T.filter(t=>t.week===w).forEach(t=>{const p=plProg(t.n);h+=mcard(`data-t="${t.n}"`,String(t.n),t.name,`${t.reading.title} · ${p===7?"done ✓":p+" of 7 steps"}`)});
+  T.filter(t=>t.week===w).forEach(t=>{const p=plProg(t.n);h+=mcard(`data-t="${t.n}"`,String(t.n),t.name,`${t.reading.title} · ${p===7?"done ✓":p+" of 7 steps"+(plStarted(t.n)?", next: "+plName(plAt(t.n)):"")}`)});
  }
  h+=`<h2 class="gh">After week 8</h2>${mcard('id="plf"',"exam","Final vocabulary test",`${d.final.length} questions on the words from all 16 topics`)}${mcard('id="plc"',"list","Self-check questions","Can you answer these about each topic? Answers included.")}
  <div class="row"><button class="btn alt" id="bk">Back</button></div>`;
@@ -57,12 +98,13 @@ async function planTopic(n,open){rs("planMenu");
  lastNote(["pl",n,t.name||""]); // for "Continue where you left off" on Today
  scrollTo(0,0);
  const R=t.reading,Lc=t.lecture;
- // Which step to open: the one asked for, or the first step that isn't done yet
- if(!open)open=(PLSEC.find(([k])=>!plDone(n,k))||PLSEC[0])[0];
- const sec=(k,i,tag,body)=>`<details class="gd pl-sec" data-sec="${k}"${k===open?" open":""}><summary><span>${i}. ${PLSEC[i-1][1]} <span class="pl-tick" ${plDone(n,k)?"":"hidden"}>✓</span></span>${tag?`<span class="pl-tag">${esc(tag)}</span>`:""}</summary><div class="gb">${body}</div></details>`;
+ // Which step to open: the one asked for, or the one where the student stopped. The page itself opens at the top, where the
+ // progress card says how far they are (before 2026-12-27 it jumped straight into the step, which confused students).
+ const asked=open;if(!open)open=plAt(n);
+ const sec=(k,i,tag,body)=>`<details class="gd pl-sec" data-sec="${k}"${k===open?" open":""}><summary><span>${i}. ${PLSEC[i-1][1]} <span class="pl-tick" ${plDone(n,k)?"":"hidden"}>✓</span><small class="pl-st"></small></span>${tag?`<span class="pl-tag">${esc(tag)}</span>`:""}</summary><div class="gb">${body}<div class="pl-row pl-nx"><button class="btn" data-next="${i}">${i<PLSEC.length?`Next: ${i+1}. ${PLSEC[i][1]} ›`:"See my result ›"}</button></div></div></details>`;
 
  // 1. Key words
- let h=`<p class="eyebrow">WEEK ${t.week} · TOPIC ${n} OF ${T.length}</p><h1>${esc(t.name)}</h1>`;
+ let h=`<p class="eyebrow">WEEK ${t.week} · TOPIC ${n} OF ${T.length}</p><h1>${esc(t.name)}</h1><div class="card" id="plhd"></div>`;
  const GL={a:"Academic",t:"TOEFL",s:"Topic"},dash=x=>x&&x!=="—";
  h+=sec("words",1,`${t.words.length} words`,`<p class="muted">Tap any word to translate it and save it to My vocabulary. Learn these words before reading. Each word has a label: <b>Academic</b> (from the Academic Word List), <b>TOEFL</b> (words that TOEFL texts and questions use a lot) or <b>Topic</b> (words for this subject). Then press <b>Hide definitions</b> and test yourself: say the meaning, then tap a card to check.</p>
   ${t.review&&t.review.length?`<p class="muted pl-rev">Review: <b>${t.review.map(esc).join(", ")}</b> (from earlier topics) come back in this topic's reading or talk.</p>`:""}
@@ -71,9 +113,11 @@ async function planTopic(n,open){rs("planMenu");
  // 2. Reading (texts may contain simple formatting like <mark> and <em>, so they are not escaped)
  h+=sec("reading",2,"",`<h3>${plW(R.title)}</h3><p class="muted">Tap any word to translate it. In the answers, this works after you check them.</p><div class="passage pl-passage" id="rPassage"></div><div id="rQuiz" class="pl-quiz"></div>`);
  // 3. Summary
- h+=sec("summary",3,"3–4 sentences",`<p class="muted">Without looking at the passage, write a summary of <b>${esc(R.title)}</b> in 3–4 sentences (50–80 words). Use at least <b>three</b> key words from this topic. Then compare with the model.</p>
+ h+=sec("summary",3,"3–4 sentences",`<p class="muted">Without looking at the passage, write a summary of <b>${esc(R.title)}</b> in 3–4 sentences (50–80 words). Use at least <b>three</b> key words. The key words are the ${t.words.length} words from step 1. They turn green when you use them:</p>
+  <div class="pl-bank" id="sumKw">${t.words.map((w,i)=>`<span data-kw="${i}">${esc(w.w)}</span>`).join("")}</div>
   <textarea class="pl-ta" id="sumTa" data-k="s2_${n}" aria-label="Your summary">${esc(PL["s2_"+n]||"")}</textarea>
-  <div class="pl-row"><span class="muted pl-wc-n" id="sumWc"></span><button class="btn alt" id="sumShow">Show model summary</button></div>
+  <div class="pl-row"><span class="muted pl-wc-n" id="sumWc"></span><button class="btn" id="sumAi">Check with AI</button><button class="btn alt" id="sumShow">Show model summary</button></div>
+  <div id="sumFb" role="status"></div>
   <div class="pl-model" id="sumModel" hidden><b>Model summary</b><br>${plW(t.summary)}</div>`);
  // 4. Missing letters
  let fi=0;
@@ -105,12 +149,13 @@ async function planTopic(n,open){rs("planMenu");
   <div id="cQuiz" class="pl-quiz"></div>`:""}`);
  // 6. Speak & write
  h+=sec("speak",6,"use the key words",`<h3>Speaking (45 seconds)</h3><div class="gx">${plW(t.speak)}</div>
-  <p class="muted">Speak for 45 seconds. Try to use 2–3 key words.</p>
-  <div class="pl-row"><button class="btn" data-timer="45">Start</button><b class="timer pl-t"></b></div>
+  <p class="muted">Speak for 45 seconds. Try to use 2–3 key words. ${lsRecOK()?"The app writes down what you say, and the AI":"Then type what you said, and the AI"} gives you a score, tips and useful phrases.</p>
+  <div id="spkBox"></div>
   <h3>Writing: academic discussion (10 minutes)</h3><div class="gx">${plW(t.write)}</div>
   <textarea class="pl-ta" data-k="w2_${n}" id="wrTa" aria-label="Your written response" style="min-height:160px">${esc(PL["w2_"+n]||"")}</textarea>
   <div class="pl-row"><span class="muted" id="wrWc"></span><button class="btn alt" data-timer="600">Start 10 minutes</button><b class="timer pl-t"></b></div>
-  <div class="pl-row"><button class="btn" data-done="speak">Done ✓</button></div>`);
+  <div class="pl-row"><button class="btn" id="wrAi">Check with AI</button></div><div id="wrFb" role="status"></div>
+  <div class="pl-row"><button class="btn alt" data-done="speak">Done ✓</button></div>`);
  // 7. Revision
  const order=t.words.map((w,i)=>i).sort((a,b)=>((a*7+n*3)%t.words.length)-((b*7+n*3)%t.words.length));
  const opts=t.words.map(w=>w.w).sort();
@@ -124,10 +169,36 @@ async function planTopic(n,open){rs("planMenu");
   <div class="pl-row"><button class="btn" id="gCheck">Check</button><b id="gScore"></b></div>
   <h3>C. Self-check</h3><p class="muted">Answer aloud, then press Answer.</p>
   ${t.check.map(([q,a],i)=>`<div class="pl-ck"><b>${i+1}. ${esc(q)}</b><details class="ga"><summary>Answer</summary><p>${plW(a)}</p></details></div>`).join("")}`);
- h+=`<div class="row"><button class="btn alt" id="bk">All weeks</button>${n<T.length?`<button class="btn" id="nx">Next topic ›</button>`:`<button class="btn" id="nx">Final test ›</button>`}</div>`;
+ h+=`<div class="card" id="plres"></div><div class="row"><button class="btn alt" id="bk">All weeks</button>${n<T.length?`<button class="btn" id="nx">Next topic ›</button>`:`<button class="btn" id="nx">Final test ›</button>`}</div>`;
  app.innerHTML=h;
 
  // --- make everything work ---
+ // The progress card at the top, the line under each step's name, and the result card at the end
+ const goSec=k=>{app.querySelectorAll(".pl-sec").forEach(d=>d.open=d.dataset.sec===k);["lectureAudio","convAudio"].forEach(id=>{const a=$p(id);if(a)a.pause()});
+  const el=app.querySelector(`[data-sec="${k}"]`);el.scrollIntoView({block:"start"});el.querySelector("summary").focus({preventScroll:true})};
+ const goRes=()=>{const e=$p("plres");e.scrollIntoView({block:"start"});e.focus({preventScroll:true})};
+ plDraw=()=>{
+  const hd=$p("plhd"),rs2=$p("plres");if(tok!==GEN||!hd||!rs2)return;
+  const p=plProg(n),at=plAt(n),X=plRes(t),old=plStarted(n);
+  hd.innerHTML=`<p class="eyebrow" style="margin-top:0">PRACTICE · NOT AN EXAM</p><p style="margin:4px 0 12px">Seven steps with a result for each one. You don't get a TOEFL score here. Your answers are saved as you go, so you can stop and come back at any time.</p>
+   <div class="pb" style="height:8px"><i style="width:${plPct(p,PLSEC.length)}%"></i></div><p class="muted" style="margin:6px 0 0">${p} of ${PLSEC.length} steps done</p>
+   ${at&&old?`<p style="margin:12px 0 8px">You stopped at <b>step ${plNo(at)}: ${plName(at)}</b>.</p><button class="btn" id="plgo">Continue</button>`:at?"":`<div class="pl-row" style="margin-bottom:0"><button class="btn" id="plgr">See my result</button></div>`}`;
+  const g=$p("plgo");if(g)g.onclick=()=>goSec(at);const gr=$p("plgr");if(gr)gr.onclick=goRes;
+  X.rows.forEach(x=>{const e=app.querySelector(`[data-sec="${x.k}"] .pl-st`);if(e)e.textContent=x.t?`${x.r}/${x.t} correct`:plDone(n,x.k)?"Done":plHas(n,x.k)?"Started":""});
+  rs2.innerHTML=`<p class="eyebrow" style="margin-top:0">TOPIC ${n} · YOUR RESULT${p<PLSEC.length?" SO FAR":""}</p>
+   ${X.t?`<p class="big" style="margin:4px 0">${X.r} of ${X.t} correct</p><p class="muted" style="margin:0 0 10px">${plPct(X.r,X.t)}% of the questions you checked</p>`:X.rows.some(x=>x.s)?"":`<p style="margin:4px 0">Your scores appear here when you check your answers.</p>`}
+   ${X.rows.map(x=>`<button class="pl-rr" type="button" data-to="${x.k}"><span>${plNo(x.k)}. ${plName(x.k)}</span><span>${plRowTxt(n,x)}</span></button>`).join("")}
+   ${X.miss.length?`<p style="margin:12px 0 6px"><b>Words to repeat</b></p><div class="pl-bank" style="margin:0">${X.miss.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:""}
+   <p class="muted" style="font-size:14px;margin:12px 0 0">Tap a step to open it. These are practice results: they are saved in Profile → My progress and don't change your TOEFL estimate.</p>`;
+  rs2.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>goSec(b.dataset.to));
+ };
+ $p("plres").tabIndex=-1;
+ // Remember where the student is working (a tap, typing or playing a recording inside a step), for "You stopped at…"
+ app.querySelectorAll(".pl-sec").forEach(d=>["click","input","play"].forEach(ev=>d.querySelector(".gb").addEventListener(ev,e=>{if(!e.target.closest("[data-next]"))plSetAt(n,d.dataset.sec)},true)));
+ app.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{const i=+b.dataset.next,k=PLSEC[i-1][0];
+  // Words, Summary and Speak & write have no "Check answers": moving on counts as done (for the last two, only if something was written)
+  if(!plDone(n,k)&&(k==="words"||k==="summary"&&plWords(ta.value)>=20||k==="speak"&&plWords(wr.value)>=20))plMark(n,k);
+  if(i<PLSEC.length){plSetAt(n,PLSEC[i][0]);goSec(PLSEC[i][0])}else goRes();plPaint()});
  $p("bk").onclick=goBack;
  $p("nx").onclick=()=>n<T.length?swap(()=>planTopic(n+1)):swap(planFinal);
  // Remember typed answers
@@ -140,9 +211,15 @@ async function planTopic(n,open){rs("planMenu");
  // Reading
  plQuiz(n,"r",R.qs,R.paras);
  // Summary and writing word counts
- const ta=$p("sumTa"),sw=()=>$p("sumWc").textContent=plWords(ta.value)+" words";ta.addEventListener("input",sw);sw();
+ const ta=$p("sumTa"),sw=()=>{const u=t.words.map(w=>plUsed(ta.value,w));$p("sumWc").textContent=`${plWords(ta.value)} words · ${u.filter(Boolean).length} key words used`;app.querySelectorAll("[data-kw]").forEach((e,i)=>e.classList.toggle("on",u[i]))};ta.addEventListener("input",sw);sw();
  $p("sumShow").onclick=()=>{const m=$p("sumModel");m.hidden=!m.hidden;$p("sumShow").textContent=m.hidden?"Show model summary":"Hide model summary";if(ta.value.trim())plMark(n,"summary")};
  const wr=$p("wrTa"),ww=()=>$p("wrWc").textContent=plWords(wr.value)+" words";wr.addEventListener("input",ww);ww();
+ // AI checks (only when the student presses the button): the summary, the writing task and the speaking answer
+ plAiText($p("sumAi"),$p("sumFb"),ta,"s",n,text=>({task:"summary",question:R.paras.join("\n").replace(/<span class="sq">.*?<\/span>|<b>\[■[1-5]\]<\/b>|<[^>]*>/g,"").replace(/&amp;/g,"&").slice(0,6000),model:t.summary.slice(0,2000),answer:text}),
+  f=>{PL["sa2_"+n]=f.ideas.filter(x=>x.ok).length+"/"+f.ideas.length;plMark(n,"summary")});
+ plAiText($p("wrAi"),$p("wrFb"),wr,"w",n,text=>({task:"discussion",solo:true,question:t.write,answer:text}),
+  f=>{PL["wq2_"+n]=f.score;if(PL["sq2_"+n]!=null)plMark(n,"speak")});
+ plSpeak(n,t.speak);
  plLetters(n);
  // Listening: the questions open after the talk ends (or with "Go to questions")
  const openQ=()=>{PL["lo2_"+n]=true;savePL();$p("lLocked").hidden=true;$p("lQuiz").hidden=false};
@@ -154,10 +231,89 @@ async function planTopic(n,open){rs("planMenu");
  if(Cv)plQuiz(n,"c",Cv.qs,null);
  $p("retellScript").onclick=()=>{const s=$p("lectureScript");s.open=true;s.scrollIntoView({block:"start",behavior:"smooth"})};
  // Revision
- const revDone=()=>{PL["rv2_"+n]=(PL["rv2_"+n]||0)+1;savePL();if(PL["rv2_"+n]>=2||PL["gd2_"+n])plMark(n,"rev")};
- $p("mCheck").onclick=()=>{let ok=0;app.querySelectorAll("#mA .pl-mrow").forEach(r=>{const g=r.querySelector("select").value===r.dataset.a;r.classList.toggle("good",g);r.classList.toggle("bad",!g);if(g)ok++});$p("mScore").textContent=`${ok}/${t.words.length}`;revDone()};
+ const revDone=()=>{PL["rv2_"+n]=(PL["rv2_"+n]||0)+1;savePL();if(PL["rv2_"+n]>=2||PL["gd2_"+n])plMark(n,"rev");plPaint()};
+ $p("mCheck").onclick=()=>{let ok=0;app.querySelectorAll("#mA .pl-mrow").forEach(r=>{const g=r.querySelector("select").value===r.dataset.a;r.classList.toggle("good",g);r.classList.toggle("bad",!g);if(g)ok++});$p("mScore").textContent=`${ok}/${t.words.length}`;PL["md2_"+n]=1;revDone()};
  $p("gCheck").onclick=()=>{let ok=0;app.querySelectorAll("#gB input").forEach(i=>{const g=plNorm(i.value)===plNorm(i.dataset.a);i.classList.toggle("good",g);i.classList.toggle("bad",!g);i.parentElement.querySelector(".pl-ans").textContent=g?"":"→ "+i.dataset.a;if(g)ok++});$p("gScore").textContent=`${ok}/${t.words.length}`;PL["gd2_"+n]=1;savePL();revDone()};
- if(open){const el=app.querySelector(`[data-sec="${open}"]`);if(el&&open!==PLSEC[0][0])el.scrollIntoView({block:"start"})}
+ plPaint();
+ if(asked){const el=app.querySelector(`[data-sec="${open}"]`);if(el&&open!==PLSEC[0][0])el.scrollIntoView({block:"start"})}
+}
+
+// ----- AI feedback (summary, writing, speaking) -----
+// The scores are in PL and sync to the cloud: sa2_ (main ideas, like "2/3"), wq2_ and sq2_ (0–5). The feedback texts are longer, so they
+// stay on this device (toefl_planfb: {"s1": {a: the checked text, f: the AI's reply}, "w1": …, "k1": …}) and don't fill the cloud space.
+const plFbAll=()=>lsObj("toefl_planfb");
+function plFbSave(k,a,f){const o=plFbAll();o[k]={a,f};lsSet("toefl_planfb",JSON.stringify(o))}
+const plAiErr=e=>`<div class="pr-fb amb"><span>${e&&e.message=="limit"?"Today's AI allowance is used up. Your answer is saved, so you can check it tomorrow.":"The AI check isn't available right now. Your answer is saved. Try again in a moment."}</span></div>`;
+const plSame=(a,b)=>String(a||"").replace(/\s+/g," ").trim()===String(b||"").replace(/\s+/g," ").trim();
+function plFbHTML(kind,a,f,now){
+ const T=x=>esc(String(x).replace(/\\n/g,"\n")),fixed=f.corrected&&!plSame(f.corrected,a);
+ return `<div class="pl-box"><p class="eyebrow" style="margin-top:0">AI FEEDBACK</p>
+ ${now!=null&&!plSame(now,a)?`<p class="muted" style="font-size:14px;margin:0 0 8px">This is about your earlier version. Check again to see feedback on the new text.</p>`:""}
+ ${f.score!=null?`<span class="big">${esc(String(f.score))} / 5</span><p class="muted" style="font-size:14px;margin:4px 0 10px">${kind=="k"?"A practice estimate from your words only. Pronunciation is not scored.":"A practice estimate. It doesn't change your TOEFL estimate."}</p>`:""}
+ ${Array.isArray(f.ideas)&&f.ideas.length?`<b>Main ideas</b><ul class="em-chk">${f.ideas.map(x=>`<li class="${x.ok?"ok":"warn"}">${x.ok?"✓":"✗"} ${plW(x.t)}</li>`).join("")}</ul>`:""}
+ <p style="margin:0">${esc(f.feedback)}</p>
+ ${Array.isArray(f.phrases)&&f.phrases.length?`<p style="margin:12px 0 4px"><b>Useful phrases for this answer</b></p><ul style="margin:0;padding-left:20px">${f.phrases.map(x=>`<li>${plW(x)}</li>`).join("")}</ul>`:""}
+ ${fixed?`<details class="ga" style="margin:12px 0 0"><summary>Show your text with mistakes fixed</summary><p class="em-text" style="margin:6px 0 0">${plWrap(T(f.corrected))}</p></details>`:f.corrected?`<p class="ok" style="margin:10px 0 0">✓ No language mistakes to fix.</p>`:""}
+ ${f.better?`<details class="ga" style="margin:12px 0 0"><summary>A stronger version of your answer</summary><p style="margin:6px 0 0">${plW(f.better)}</p></details>`:""}</div>`;
+}
+// The Check with AI button under a text box. kind: "s" (summary) or "w" (writing); ask(text) = the request; done(reply) saves the score.
+function plAiText(btn,out,box,kind,n,ask,done){
+ const tok=GEN,old=plFbAll()[kind+n];
+ if(old&&old.f&&old.f.feedback){out.innerHTML=plFbHTML(kind,old.a,old.f,box.value);btn.textContent="Check again with AI"}
+ btn.onclick=async()=>{
+  const text=box.value.trim();
+  if(plWords(text)<10||text.length<20){out.innerHTML=`<div class="pr-fb amb"><span>Write a bit more first (at least 10 words), then press Check with AI.</span></div>`;box.focus();return}
+  btn.disabled=true;out.innerHTML=`<p class="muted pl-busy">The AI is reading your text… This can take up to a minute.</p>`;
+  try{
+   const f=await callAI({...ask(text.slice(0,4000)),lang:GRLANG});
+   if(!f||!f.feedback||kind=="s"&&!Array.isArray(f.ideas))throw new Error("empty");
+   if(!ACC)return; // signed out while waiting
+   plFbSave(kind+n,text,f);skMark("x");done(f);savePL();
+   if(tok!==GEN)return;
+   out.innerHTML=plFbHTML(kind,text,f,box.value);btn.textContent="Check again with AI";plPaint();
+  }catch(e){if(tok!==GEN)return;out.innerHTML=plAiErr(e)}
+  btn.disabled=false;
+ };
+}
+// The speaking answer: speech-to-text (lsListen in js/ai-listen-speak.js) or typing, then the AI's score, tips and phrases (Worker task speakcheck).
+function plSpeak(n,question){
+ const tok=GEN,host=$p("spkBox"),rec=lsRecOK();let mic=null,timer=null;
+ const stop=()=>{if(mic){mic.stop();mic=null}clearInterval(timer);timer=null};
+ const draw=(state,text,f,note)=>{
+  if(tok!==GEN)return;
+  if(state=="rec")host.innerHTML=`<div class="pl-box pl-busy"><div class="pl-qh"><span class="muted">Speak now</span><b class="timer" id="spkT">${fmt(AS_SECS)}</b></div><p id="spkLive" style="margin:8px 0 12px;min-height:3em"></p><button class="btn" id="spkEnd">Done</button></div>`;
+  else if(state=="type")host.innerHTML=`${note?`<p class="warn" style="margin:0 0 8px">${note}</p>`:""}<label class="pl-lbl" for="spkTa">${rec&&text?"Check the text and fix it if the app misheard you":"Say your answer aloud, then type what you said"}</label><textarea class="pl-ta" id="spkTa" maxlength="2000" spellcheck="false"></textarea>
+   <div class="pl-row"><button class="btn" id="spkAi">Get AI feedback</button>${rec?`<button class="btn alt" id="spkRec">Speak again</button>`:`<button class="btn alt" id="spkTm" data-timer="45">Start 45 seconds</button><b class="timer pl-t"></b>`}</div><div id="spkMsg" role="status"></div>`;
+  else if(state=="wait")host.innerHTML=`<p style="margin:0 0 8px">${esc(text)}</p><p class="muted pl-busy" role="status">The AI is reading your answer… This can take up to a minute.</p>`;
+  else if(state=="fb")host.innerHTML=`<p class="pl-lbl">What you said</p><p style="margin:0">${plW(text)}</p>${plFbHTML("k",text,f)}<div class="pl-row"><button class="btn alt" id="${rec?"spkRec":"spkTy"}">Answer again</button></div>`;
+  else host.innerHTML=`<div class="pl-row"><button class="btn" id="spkRec">Start speaking</button><button class="btn alt" id="spkTy">Type my answer</button></div>`;
+  const on=(id,fn)=>{const e=$p(id);if(e)e.onclick=fn};
+  if(state=="type"){$p("spkTa").value=text||"";const b=$p("spkTm");if(b)b.onclick=()=>plTimer(b)}
+  on("spkTy",()=>draw("type",""));on("spkRec",start);on("spkEnd",finish);
+  on("spkAi",async()=>{
+   const a=$p("spkTa").value.replace(/\s+/g," ").trim();
+   if(plWords(a)<5){$p("spkMsg").innerHTML=`<div class="pr-fb amb"><span>Say or write a bit more first (at least 5 words).</span></div>`;$p("spkTa").focus();return}
+   draw("wait",a);
+   try{
+    const r=await callAI({task:"speakcheck",phrases:true,question:question.slice(0,500),answer:a.slice(0,2000),lang:GRLANG});
+    if(!r||!r.feedback)throw new Error("empty");
+    if(!ACC)return;
+    plFbSave("k"+n,a,r);PL["sq2_"+n]=r.score;skMark("x");savePL();if(PL["wq2_"+n]!=null)plMark(n,"speak");
+    if(tok!==GEN)return;
+    draw("fb",a,r);plPaint();
+   }catch(e){if(tok!==GEN)return;draw("type",a);$p("spkMsg").innerHTML=plAiErr(e)}
+  });
+ };
+ let txt="";
+ const finish=()=>{stop();setTimeout(()=>{const e=$p("spkLive");if(tok!==GEN||!e)return;const v=(txt||e.textContent).trim();draw("type",v,null,v?"":"The app didn't hear anything. Try again, or type what you said.")},400)};
+ function start(){
+  lsStop();["lectureAudio","convAudio"].forEach(id=>{const a=$p(id);if(a)a.pause()});
+  let left=AS_SECS;txt="";draw("rec");
+  mic=lsListen((f,inter)=>{txt=f;const e=$p("spkLive");if(e)e.textContent=(f+" "+inter).trim()},()=>{stop();draw("type","",null,"The microphone isn't available. Allow it in your browser's settings, or type what you said.")});
+  timer=setInterval(()=>{if(tok!==GEN){stop();return}left--;const e=$p("spkT");if(e){e.textContent=fmt(Math.max(0,left));e.classList.toggle("warn",left<=10)}if(left<=0)finish()},1000);
+ }
+ const old=plFbAll()["k"+n];
+ if(old&&old.f&&old.f.feedback)draw("fb",old.a,old.f);else draw(rec?"":"type","");
 }
 
 // Reading or Listening questions, one at a time. kind is "r" (reading), "l" (the talk) or "c" (the conversation).
@@ -167,6 +323,7 @@ function plQuiz(n,kind,qs,passage,onCheck){
  let pos=0;
  const ans=i=>{const v=PL[key+"-"+i],p=Number(v);return v!=null&&v!==""&&Number.isInteger(p)&&p>=0&&p<qs[i].options.length?p:null};
  const checked=()=>!!(PL.rq&&PL.rq[key]);
+ if(!checked()&&ans(0)!==null)pos=Math.max(0,qs.findIndex((_,i)=>ans(i)===null)); // come back to the first question without an answer
  function pick(v){if(checked())return;PL[key+"-"+pos]=v;savePL();draw()}
  function draw(){
   if(tok!==GEN)return;
@@ -189,9 +346,9 @@ function plQuiz(n,kind,qs,passage,onCheck){
   host.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{pos=+b.dataset.q;draw()});
   host.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{pos+= +b.dataset.s;draw()});
   host.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(!ck)pick(+b.dataset.o)});
-  const c=$p(key+"ck");if(c)c.onclick=()=>{PL.rq=PL.rq||{};PL.rq[key]=1;savePL();if(sec)plMark(n,sec);pos=0;draw()};
+  const c=$p(key+"ck");if(c)c.onclick=()=>{PL.rq=PL.rq||{};PL.rq[key]=1;savePL();if(sec)plMark(n,sec);pos=0;draw();plPaint()};
   const r=$p(key+"rt");if(r)r.onclick=()=>{qs.forEach((_,i)=>delete PL[key+"-"+i]);delete PL.rq[key];if(sec&&PL.dn)delete PL.dn[n+":"+sec];savePL();
-   const s=document.querySelector(`[data-sec="${sec}"] .pl-tick`);if(s)s.hidden=true;pos=0;draw()};
+   const s=document.querySelector(`[data-sec="${sec}"] .pl-tick`);if(s)s.hidden=true;pos=0;draw();plPaint()};
   if(onCheck)onCheck(ck);
  }
  draw();
@@ -229,6 +386,7 @@ function plLetters(n){
 function plRefresh(){
  let w="";try{w=sessionStorage.getItem("toefl_where")||""}catch(e){}
  if(w!=="planMenu"||guard||!R[idx])return;
+ if(app.querySelector(".pl-busy"))return; // the AI is checking an answer, or the student is speaking
  const a=document.activeElement;if(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
  if([...app.querySelectorAll(".pl-t")].some(t=>t.textContent&&t.textContent!=="Time!"))return;
  if(["lectureAudio","convAudio"].some(id=>{const au=$p(id);return au&&!au.paused}))return;
@@ -289,4 +447,17 @@ async function planCheck(){rs("planMenu");
  app.innerHTML=h;
  app.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{PL["ck2-"+c.dataset.c]=c.checked;savePL()});
  $p("bk").onclick=goBack;
+}
+
+// My progress (js/home.js): a card for each plan topic the student has started. Tapping it opens the topic.
+async function plProgress(host){
+ const tok=GEN,N=[...Array(16).keys()].map(i=>i+1).filter(plStarted);if(!N.length)return;
+ let d;try{d=await loadPlan()}catch(e){return}
+ if(tok!==GEN)return;
+ host.innerHTML=`<h2 style="font:700 18px var(--hf);margin:22px 0 10px">8-week plan (practice)</h2>`+N.map(n=>{const t=d.topics[n-1];if(!t)return "";const X=plRes(t),p=plProg(n);
+  return `<button class="card pl-pc" type="button" data-pt="${n}"><b>Topic ${n}: ${esc(t.name)}</b> <span class="muted">${p===PLSEC.length?"done ✓":`${p} of ${PLSEC.length} steps`}</span>
+   ${X.t?`<span class="big" style="display:block;font-size:28px;margin:6px 0">${X.r}/${X.t} <span class="muted" style="font:600 16px Inter,system-ui,sans-serif">(${plPct(X.r,X.t)}%)</span></span>`:""}
+   <span class="pb" style="display:block;height:6px;margin:6px 0"><i style="width:${plPct(p,PLSEC.length)}%"></i></span>
+   <span>${X.rows.filter(x=>x.t).map(x=>`${plName(x.k)}: ${x.r}/${x.t}`).join(" · ")||"No checked answers yet"}</span></button>`}).join("");
+ host.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const n=+b.dataset.pt;go(()=>planTopic(n))});
 }

@@ -11,6 +11,9 @@ You don't need this file for normal work. Open it to find out **how or why** som
 
 ## 1. What was built and when
 
+### 8-week plan: results, progress and AI feedback (2026-12-27)
+A tester finished a topic and couldn't tell if it was a test, what the result was, what "key words" meant, or where they had stopped when they came back (the page jumped straight into the middle of the topic). Now a topic opens at the top with a card: practice, not an exam; how many of the 7 steps are done; "You stopped at step 3" with *Continue*. Every step ends with a *Next* button. The result card at the end has the score of each step and the words to repeat, and the same results are in My progress. The 12 key words are shown under the summary task and turn green when used. New AI checks: the summary (new Worker task `summary`), the writing task (`discussion` with `solo`) and the speaking answer (`speakcheck` with `phrases`). The timers of the plan were white on white in the light theme; fixed too.
+
 ### Every word can be tapped (2026-12-24)
 Eldar asked for every word in the app to be clickable, except on the TOEFL exam, the main screens and the grammar explanations. Before, only some texts were (each word there has its own `<span class="w">`). Now a tap on any other text finds the word under the finger, without changing the page. How it works: `docs/files.md`, *Click any word*. Checked answer buttons in the word exercises and AI Training use `aria-disabled` instead of `disabled`, so their words can be tapped too. The popup also no longer opens behind the tab bar. The E-mail, Discussion and Speaking tasks of the Mock exam, whose texts could be tapped before, were switched off to follow the same rule; the AI Training versions keep it.
 
