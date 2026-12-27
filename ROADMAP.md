@@ -9,7 +9,7 @@ The project's status file for **Your English Studio** (`toefl-ai-app`): what is 
 - Only call something **live** once its pull request is merged into `main`.
 - Write in plain, simple language. Eldar is a beginner.
 
-_Last updated: 2026-12-24, **Every word can be tapped**._
+_Last updated: 2026-12-27, **8-week plan: clear results, progress and AI feedback**._
 
 ---
 
@@ -21,13 +21,13 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 |---|---|
 | **Mock exam** | 10 original tests (2026-12-16) in each of Reading, Listening, Writing (Build a Sentence, E-mail, Academic Discussion) and Speaking. Recordings are made with Kokoro. Reading and Listening tests can be paused and continued. **Full Exam** (2026-12-23): all four sections in about 90 minutes, with exercises the student hasn't done, pause and continue, AI marking and an overall band. 3 exam-only tests. |
 | **AI Training** | New AI-made tasks for all four sections: Reading, Writing, Listening (the phone reads the script aloud, with its most natural voice since 2026-12-23) and Speaking |
-| **Study tools** | 8-week plan (16 original topics, final test of 48 questions), Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
+| **Study tools** | 8-week plan (16 original topics, final test of 48 questions). Since 2026-12-27 each topic says it is practice, shows progress over its 7 steps and where the student stopped, gives a result (also in My progress), and has AI checks for the summary, writing and speaking, Random exam, Exam guide. Writing and Speaking templates are in the Writing Section. |
 | **Grammar** | The tab shows the Continue card, then all 17 topics in four groups with a search and a Level button (2026-12-23). All with Russian: Present Tenses (15 mini-topics), Past Tenses (8), Word Order (15), and the new topics from Eldar's list: Future Forms (9), Articles (8), Nouns and Quantifiers (10), Pronouns (8), Modal Verbs (13), Conditionals (10), Passive Voice (9), Reported Speech (7), Gerunds and Infinitives (9), Adjectives and Adverbs (12), Prepositions (8), Relative Clauses (9), Linking Words (9), Inversion and Emphasis (8). Each topic has tests and a final. Random practice, Check my sentence (AI), Grammar exam. |
 | **Words** | Today's practice (5 levels; the top one is an AI-checked sentence), Add my own words, five exercises in More practice, Topic packs (10 × 12 words), Dictionary, My vocabulary, Academic list (all 10 sublists, 570 word families, with practice). Tap almost any word in the app to translate and save it (2026-12-24) |
 | **Today** | Greeting, daily streak, Continue where you left off, TOEFL estimate, Today's goals, Word of the day |
 | **Tutorial** | For new students, after the code and the name (2026-12-24): language, focus (TOEFL or English), level, 1–3 questions to check it, saving a first word, goal, minutes a day, the streak, a tour of the tabs and a first step. No AI. |
 | **Profile** | Exam goal, My study plan, Show the tutorial again, streak, stats, AI allowance, My progress, Appearance (Auto / Light / Dark), Explanations (EN / RU), Install the app, bug report, privacy policy. Only for Eldar: **Admin screen** (2026-12-23), with its own password: all students, last save, streak, quiet students; one student's page with estimate, target, exam date, results, words and grammar; AI use today per student and in total; add a student, edit a name, make a new code, pause an account, change an AI limit. |
-| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-24. At the first sign-in the app asks the student's name once, and the admin screen shows it. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
+| **Behind the scenes** | The Cloudflare Worker does AI, sign-in and cloud saving. Last deployed 2026-12-27. At the first sign-in the app asks the student's name once, and the admin screen shows it. All progress syncs between devices except *Appearance*. The content checker runs on GitHub for every push (2026-12-22: 0 errors, 0 warnings). |
 
 ---
 
@@ -36,6 +36,7 @@ What each screen does is in `docs/files.md`. How each part was built is in `docs
 | Item | What's needed | From whom |
 |---|---|---|
 | **Big testing round** (under way) | Eldar goes through [the testing list](https://claude.ai/artifact/LajbcMc7seprxAg6EM3zVB): 11 parts, on an Android phone and a laptop. It replaces separate phone checks after each feature. Claude already tested the rest on the live site on 2026-12-16 (the start of the list says what). Not covered: a real iPhone. | Eldar tests and reports; Claude fixes |
+| **Try the AI checks in the 8-week plan** | Claude couldn't test the answers of the real AI (it needs a student code). Open a topic, press *Check with AI* in steps 3 and 6 and look at the feedback, especially the new summary check. | Eldar |
 | **Read through the tutorial** (optional) | Claude wrote the 10 short texts, questions and Russian. Open it with Profile → Show the tutorial again. A teacher's eye is welcome. | Eldar |
 | **Decide on what Claude found while testing** | The small things at the top of section 4. Decide after the testing round. | Eldar |
 | **Look at the 3 exam-only tests** (optional) | Claude wrote them and the voices are computer-made (Kokoro). Nobody else has solved them or listened to the recordings yet. Take a Full Exam and report anything that sounds wrong or has two right answers. | Eldar |
@@ -143,6 +144,11 @@ Add a line whenever Eldar makes a choice that future work should follow. When a 
 - **Full Exam mix** (2026-12-23): exam-only exercises first, then saved ones this student hasn't done (section tests and the 8-week plan), then AI-made ones (only E-mail, Discussion and Interview), and last the one done longest ago, with a note to the student. No AI-made Reading or Listening, and no Grammar or Words exercises. In the exam, writing time limits are real, recordings play once, and answers and scores appear only at the end. Results count in the TOEFL estimate.
 - **TOEFL tab: two big parts**, the *Mock exam* (saved timed tests; five buttons) and *AI Training* (one row per section).
 - **Speaking tests reuse the AI Training Speaking screens**, and their marks are saved in `toefl_writing` (2026-12-15).
+
+**8-week plan** (2026-12-27)
+- **It is practice, not an exam:** its scores never count in the TOEFL estimate. The summary gets no score, only main ideas, feedback and a corrected text.
+- **The AI runs only when the student presses the button**, because the free daily allowance is shared by all students.
+- **Feedback texts stay on the device**; the scores sync.
 
 **Words**
 - **Every word can be tapped** to translate and save it (2026-12-24), except on the TOEFL exam (Full Exam and the sections), the main screens, the names at the top of screens and the grammar explanations. Each new word uses a little of the daily AI allowance. In Today's practice the asked word can be tapped only after the answer.

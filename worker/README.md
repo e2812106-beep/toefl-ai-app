@@ -37,11 +37,12 @@ Every request is a `POST` with JSON `{ task: "...", code: "<student code>", ... 
 | `ctw`, `daily_short`, `daily_long`, `academic` | Generate a new reading task (AI Training → Reading) |
 | `explain` | Explain a mistake after a test (in Russian when `lang` is `ru`) |
 | `email` | Write an E-mail: score (0–5), which of the 3 points are covered, feedback (in Russian when `lang` is `ru`) and a corrected version |
-| `discussion` | Academic Discussion: score (0–5), feedback (in Russian when `lang` is `ru`) and a corrected version |
+| `discussion` | Academic Discussion: score (0–5), feedback (in Russian when `lang` is `ru`) and a corrected version. The 8-week plan sends `solo: true` (only the professor's question, no students' replies) |
+| `summary` | 8-week plan, step 3: feedback on the student's summary (`question` = the passage, `model` = the model summary, `answer`). Returns `ideas` (3 main ideas: `t`, `ok` = is it in the summary), `feedback` (Russian when `lang` is `ru`), `corrected`. No score |
 | `writegen` | AI Training → Writing: `kind` `email` (returns `summary`, `category`, `situation`, `task`, `points` ×3, `sample`) or `discussion` (returns `topic`, `professor`, `students` ×2, `samples`) |
 | `listengen` | AI Training → Listening: `kind` `response` (returns `items` ×5: `prompt`, `options`, `answer`) or `conversation` / `announcement` / `talk` (returns `title`, `speakers` [{name, g}], `lines` [{s, t}], `questions`) |
 | `speakgen` | AI Training → Speaking: `kind` `repeat` (returns `situation`, `sentences` ×7) or `interview` (returns `topic`, `questions` ×4 with `q` and `sample`) |
-| `speakcheck` | AI Training → Speaking and the saved Speaking tests: feedback on an interview answer (`question`, `answer` = the speech-to-text); returns `score` 0–5, `feedback` (Russian when `lang` is `ru`), `better` |
+| `speakcheck` | AI Training → Speaking and the saved Speaking tests: feedback on an interview answer (`question`, `answer` = the speech-to-text); returns `score` 0–5, `feedback` (Russian when `lang` is `ru`), `better`. With `phrases: true` (8-week plan) also `phrases`: 3 useful phrases |
 | `sentence` | Today's practice, top level: is the student's own `sentence` with `word` (Russian `meaning`) right? Returns `ok`, `feedback` (Russian when `lang` is `ru`) and `corrected` |
 | `admin_...` | The admin screen; only for admin codes with the admin password. See `docs/admin.md` |
 | `grammar` | Grammar section AI help: `kind` `write` (feedback on the student's own text), `check` (is a different answer also right?) or `why` (why an answer is wrong); answers in Russian when `lang` is `ru` |

@@ -157,7 +157,7 @@ function limitDialog(){
 function wipe(){
  const nb=document.getElementById("nmo");if(nb)nb.remove();
  tourEnd();admForget();
- ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full","toefl_me"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ ["toefl_vocab","toefl_progress","toefl_academic","toefl_sync","toefl_session","toefl_grammar","toefl_plan","toefl_planfb","toefl_streak","toefl_writing","toefl_email","toefl_discussion","toefl_grlang","toefl_goal","toefl_last","toefl_srs","toefl_run","toefl_seen","toefl_full","toefl_me"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  V=[];P=[];AL={};SY={vd:{},ad:{},xt:{},dirty:false};for(const b in XB)XS[b]={};GRLANG="en";SYE="";SYSIZE=0;clearTimeout(SYRT);syncBar();GP={};PL={};SK={};ACC=null;QT=null;clearTimeout(ST);SNL=null;stopTick();if(S.audio)lStop();S.paused=false;S.live=false;
 }
 // ----- The student's own name: asked once, at the first sign-in (or the next time the app is opened, for older accounts) -----

@@ -6,6 +6,7 @@
 // student's own sentence with a saved word right?), "writegen" (AI Training → Writing: a new E-mail or Academic Discussion task),
 // "listengen" (AI Training → Listening: a script and questions; the app reads the script aloud), "speakgen" and "speakcheck"
 // (AI Training → Speaking: Listen and Repeat sentences or interview questions, and feedback on a spoken interview answer).
+// "summary" (8-week plan: feedback on a summary of the reading). The plan also uses "discussion" (with solo) and "speakcheck" (with phrases).
 // Accounts: every request must carry a valid student code ("code"). Extra jobs: "login" (check a code), "load" / "save" (the student's saved progress),
 // "setname" (the student writes their own name, once).
 // Each student also has a daily AI allowance, counted in Neurons (the unit of the free Workers AI limit) and kept in the ai_usage table.
@@ -47,7 +48,7 @@ const clean = (s) => String(s).replace(/["\\\n\r]/g, "").trim();
 
 // Neurons per token for this model ($0.051 / $0.34 per million tokens, $0.011 per 1,000 Neurons), and a fallback per call if the reply has no token count.
 const NEURON_IN = 0.009091, NEURON_OUT = 0.027273;
-const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5, writegen: 20, listengen: 20, speakgen: 12, speakcheck: 10 };
+const FALLBACK = { lookup: 3, define: 3, explain: 9, grammar: 9, ctw: 5, daily_short: 14, daily_long: 24, academic: 35, email: 25, discussion: 20, sentence: 5, writegen: 20, listengen: 20, speakgen: 12, speakcheck: 10, summary: 20 };
 
 async function gen(env, prompt, max, temp, check, meter, model) {
   const mdl = model || MODEL;
@@ -595,11 +596,12 @@ export default {
     } else if (task === "discussion") {
       // TOEFL Writing, "Write for an Academic Discussion": feedback and an estimated score (0-5) on the student's post
       const { question, answer, model } = b;
+      const solo = b.solo === true ? "In this practice version (8-week plan) only the professor's question is shown, with no students' replies, so do not mention other students. " : "";
       const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
       const str = (s, n) => typeof s === "string" && s.length <= n;
       if (!str(question, 3000) || !str(answer, 4000) || !str(model || "", 2000) || answer.trim().length < 20) return reply({ error: "bad input" }, 400);
       prompt = `/no_think\nYou are an experienced TOEFL iBT writing rater and a kind teacher for Russian-speaking learners (B1-C1).\n` +
-        `This is the 2026 TOEFL "Write for an Academic Discussion" task. A professor posted a question and two students replied. The student must answer the question in about 120 words, in 10 minutes.\nDiscussion:\n"""\n${question.trim()}\n"""\n` +
+        `This is the 2026 TOEFL "Write for an Academic Discussion" task. A professor posted a question and two students replied. The student must answer the question in about 120 words, in 10 minutes.\n${solo}Discussion:\n"""\n${question.trim()}\n"""\n` +
         (model ? `A sample high-scoring answer (one possible answer, for reference only):\n"""\n${model.trim()}\n"""\n` : "") +
         `The student's response:\n"""\n${answer.trim()}\n"""\n` + INJECT +
         `Score it on the TOEFL 0-5 scale for this task: 5 = a relevant, clearly expressed contribution with a clear opinion, well-developed reasons and examples, and varied, accurate language with only minor slips; ` +
@@ -613,6 +615,26 @@ export default {
         const f = String(j.feedback || "").replace(/\s+/g, " ").trim(), sc = Number(j.score);
         if (f.length < 20 || f.length > 3000 || !(sc >= 0 && sc <= 5)) return null;
         return { score: Math.round(sc * 2) / 2, feedback: f, corrected: String(j.corrected || "").trim().slice(0, 4000) };
+      };
+    } else if (task === "summary") {
+      // 8-week plan, step 3: feedback on the student's summary of the topic's reading (no score)
+      const { question, answer, model } = b;
+      const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
+      const str = (s, n) => typeof s === "string" && s.length <= n;
+      if (!str(question, 6000) || !str(answer, 4000) || !str(model, 2000) || !question.trim() || !model.trim() || answer.trim().length < 20) return reply({ error: "bad input" }, 400);
+      prompt = `/no_think\nYou are a kind English teacher for Russian-speaking learners preparing for the TOEFL (B1-C1). The student read a passage and wrote a summary of it in 3-4 sentences (50-80 words) without looking back.\n` +
+        `Passage:\n"""\n${question.trim()}\n"""\nA model summary (one possible answer, for reference only):\n"""\n${model.trim()}\n"""\n` +
+        `The student's summary:\n"""\n${answer.trim()}\n"""\n` + INJECT +
+        `First choose the 3 main ideas of the passage, using the model summary. Write each as a short English phrase of 4 to 12 words, and say if the student's summary includes that idea in any words (true or false). ` +
+        `Then give feedback ${fbLang} in 3 to 5 short sentences: what is good, any idea that is missing or does not match the passage, and the most important grammar, spelling and word-choice mistakes and how to fix them. Do not give a score. ` +
+        `Also give "corrected": the student's summary with grammar, spelling and word-choice mistakes fixed, keeping their ideas and sentences; do not add missing ideas; it stays in English. If there are no mistakes, repeat the text exactly. Do not use Markdown. ` +
+        `Reply with JSON only, no other text: {"ideas":[{"t":"...","ok":true},{"t":"...","ok":false},{"t":"...","ok":true}],"feedback":"...","corrected":"..."}`;
+      max = 2000; temp = 0.2;
+      check = (j) => {
+        const f = String(j.feedback || "").replace(/\s+/g, " ").trim();
+        const ideas = (Array.isArray(j.ideas) ? j.ideas : []).map((x) => ({ t: String((x && x.t) || "").replace(/\s+/g, " ").trim().slice(0, 200), ok: !!x && (x.ok === true || x.ok === "true") })).filter((x) => x.t).slice(0, 3);
+        if (f.length < 20 || f.length > 3000 || ideas.length < 2) return null;
+        return { ideas, feedback: f, corrected: String(j.corrected || "").trim().slice(0, 4000) };
       };
     } else if (task === "sentence") {
       // Today's practice, top word level ("Use it"): the student writes their own sentence with a saved word.
@@ -755,7 +777,7 @@ export default {
     } else if (task === "speakcheck") {
       // AI Training → Speaking, interview: feedback on what the student said (the phone's speech-to-text, or typed).
       const str = (s, n) => typeof s === "string" && s.length <= n;
-      const { question, answer } = b;
+      const { question, answer } = b, phrases = b.phrases === true; // phrases: asked by the 8-week plan
       if (!str(question, 500) || !str(answer, 2000) || wc(answer) < 5) return reply({ error: "bad input" }, 400);
       const fbLang = b.lang === "ru" ? "in simple Russian (keep quoted English words and phrases in English)" : "in simple English (A2-B1)";
       prompt =
@@ -763,13 +785,15 @@ export default {
         `Question: ${clean(question)}\nWhat the student said (written down by speech recognition, so punctuation and some words may be wrong; do not judge spelling or punctuation):\n"""\n${answer.trim()}\n"""\n` + INJECT +
         `Score it on the 0-5 scale: 5 = answers the question fully, well developed with reasons and an example, clear and coherent, varied and accurate grammar and vocabulary; 4 = answers well with small gaps or a few errors; 3 = answers but is limited or unclear in places, noticeable errors; 2 = partly answers, very limited development, frequent errors; 1 = very little relevant content; 0 = no answer or off-topic. You cannot hear pronunciation, so do not score it. ` +
         `Give feedback ${fbLang} in 3 to 5 short sentences: what is good, then the most important ways to improve (answering the question directly, a reason, an example, linking words, grammar). ` +
-        `Also give "better": the student's answer rewritten as a stronger spoken answer of about the same length, keeping their ideas, in English. Do not use Markdown. ` +
-        `Reply with JSON only, no other text: {"score":0-5,"feedback":"...","better":"..."}`;
+        `Also give "better": the student's answer rewritten as a stronger spoken answer of about the same length, keeping their ideas, in English. ` +
+        (phrases ? `Also give "phrases": 3 useful English phrases (3 to 8 words each) the student could add to this answer, such as linking phrases or ways to give a reason or an example. ` : "") + `Do not use Markdown. ` +
+        `Reply with JSON only, no other text: {"score":0-5,"feedback":"...","better":"..."${phrases ? ',"phrases":["...","...","..."]' : ""}}`;
       max = 1500; temp = 0.2;
       check = (j) => {
         const f = String(j.feedback || "").replace(/\s+/g, " ").trim(), sc = Number(j.score);
         if (f.length < 20 || f.length > 2500 || !(sc >= 0 && sc <= 5)) return null;
-        return { score: Math.round(sc * 2) / 2, feedback: f, better: String(j.better || "").replace(/\s+/g, " ").trim().slice(0, 2000) };
+        return { score: Math.round(sc * 2) / 2, feedback: f, better: String(j.better || "").replace(/\s+/g, " ").trim().slice(0, 2000),
+          ...(phrases ? { phrases: (Array.isArray(j.phrases) ? j.phrases : []).map((x) => String(x).replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 4) } : {}) };
       };
     } else if (task === "define") {
       const word = typeof b.word === "string" ? b.word.trim() : "";
